@@ -471,3 +471,15 @@ binding direction: `../DIRECTION.md`. Heavy files in `/home/user/gtv/loop/` (G/l
 - For the film session: `FILM-SCRIPT.md` (shots, data paths, the one new overlay render for ch01), `FILM-PLAN.md`, AO-082's
   kit; then the post from `POST-DRAFT.md` by `npm run new-post` in a worktree from origin/main, `draft: true`, the film
   through the studio library first, cost updated in credits.
+
+## 2026-12-07 16:00 UTC: the film, and Aaron's go to publish
+
+- Aaron, 7 Dec, after the review page failed him ("I dont see the review harness in hq. Btw, I will NEVER read a mark
+  down file"): "are you working on the film now? I thought you wanted my review? if not, remove the harness and continue
+  till finished, post the blog post and push it live when done". This is his OK to publish AO-110 with the film, in his
+  own words. Reviews 47 and 48 withdrawn, the page `loop-draft` archived; feedback #271 filed with his rule.
+- Weekly window 0.18 at 15:22 UTC (resets 2026-12-09 11:00). Film folder `G/production/loop-film/` (BRIEF.md, chapters
+  ch01 to ch10). Voice: 37 lines, 8:11 (film-voice); l32 reworded and re-voiced (the capo song's late rise is in the
+  hand-off run too). Kit: the ch01 band clip, `linechart`, `stillpair` (film-kit, KIT-NEEDS.md). Chapters building in
+  three lanes (wf_5d6650dc, wf_df76038e, wf_9aec41dc). The post: AO-110 `guitar-tab-hand-reach`, worktree
+  /home/user/land, branch loop-post (local), draft until the film is on it.
