@@ -1,6 +1,6 @@
 # The NOTES film: plan
 
-The film at the top of AO-110 ("Getting the notes played in a fingerstyle guitar video"). Planned 2026-12-07 by the
+The film at the top of AO-111 ("Getting the notes played in a fingerstyle guitar video"; written as AO-110, renumbered when the hand-position post took AO-110 first). Planned 2026-12-07 by the
 NOTES session. Built with AO-082's kit (`/home/user/gtv/production/kit/`) by `../../video/PRODUCTION.md` sections 2
 (the bench look), 5 (the voice), 6 (build plan) and 6.10 (film-wide rules), delivered by `../../video/EMBED.md`. Same
 narrator: ElevenLabs "Mike" (`USXpAZuBZ22GqtSpuKoQ`), eleven_multilingual_v2, speed 0.92, the settings in
