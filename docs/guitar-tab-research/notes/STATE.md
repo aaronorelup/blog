@@ -250,3 +250,28 @@ tracker (no task tools, so nothing can leak into a blind attempt's context). New
   The post draft got the eight edits the review listed.
 - Workflow `notes-film-voice-kit` (wf_19a0ac96-f62): the narration (every line but ch06) and three new kit components
   (stacked rows, the haze view, the Noise2Fret trajectory view), each checked.
+
+## 2026-12-07 17:40-23:30 UTC: the film made, checked twice, published as AO-111
+
+- **Published.** AO-111 "Getting the notes played in a fingerstyle guitar video" is live at
+  aaronorelup.com/ledger/guitar-notes-played/ (main b87a98b9, deployed 23:28 UTC), with the film (15:57, 11 chapters,
+  captions in the player) at the top and the card's still and loop. The id: the hand-position post (LOOP) published as
+  AO-110 at 19:40 UTC, first; this post claimed AO-111 with a text-only draft on main (f23eb79e) and the whole film was
+  rendered again with the AO-111 mark. The post links the hand-position post where its hand window is used.
+- **The film**: 11 chapters built with AO-082's kit, narrated (ElevenLabs "Mike", 68 lines), joined sample-exactly.
+  Whole-film QC round 1 (picture, sound, story; `film/qc/FILM-QC-*.1.md`) found 3 BLOCKING (the post's 94.3, six
+  chapter cards on screen 1.1-1.8 s, licence labels); all fixed chapter by chapter, each fix re-rendered and reviewed.
+  Round 2 (`film/qc/FILM-QC-*.md`) confirmed every fix and found GuitarSet's licence on the credits and a post sentence on
+  the nylon songs; both fixed. Three Little Boats' "CC BY 3.0" stays on screen: it is the attribution that footage's
+  licence requires. The final check (`film/qc/FINAL-CHECK-*.md`) passed the film and found two post problems (the held-out
+  tabs are not "mostly sold": only Closer's is; the cost split counted new film agents as research), both fixed.
+- **The master** is `film/master_plain.py` (in the production folder, not in git): one plain gain and a peak limiter at
+  48 kHz, -16.0 LUFS, -2.1 dBTP after the AAC 256k encode, LRA 5.1. The kit's loudnorm had fallen back to dynamic mode
+  and swelled lines after quiet stretches by 2 to 4 dB; a 4x-oversampled limiter made the encode add an 11 ms burst.
+- **Cost** (`costs.md`): 213 agents, 11.2 million output tokens, 2.5 billion cache reads, about $958 at list prices
+  (film about $403), measured just before publishing; 5,894 ElevenLabs credits; no graphics card.
+- **Filed**: studio library run 20261207-232700-vm-b9b797 (the film #108675, poster, card still and loop, stills sheet,
+  narration); Projects page guitar-tab-app, work getting-the-notes-that-were-played, take first-take.
+- Left as NITs: video bitrate peaks up to 10.9 Mbit/s over 2 s at 7:09 (EMBED's guide is about 6); the opening title
+  card holds its headline 4 s (round 1 accepted it); narration wording NITs 6 and 7 (the voice was not re-recorded); the
+  post's main read is about 1,400 words, a little over the deep-dive guide.
