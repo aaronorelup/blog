@@ -77,7 +77,7 @@ a tap read late, or a landmark a fret off (HAND.md failures list).
 - `l13` [s3] The band is the frets under the fingertips, one fret either side, counted from the capo. Open strings are
   always allowed. When the hand is lost, there is no band, and no constraint.
 - `l14` [s4] Then a second Opus, which never saw the first one's reasoning, checks the band on the overlay every ten
-  seconds, and wherever it looks unsure, and accepts or corrects it.
+  seconds, and at the sixty moments where it looks least sure, and accepts or corrects it.
 - `l15` [s5] Against the three answer keys, the band holds nearly every fretted note: ninety-nine and a half in a
   hundred on the capo song, ninety-nine point eight on Imagine, and all of them on the nylon song.
 - `l16` [s5] And it narrows the choice. A note that could be played in three or four places can now be played in one
@@ -96,9 +96,9 @@ Listen: the nylon recording 31.0 to 35.0 s.
 
 - `l18` [s1] A person finds a tuning by looking and listening: which strings ring open, one clear chord shape, which
   notes the hand can reach.
-- `l19` [s2] On the nylon song, the last film's best answer said the first string was a D. The fingers say C. In this G minor grip a fourth
-  finger presses the first string at the second fret just as a D sounds. On a D string that would be an E, and no E is
-  ever heard.
+- `l19` [s2] On the nylon song, the last film's best answer said the first string was a D. The fingers say C. In this G
+  minor grip a fourth finger presses the first string at the second fret just as a D sounds. On a D string that would be
+  an E, and that E is never heard.
 - `l20` [s3] Shown the video, the notes and the hand's band, Opus named all eighteen strings of the three songs. Later,
   on three recordings it had never seen, two of them in tunings it was never tried on, it named all eighteen again.
 - `l21` [s4] The tuning matters. With the nylon song's tuning wrong by one string, the same solver falls from eighty in
@@ -119,8 +119,9 @@ similar bars, notes so far) -> writer -> checks -> state -> revisits. (s2) the p
   then it goes back to an earlier bar.
 - `l24` [s3] Across the three songs, its tabs put eighty-six, eighty-seven and eighty-four in a hundred key notes in the
   right place.
-- `l25` [s4] Given the key's own notes instead, it placed all six hundred and twenty-eight of the nylon song right. On that
-  song, with the right notes, placing is solved; the other two were not tried. What is left is finding the notes, and one kind of mistake.
+- `l25` [s4] Given the key's own notes instead, it placed all six hundred and twenty-eight of the nylon song right. On
+  that song, with the right notes, placing is solved; the other two were not finished. What is left is finding the
+  notes, and one kind of mistake.
 
 ## ch06 · The ladder, heard (2:00)
 
@@ -130,14 +131,15 @@ and 9). Verdict marks.
 
 Listen: recording 25.0 to 29.0 s; key; L2; W2.
 
-- `l26` [s1] Each rung adds one thing. A plain solver, with the same notes, tuning and band, puts eighty-three,
+- `l26` [s1] Four tabs, from the same notes. A plain solver, with the same notes, tuning and band, puts eighty-three,
   eighty-five and eighty in a hundred in place.
 - `l27` [s1] Opus, one bar at a time but without the band: seventy-eight on the capo song. With the band: eighty-six. On
   the nylon song, played near the nut, the band adds almost nothing.
 - `l28` [s1] And one Opus session given the whole song at once: ninety-five, eighty-eight and eighty-three.
-- `l29` [s2] Here the gap is seen, not heard: both tabs play the same pitches. He plays this phrase high on the fourth
-  string. The bar-by-bar loop wrote it down by the nut: the D on an open string, which is always allowed, and the C at
-  the second fret. The whole-song session put them where he played them, though it added a few notes he did not play.
+- `l29` [s2] He plays this phrase high on the fourth string. Here the gap is mostly seen: the phrase's D and C sound the
+  same in both tabs. The bar-by-bar loop wrote it down by the nut: the D on an open string, which is always allowed, and
+  the C at the second fret. The whole-song session put them where he played them, though it added a few notes he did not
+  play.
 
 ## ch07 · Bar by bar, or the whole song (1:40)
 
@@ -145,8 +147,8 @@ Shots: (s1) two columns: L2 and W2 per song, score, cost, minutes. (s2) E6: thre
 (s3) per-bar line: the capo song, L2 and L4 (hand off): both rise near the end.
 
 - `l30` [s1] The whole-song session matched the loop on two songs and beat it by nine points on the capo song, at a
-  quarter to a fifth of the cost: eight to eleven
-  dollars and about half an hour, against thirty to fifty-five dollars and two to three and a half hours.
+  fifth to just over a quarter of the cost: eight to eleven dollars and about half an hour, against thirty to fifty-five
+  dollars and two to three and a half hours.
 - `l31` [s2] Does the loop learn as it goes? A copy that forgot everything before each bar did no worse on the first
   half of the capo song: eighty-four in a hundred against eighty-two.
 - `l32` [s3] The capo song does score higher near its end, but so does the run without the band, so that is the music. On these songs, one bar at a time is just cutting the work into pieces, not learning.
