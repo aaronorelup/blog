@@ -236,3 +236,17 @@ tracker (no task tools, so nothing can leak into a blind attempt's context). New
 - **Draft post** AO-110 "Getting the notes played in a fingerstyle guitar video" in the `/home/user/land` worktree
   (branch `post/guitar-notes` from origin/main, `src/content/posts/guitar-notes-played.md`, draft, `npm run check`
   clean). Film and the N-E3 paragraph to come; LOOP planned a 12 to 15 minute film, this one aims the same.
+
+## 2026-12-07 16:10-17:40 UTC: N-E3 done; film script reviewed; voice and kit under way
+
+- **N-E3** (`results/e3-blind.md`): seven blind attempts, fresh `claude -p` sessions with the `notes-blind` definition
+  and only the six tools, on the 8 hard windows per song (chosen from the lists alone). All audits clean; strace 0 hits.
+  Opus 5.5 lost to the vote on the steel songs (capo -0.058 with pictures, -0.013 with residuals; standard -0.021 and
+  +0.005) and gained on the nylon one (+0.009 pictures, +0.058 and +0.016 with residuals). Two runs of one arm differ by
+  as much as the gain, so by the brief's rule "Opus picks" is not an app method: the user picks. Every attempt took 1 to
+  3 minutes.
+- **Film script** (`film/FILM-SCRIPT.md`, c680bb4a): written from the records, fact-checked (21 findings) and read as a
+  viewer (37), 52 fixed in full; held-out song shown by counts only (option A: no note of the sold tab drawn or heard).
+  The post draft got the eight edits the review listed.
+- Workflow `notes-film-voice-kit` (wf_19a0ac96-f62): the narration (every line but ch06) and three new kit components
+  (stacked rows, the haze view, the Noise2Fret trajectory view), each checked.
