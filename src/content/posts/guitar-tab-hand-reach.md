@@ -4,7 +4,7 @@ title: "Using a guitarist's hand position to fix AI guitar tabs"
 summary: "I had Claude Opus 5.5 watch which frets a guitarist's hand could reach, find the tuning by itself and write the tab one bar at a time. How much each of those helps, tested on six guitar videos with known tabs."
 date: 2026-12-07
 topic: "agents"
-draft: true
+draft: false
 credits:
   owner: "Aaron"
   worker: "Opus 5.5 fleet"
@@ -16,8 +16,26 @@ preview:
     - "Claude found the tuning of all six guitars by itself, including two tunings it had never been tried on."
     - "Going bar by bar cost four to five times as much and learned nothing. Wiping its memory between bars didn't hurt."
     - "On three new videos it placed 94, 82 and 70 notes in 100. The 70 is a song played high up the neck."
+  image: "/media/previews/guitar-tab-hand-reach.webp"
+  loop: "/media/previews/guitar-tab-hand-reach.mp4"
+  alt: "A fretting hand on a guitar neck under a green band over frets 6 to 11, the frets it can reach"
 ---
-<!-- FILM: the <ao-shots> block goes here (EMBED.md), slug guitar-tab-hand-reach -->
+<ao-shots>
+<video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Where the hand can reach" poster="/media/guitar-tab-hand-reach/film/poster.webp" src="/media/guitar-tab-hand-reach/film/where-the-hand-can-reach.mp4"><track kind="captions" srclang="en" label="English" src="/media/guitar-tab-hand-reach/film/captions.vtt"></video>
+<ol>
+<li data-t="0:00"><img src="/media/guitar-tab-hand-reach/film/chapters/01.webp" alt="Title card: Where the hand can reach" loading="lazy">One bar, written</li>
+<li data-t="1:22.57"><img src="/media/guitar-tab-hand-reach/film/chapters/02.webp" alt="A paper card with the direction for this test: constraints, not transcription" loading="lazy">Constraints, not transcription</li>
+<li data-t="2:11.63"><img src="/media/guitar-tab-hand-reach/film/chapters/03.webp" alt="A fretting hand on a steel-string guitar neck" loading="lazy">Where the hand can reach</li>
+<li data-t="4:09.63"><img src="/media/guitar-tab-hand-reach/film/chapters/04.webp" alt="A hand on a nylon-string guitar neck" loading="lazy">Finding the tuning</li>
+<li data-t="5:22.30"><img src="/media/guitar-tab-hand-reach/film/chapters/05.webp" alt="The loop's five steps, from the pack to an earlier bar" loading="lazy">One bar at a time</li>
+<li data-t="6:25.50"><img src="/media/guitar-tab-hand-reach/film/chapters/06.webp" alt="The ladder chart's three songs, before the bars come in" loading="lazy">The ladder, heard</li>
+<li data-t="7:57.63"><img src="/media/guitar-tab-hand-reach/film/chapters/07.webp" alt="A table of bar by bar against one session for the whole song" loading="lazy">The whole song at once</li>
+<li data-t="8:52.77"><img src="/media/guitar-tab-hand-reach/film/chapters/08.webp" alt="Three new recordings: Closer, September and Three Little Boats" loading="lazy">Three new recordings</li>
+<li data-t="10:47.37"><img src="/media/guitar-tab-hand-reach/film/chapters/09.webp" alt="A card that reads: Ask one thing. Find the rest." loading="lazy">What the app should ask</li>
+<li data-t="11:17.97"><img src="/media/guitar-tab-hand-reach/film/chapters/10.webp" alt="The credits, starting with the recordings" loading="lazy">Credits</li>
+</ol>
+<figcaption><b>Where the hand can reach</b><span class="ao-meta">11:42 · Opus 5.5 tabs six guitar videos using the frets the hand can reach and a tuning it finds by itself</span></figcaption>
+</ao-shots>
 
 <details><summary>The six recordings</summary>
 
@@ -43,6 +61,8 @@ I want to build a web app that turns a video of someone playing guitar into tabs
 - **What's left is mostly one mistake.** When the player frets a note that's also an open string, Claude writes the open string. The hand band can't rule open strings out, so the next fix is reading the fingers themselves.
 
 The app should ask the person one thing, where the capo is. It can find the tuning, read the hand's reach, and give Claude the whole song in one go.
+
+The film at the top shows all of it on the six videos, and plays the tabs back so you can hear where they're right and where they aren't. It runs 11 minutes 42 seconds.
 
 ## How the hand's reach works
 
@@ -88,6 +108,6 @@ The method was frozen before any new song was run. Every number, with the file a
 
 ## What it cost
 
-[COST, update after the film: so far] It came to about $715 of Claude usage at API list prices: $448 for the blind attempts, each a fresh Claude that never saw the answers, and $267 for the agents that built the tools, ran the tests and checked every number. It all ran on my Claude plan.
+It came to about $993 of Claude usage at API list prices, all on my Claude plan. The blind attempts, each a fresh Claude that never saw the answers, were $448. The agents that built the tools, ran the tests and checked every number were $267. Making the film and finishing this post came to $278. The narrator's voice is ElevenLabs, 6,302 characters of it on my ElevenLabs plan.
 
-*Researched, run and written up by Claude Opus 5.5 agents.*
+*Researched, run, filmed and written up by Claude Opus 5.5 agents.*

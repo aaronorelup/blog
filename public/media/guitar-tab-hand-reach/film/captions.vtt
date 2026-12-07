@@ -1,0 +1,697 @@
+WEBVTT
+
+1
+00:00:06.600 --> 00:00:12.179
+Gareth Evans plays Steal My Girl,
+capo on the third fret.
+
+2
+00:00:12.684 --> 00:00:17.113
+Over the neck, a band:
+the frets his hand can reach,
+
+3
+00:00:17.165 --> 00:00:22.036
+six to eleven as the riff begins,
+moving up the neck with him.
+
+4
+00:00:22.490 --> 00:00:26.490
+[The recording: the capo song]
+
+5
+00:00:27.890 --> 00:00:31.042
+Above, the answer key,
+read from his own tab.
+
+6
+00:00:31.141 --> 00:00:35.297
+Below, two tabs
+written by Claude Opus 5.5,
+
+7
+00:00:35.297 --> 00:00:40.214
+one bar at a time,
+from the same detected notes.
+
+8
+00:00:40.214 --> 00:00:43.490
+[The answer key's tab, played back]
+
+9
+00:00:44.390 --> 00:00:48.390
+[Opus 5.5's tab, hand off, played back]
+
+10
+00:00:49.290 --> 00:00:53.290
+[Opus 5.5's tab with
+the band, played back]
+
+11
+00:00:54.090 --> 00:00:55.884
+The first never saw the band.
+
+12
+00:00:56.110 --> 00:00:59.338
+It put this riff
+at the second and third frets:
+
+13
+00:00:59.338 --> 00:01:03.442
+the right notes,
+all five in the wrong place.
+
+14
+00:01:03.590 --> 00:01:06.534
+The second was shown where the hand was.
+
+15
+00:01:06.632 --> 00:01:12.106
+All five land where he played them,
+at the seventh, eighth and twelfth.
+
+16
+00:01:12.140 --> 00:01:16.134
+This film is about those constraints:
+what the hand can reach,
+
+17
+00:01:16.134 --> 00:01:17.882
+how the guitar is tuned,
+
+18
+00:01:17.899 --> 00:01:22.421
+and how much an AI gains
+by being held to them.
+
+19
+00:01:23.167 --> 00:01:27.289
+The last film on this blog chained
+the best tool at each step,
+
+20
+00:01:27.289 --> 00:01:32.984
+and found that reading the tuning and capo
+decided whether a tab came out right.
+
+21
+00:01:33.057 --> 00:01:36.836
+So this time the job was set
+as a constraints problem.
+
+22
+00:01:36.888 --> 00:01:41.416
+A note can only be played
+where the tuning puts that pitch,
+
+23
+00:01:41.416 --> 00:01:46.264
+above the capo,
+and within reach of the fretting hand.
+
+24
+00:01:47.567 --> 00:01:51.990
+The capo is given:
+a person filming knows where it is.
+
+25
+00:01:51.990 --> 00:01:53.622
+The tuning is found.
+
+26
+00:01:53.790 --> 00:01:56.141
+The hand's reach is read from the video.
+
+27
+00:01:56.240 --> 00:02:00.890
+And the notes come from
+the best note models measured so far:
+
+28
+00:02:01.116 --> 00:02:06.567
+the last film's on these songs,
+and on the new recordings a newer one.
+
+29
+00:02:06.567 --> 00:02:09.882
+Chords and song analysis are left out.
+
+30
+00:02:12.233 --> 00:02:16.210
+The hand tracker finds the
+fingertips in most frames.
+
+31
+00:02:16.622 --> 00:02:21.492
+On its own, it cannot say
+which fret a fingertip is on.
+
+32
+00:02:21.833 --> 00:02:25.281
+So Opus looks at a frame,
+finds the fret wires,
+
+33
+00:02:25.281 --> 00:02:31.325
+and numbers the ones it can see, counting
+from the nut or reading the inlays.
+
+34
+00:02:31.883 --> 00:02:35.587
+Every other fret follows from
+the way frets are spaced,
+
+35
+00:02:35.587 --> 00:02:38.193
+so no fret line has to be detected.
+
+36
+00:02:38.419 --> 00:02:44.672
+The model of the neck is then carried
+through the video as the guitar moves.
+
+37
+00:02:45.533 --> 00:02:50.433
+[The recording: the capo song]
+
+38
+00:02:50.533 --> 00:02:53.302
+The band is the frets
+under the fingertips,
+
+39
+00:02:53.354 --> 00:02:56.692
+one fret either side,
+counted from the capo.
+
+40
+00:02:57.104 --> 00:02:59.908
+Open strings are always allowed.
+
+41
+00:03:00.134 --> 00:03:05.876
+When the hand is lost,
+there is no band, and no constraint.
+
+42
+00:03:06.933 --> 00:03:10.794
+Then a second Opus,
+which never saw the first one's reasoning,
+
+43
+00:03:10.892 --> 00:03:14.323
+checks the band on the
+overlay every ten seconds,
+
+44
+00:03:14.323 --> 00:03:20.657
+and at the sixty moments where it looks
+least sure, and accepts or corrects it.
+
+45
+00:03:23.233 --> 00:03:25.230
+Against the three answer keys,
+
+46
+00:03:25.230 --> 00:03:28.255
+the band holds nearly every fretted note:
+
+47
+00:03:28.562 --> 00:03:32.434
+ninety-nine and a half in a hundred
+on the capo song,
+
+48
+00:03:32.660 --> 00:03:38.855
+ninety-nine point eight on Imagine,
+and all of them on the nylon song.
+
+49
+00:03:39.133 --> 00:03:41.345
+And it narrows the choice.
+
+50
+00:03:42.128 --> 00:03:45.101
+A note that could be played
+in three or four places
+
+51
+00:03:45.101 --> 00:03:48.485
+can now be played in one or two.
+
+52
+00:03:49.633 --> 00:03:53.933
+[The recording: the capo song]
+
+53
+00:03:54.233 --> 00:04:00.334
+It fails where the hand does something
+odd: a note tapped by the picking hand,
+
+54
+00:04:00.502 --> 00:04:04.136
+read late; a fast shift up the neck,
+
+55
+00:04:04.136 --> 00:04:07.533
+still blurred when the note starts.
+
+56
+00:04:10.233 --> 00:04:16.253
+A person finds a tuning by looking and
+listening: which strings ring open,
+
+57
+00:04:16.421 --> 00:04:21.536
+one clear chord shape,
+which notes the hand can reach.
+
+58
+00:04:21.536 --> 00:04:25.983
+[The recording: the nylon song]
+
+59
+00:04:27.233 --> 00:04:33.067
+On the nylon song, the last film's best
+answer said the first string was a D.
+
+60
+00:04:33.293 --> 00:04:35.111
+The fingers say C.
+
+61
+00:04:35.743 --> 00:04:40.893
+In this G minor grip a fourth
+finger presses the first string
+
+62
+00:04:40.991 --> 00:04:45.084
+at the second fret just as a D sounds.
+
+63
+00:04:45.133 --> 00:04:50.073
+On a D string that would be an E,
+and that E is never heard.
+
+64
+00:04:50.873 --> 00:04:53.775
+Shown the video,
+the notes and the hand's band,
+
+65
+00:04:53.775 --> 00:04:57.659
+Opus named all eighteen
+strings of the three songs.
+
+66
+00:04:57.827 --> 00:05:00.945
+Later,
+on three recordings it had never seen,
+
+67
+00:05:00.962 --> 00:05:07.284
+two of them in tunings it was never
+tried on, it named all eighteen again.
+
+68
+00:05:09.833 --> 00:05:11.883
+The tuning matters.
+
+69
+00:05:12.051 --> 00:05:15.185
+With the nylon song's
+tuning wrong by one string,
+
+70
+00:05:15.185 --> 00:05:20.346
+the same solver falls from eighty in a
+hundred notes in place to sixty-two.
+
+71
+00:05:22.900 --> 00:05:26.900
+The loop gives a fresh
+Opus one bar at a time.
+
+72
+00:05:27.126 --> 00:05:31.521
+It sees the bar's sound,
+every note any model heard there,
+
+73
+00:05:31.689 --> 00:05:33.959
+the neck with the hand's band,
+
+74
+00:05:34.127 --> 00:05:39.868
+what a plain solver would write,
+and lessons carried from the bars before.
+
+75
+00:05:40.820 --> 00:05:44.112
+It decides which notes were played,
+and where.
+
+76
+00:05:44.338 --> 00:05:48.651
+Its answer is checked, kept,
+and the loop moves on.
+
+77
+00:05:48.877 --> 00:05:52.169
+Now and then it goes
+back to an earlier bar.
+
+78
+00:05:53.420 --> 00:05:57.240
+Across the three songs,
+its tabs put eighty-six,
+
+79
+00:05:57.240 --> 00:06:03.794
+eighty-seven and eighty-four in a
+hundred key notes in the right place.
+
+80
+00:06:04.740 --> 00:06:06.714
+Given the key's own notes instead,
+
+81
+00:06:06.714 --> 00:06:11.341
+it placed all six hundred and
+twenty-eight of the nylon song right.
+
+82
+00:06:11.700 --> 00:06:15.479
+On that song, with the right notes,
+placing is solved;
+
+83
+00:06:15.787 --> 00:06:18.684
+the other two were not finished.
+
+84
+00:06:18.684 --> 00:06:23.740
+What is left is finding the notes,
+and one kind of mistake.
+
+85
+00:06:26.100 --> 00:06:28.867
+Four tabs, from the same notes.
+
+86
+00:06:28.867 --> 00:06:32.930
+A plain solver, with the same notes,
+tuning and band,
+
+87
+00:06:32.930 --> 00:06:37.731
+puts eighty-three, eighty-five
+and eighty in a hundred in place.
+
+88
+00:06:37.980 --> 00:06:41.980
+Opus, one bar at a time
+but without the band:
+
+89
+00:06:42.485 --> 00:06:45.277
+seventy-eight on the capo song.
+
+90
+00:06:45.585 --> 00:06:48.656
+With the band: eighty-six.
+
+91
+00:06:48.963 --> 00:06:54.345
+On the nylon song, played near the nut,
+the band adds almost nothing.
+
+92
+00:06:54.600 --> 00:06:58.542
+And one Opus session given
+the whole song at once:
+
+93
+00:06:58.640 --> 00:07:03.302
+ninety-five,
+eighty-eight and eighty-three.
+
+94
+00:07:05.650 --> 00:07:09.700
+[The recording: the capo song]
+
+95
+00:07:10.600 --> 00:07:13.683
+He plays this phrase high
+on the fourth string.
+
+96
+00:07:15.380 --> 00:07:19.430
+[The answer key's tab, played back]
+
+97
+00:07:19.980 --> 00:07:24.030
+[The bar-by-bar tab, played back]
+
+98
+00:07:25.138 --> 00:07:30.201
+The bar-by-bar loop wrote it down
+by the nut: the D on an open string,
+
+99
+00:07:30.201 --> 00:07:34.073
+which is always allowed,
+and the C at the second fret.
+
+100
+00:07:35.940 --> 00:07:39.990
+[The whole-song tab, played back]
+
+101
+00:07:41.476 --> 00:07:44.738
+The whole-song session
+put them where he played them,
+
+102
+00:07:44.738 --> 00:07:48.599
+though it added
+a few notes he did not play.
+
+103
+00:07:49.461 --> 00:07:52.328
+Here the gap is mostly seen:
+
+104
+00:07:52.328 --> 00:07:55.852
+the phrase's D and C
+sound the same in both tabs.
+
+105
+00:07:58.533 --> 00:08:01.273
+The whole-song session
+matched the loop on two songs
+
+106
+00:08:01.273 --> 00:08:04.170
+and beat it by nine points
+on the capo song,
+
+107
+00:08:04.187 --> 00:08:07.247
+at a fifth to just over a quarter
+of the cost:
+
+108
+00:08:07.415 --> 00:08:10.509
+eight to eleven dollars
+and about half an hour,
+
+109
+00:08:10.561 --> 00:08:15.687
+against thirty to fifty-five dollars
+and two to three and a half hours.
+
+110
+00:08:17.983 --> 00:08:20.207
+Does the loop learn as it goes?
+
+111
+00:08:20.618 --> 00:08:23.887
+A copy that forgot
+everything before each bar
+
+112
+00:08:23.985 --> 00:08:27.324
+did no worse
+on the first half of the capo song:
+
+113
+00:08:27.631 --> 00:08:32.629
+eighty-four in a hundred
+against eighty-two.
+
+114
+00:08:35.233 --> 00:08:38.333
+The capo song does score
+higher near its end,
+
+115
+00:08:38.333 --> 00:08:42.577
+but so does the run without the band,
+so that is the music.
+
+116
+00:08:43.081 --> 00:08:45.879
+On these songs, one bar at a time
+
+117
+00:08:45.879 --> 00:08:50.344
+is just cutting the work into pieces,
+not learning.
+
+118
+00:08:53.367 --> 00:08:58.331
+Everything was then frozen and run
+on three recordings it had never seen:
+
+119
+00:08:58.429 --> 00:09:03.091
+a new tuning, an open tuning,
+and a third player.
+
+120
+00:09:05.687 --> 00:09:09.787
+[The recording: Closer]
+
+121
+00:09:11.387 --> 00:09:15.487
+[The answer key's tab, played back]
+
+122
+00:09:16.387 --> 00:09:20.487
+[Opus 5.5's whole-song tab, played back]
+
+123
+00:09:23.437 --> 00:09:27.677
+[The recording: September]
+
+124
+00:09:29.277 --> 00:09:33.967
+[The recording: Three Little Boats]
+
+125
+00:09:35.567 --> 00:09:40.257
+[The answer key's tab, played back]
+
+126
+00:09:41.157 --> 00:09:45.847
+[Opus 5.5's whole-song tab, played back]
+
+127
+00:09:48.797 --> 00:09:51.218
+The notes were found well.
+
+128
+00:09:51.723 --> 00:09:56.669
+Three Little Boats, a folk tune where
+each note has one sensible place,
+
+129
+00:09:56.669 --> 00:09:58.776
+scored ninety-four in a hundred.
+
+130
+00:09:59.281 --> 00:10:01.063
+September, eighty-two.
+
+131
+00:10:01.231 --> 00:10:03.977
+Closer, in its new tuning, seventy.
+
+132
+00:10:04.203 --> 00:10:07.530
+On the first three songs
+it was eighty-eight and a half.
+
+133
+00:10:07.837 --> 00:10:11.616
+The method does not carry over
+to every new song yet.
+
+134
+00:10:13.567 --> 00:10:17.837
+[The recording: September]
+
+135
+00:10:19.437 --> 00:10:23.707
+[The answer key's tab, played back]
+
+136
+00:10:24.607 --> 00:10:28.877
+[Opus 5.5's whole-song tab, played back]
+
+137
+00:10:30.177 --> 00:10:32.900
+Most of the drop is one mistake.
+
+138
+00:10:33.312 --> 00:10:38.229
+The player frets a note,
+and the same pitch is also an open string.
+
+139
+00:10:38.536 --> 00:10:41.410
+The band cannot rule the open string out,
+
+140
+00:10:41.915 --> 00:10:44.870
+so the tab says open.
+
+141
+00:10:47.967 --> 00:10:52.687
+So the app asks the person one thing:
+where the capo is.
+
+142
+00:10:52.994 --> 00:10:56.895
+It finds the tuning itself,
+reads the hand's reach,
+
+143
+00:10:56.895 --> 00:11:01.220
+and gives one Opus session the whole song.
+
+144
+00:11:01.817 --> 00:11:04.285
+What is left is the fingers:
+
+145
+00:11:04.789 --> 00:11:09.486
+telling an open string from
+the same note fretted.
+
+146
+00:11:09.898 --> 00:11:13.949
+The hand tracker's fingertips
+are about a string off,
+
+147
+00:11:13.949 --> 00:11:17.160
+so that is the next
+constraint to get right.
+
+148
+00:11:20.367 --> 00:11:25.990
+[Three Little Boats, under the credits]
+
+149
+00:11:25.990 --> 00:11:31.612
+[Three Little Boats, under the credits]
+
+150
+00:11:31.612 --> 00:11:37.234
+[Three Little Boats, under the credits]
+
+151
+00:11:37.234 --> 00:11:42.857
+[Three Little Boats, under the credits]
