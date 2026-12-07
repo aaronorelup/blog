@@ -226,3 +226,8 @@ its text in live search until that doc next changes on `main`.
 **The resources** the Worker binds that wrangler doesn't make are made by `node scripts/lib/cfapi.mjs`, which finds
 or makes the Vectorize index `blog-search` and Ask's Turnstile widget ("aaronorelup.com Ask Goobie", managed,
 `aaronorelup.com`) and prints only names and the public site key. The site key lives in `src/data/public-keys.js`.
+
+**The zone's security settings** (set 2026-12-07, for both `aaronorelup.com` and `play.`): Always Use HTTPS on,
+minimum TLS 1.2 (1.3 on), HSTS `max-age=15552000` with `nosniff` (no subdomains, no preload), DNSSEC on, its DS
+record published by Cloudflare Registrar. Before the domain or its DNS ever leaves Cloudflare, turn DNSSEC off and
+wait a day, or the site stops resolving. Bot Fight Mode stays off: it challenges the agents' own checks.
