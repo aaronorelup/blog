@@ -220,3 +220,19 @@ tracker (no task tools, so nothing can leak into a blind attempt's context). New
   until about 2026-12-02 11:00 UTC; both sessions leave at least 5 % for Aaron's other agents. This session runs no more
   agents now. The film (lane F) waits for the reset unless Aaron says otherwise; the blind Opus picks (N-E3) wait for his
   yes and the budget.
+
+## 2026-12-07 15:20-16:10 UTC: resumed after the weekly reset; Aaron's answers
+
+- Aaron, in this session's chat (2026-12-07): "Yes and yes and the usage reset" (to: write the draft post now; use the
+  blind agent definition), then "okay, you have my permission to continue and push it live when done." That is his OK
+  in his own words to publish this session's post when it is done. The blocked downloads (DiffRoll, D3RM, Harmonica,
+  Guitab) were not approved: skipped, as recommended.
+- Weekly window 0.18 used at 15:24 UTC (resets 2026-12-09 11:00 UTC). The box restarted; every file survived.
+- **Blind harness proved:** a dummy `notes-blind` agent listed its tools as Bash, Read, Write, Edit, Glob, Grep (plus
+  the hand-back), no web, agent, task or MCP tools, and stayed in `/home/user/e3/dummy/`. The session's old task list
+  (four checker tasks, no key names) was deleted before any attempt.
+- N-E3 harness being built (wf_6f7841fb-683, a builder and a checker): key-free inputs on the three 30 s segments,
+  scorer, audit, file-access watch.
+- **Draft post** AO-110 "Getting the notes played in a fingerstyle guitar video" in the `/home/user/land` worktree
+  (branch `post/guitar-notes` from origin/main, `src/content/posts/guitar-notes-played.md`, draft, `npm run check`
+  clean). Film and the N-E3 paragraph to come; LOOP planned a 12 to 15 minute film, this one aims the same.
