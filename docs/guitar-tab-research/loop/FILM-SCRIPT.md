@@ -142,15 +142,14 @@ Listen: recording 25.0 to 29.0 s; key; L2; W2.
 ## ch07 · Bar by bar, or the whole song (1:40)
 
 Shots: (s1) two columns: L2 and W2 per song, score, cost, minutes. (s2) E6: three bars (L2, E6, L4) on units 0 to 37.
-(s3) per-bar line: no slope.
+(s3) per-bar line: the capo song, L2 and L4 (hand off): both rise near the end.
 
 - `l30` [s1] The whole-song session matched the loop on two songs and beat it by nine points on the capo song, at a
   quarter to a fifth of the cost: eight to eleven
   dollars and about half an hour, against thirty to fifty-five dollars and two to three and a half hours.
 - `l31` [s2] Does the loop learn as it goes? A copy that forgot everything before each bar did no worse on the first
   half of the capo song: eighty-four in a hundred against eighty-two.
-- `l32` [s3] And no song got better bar by bar. On these songs, one bar at a time is just cutting the work into pieces,
-  not learning.
+- `l32` [s3] The capo song does score higher near its end, but so does the run without the band, so that is the music. On these songs, one bar at a time is just cutting the work into pieces, not learning.
 
 ## ch08 · Three new recordings (1:50)
 
