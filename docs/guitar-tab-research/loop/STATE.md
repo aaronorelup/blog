@@ -483,3 +483,21 @@ binding direction: `../DIRECTION.md`. Heavy files in `/home/user/gtv/loop/` (G/l
   hand-off run too). Kit: the ch01 band clip, `linechart`, `stillpair` (film-kit, KIT-NEEDS.md). Chapters building in
   three lanes (wf_5d6650dc, wf_df76038e, wf_9aec41dc). The post: AO-110 `guitar-tab-hand-reach`, worktree
   /home/user/land, branch loop-post (local), draft until the film is on it.
+
+## 2026-12-07 19:45 UTC: the film joined, checked, fixed; AO-110 pushed live
+
+- Join (wf_d9dd3353-430): every chapter's mark set to "AO-110", joined, mastered, then three fresh reviewers (picture,
+  sound, story) and one fixer. Fixed: l14 re-voiced ("at the sixty moments where it looks least sure"), l26 re-voiced
+  ("Four tabs, from the same notes"), Chapter N eyebrows on 2 to 9, ch06 strips two at a time (digits about 26 px),
+  ch08 bar tracks fade in with their rows, ch04/ch05 lines at -17 LUFS, dead air cut (ch03 2.9 s, ch06 1.8 s), the
+  app line, the three songs, glossary lines (capo, tab, nut, the plain solver), ch05's repeat of ch01's bar cut.
+  Verified: 702.967 s (11:42.97), 21,089 frames = the chapters' sum, sync 0 samples at 30 points, -16.0 LUFS,
+  -2.5 dBTP, 151 caption cues, never-publish 0. Left as an exception: ch01's three-strip stack keeps 17 px digits
+  (three tabs compared at once; looked at, reads at full size).
+- FILM-SCRIPT.md synced to the voice (l14, l19, l25, l26, l29, l30), commit 567a278d.
+- Library: run 20261207-194051-vm-d784a2 (film #108309, poster #108308, card loop #108306, stills sheet #108307),
+  filed under HQ take #622.
+- AO-110 on main as 8bcd1377: the `<ao-shots>` film, poster, captions, ten stills, card still and loop (film and loop
+  in R2 by media:push), the film's length in the opening, the cost ($278 for the film and finishing the post, so
+  about $993 with the $448 blind calls and $267 of earlier agents; report-self $544.71 at 19:36), draft: false.
+  check, build, 475 unit tests and 33 e2e (desktop, the box's Chromium) passed.
