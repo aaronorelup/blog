@@ -17,26 +17,26 @@ Generated with the chapter files by `/home/user/gtv/production/notes-film/src/ge
 - **Names the viewer hears:** Steal My Girl, Imagine, A soft collision of breath (on screen also "D G C F A C · nylon"), Closer, Wake Me Up When September Ends ("September"), Three Little Boats. Tools: guitar-fl and guitar-gaps (both named in ch02 l02), "the untried checkpoint" (on its tag: guitar-gaps-paper, 12,200 iterations), Transkun, Basic Pitch, "the vote", "the averaged output", Noise2Fret, "every note, then fewer". People: the players, Aaron (his question), Xavier Riley and colleagues, Simionato and Bigo (as the post names them).
 - **Terms explained once:** tab (ch00 l03), capo, tuning and onset (ch00 l04), diffusion (ch00 l05), the synthesized guitar (ch01 l04), the score (ch01 l06-l07: a note counts when its pitch is right and it starts within fifty milliseconds; the score drops for every miss and every made-up note), checkpoint (ch02 l03: a third version), the vote (ch05 l02), the averaged output (ch05 l05), the question mark (ch05 l06). "Adjusted on" and "set up on" mean the method sense; "tuning" is only the guitar's.
 - **Never shown or named:** Aaron's own recordings, anything of AO-078, the players' tab pages (`tab.png`, `tab_pages/`, the PDFs, the `*.full.mp4` cuts), any held-out key file's contents, private links or hosts.
-- **Length:** target 13 to 15 minutes; **estimate 15:59**: narration 1538 words at 142 wpm (Mike's measured pace over AO-082's film, `/home/user/gtv/production/VOICE.md`: 4,995 words in 2,104 s) = 10:50, plus ch06's placeholders (about 106 words, 0:45), listening windows 2:28, holds and pauses, line gaps (0.5 s) and shot changes (1.0 s). The voice stage's measured line lengths replace these numbers.
+- **Length:** target 13 to 15 minutes; **estimate 14:58**: narration 1424 words at 142 wpm (Mike's measured pace over AO-082's film, `/home/user/gtv/production/VOICE.md`: 4,995 words in 2,104 s) = 10:02, plus ch06's placeholders (about 106 words, 0:45), listening windows 2:18, holds and pauses, line gaps (0.5 s) and shot changes (1.0 s). The voice stage's measured line lengths replace these numbers.
 
 ## Chapters
 
 | # | folder | label (player strip) | plan | target | estimate | words | listening |
 |---|---|---|---|---|---|---|---|
-| 0 | `ch00-opening` | Opening | 1:00 | 1:05 | 1:22 | 170 | 0:00 |
-| 1 | `ch01-recordings` | Six recordings | 1:30 | 1:45 | 1:47 | 149 | 0:32 |
-| 2 | `ch02-going-wrong` | Where the notes go wrong | 1:45 | 1:55 | 1:47 | 172 | 0:22 |
-| 3 | `ch03-diffusion` | Diffusion, taken literally | 1:30 | 1:35 | 1:36 | 169 | 0:14 |
-| 4 | `ch04-every-note` | Every note, then fewer | 2:30 | 2:10 | 2:09 | 217 | 0:18 |
-| 5 | `ch05-vote` | Five tools vote | 1:30 | 1:40 | 2:33 | 258 | 0:32 |
+| 0 | `ch00-opening` | Opening | 1:00 | 1:15 | 1:17 | 159 | 0:00 |
+| 1 | `ch01-recordings` | Six recordings | 1:30 | 1:40 | 1:39 | 144 | 0:26 |
+| 2 | `ch02-going-wrong` | Where the notes go wrong | 1:45 | 1:40 | 1:40 | 155 | 0:22 |
+| 3 | `ch03-diffusion` | Diffusion, taken literally | 1:30 | 1:25 | 1:28 | 151 | 0:14 |
+| 4 | `ch04-every-note` | Every note, then fewer | 2:30 | 1:55 | 1:54 | 192 | 0:14 |
+| 5 | `ch05-vote` | Five tools vote | 1:30 | 2:25 | 2:26 | 241 | 0:32 |
 | 6 | `ch06-opus-blind` | Opus picks blind | 1:30 | 1:15 | 1:08 | (~106, TO COME) | 0:12 |
-| 7 | `ch07-guitar-limits` | What a guitar can't play | 1:00 | 1:20 | 1:18 | 131 | 0:14 |
-| 8 | `ch08-new-songs` | Three new songs | 1:45 | 1:35 | 1:34 | 182 | 0:05 |
-| 9 | `ch09-the-app` | What the app should run | 0:45 | 0:30 | 0:31 | 69 | 0:00 |
-| 10 | `ch10-credits` | Credits | 0:30 | 0:20 | 0:15 | 21 | 0:00 |
-| | | **all** | 15:15 | 15:10 | **15:59** | **1538** (+~106) | 2:28 |
+| 7 | `ch07-guitar-limits` | What a guitar can't play | 1:00 | 1:15 | 1:16 | 127 | 0:14 |
+| 8 | `ch08-new-songs` | Three new songs | 1:45 | 1:25 | 1:27 | 171 | 0:05 |
+| 9 | `ch09-the-app` | What the app should run | 0:45 | 0:30 | 0:29 | 63 | 0:00 |
+| 10 | `ch10-credits` | Credits | 0:30 | 0:15 | 0:14 | 21 | 0:00 |
+| | | **all** | 15:15 | 15:00 | **14:58** | **1424** (+~106) | 2:18 |
 
-The plan's chapter times add to 15:15. The targets here follow the script after review: ch01, ch02 and ch05 run longer than planned (six recordings heard, the terms defined, the nylon window moved into ch05 with its question marks), ch04 and ch09 shorter, ch06 at 1:15 so the film stays inside 15 minutes.
+The plan's chapter times add to 15:15. The targets here follow the script after review: ch00, ch01, ch05 and ch07 run longer than planned (the terms defined in ch00, six recordings heard, the nylon window and its question marks moved into ch05), ch04, ch08 and ch09 shorter (two haze rows and Closer's tool windows cut), ch06 at 1:15, so the film stays inside 15 minutes.
 
 ## The moments
 
@@ -47,12 +47,12 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | ch01 s3-s4, ch02 s2 | Steal My Girl 149.9-154.5 s (bars 48-50) | recording, key, guitar-fl; then the key again and the untried checkpoint | 17 key notes. guitar-fl 17 / 0 / 4, all 4 within 50 ms of a thumb slap or wrist thump; the untried checkpoint 17 / 0 / 0; the vote 17 / 0 / 1 |
 | ch02 s4, ch05 s2 | Imagine 66.3-70.7 s (bars 21-23) | recording, key, untried checkpoint; later the key, the untried checkpoint and the vote | 16 key notes. Untried checkpoint 15 / 1 / 4, all 4 on slaps; the four are shared by 3, 2, 1 and 2 of the five tools, so the vote keeps one: 16 / 0 / 1 |
 | ch05 s4 | A soft collision of breath 129.0-133.6 s (bars 35-37) | recording, key ("?" on 8 tab-only notes), guitar-gaps, the averaged output | 18 key notes. guitar-gaps 13 / 5 / 6 (2 misses with no sign in any roll, 3 made-up notes an octave or twelfth from a ringing note); the averaged output 15 / 3 / 4; (the vote 10 / 8 / 3, not shown) |
-| ch03 s4, ch04 s5 | Steal My Girl 25.2-29.7 s (bars 9-10; haze segment 12.44-16.94 s) | recording, key, Noise2Fret; then the key and the haze rows 0, 1, last | 19 key notes. Noise2Fret 7 / 12 / 2, F1 0.50 here against 0.601 on the whole song (gaps-paper 17 / 2 / 0 for scale). Haze: 900 candidates; row 1: 185 visible, 5 strong; last: 37 standing, 17 strong, 15 / 4 / 2 |
+| ch03 s4, ch04 s5 | Steal My Girl 25.2-29.7 s (bars 9-10; haze segment 12.44-16.94 s) | recording, key, Noise2Fret; then the key and the haze's first and last rows | 19 key notes. Noise2Fret 7 / 12 / 2, F1 0.50 here against 0.601 on the whole song (gaps-paper 17 / 2 / 0 for scale). Haze: 900 candidates; last row: 37 standing, 17 strong, 15 / 4 / 2 |
 | ch07 s4 | Steal My Girl 116.2-120.8 s (bars 38-39) | recording, key, the vote | 11 key notes. The vote 11 / 0 / 1: its one made-up note, a D at 118.0 s, sits on the thumb slap at 118.03 s, 0.14 s after the key's D began; all five tools have it |
 | ch08 s5 | Closer 72.6-77.2 s (bars 29-31), held out | the recording only (option A; no key, no tool notes) | 18 key notes (not shown). Counts only: untried checkpoint 12 / 6 / 1; the vote 16 / 2 / 1; (the averaged output 16 / 2 / 2, not shown) |
-| ch01 s2 | the six recordings, 3.0 s each | each recording alone | footage only: Steal My Girl 149.9, Imagine 66.3, A soft collision of breath 129.0, Closer 72.6, September 40.0, Three Little Boats 10.0 s |
+| ch01 s2 | five recordings, 2.5 s each (Steal My Girl's is heard in s3) | each recording alone | footage only: Steal My Girl 149.9 (silent), Imagine 66.3, A soft collision of breath 129.0, Closer 72.6, September 40.0, Three Little Boats 10.0 s |
 
-## ch00-opening · Getting the notes played (target 1:05, estimate 1:22)
+## ch00-opening · Getting the notes played (target 1:15, estimate 1:17)
 
 **Finding.** On three songs held back until every method and setting was fixed, letting five note finders vote scored 93.1 out of 100 against 92.9 for the best one alone, and averaging the three guitar models' output 93.4; diffusion, read literally or by intent, did not help.
 
@@ -71,14 +71,14 @@ Every listening window, with the scorer's counts (found / missed / made up again
 |---|---|---|---|
 | | s1 | *hold 4.0 s: the finished title card; silence* | |
 | `l01` | s2 | "Can we do a diffusion method like AO-087?" That was Aaron's question. | `DIRECTION.md` (What to work on, 1) |
-| `l02` | s2 | AO-087 is an earlier post of AI experiments. In it, a music model's sound opens as all the notes at once and thins out as it makes up its mind. | `DIRECTION.md` (What to work on, 1, quoting AO-087) |
-| `l03` | s3 | The job: one step of a web app that turns a video of solo fingerstyle guitar into tab, the notation that names the string and fret of every note. Which notes were played? | `DIRECTION.md` (The project, narrowed); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first paragraph) |
-| `l04` | s3 | The capo, a clamp that raises the pitch of every string, is given, and so is the tuning: the notes the open strings are set to. Wanted: every note's pitch, and when it starts. That moment is its onset. | `DIRECTION.md` (What to work on, 5); `notes/frozen-rules.json` (inputs); `video/SONGS.md`; `notes/results/e0-rescore.md` (scorer) |
-| `l05` | s4 | Claude agents read the question two ways. Literally: a diffusion model, which starts from noise and cleans it up, step by step, into notes. | `notes/results/e2-noise2fret.md` (title: the literal reading); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (What came out) |
+| `l02` | s2 | In AO-087, an earlier post of AI experiments, a music model's sound opens as every note at once and thins out as it makes up its mind. | `DIRECTION.md` (What to work on, 1, quoting AO-087) |
+| `l03` | s3 | The job: one step of a web app that turns a video of solo fingerstyle guitar into tab, which names the string and fret of each note. Which notes were played? | `DIRECTION.md` (The project, narrowed); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first paragraph) |
+| `l04` | s3 | The capo is given: a clamp that raises every string's pitch. So is the tuning: the notes the open strings are set to. Wanted: each note's pitch, and its onset, the moment it starts. | `DIRECTION.md` (What to work on, 5); `notes/frozen-rules.json` (inputs); `video/SONGS.md`; `notes/results/e0-rescore.md` (scorer) |
+| `l05` | s4 | Claude agents read it two ways. Literally: a diffusion model, which starts from noise and cleans it up, step by step, into notes. | `notes/results/e2-noise2fret.md` (title: the literal reading); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (What came out) |
 | `l06` | s4 | By its intent: start from every note the guitar could play, and let the recording thin them out. | `notes/results/e4-haze.md` (title; Aaron's question, and this reading of it) |
 | `l07` | s4 | Neither beat the plain note finders. Letting several of them vote helped, a little. | `notes/results/e2-noise2fret.md` (In short); `notes/results/e4-haze.md` (In short); `notes/results/e7-heldout.md` (What it says) |
 
-## ch01-recordings · Six recordings, six keys (target 1:45, estimate 1:47)
+## ch01-recordings · Six recordings, six keys (target 1:40, estimate 1:39)
 
 **Finding.** Three recordings to build and adjust on, three held back until every method and setting was written down and locked; each has an answer key (the arrangement's own tab, by the player or, for Three Little Boats, the arranger, timed to the recording), and a note counts when its pitch is right and it starts within 50 ms.
 
@@ -86,14 +86,13 @@ Every listening window, with the scorer's counts (found / missed / made up again
 
 - **s1** `title (chapter card)`. Eyebrow 'Chapter 1 · the recordings'; title 'Six recordings, six keys'; italic 'Three songs to build on, three held back. Each has an answer key: the arrangement's own tab, timed to the recording.'; stamp k 'KEY NOTES · SIX SONGS', v '3,920', s '2,122 to build on · 1,798 held back'.
   Numbers on screen: 815 + 628 + 679 = 2,122: notes/results/riley-rolls.md (Key notes); 1,149 + 417 + 232 = 1,798: notes/results/e7-heldout.md (The songs).
-- **s2** `clipoverlay (six wells, two rows of three)` (kit: wells exist (clipoverlay, more); one lit at a time). Six footage wells. Top row 'BUILT ON': Steal My Girl, Imagine, A soft collision of breath. Bottom row 'HELD BACK' chip: Closer, September, Three Little Boats. Each well lights in turn with its lower third (cream bar) while its own recording plays alone (3.0 s each): name; player; guitar; tuning; capo. Lower thirds: 'Steal My Girl · Gareth Evans · steel · standard · capo 3'; 'Imagine · Gareth Evans · steel · standard · no capo'; 'A soft collision of breath · Evan Handyside · nylon · D G C F A C · no capo'; 'Closer · Gareth Evans · steel · E A D G A D · capo 1'; 'Wake Me Up When September Ends · Evan Handyside · nylon · open G (D G D G B D) · capo 2'; 'Three Little Boats · Pete Lumb · nylon · standard · no capo · video CC BY 3.0, Culture Vannin'. Chips on l03: 'CAPO' on the capo wells, 'TUNING' on the non-standard ones.
-  Data: `footage: /home/user/gtv/songs/capo/capo.mp4 (1920x556 crop: the on-screen tab is outside it) 149.9-152.9 s`; `footage: /home/user/gtv/songs/standard/standard.mp4 (1920x648 crop, logo boxed) 66.3-69.3 s`; `footage: /home/user/gtv/songs/tuning/video.mp4 (= tuning.mp4 of AO-082: stream copy, both streams start at 0, so song time = file time; nothing drawn on the picture) 129.0-132.0 s`; `footage: /home/user/gtv/songs/closer/closer.mp4 (1280x400 crop: banner and tab strip gone; never closer.full.mp4) 72.6-75.6 s`; `footage: /home/user/gtv/songs/september/september.mp4 (title boxed on frames 0-74 only; never september.full.mp4) 40.0-43.0 s`; `footage: /home/user/gtv/songs/boats/boats.mp4 (captions and end logo boxed; never boats.full.mp4) 10.0-13.0 s (slow play-through, medium shot, no box)`.
-  Listen 3.0 s, the recording (Steal My Girl): `/home/user/gtv/songs/capo/capo.wav` 149.90-152.90 s.
-  Listen 3.0 s, the recording (Imagine): `/home/user/gtv/songs/standard/standard.wav` 66.30-69.30 s.
-  Listen 3.0 s, the recording (A soft collision of breath): `/home/user/gtv/songs/tuning/tuning.wav` 129.00-132.00 s.
-  Listen 3.0 s, the recording (Closer): `/home/user/gtv/songs/closer/closer.wav` 72.60-75.60 s.
-  Listen 3.0 s, the recording (Wake Me Up When September Ends): `/home/user/gtv/songs/september/september.wav` 40.00-43.00 s.
-  Listen 3.0 s, the recording (Three Little Boats): `/home/user/gtv/songs/boats/boats.wav` 10.00-13.00 s.
+- **s2** `clipoverlay (six wells, two rows of three)` (kit: wells exist (clipoverlay, more); one lit at a time). Six footage wells. Top row 'BUILT ON': Steal My Girl, Imagine, A soft collision of breath. Bottom row 'HELD BACK' chip: Closer, September, Three Little Boats. Each well lights in turn with its lower third (cream bar) while its own recording plays alone (2.5 s each; Steal My Girl's well lights silent on l01, and its recording is heard in s3): name; player; guitar; tuning; capo. Lower thirds: 'Steal My Girl · Gareth Evans · steel · standard · capo 3'; 'Imagine · Gareth Evans · steel · standard · no capo'; 'A soft collision of breath · Evan Handyside · nylon · D G C F A C · no capo'; 'Closer · Gareth Evans · steel · E A D G A D · capo 1'; 'Wake Me Up When September Ends · Evan Handyside · nylon · open G (D G D G B D) · capo 2'; 'Three Little Boats · Pete Lumb · nylon · standard · no capo · video CC BY 3.0, Culture Vannin'. Chips on l03: 'CAPO' on the capo wells, 'TUNING' on the non-standard ones.
+  Data: `footage: /home/user/gtv/songs/capo/capo.mp4 (1920x556 crop: the on-screen tab is outside it) 149.9-152.4 s (silent; heard in s3)`; `footage: /home/user/gtv/songs/standard/standard.mp4 (1920x648 crop, logo boxed) 66.3-68.8 s`; `footage: /home/user/gtv/songs/tuning/video.mp4 (= tuning.mp4 of AO-082: stream copy, both streams start at 0, so song time = file time; nothing drawn on the picture) 129.0-131.5 s`; `footage: /home/user/gtv/songs/closer/closer.mp4 (1280x400 crop: banner and tab strip gone; never closer.full.mp4) 72.6-75.1 s`; `footage: /home/user/gtv/songs/september/september.mp4 (title boxed on frames 0-74 only; never september.full.mp4) 40.0-42.5 s`; `footage: /home/user/gtv/songs/boats/boats.mp4 (captions and end logo boxed; never boats.full.mp4) 10.0-12.5 s (slow play-through, medium shot, no box)`.
+  Listen 2.5 s, the recording (Imagine): `/home/user/gtv/songs/standard/standard.wav` 66.30-68.80 s.
+  Listen 2.5 s, the recording (A soft collision of breath): `/home/user/gtv/songs/tuning/tuning.wav` 129.00-131.50 s.
+  Listen 2.5 s, the recording (Closer): `/home/user/gtv/songs/closer/closer.wav` 72.60-75.10 s.
+  Listen 2.5 s, the recording (Wake Me Up When September Ends): `/home/user/gtv/songs/september/september.wav` 40.00-42.50 s.
+  Listen 2.5 s, the recording (Three Little Boats): `/home/user/gtv/songs/boats/boats.wav` 10.00-12.50 s.
   Numbers on screen: tunings and capos: video/SONGS.md; notes/heldout/{closer,september,boats}.md.
 - **s3** `pianoroll (truth pass)`. Steal My Girl 149.9-154.5 s (bars 48-50): the key's 17 notes in cream outline, legend THE KEY, pitch axis with the sounding open strings (capo 3: MIDI 43 48 53 58 62 67), the key's slaps and thumps as ticks. Small footage well of the same seconds during the recording's window, chip 'FOR YOUR EAR'. Chip 'ANSWER KEY · the arrangement's tab, timed to the recording'; under it, small: 'every note list is played on a synthesized guitar'.
   Data: `truth notes: /home/user/gtv/truth/capo/capo.notes.csv (ticks from capo.truth.json taps)`; `footage: /home/user/gtv/songs/capo/capo.mp4 (1920x556 crop: the on-screen tab is outside it) 149.9-154.5 s`.
@@ -112,23 +111,22 @@ Every listening window, with the scorer's counts (found / missed / made up again
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
 | `l01` | s2 | Six recordings of solo fingerstyle guitar. Every method was built and adjusted on these three. | `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (The songs); `video/SONGS.md` |
-| | s2 | *listen 3.0 s: the recording (Steal My Girl), 149.90-152.90 s* | |
-| | s2 | *listen 3.0 s: the recording (Imagine), 66.30-69.30 s* | |
-| | s2 | *listen 3.0 s: the recording (A soft collision of breath), 129.00-132.00 s* | |
+| | s2 | *listen 2.5 s: the recording (Imagine), 66.30-68.80 s* | |
+| | s2 | *listen 2.5 s: the recording (A soft collision of breath), 129.00-131.50 s* | |
 | `l02` | s2 | These three were held back until every method and setting was written down and locked. | `notes/results/e7-heldout.md` (first paragraph); `notes/frozen-rules.json` (frozen_utc, before any held-out score); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (The songs) |
-| | s2 | *listen 3.0 s: the recording (Closer), 72.60-75.60 s* | |
-| | s2 | *listen 3.0 s: the recording (Wake Me Up When September Ends), 40.00-43.00 s* | |
-| | s2 | *listen 3.0 s: the recording (Three Little Boats), 10.00-13.00 s* | |
+| | s2 | *listen 2.5 s: the recording (Closer), 72.60-75.10 s* | |
+| | s2 | *listen 2.5 s: the recording (Wake Me Up When September Ends), 40.00-42.50 s* | |
+| | s2 | *listen 2.5 s: the recording (Three Little Boats), 10.00-12.50 s* | |
 | `l03` | s2 | Four of them use a capo or an unusual tuning. Every method is told both. | `video/SONGS.md`; `notes/heldout/{closer,september,boats,newplayer}.md`; `notes/frozen-rules.json` (inputs) |
-| `l04` | s3 | Each has an answer key: the arrangement's own tab, with every note timed to the recording. Every note list is played on a synthesized guitar, so only the notes differ. Steal My Girl again, then its key. | `video/truth-capo.md` (capo.truth.json "what"); `notes/heldout/{closer,september,boats,newplayer}.md` (the key; newplayer.md: the Three Little Boats tab is the lesson's sheet, arranged by James Franklin, and the lesson teaches from it); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first section) |
+| `l04` | s3 | Each has an answer key: the arrangement's own tab, timed note by note to the recording. Every note list here is played on a synthesized guitar. Steal My Girl again, then its key. | `video/truth-capo.md` (capo.truth.json "what"); `notes/heldout/{closer,september,boats,newplayer}.md` (the key; newplayer.md: the Three Little Boats tab is the lesson's sheet, arranged by James Franklin, and the lesson teaches from it); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first section) |
 | | s3 | *listen 4.6 s: the recording (Steal My Girl), 149.90-154.50 s* | |
 | | s3 | *listen 4.6 s: the key's notes, 149.90-154.50 s* | |
-| `l05` | s4 | And one tool: guitar-fl, the best note finder on this song in the last post's tests. Blue it found, gold it missed, orange it made up. | `notes/results/e0-rescore.md` (1. The rescore: capo n-03 0.919906, above n-02 0.918856); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first paragraph: the last post) |
+| `l05` | s4 | And one tool: guitar-fl, the best note finder on this song in the last post. Blue it found, gold it missed, orange it made up. | `notes/results/e0-rescore.md` (1. The rescore: capo n-03 0.919906, above n-02 0.918856); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (first paragraph: the last post) |
 | | s4 | *listen 4.6 s: guitar-fl's notes, 149.90-154.50 s* | |
 | `l06` | s4 | A note counts when its pitch is right and it starts within fifty milliseconds. All seventeen found; four made up. | `notes/results/e0-rescore.md` (scorer); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch01_capo_slaps.fl: 17 found, 0 missed, 4 made up) |
 | `l07` | s5 | The score drops for every miss and every made-up note. On the whole song, guitar-fl scores ninety-two out of a hundred. | `notes/results/riley-rolls.md` (Whole songs: capo fl F1 0.920); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (score paragraph) |
 
-## ch02-going-wrong · Where the notes go wrong (target 1:55, estimate 1:47)
+## ch02-going-wrong · Where the notes go wrong (target 1:40, estimate 1:40)
 
 **Finding.** On the steel songs most made-up notes sit on slaps; a checkpoint of the same guitar model that the last post never tried made up fewer than half as many and found as many (95.4 on Steal My Girl, up from 92.0); on the nylon song 42 of the best tool's 111 misses left no sign in any of the three guitar models and 55 of its 101 made-up notes are an octave or a twelfth from a ringing note.
 
@@ -141,7 +139,7 @@ Every listening window, with the scorer's counts (found / missed / made up again
   Listen 4.6 s, the key's notes: `/home/user/gtv/truth/capo/capo.notes.csv` 149.90-154.50 s.
   Listen 4.6 s, the untried checkpoint's notes: `/home/user/notes/runs/e7/_test/capo/methods/gaps-paper.csv` 149.90-154.50 s.
   Numbers on screen: fl 17 / 0 / 4, all 4 within 50 ms of a slap or thump; gaps-paper 17 / 0 / 0: moments.json ch01_capo_slaps.
-- **s3** `barchart (verdict)`. Whole songs. Panel 1 Steal My Girl (815 key notes): guitar-fl 781 / 34 / 102, 92.0; guitar-gaps 787 / 28 / 111, 91.9; untried checkpoint 781 / 34 / 42, 95.4; sublabels 'made up on a slap: 59 · 64 · 28'. Panel 2 Imagine (679), cued on l04: guitar-fl 630 / 49 / 104, 89.2; untried checkpoint 587 / 92 / 45, 89.6, sublabel '44 of 45 on a slap'.
+- **s3** `barchart (verdict)`. Whole songs. Panel 1 Steal My Girl (815 key notes): guitar-fl 781 / 34 / 102, 92.0; guitar-gaps 787 / 28 / 111, 91.9; untried checkpoint 781 / 34 / 42, 95.4; sublabels 'made up on a slap: 59 · 64 · 28'. Panel 2 Imagine (679), cued on l05: guitar-fl 630 / 49 / 104, 89.2; untried checkpoint 587 / 92 / 45, 89.6, sublabel '44 of 45 on a slap'.
   Data: `/home/user/notes/runs/<S>/riley-<ckpt>/score/whole/summary.json`.
   Numbers on screen: every bar: notes/results/riley-rolls.md (Whole songs).
 - **s4** `pianoroll (truth pass, then verdict pass)`. Imagine 66.3-70.7 s (bars 21-23), standard tuning, no capo; slap ticks from the key. Truth pass (16 notes), then the untried checkpoint: 15 found, 1 missed, 4 made up, all 4 on slaps. Small footage well of the same seconds during the recording's window, chip 'FOR YOUR EAR'.
@@ -158,21 +156,21 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
-| `l01` | s2 | Those four made-up notes sit on slaps: the thumb on the strings, or the wrist on the body. The model hears a new note there. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch01_capo_slaps: fl made_up_at_slap 4; tap kinds string-slap, thump); `video/truth-capo.md` (taps) |
+| `l01` | s2 | Those four sit on slaps: the thumb on the strings, or the wrist on the body. The model hears a new note there. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch01_capo_slaps: fl made_up_at_slap 4; tap kinds string-slap, thump); `video/truth-capo.md` (taps) |
 | `l02` | s2 | Guitar-fl and its sibling guitar-gaps come from Xavier Riley and colleagues at Queen Mary University of London. | `notes/results/riley-rolls.md` (What was run: fl, gaps, gaps-paper); `resume/post/guitar-tab.md` (Riley et al. models, Queen Mary) |
-| `l03` | s2 | Next to them online sits a third version, a checkpoint the last post never tried. Here it makes up none: the key again, then that checkpoint. | `notes/results/riley-rolls.md` (title; In short: Hugging Face's later GAPS upload; What was run: fl and gaps are step 2's n-03 and n-02, gaps-paper has no step-2 run); `notes/STATE.md` (the checker found a third public checkpoint on the same Hugging Face repo); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (gaps-paper 17 / 0 / 0) |
+| `l03` | s2 | Beside them online sits a third version, a checkpoint the last post never tried. It makes up none here: the key, then that checkpoint. | `notes/results/riley-rolls.md` (title; In short: Hugging Face's later GAPS upload; What was run: fl and gaps are step 2's n-03 and n-02, gaps-paper has no step-2 run); `notes/STATE.md` (the checker found a third public checkpoint on the same Hugging Face repo); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (gaps-paper 17 / 0 / 0) |
 | | s2 | *listen 4.6 s: the key's notes, 149.90-154.50 s* | |
 | | s2 | *listen 4.6 s: the untried checkpoint's notes, 149.90-154.50 s* | |
 | `l04` | s3 | On the whole song it finds as many notes and makes up fewer than half as many. Ninety-five point four, up from ninety-two. | `notes/results/riley-rolls.md` (Whole songs: capo fl 781 / 102, gaps-paper 781 / 42, 0.954; Checker: 781 found each) |
 | | s3 | *pause 1.0 s* | |
-| `l05` | s4 | On Imagine it is level with guitar-fl, and nearly all its made-up notes sit on slaps. Four of them are here. Blue found, gold missed, orange made up. The recording, the key, then the untried checkpoint. | `notes/results/riley-rolls.md` (Whole songs: standard 0.8955 vs 0.892; 44 of 45 at slaps); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_imagine_slaps.gaps-paper: 4 made up, 4 at a slap) |
+| `l05` | s4 | On Imagine it is level with guitar-fl, and nearly all its made-up notes sit on slaps. Blue found, gold missed, orange made up. The recording, the key, then the untried checkpoint. | `notes/results/riley-rolls.md` (Whole songs: standard 0.8955 vs 0.892; 44 of 45 at slaps); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_imagine_slaps.gaps-paper: 4 made up, 4 at a slap) |
 | | s4 | *listen 4.4 s: the recording (Imagine), 66.30-70.70 s* | |
 | | s4 | *listen 4.4 s: the key's notes, 66.30-70.70 s* | |
 | | s4 | *listen 4.4 s: the untried checkpoint's notes, 66.30-70.70 s* | |
-| `l06` | s5 | On the nylon song the trouble is different. More than a third of guitar-gaps' misses were heard by no guitar model at all. | `notes/results/e1-votes.md` (In short; Step 0: bucket C, under 0.1 in all three guitar-model rolls, 42 of 111) |
-| `l07` | s5 | And over half the notes it made up sit an octave, or an octave and a fifth, from a note still ringing. | `notes/results/e1-votes.md` (Step 0, Invented notes: 55 of 101, 42 above and 13 an octave below; Checker) |
+| `l06` | s5 | On the nylon song, more than a third of guitar-gaps' misses were heard by no guitar model. | `notes/results/e1-votes.md` (In short; Step 0: bucket C, under 0.1 in all three guitar-model rolls, 42 of 111) |
+| `l07` | s5 | And over half its made-up notes sit an octave, or an octave and a fifth, from a note still ringing. | `notes/results/e1-votes.md` (Step 0, Invented notes: 55 of 101, 42 above and 13 an octave below; Checker) |
 
-## ch03-diffusion · Diffusion, taken literally (target 1:35, estimate 1:36)
+## ch03-diffusion · Diffusion, taken literally (target 1:25, estimate 1:28)
 
 **Finding.** Noise2Fret, the one guitar diffusion model released, ran in 5 to 27 s a song on 2 CPU cores and scored 60.1 / 38.3 / 39.4 at its best against 80 to 95 for the guitar models (79.8 to 95.4); its "every note, thinning" picture is the noise read through the head, while what it believes is sparse from the first step; added as a fourth voter to a vote of three tools it never rose above -0.5 on the steel songs and added 0.5 at most on the nylon one.
 
@@ -199,19 +197,19 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
-| `l01` | s2 | Taken literally, the question asks for a diffusion model. The only one released for guitar is Noise2Fret, from 2026. It ran in five to twenty-seven seconds a song on a plain processor. | `notes/results/e2-noise2fret.md` (title; In short; 1. Time: whole songs 4.6 to 27 s; What is uncertain: not tried); `notes/STATE.md` (01:50-03:35: the methods survey; Noise2Fret the guitar diffusion model with weights); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways; What came out) |
+| `l01` | s2 | Taken literally, that means a diffusion model, and for guitar only Noise2Fret has been released. It ran in five to twenty-seven seconds a song on a plain processor. | `notes/results/e2-noise2fret.md` (title; In short; 1. Time: whole songs 4.6 to 27 s; What is uncertain: not tried); `notes/STATE.md` (01:50-03:35: the methods survey; Noise2Fret the guitar diffusion model with weights); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways; What came out) |
 | `l02` | s3 | Run for twenty steps, its picture looks like the question: the top row opens as a wall of every note and thins out. | `notes/results/e2-noise2fret.md` (6. The trajectory); `/home/user/notes/runs/capo/n2f-traj-gs_laux/contact_sheet.json` |
-| `l03` | s3 | But that wall is the starting noise, read as notes. The bottom row is what the model believes: only a few notes, from the very first step. The thinning is the noise fading, not the model making up its mind. | `notes/results/e2-noise2fret.md` (In short; 6); `/home/user/notes/runs/capo/n2f-traj-gs_laux/contact_sheet.json` |
-| `l04` | s4 | Its best setting, on four and a half seconds of Steal My Girl. Blue found, gold missed, orange made up. The recording, the key, then Noise2Fret. | `notes/results/e2-noise2fret.md` (3, extra: gs_laux, conf >= 0.8); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch03_ch04_capo) |
+| `l03` | s3 | But that wall is just the starting noise. The bottom row is what the model believes: a few notes, from the first step. The thinning is noise fading, not the model making up its mind. | `notes/results/e2-noise2fret.md` (In short; 6); `/home/user/notes/runs/capo/n2f-traj-gs_laux/contact_sheet.json` |
+| `l04` | s4 | Its best setting, on Steal My Girl. Blue found, gold missed, orange made up. The recording, the key, then Noise2Fret. | `notes/results/e2-noise2fret.md` (3, extra: gs_laux, conf >= 0.8); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch03_ch04_capo) |
 | | s4 | *listen 4.5 s: the recording (Steal My Girl), 25.20-29.70 s* | |
 | | s4 | *listen 4.5 s: the key's notes, 25.20-29.70 s* | |
 | | s4 | *listen 4.5 s: Noise2Fret's notes, 25.20-29.70 s* | |
 | `l05` | s4 | Seven of nineteen found. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch03_ch04_capo.noise2fret: 7 of 19) |
 | `l06` | s5 | On whole songs it scored sixty, thirty-eight and thirty-nine out of a hundred, against eighty to ninety-five for the guitar models. | `notes/results/e2-noise2fret.md` (3: 0.601 / 0.383 / 0.394); `notes/results/riley-rolls.md` (Whole songs: 0.798 to 0.954) |
 | | s5 | *pause 1.0 s* | |
-| `l07` | s5 | Two piano diffusion models were next. Claude's permission system blocked the job that would download and run their code, so they never ran. | `notes/STATE.md` (2026-11-27 03:35-04:40: the refusal; 2026-12-07: not approved, skipped); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways) |
+| `l07` | s5 | Two piano diffusion models were next, but Claude's permission system blocked the job that would download and run their code. | `notes/STATE.md` (2026-11-27 03:35-04:40: the refusal; 2026-12-07: not approved, skipped); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways) |
 
-## ch04-every-note · Every note, then fewer (target 2:10, estimate 2:09)
+## ch04-every-note · Every note, then fewer (target 1:55, estimate 1:54)
 
 **Finding.** Starting from every pitch the guitar could play at every onset that four note finders or the sound suggest (5,271 candidates on 30 s of Steal My Girl), the recording thinned them to about 200 in one round and settled at 201, 104 strong; whole songs scored 85.3 / 65.2 / 74.3, below every guitar model, and as a refiner of a vote of three tools it changed the score by +0.0 / +0.2 / -0.6.
 
@@ -228,13 +226,12 @@ Every listening window, with the scorer's counts (found / missed / made up again
 - **s4** `haze view, animated` (kit: N2). Back on the wall. Round 1's 20 updates (weight_steps every 2 updates) fade it from the top and the middle; the bars that stay dark sit on the spectrogram's dark lines. Counter 'VISIBLE (volume above 0.01)': 5,271 -> 4,661 -> 3,142 -> ... -> 993 at 20 updates. A silent hold of 6 s covers round 1. Then, as l05 starts, the removal: the faint bars drop out and a second counter 'STANDING' reads 993 -> 197. Then rows 3 to 7: standing 197 -> 248 -> 218 -> 204 -> 201; third counter 'STRONG (volume 0.5 or more)': 94 -> 104.
   Data: `/home/user/notes/runs/capo/haze/rounds.npz`; `/home/user/notes/runs/capo/haze/step_00.png ... step_20.png, round_1.png ... round_7.png (models)`; `/home/user/notes/runs/capo/haze/film.json`.
   Numbers on screen: 5,271 ... 993: film.json steps.live_above_0.01; 197 ... 201 standing; 94 ... 104 strong: film.json live_per_round, above_theta_per_round.
-- **s5** `haze view, zoomed to the window, with listening` (kit: N2). Zoom (3% push at most, then a cut through the bench) to segment 12.44-16.94 s = song 25.2-29.7 s, the bars of ch3. Each window shows its row: the key (cream outlines; the recording and key of these seconds were heard in ch3 s4), row 0 (900 candidates), row 1 (after round 1's updates: 185 visible, 5 strong), the last row (37 standing, 17 strong). Last row coloured by verdict against the key: 15 found, 4 missed, 2 made up. Chip: 'each row brought to the same loudness'.
-  Data: `/home/user/notes/runs/capo/haze/rounds.npz`; `/home/user/notes/runs/capo/haze/round_0.wav, round_1.wav, round_7.wav`; `truth notes: /home/user/gtv/truth/capo/capo.notes.csv`; `/home/user/gtv/production/notes-film/moments.json`.
+- **s5** `haze view, zoomed to the window, with listening` (kit: N2). Zoom (3% push at most, then a cut through the bench) to segment 12.44-16.94 s = song 25.2-29.7 s, the bars of ch3. Each window shows its row: the key (cream outlines; the recording and key of these seconds were heard in ch3 s4), row 0 (900 candidates), the last row (37 standing, 17 strong). Last row coloured by verdict against the key: 15 found, 4 missed, 2 made up. Chip: 'each row levelled to the same loudness'.
+  Data: `/home/user/notes/runs/capo/haze/rounds.npz`; `/home/user/notes/runs/capo/haze/round_0.wav, round_7.wav`; `truth notes: /home/user/gtv/truth/capo/capo.notes.csv`; `/home/user/gtv/production/notes-film/moments.json`.
   Listen 4.5 s, the key's notes: `/home/user/gtv/truth/capo/capo.notes.csv` 25.20-29.70 s.
   Listen 4.5 s, the start: every candidate at equal volume (row 0): `/home/user/notes/runs/capo/haze/round_0.wav` 25.20-29.70 s.
-  Listen 4.5 s, after round 1 (row 1): `/home/user/notes/runs/capo/haze/round_1.wav` 25.20-29.70 s.
   Listen 4.5 s, the end (last row): `/home/user/notes/runs/capo/haze/round_7.wav` 25.20-29.70 s.
-  Numbers on screen: 900 / 185 / 37 (17); 15 / 4 / 2: moments.json ch03_ch04_capo.haze.
+  Numbers on screen: 900 / 37 (17); 15 / 4 / 2: moments.json ch03_ch04_capo.haze.
 - **s6** `barchart (grouped) + note`. Whole songs, out of 100: every note, then fewer 85.3 / 65.2 / 74.3; guitar-fl 92.0 / 79.8 / 89.2; guitar-gaps 91.9 / 83.0 / 87.9; untried checkpoint 95.4 / 82.2 / 89.6. Then (l09) a delta panel: 'cleaning up a vote of three tools (guitar-fl, the untried checkpoint, Transkun)' 95.72 / 81.23 / 92.09 -> 95.72 / 81.42 / 91.45 (+0.0 / +0.2 / -0.6). Footnote 'about 1 to 1.5 CPU minutes a song, plus the four note finders it takes its onsets from'.
   Data: `/home/user/notes/runs/e4/e4.json`.
   Numbers on screen: 85.3 / 65.2 / 74.3 and the refine row: e4-haze.md (2. Results); tool rows: riley-rolls.md (Whole songs); CPU: e4-haze.md (4. CPU; Checker: the haze alone, its onsets need fl, gaps, gaps-paper and Transkun first).
@@ -242,23 +239,22 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
-| `l01` | s2 | By its intent, the question asks for something that starts wide and settles, that you can watch and stop to fix. The agents built one from scratch. | `notes/results/e4-haze.md` (Aaron's question, and this reading of it; In short); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways) |
-| `l02` | s2 | At every moment a note finder or the sound itself says a note could start, every pitch the guitar can play is switched on. On thirty seconds of Steal My Girl, that is five thousand, two hundred and seventy-one candidates. | `notes/results/e4-haze.md` (How the haze works: Candidates, onsets of fl, gaps, gaps-paper and Transkun plus spectral-flux onsets; For the film); `/home/user/notes/runs/capo/haze/film.json` (n_candidates) |
+| `l01` | s2 | By its intent, the question asks for something that starts wide and settles, that can be watched and stopped to fix. The agents built one. | `notes/results/e4-haze.md` (Aaron's question, and this reading of it; In short); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Diffusion, both ways) |
+| `l02` | s2 | Wherever a note finder or the sound itself says a note could start, every pitch the guitar can play is switched on: on thirty seconds of Steal My Girl, over five thousand candidates. | `notes/results/e4-haze.md` (How the haze works: Candidates, onsets of fl, gaps, gaps-paper and Transkun plus spectral-flux onsets; For the film); `/home/user/notes/runs/capo/haze/film.json` (n_candidates) |
 | `l03` | s3 | Each gets a volume, fitted so that together they sound like the recording. What the recording does not support fades out; a missing note can come back. | `notes/results/e4-haze.md` (How the haze works: the model, rounds) |
 | `l04` | s4 | In the first round, almost everything goes. | `notes/results/e4-haze.md` (Per round: round 1 removes 95 to 97 %) |
 | | s4 | *hold 6.0 s: round 1's twenty updates animate, silent* | |
 | `l05` | s4 | The faintest are removed. About two hundred are left. A few come back and go again, and it settles: a hundred and four strong enough to count as notes. | `/home/user/notes/runs/capo/haze/film.json` (live_per_round 5271, 5271, 197, 248, 218, 204, 201, 201; above_theta_per_round ... 104); `notes/results/e4-haze.md` (5. For the film) |
-| `l06` | s5 | Heard, each candidate sounds at its volume, and every row is brought to the same loudness. Blue found, gold missed, orange made up. The key, then the start, after the first round, and the end. | `notes/results/e4-haze.md` (5. For the film: the renders, each candidate as loud as its weight); `/home/user/notes/runs/capo/haze/film.json` (each render scaled to a -1 dBFS peak; levelled to -19 LUFS by the film) |
+| `l06` | s5 | Heard, each candidate sounds at its volume, and each row is levelled to the same loudness. Blue found, gold missed, orange made up. The key, the start, then the end. | `notes/results/e4-haze.md` (5. For the film: the renders, each candidate as loud as its weight); `/home/user/notes/runs/capo/haze/film.json` (each render scaled to a -1 dBFS peak; levelled to -19 LUFS by the film) |
 | | s5 | *listen 4.5 s: the key's notes, 25.20-29.70 s* | |
 | | s5 | *listen 4.5 s: the start: every candidate at equal volume (row 0), 25.20-29.70 s* | |
-| | s5 | *listen 4.5 s: after round 1 (row 1), 25.20-29.70 s* | |
 | | s5 | *listen 4.5 s: the end (last row), 25.20-29.70 s* | |
-| `l07` | s5 | Here it ends with fifteen of nineteen notes found and two made up. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch03_ch04_capo.haze rows[7]: 15 found, 4 missed, 2 made up) |
+| `l07` | s5 | It ends with fifteen of nineteen found and two made up. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch03_ch04_capo.haze rows[7]: 15 found, 4 missed, 2 made up) |
 | `l08` | s6 | On whole songs it scored eighty-five, sixty-five and seventy-four. Every guitar model did better. | `notes/results/e4-haze.md` (2. Results: 0.8532 / 0.6516 / 0.7433); `notes/results/riley-rolls.md` (Whole songs) |
 | | s6 | *pause 1.0 s* | |
-| `l09` | s6 | Used to clean up other tools' notes, it changed the score by less than a point. On its own, it never beat a guitar model. | `notes/results/e4-haze.md` (In short: +0.000 / +0.002 / -0.006 on the 2-of-3 vote; as a transcriber it loses to every guitar model) |
+| `l09` | s6 | Used to clean up other tools' notes, it changed the score by less than a point. | `notes/results/e4-haze.md` (In short: +0.000 / +0.002 / -0.006 on the 2-of-3 vote; as a transcriber it loses to every guitar model) |
 
-## ch05-vote · Five tools vote (target 1:40, estimate 2:33)
+## ch05-vote · Five tools vote (target 2:25, estimate 2:26)
 
 **Finding.** A 3-of-5 vote of fl, gaps, gaps-paper, Transkun and Basic Pitch beat the best single tool by 1.2 points on the development songs (90.2 against 89.0), nearly all on Imagine; averaging the guitar models' rolls was best on the nylon song (84.7 against 83.0); picking per bar between the vote and four tools with the answer is 2.2 above the vote (92.4), more than the 0.01 that makes per-bar picks worth offering, and keeping exactly the right notes of the three guitar models reaches 95.9.
 
@@ -275,7 +271,7 @@ Every listening window, with the scorer's counts (found / missed / made up again
 - **s3** `barchart (grouped, three songs)`. The three development songs, out of 100. Groups Steal My Girl / A soft collision of breath / Imagine, then an AVERAGE group. Rows: best tool in the last post 92.0 (guitar-fl) / 83.0 (guitar-gaps) / 89.2 (guitar-fl); untried checkpoint 95.4 / 82.2 / 89.6, average 89.0; the vote 95.7 / 82.6 / 92.5, average 90.2; averaged output 93.9 / 84.7 / 91.6, average 90.0. On l04 the average group lights, callout 'the vote 90.2 · best single tool 89.0'. The averaged row lights on l05.
   Data: `/home/user/notes/runs/e1/e1.json`; `/home/user/blog/docs/guitar-tab-research/notes/frozen-rules.json`.
   Numbers on screen: notes/frozen-rules.json development_numbers; averages 0.8903 / 0.9024 / 0.9005 (e1.json 0.900485): e7-heldout.md (development column), e1-votes.md (Every method, ranked); best tool in the last post: e0-rescore.md (n-03, n-02, n-03).
-- **s4** `stacked rows (key, three rows)` (kit: N1). A soft collision of breath 129.0-133.6 s (bars 35-37), nylon, D G C F A C (open strings labelled: MIDI 38 43 48 53 57 60). Key on paper: 18 notes; the 8 the key marks tab-only ('tab': the key's check heard no rise at their pitch) carry a '?' badge (pianoroll `doubt`), lit on l06. Rows: guitar-gaps 13/5/6 (2 of its misses '?'), the averaged output 15/3/4; NOW PLAYING on the row heard. Small footage well of the same seconds during the recording's window, chip 'FOR YOUR EAR'.
+- **s4** `stacked rows (key, two rows)` (kit: N1). A soft collision of breath 129.0-133.6 s (bars 35-37), nylon, D G C F A C (open strings labelled: MIDI 38 43 48 53 57 60). Key on paper: 18 notes; the 8 the key marks tab-only ('tab': the key's check heard no rise at their pitch) carry a '?' badge (pianoroll `doubt`), lit on l06. Rows: guitar-gaps 13/5/6 (2 of its misses '?'), the averaged output 15/3/4; NOW PLAYING on the row heard. Small footage well of the same seconds during the recording's window, chip 'FOR YOUR EAR'.
   Data: `truth notes: /home/user/gtv/truth/tuning/tuning.notes.csv (conf from tuning.truth.json)`; `tool notes: /home/user/notes/runs/e7/_test/tuning/methods/gaps.csv`; `tool notes: /home/user/notes/runs/e7/_test/tuning/methods/fusion+filters.csv`; `footage: /home/user/gtv/songs/tuning/video.mp4 (= tuning.mp4 of AO-082: stream copy, both streams start at 0, so song time = file time; nothing drawn on the picture) 129.0-133.6 s`; `/home/user/gtv/production/notes-film/moments.json`.
   Listen 4.6 s, the recording (A soft collision of breath): `/home/user/gtv/songs/tuning/tuning.wav` 129.00-133.60 s.
   Listen 4.6 s, the key's notes: `/home/user/gtv/truth/tuning/tuning.notes.csv` 129.00-133.60 s.
@@ -291,20 +287,20 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | | s1 | *hold 1.5 s: chapter card* | |
 | `l01` | s2 | Five note finders: the three guitar models; Transkun, which was trained on piano; and Spotify's Basic Pitch, limited to the guitar's range. | `notes/frozen-rules.json` (tools); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (How it was run) |
 | `l02` | s2 | The vote keeps a note when at least three of the five have it, at the same pitch, within fifty milliseconds. | `notes/frozen-rules.json` (methods: vote5) |
-| `l03` | s2 | Of the untried checkpoint's four slap notes here, only one is in three lists. The vote keeps that one, drops three, and finds the note the checkpoint missed. Blue found, gold missed, orange made up. The key, the untried checkpoint, then the vote. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_imagine_slaps: gaps-paper_made_up_support 3, 2, 1, 2; gaps-paper 15 / 1 / 4; vote5+filters 16 / 0 / 1) |
+| `l03` | s2 | Of the untried checkpoint's four slap notes here, only one is in three lists. The vote drops the other three, and finds the note the checkpoint missed. Blue found, gold missed, orange made up: the key, the checkpoint, then the vote. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_imagine_slaps: gaps-paper_made_up_support 3, 2, 1, 2; gaps-paper 15 / 1 / 4; vote5+filters 16 / 0 / 1) |
 | | s2 | *listen 4.4 s: the key's notes, 66.30-70.70 s* | |
 | | s2 | *listen 4.4 s: the untried checkpoint's notes, 66.30-70.70 s* | |
 | | s2 | *listen 4.4 s: the vote's notes, 66.30-70.70 s* | |
 | `l04` | s3 | On the songs it was built on, the vote beat the best single tool by one point two, nearly all on Imagine. On the nylon song it was a little worse than guitar-gaps. | `notes/results/e7-heldout.md` (development column: 0.9024 vs 0.8903); `notes/results/e1-votes.md` (In short; b: the gain is on the standard song; tuning 0.8256 vs gaps 0.8299) |
-| `l05` | s4 | There, the averaged output did better. Each guitar model first says, for every pitch and moment, how sure it is that a note starts there. Averaging those three before choosing notes scored eighty-four point seven, against eighty-three. | `notes/results/e1-votes.md` (e. Fusion: the mean of the three rolls, one threshold; tuning 0.8470 vs gaps 0.8299) |
-| `l06` | s4 | A question mark marks a note the tab has but the key's own check could not confirm in the recording: your ear is the judge. The recording, the key, guitar-gaps, then the averaged output. | `video/truth-tuning.md` (conf: tab = from the tab, not confirmed by a rise at its pitch; tuning.truth.json derivation.conf); `sessions/NOTES.md` (6: where the key is in doubt, the recording) |
+| `l05` | s4 | There, the averaged output did better. Each guitar model rates how likely a note starts at every pitch and moment; averaging the three before choosing notes scored eighty-four point seven, against eighty-three. | `notes/results/e1-votes.md` (e. Fusion: the mean of the three rolls, one threshold; tuning 0.8470 vs gaps 0.8299) |
+| `l06` | s4 | A question mark is a note the tab has but the key's own check could not hear: your ear is the judge. The recording, the key, guitar-gaps, then the averaged output. | `video/truth-tuning.md` (conf: tab = from the tab, not confirmed by a rise at its pitch; tuning.truth.json derivation.conf); `sessions/NOTES.md` (6: where the key is in doubt, the recording) |
 | | s4 | *listen 4.6 s: the recording (A soft collision of breath), 129.00-133.60 s* | |
 | | s4 | *listen 4.6 s: the key's notes, 129.00-133.60 s* | |
 | | s4 | *listen 4.6 s: guitar-gaps' notes, 129.00-133.60 s* | |
 | | s4 | *listen 4.6 s: the averaged output, 129.00-133.60 s* | |
-| `l07` | s4 | The averaged output finds fifteen of eighteen; guitar-gaps found thirteen. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_nylon: fusion 15, gaps 13 found) |
-| `l08` | s5 | Picking, for each bar, the vote or one of four tools, with the answer in hand, gains two points more. That is the limit for any way of picking one list per bar. | `notes/results/e1-votes.md` (a. the app's oracle 0.970 / 0.860 / 0.941, mean 0.924, against the vote 0.9024; Step 4: the gap is 0.021, more than 0.01, so picking per bar is worth offering) |
-| `l09` | s5 | Keeping every right note the three guitar models had, and dropping every wrong one, would reach ninety-six. The room to improve is in single notes. | `notes/results/e1-votes.md` (a. Note-level oracle over the three guitar models only: 0.990 / 0.918 / 0.969; Step 4: keeping the right single notes wins back more than bar picks) |
+| `l07` | s4 | Fifteen of eighteen found; guitar-gaps found thirteen. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch02_nylon: fusion 15, gaps 13 found) |
+| `l08` | s5 | Picking the vote or one of four tools for each bar, with the answer in hand, gains two points more: the limit for any pick of one list per bar. | `notes/results/e1-votes.md` (a. the app's oracle 0.970 / 0.860 / 0.941, mean 0.924, against the vote 0.9024; Step 4: the gap is 0.021, more than 0.01, so picking per bar is worth offering) |
+| `l09` | s5 | Keeping every right note the three guitar models had, and no wrong one, would reach ninety-six. The room to improve is in single notes. | `notes/results/e1-votes.md` (a. Note-level oracle over the three guitar models only: 0.990 / 0.918 / 0.969; Step 4: keeping the right single notes wins back more than bar picks) |
 
 ## ch06-opus-blind · Opus picks blind (target 1:15, estimate 1:08) · TO COME
 
@@ -345,7 +341,7 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | | s6 | *listen 4.0 s: TO COME: Opus's notes* | |
 | `l06` | s6 | **TO COME** what it means for the app, in one sentence. | `notes/results/e3-blind.md (to come)` |
 
-## ch07-guitar-limits · What a guitar can't play (target 1:20, estimate 1:18)
+## ch07-guitar-limits · What a guitar can't play (target 1:15, estimate 1:16)
 
 **Finding.** Range, strings and hand-window filters lost 0 of 11,087 found notes and removed none of the 2-of-3 vote's 159 made-up notes, which are all playable: slap notes, octaves and overtones of ringing strings, plausible neighbours; slap notes are mostly ringing strings re-struck by the hit, shared by three to five tools, and no slap test reached half its oracle's gain (the configuration chosen by rule: 0.13 / 0.13 / -0.04 after the checker's fix).
 
@@ -372,22 +368,22 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
-| `l01` | s2 | A guitar cannot play everything: nothing outside its range, no more notes at once than it has strings, nothing the hand cannot reach. | `notes/results/e5-filters.md` (In short; What was run) |
+| `l01` | s2 | A guitar cannot play everything: nothing outside its range, no more notes at once than strings, nothing out of the hand's reach. | `notes/results/e5-filters.md` (In short; What was run) |
 | `l02` | s2 | Those filters never removed a real note. Of the notes a vote of three tools made up, they removed none. | `notes/results/e5-filters.md` (In short: 0 of 11,087 found notes lost; 0 of the 2-of-3 vote's 159 invented notes removed) |
 | `l03` | s3 | Those made-up notes are all notes a guitar can play. Most are octaves of ringing notes, or notes the slaps knock loose. | `notes/results/e5-filters.md` (6. Why the vote's invented notes survive) |
 | `l04` | s4 | Here the thumb slaps the strings while a D, played a moment before, still rings. All five tools report a new D. Blue found, orange made up. The recording, the key, the vote. | `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch07_capo_slap_note: vote made up 1, at 118.015 s, 5 of 5 tools; string-slap at 118.03 s); `notes/results/e6-slaps.md` (Step 2: re-triggers) |
 | | s4 | *listen 4.6 s: the recording (Steal My Girl), 116.20-120.80 s* | |
 | | s4 | *listen 4.6 s: the key's notes, 116.20-120.80 s* | |
 | | s4 | *listen 4.6 s: the vote's notes, 116.20-120.80 s* | |
-| `l05` | s5 | Most often the hit wakes a string that is still sounding, and three to five tools report it. No test the agents tried told such notes from played ones on both steel songs. | `notes/results/e6-slaps.md` (In short: most of them, 13 of 21 on capo and 17 of 29 on standard, repeat a ringing pitch; the features do not transfer; Step 2); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Slaps fool everything) |
+| `l05` | s5 | Most often the hit wakes a string still sounding, and three to five tools report it. No test the agents tried told these from played notes on both steel songs. | `notes/results/e6-slaps.md` (In short: most of them, 13 of 21 on capo and 17 of 29 on standard, repeat a ringing pitch; the features do not transfer; Step 2); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (Slaps fool everything) |
 
-## ch08-new-songs · Three new songs (target 1:35, estimate 1:34)
+## ch08-new-songs · Three new songs (target 1:25, estimate 1:27)
 
 **Finding.** Frozen and committed before any held-out score, the vote scored 93.1 on three new songs against 92.9 for the best single tool (+1.05 on Closer, +0.01 on September, -0.46 on Three Little Boats) and the averaged output 93.4, ahead of the untried checkpoint on all three; the best of the five tools per bar, picked with the answer, reached 93.3, no better than the averaged output, while some tool found 94.7 to 98.8 of every 100 key notes. Scored once; not re-checked by a second agent.
 
 **Shots.**
 
-- **s1** `title (chapter card)`. Eyebrow 'Chapter 8 · the held-out test'; title 'Three new songs'; italic 'Run once on songs no setting was chosen on: the vote 93.1, the best single tool 92.9, the averaged output 93.4.'; stamp k 'THE VOTE · NEW SONGS', v '93.1', s 'best single tool 92.9 · averaged output 93.4'.
+- **s1** `title (chapter card)`. Eyebrow 'Chapter 8 · the held-back test'; title 'Three new songs'; italic 'Run once on songs no setting was chosen on: the vote 93.1, the best single tool 92.9, the averaged output 93.4.'; stamp k 'THE VOTE · NEW SONGS', v '93.1', s 'best single tool 92.9 · averaged output 93.4'.
   Numbers on screen: notes/results/e7-heldout.md (Onset F1, mean column).
 - **s2** `clipoverlay (three wells)`. Closer, September, Three Little Boats in three wells with their lower thirds (as ch1). Closer's recording runs under l01 at bed level.
   Data: `footage: /home/user/gtv/songs/closer/closer.mp4 (1280x400 crop: banner and tab strip gone; never closer.full.mp4) 30.0-42.0 s`; `footage: /home/user/gtv/songs/september/september.mp4 (title boxed on frames 0-74 only; never september.full.mp4) 60.0-72.0 s`; `footage: /home/user/gtv/songs/boats/boats.mp4 (captions and end logo boxed; never boats.full.mp4) 16.0-28.0 s (slow play-through, medium shot, no box)`.
@@ -402,25 +398,24 @@ Every listening window, with the scorer's counts (found / missed / made up again
   Data: `footage: /home/user/gtv/songs/closer/closer.mp4 (1280x400 crop: banner and tab strip gone; never closer.full.mp4) 72.6-77.2 s`; `/home/user/gtv/production/notes-film/moments.json`.
   Listen 4.6 s, the recording (Closer): `/home/user/gtv/songs/closer/closer.wav` 72.60-77.20 s.
   Numbers on screen: 12 / 6 / 1 and 16 / 2 / 1: moments.json ch08_closer (counts only).
-- **s6** `barchart (delta)`. Against the untried checkpoint, per song: the vote +1.05 / +0.01 / -0.46; the averaged output +0.81 / +0.87 / +0.05. Up sky blue, down terracotta. On l07 two judgement rows join under it: 'best tool per bar, picked with the answer: 93.3' (the best of the five tools in each bar; ORACLE) and 'real notes found by at least one tool: 94.7 / 98.8 / 98.3'.
+- **s6** `barchart (delta)`. Against the untried checkpoint, per song: the vote +1.05 / +0.01 / -0.46; the averaged output +0.81 / +0.87 / +0.05. Up sky blue, down terracotta. On l07 two judgement rows join under it: 'best of the five tools per bar, picked with the answer: 93.3' (ORACLE) and 'real notes found by at least one tool: 94.7 / 98.8 / 98.3'.
   Data: `/home/user/notes/runs/e7/scores.json`.
   Numbers on screen: e7-heldout.md (Onset F1; What it says; ORACLE rows).
 
 | line | shot | text | record |
 |---|---|---|---|
 | | s1 | *hold 1.5 s: chapter card* | |
-| `l01` | s2 | Then the rules were frozen: every method, setting and code file, written into one file and saved before a single score existed on the new songs. | `notes/results/e7-heldout.md` (first paragraph); `notes/frozen-rules.json` |
+| `l01` | s2 | Then the rules were frozen: every method, setting and code file, saved in one file before any score existed on the new songs. | `notes/results/e7-heldout.md` (first paragraph); `notes/frozen-rules.json` |
 | `l02` | s3 | Each method ran once on each song. | `notes/results/e7-heldout.md` (first paragraph) |
-| `l03` | s4 | The vote, picked in advance, scored ninety-three point one out of a hundred. The best single tool, the untried checkpoint, scored ninety-two point nine. | `notes/results/e7-heldout.md` (Onset F1: 0.9306, 0.9286) |
+| `l03` | s4 | The vote, picked in advance, scored ninety-three point one. The best single tool, the untried checkpoint, scored ninety-two point nine. | `notes/results/e7-heldout.md` (Onset F1: 0.9306, 0.9286) |
+| `l04` | s4 | Averaging the guitar models' output scored ninety-three point four, ahead of the untried checkpoint on every song. But the vote was chosen in advance, so the average is not called the winner. | `notes/results/e7-heldout.md` (0.9343; What it says); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (The new songs) |
 | | s4 | *pause 1.0 s* | |
-| `l04` | s4 | Averaging the guitar models' output scored ninety-three point four, ahead of the untried checkpoint on all three songs. But the vote was the method chosen in advance, so the average is not called the winner. | `notes/results/e7-heldout.md` (0.9343; What it says); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (The new songs) |
-| | s4 | *pause 1.0 s* | |
-| `l05` | s5 | The vote's gain is on Closer, the steel song, where the tools disagree most. In these three bars the untried checkpoint misses six of eighteen notes; the vote finds sixteen. No notes are shown here: the key's tab is sold. | `notes/results/e7-heldout.md` (What it says: +0.0105 on closer); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch08_closer, counts only); `notes/heldout/{closer,september,boats,newplayer}.md` (closer.md: rights note, the tab is sold); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (How it was run) |
+| `l05` | s5 | The vote's gain is on Closer, the steel song, where the tools disagree most. In these three bars the untried checkpoint misses six of eighteen notes; the vote finds sixteen. No notes are shown: the key's tab is sold. | `notes/results/e7-heldout.md` (What it says: +0.0105 on closer); `moments.json (/home/user/gtv/production/notes-film/, outside git)` (ch08_closer, counts only); `notes/heldout/{closer,september,boats,newplayer}.md` (closer.md: rights note, the tab is sold); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (How it was run) |
 | | s5 | *listen 4.6 s: the recording (Closer), 72.60-77.20 s* | |
 | `l06` | s6 | On the nylon songs it changed nothing on September, and lost half a point on Three Little Boats. | `notes/results/e7-heldout.md` (What it says: +0.0001, -0.0046) |
-| `l07` | s6 | Picking the best of the five tools for each bar, with the answer, reached ninety-three point three, no better than averaging. Yet for almost every real note, some tool had found it. | `notes/results/e7-heldout.md` (ORACLE rows: per-bar pick of the five tools 0.9334, no better than fusion; key notes found by at least one of the five 0.947 / 0.988 / 0.983) |
+| `l07` | s6 | Picking the best of the five tools for each bar, with the answer, reached ninety-three point three, no better than averaging. Yet almost every real note had been found by some tool. | `notes/results/e7-heldout.md` (ORACLE rows: per-bar pick of the five tools 0.9334, no better than fusion; key notes found by at least one of the five 0.947 / 0.988 / 0.983) |
 
-## ch09-the-app · What the app should run (target 0:30, estimate 0:31)
+## ch09-the-app · What the app should run (target 0:30, estimate 0:29)
 
 **Finding.** Run the five tools and the vote (or the averaged output); show the notes the vote dropped and those only one or two tools heard, so the person fixes single notes; diffusion, either way, did not help.
 
@@ -431,10 +426,10 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | `l01` | s1 | For the app: run the five tools and take the vote, or average the guitar models' output. On the new songs, both beat every single tool on average, by a little. | `notes/results/e7-heldout.md` (What it says: both frozen combinations beat every single tool on the held-out mean; per song the vote is below gaps on September and below gaps-paper and gaps on Three Little Boats) |
-| `l02` | s1 | Then show the notes the vote dropped, and those only one or two tools heard, so the person can fix single notes. That is where the room is. | `notes/results/e1-votes.md` (Step 4: a note-by-note correction step); `notes/results/e7-heldout.md` (union of the five 0.947 / 0.988 / 0.983) |
+| `l02` | s1 | Then show the notes the vote dropped, and those only one or two tools heard, so the person can fix single notes. | `notes/results/e1-votes.md` (Step 4: a note-by-note correction step); `notes/results/e7-heldout.md` (union of the five 0.947 / 0.988 / 0.983) |
 | `l03` | s1 | Diffusion, taken either way, did not help with this job. | `notes/results/e2-noise2fret.md` (In short); `notes/results/e4-haze.md` (In short) |
 
-## ch10-credits · Credits (target 0:20, estimate 0:15)
+## ch10-credits · Credits (target 0:15, estimate 0:14)
 
 **Finding.** Credits: the six recordings and their players, the tools and models, the narrator.
 
@@ -446,7 +441,7 @@ Every listening window, with the scorer's counts (found / missed / made up again
 | line | shot | text | record |
 |---|---|---|---|
 | `l01` | s1 | The recordings are by Gareth Evans, Evan Handyside and Pete Lumb. This film was made by Claude agents for aaronorelup.com. | `notes/heldout/{closer,september,boats,newplayer}.md` (credit lines); `video/SONGS.md` (credit lines); `AO-110 draft (/home/user/land/src/content/posts/guitar-notes-played.md)` (last line) |
-| | s1 | *hold 5.0 s: the roll finishes, silent* | |
+| | s1 | *hold 4.0 s: the roll finishes, silent* | |
 
 ## For the film lane
 
@@ -459,5 +454,92 @@ Every listening window, with the scorer's counts (found / missed / made up again
 - **Numbers the narration says, where they come from:** dev songs `results/riley-rolls.md` (single tools), `results/e1-votes.md` (votes, fusion, oracles, step 0), `results/e2-noise2fret.md`, `results/e4-haze.md` and `/home/user/notes/runs/capo/haze/film.json` (the haze), `results/e5-filters.md`, `results/e6-slaps.md`; held out `results/e7-heldout.md`; window counts `moments.json`.
 - **ch06 waits for N-E3** (`results/e3-blind.md`): its shots are fixed, its lines are placeholders. When the results exist, write the lines (about 105 words, or trim elsewhere to stay under 15 minutes), pick s3's stills and s6's window from the scores, and run `gen.py` again; the estimate above already counts its placeholders.
 - **Holds:** chapter cards 1.5 s silent before the first line (the card stays up under it while the shot allows). Ch04 s4 holds 6 s while round 1 animates.
-- **The haze's loudness:** its round renders are each scaled to a -1 dBFS peak (film.json); levelled to -19 LUFS like every window, the thinning is heard in the texture, not the level, and ch04 l06 says so ("every row is brought to the same loudness"). If the ear wants the drop, place rows 1 and the last at their film.json scale relative to row 0 (12 to 14 dB quieter), and change l06 and the s5 chip to match.
+- **The haze's loudness:** its round renders are each scaled to a -1 dBFS peak (film.json); levelled to -19 LUFS like every window, the thinning is heard in the texture, not the level, and ch04 l06 says so ("each row is levelled to the same loudness"). If the ear wants the drop, place the last row at its film.json scale relative to row 0 (12 to 14 dB quieter), and change l06 and the s5 chip to match.
+
+## After review
+
+The film-script review of 2026-12-07 (a fact check against the records and a first-time viewer's read), and what was done with each finding. Line ids in the "where" column are the reviewed version's. Since then ch02 l02 became l02 and l03, l03 became l04, l04 became l05, l05 became l06 and l07, and l06 (the question mark) moved to ch05 l06; ch05 l06 and l07 became l08 and l09 after a new l07. Other ids are unchanged. Chapter 6 stays a placeholder.
+
+Upheld and fixed in the script, the chapters' `script.md` and `brief.json`: every finding except those marked otherwise. Not changed: fact check 19 (a caveat, kept as the record has it). Left open: fact check 7 (the lead or Aaron choose option A or B; A is in place). Parts not done: viewer 8 (no AO-087 audio) and viewer 21 (guitar-fl not replayed in ch02). Post-only findings are listed for the post writer at the end; the draft was not edited here.
+
+### Fact check
+
+| # | where | verdict | what was done |
+|---|---|---|---|
+| 1 | ch07 s5 (0.41, 0.31, 0.08) | upheld | s5 now says 'none reached half the gain of a perfect slap filter (the brief asked half)' and gives the configuration chosen by rule after the checker's fix, 0.13 / 0.13 / -0.04 (untried checkpoint, a vote of three tools, the vote; e6 Checker 2, whose unscaled column puts the vote of three at 0.13, not the recorded 0.11; frozen-rules.json). The per-list bests picked on the test songs are no longer shown. Source column points at e6 In short and Checker. |
+| 2 | ch07 s1, s2 (the vote's 159) | upheld | The stamp, the footer, s3 and l02 now say 'a vote of three tools' (E5's 2-of-3 vote). The italic says 'almost never a wrong one', which holds over every input (E5: the filters help only the tools that write impossible notes). |
+| 3 | ch09 l01 (beat every single tool) | upheld | Now 'On the new songs, both beat every single tool on average, by a little.' |
+| 4 | ch05 l06 (only two points) | upheld | 'only' and 'a ceiling no app can reach' are gone (now l08: 'gains two points more: the limit for any pick of one list per bar'). The chapter finding gives E1's reading: the gap is more than 0.01, so per-bar picks are worth offering. 'Worth little' stays with the held-out songs (ch08 l07). |
+| 5 | ch05 s5, l06-l07; ch10; post dev table (seven lists) | upheld | The per-bar row is now E1's app oracle (the vote or one of four tools per bar, with the answer): 92.4 (97.0 / 86.0 / 94.1). The note-level row is now over the three guitar models only: 95.9 (99.0 / 91.8 / 96.9), said 'ninety-six' (l09). No list the film does not introduce is used, so the credits need no YourMT3+ or Demucs. The post's dev-table row goes to the post writer (below). |
+| 6 | ch01 l04, s1, finding (the player's own tab); post | upheld | Now 'the arrangement's own tab' in l04, the s1 italic, the s3 chip and the finding (Three Little Boats: the lesson's sheet, arranged by James Franklin; newplayer.md). Post: below. |
+| 7 | ch08 s5 (counts plus drawn notes leak the key) | upheld; decision open | For the lead or Aaron to decide. Safe default applied (option A): the recording, its footage and the two count lines; no note of any tool drawn or played for Closer; l05 says 'No notes are shown: the key's tab is sold.' Option B (the tools' notes drawn and played, no counts on screen or in the line) is written into s5's frame and kit N4. Never both. |
+| 8 | ch03 s1, ch04 s1 stamps (92.0 to 95.4) | upheld | Both stamps now read 'guitar models 91.9 to 95.4' (gaps 0.9189 on Steal My Girl). |
+| 9 | ch02 s1 (misses no model heard); post | upheld | s1 now 'misses no guitar model heard'; the s5 card adds '15 of them are in another tool's list'. Post: below. |
+| 10 | post, octave or twelfth above | upheld (post only) | The film already says 'from a note still ringing' (ch02 l07), and its card splits the 55 into 42 above and 13 an octave below. Post: below. |
+| 11 | post lead (best combination 93.4) | upheld (post only) | The film keeps the vote first (the method picked in advance, e7 What it says) with 93.4 in the stamp. The post's lead goes to the post writer. |
+| 12 | ch04 l01-l02, s3, s6 footnote; l09 (the haze as independent; clearest picture) | upheld | l02 now 'Wherever a note finder or the sound itself says a note could start'; s3 card 1 and the finding name the four note finders' onsets; the footnote adds 'plus the four note finders it takes its onsets from' (e4 Checker). 'The clearest picture of the job' is cut: l09 is now only the refiner result. |
+| 13 | ch03 l06 (as an extra voter, half a point) | upheld | The voter sentence is cut from the voice (the vote is explained only in ch05, viewer 13). s5's note shows both sides: 'never above -0.5 on the steel songs, +0.5 at most on the nylon one'. Finding updated. Post: below. |
+| 14 | ch03 s1, l06, finding (about 90); post | upheld | Now 'against eighty to ninety-five for the guitar models' (79.8 to 95.4) and '38 to 60 against 80 to 95' on the card. Post: below. |
+| 15 | ch08 l04 (ahead on all three) | upheld | Now 'ahead of the untried checkpoint on every song'. |
+| 16 | ch07 finding, l05 (the hit wakes a string) | upheld | l05 now 'Most often the hit wakes a string still sounding'; the finding says 'mostly'. |
+| 17 | ch02 l03 (finds the same notes) | upheld | Now l04: 'it finds as many notes and makes up fewer than half as many'. |
+| 18 | ch02 l02, post (nobody had tried) | upheld | Now l03: 'a checkpoint the last post never tried' (riley-rolls: fl and gaps are AO-082 step 2's n-03 and n-02, gaps-paper has no step-2 run; STATE: the checker found it on the same Hugging Face repo). Post: below. |
+| 19 | ch02 l05, s5 card (42 of 111, really 43 at 50 ms) | upheld as a caveat, no change | The record body keeps 42 and its checker says no conclusion changes. The voice now says 'more than a third' (true for 42 or 43 of 111); the card keeps 42 to match the record and the post. |
+| 20 | post footnote (never on the song); held-out scores not re-checked | upheld | Film: ch08 s3's card gets a small footer 'scored once, not re-checked by a second agent; every number rebuilds from the saved files' (e7 first paragraph), on screen only; the chapter finding says it too. The film's own 'on the songs it was built on' stays. Post: below. |
+| 21 | ch03 s4 (the Noise2Fret window is below its song average) | upheld (nit) | Window kept. s4 adds 'here 50 out of 100 · whole song 60.1'; the whole-song line (l06) still follows the window. |
+
+### Viewer read
+
+| # | where | verdict | what was done |
+|---|---|---|---|
+| 1 | ch05 l06 vs ch08 (a ceiling the averaged output beats) | upheld; its explanation is not | The seven development lists are the seven candidate tools, not the vote or the averaged output; a combination can pass a one-list-per-bar pick because it mixes notes inside a bar. 'Ceiling' is gone everywhere: ch05 l08 'the limit for any pick of one list per bar'; ch05 s5 and ch08 s4, s6 rows labelled ORACLE; ch08 l07 'Picking the best of the five tools for each bar ... no better than averaging'. |
+| 2 | ch09 l01 | upheld | As fact check 3. |
+| 3 | tuned on (ch00 card, ch01 l01, ch08 s1) | upheld | 'Adjusted on' (ch01 l01), 'held back until every method and setting was fixed' (ch00 finding), 'songs no setting was chosen on' (ch08 s1), 'three new songs' (title card). 'Tuning' is now only the guitar's. |
+| 4 | committed, SHA-256 (ch01 l02, ch08 l01, s3) | upheld | ch01 l02 'held back until every method and setting was written down and locked'; ch08 l01 'saved in one file before any score existed'; ch08 s3 stamp 'SAVED BEFORE ANY SCORE ON THESE SONGS', 'by its fingerprint', commit and hash in small type. |
+| 5 | ch00 l04 (capo and tuning defined late; two appositions) | upheld | ch00 l04: 'The capo is given: a clamp that raises every string's pitch. So is the tuning: the notes the open strings are set to. Wanted: each note's pitch, and its onset, the moment it starts.' |
+| 6 | ch01 l03 (a list of three by ear) | upheld | 'Four of them use a capo or an unusual tuning. Every method is told both.' |
+| 7 | tab, fingerstyle | upheld in part | ch00 l03: 'into tab, which names the string and fret of each note'. 'Fingerstyle' is left to the footage (the viewer marked it optional). |
+| 8 | AO-087 | upheld in part | ch00 l02: 'In AO-087, an earlier post of AI experiments, ...'. Not done: playing 3 to 4 s of AO-087. No record names AO-087 media for this film or says what may be reused; the quote card carries the idea. |
+| 9 | guitar-gaps never introduced | upheld | ch02 l02 'Guitar-fl and its sibling guitar-gaps come from ...'; l03 'a third version, a checkpoint ...'. The nylon window with guitar-gaps is now introduced in words (ch05 l06). |
+| 10 | ch02 l04 (Here are four) | upheld | Now l05: '... nearly all its made-up notes sit on slaps. Blue found, gold missed, orange made up. The recording, the key, then the untried checkpoint.' 44 of 45 on screen only. |
+| 11 | ch02 l05 (38 words, four numbers) | upheld | Split into l06 and l07; the numbers stay on the card; 'a twelfth' is said 'an octave and a fifth'. |
+| 12 | ch02 l03 (same notes, four numbers) | upheld | As fact check 17; 42 and 102 stay on the bars. |
+| 13 | ch03 l06, ch04 l09 (the vote before it is explained) | upheld | The ch03 voter sentence is on screen only; ch04 l09 'Used to clean up other tools' notes, it changed the score by less than a point.'; s6 names the vote of three tools on screen. |
+| 14 | ch04 s4 counter vs l05 | upheld | s4 shows the removal on a STANDING counter (993 -> 197) as l05 opens with 'The faintest are removed.' |
+| 15 | ch04 l06 (as loud as its weight) | upheld | l06 'each candidate sounds at its volume, and each row is levelled to the same loudness'; 'volume' on the counters too; a chip in s5; the loudness note says what to change if the rows are placed at their film.json scale. |
+| 16 | ch05 l05 (raw output) | upheld | 'Each guitar model rates how likely a note starts at every pitch and moment; averaging the three before choosing notes scored eighty-four point seven, against eighty-three.' |
+| 17 | ch05 l01 (six finders by ear) | upheld | 'the three guitar models; Transkun, which was trained on piano; and Spotify's Basic Pitch, limited to the guitar's range.' |
+| 18 | ch05 l07 (right notes from where) | upheld | Now l09: 'Keeping every right note the three guitar models had, and no wrong one, would reach ninety-six. The room to improve is in single notes.' (with fact check 5). |
+| 19 | ch05 s3 (no average; nylon bar label) | upheld | An AVERAGE group with the callout 'the vote 90.2 · best single tool 89.0' lit on l04; the last post's best bars named guitar-fl / guitar-gaps / guitar-fl. |
+| 20 | ch05 s2 (too much picture) | upheld | No bar-22 lighting and no averaged-output row; the four tools not heard are dimmed to 45 %. |
+| 21 | listening against audio heard minutes earlier (ch02 s2, ch05 s2) | upheld in part | ch02 s2 now plays the key, then the checkpoint; guitar-fl is not replayed (heard about 40 s before in ch01 s4, its row stays drawn at 45 %). ch05 s2 plays the key, the untried checkpoint, then the vote. |
+| 22 | ch01 s3 (recording not back to back) | upheld | s3 plays Steal My Girl's 4.6 s again, with a footage well, before the key; its s2 well lights silent so the film does not grow. |
+| 23 | ch01 l04 (synthesized guitar) | upheld | l04 'Every note list here is played on a synthesized guitar.', and small text under s3's chip. |
+| 24 | colour key after the window | upheld | Now before the window in ch01 l05, ch03 l04, ch04 l06 and ch07 l04. |
+| 25 | ch08 l04 (frozen as a row) | upheld | 'But the vote was chosen in advance, so the average is not called the winner.' |
+| 26 | ch08 l05 (drops, keeps) | upheld | 'the untried checkpoint misses six of eighteen notes; the vote finds sixteen.' |
+| 27 | ch08 l07 (long) | upheld | Two sentences; 95 to 99 on screen only. |
+| 28 | ch07 l02 vs screen (almost none, 0) | upheld | As fact check 2: 'Of the notes a vote of three tools made up, they removed none.' 11,087 on screen only. |
+| 29 | on-screen jargon | upheld | GOAT footnote cut (ch03 s3); ch07 s5 in words, no 0.41, no dB; ch06 s2 'random order', s4 'file and shell tools only · no web, no other agents', 'any failed attempt is run again' (lines still placeholders); ch00 meta 'score out of 100'. |
+| 30 | ch03 l03 (sparse) | upheld | 'The bottom row is what the model believes: a few notes, from the first step. The thinning is noise fading, not the model making up its mind.' |
+| 31 | the last film | upheld | 'the last post' in ch01 l05, ch02 l03 and ch05 s3, as the post says. |
+| 32 | ch04 l09 (clearest picture) | upheld | Cut, as fact check 12. |
+| 33 | ch00 card vs the post's lead | upheld | The film keeps the vote first and shows 93.4 in the stamp; the post must lead with the vote (below). |
+| 34 | title card sentence (run-on) | upheld | 'On three new songs, a vote of five note finders scored 93.1 out of 100; the best one alone, 92.9. Diffusion did not help.' |
+| 35 | pacing, 15:01 over the ceiling | upheld | ch02's nylon window and question mark moved to ch05 s4, where the averaged output is heard on the same seconds; ch04 s5 plays the key, the start and the end; ch01's clips 2.5 s; one of ch08's two pauses and 1 s of ch10's hold cut; Closer's tool windows gone (fact check 7); lines tightened. Estimate 14:58, 1424 words (+~106 placeholder), listening 2:18. |
+| 36 | ch03 l01 (from this year; appositives) | upheld | 'Taken literally, that means a diffusion model, and for guitar only Noise2Fret has been released.' The year stays on its tag (ISMIR 2026). |
+| 37 | ch08 eyebrow (held-out) | upheld | 'Chapter 8 · the held-back test'. |
+
+### For the post writer
+
+The AO-110 draft (`/home/user/land/src/content/posts/guitar-notes-played.md`) needs these to agree with the film and the records:
+
+1. Lead (bold): lead with the vote, as the film does, and drop 'tuned on' (also in the summary): for example 'Letting five note finders vote, the method I picked in advance, scored 93.1 out of 100 on three songs held back from every setting, against 92.9 for the best single tool. Averaging the guitar models' output scored 93.4. Diffusion didn't help.' (fact check 11, viewer 3, 33)
+2. First section: 'The answer keys are the players' own tabs' -> 'the arrangements' own tabs (for Three Little Boats, the lesson's sheet by James Franklin), timed to the recordings'. (fact check 6)
+3. What came out: 'a checkpoint nobody had tried' -> 'a checkpoint the last post never tried'. (fact check 18)
+4. What came out, diffusion: 'against about 90' -> 'against 80 to 95'; 'As an extra voter it added half a point at most' -> 'As an extra voter it lowered the vote on the steel songs and added half a point at most on the nylon one'. (fact check 13, 14)
+5. 'Every note, then fewer': say the candidates sit where a note finder or the sound says a note could start; 'It ran in about a minute a song' -> 'about a minute a song, after the four note finders it takes its onsets from'. (fact check 12)
+6. Where the mistakes are: 'no sign in any model at all' -> 'no sign in any of the three guitar models'; 'Half its invented notes were an octave or a twelfth above a note still ringing' -> 'Over half its invented notes were an octave or a twelfth from a note still ringing'. (fact check 9, 10)
+7. Dev table: 'best tool per bar, picked with the answer (a ceiling) 96.9 / 86.6 / 93.7' -> 'the vote or one of four tools per bar, picked with the answer 97.0 / 86.0 / 94.1'; held-out table: 'best of the five tools per bar, picked with the answer'; drop '(a ceiling)' in both. (fact check 5, viewer 1)
+8. Dev footnote: 'never on the song it was scored on' -> 'every threshold was chosen on two songs or on 24 GuitarSet clips; the methods themselves were compared on all three'. 'How it was run' may add that the new songs' scores were not re-checked by a second agent. (fact check 20)
 
