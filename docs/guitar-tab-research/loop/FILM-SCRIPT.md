@@ -50,13 +50,13 @@ s6f12); units.csv unit 17: L2 5 of 5, L4 0 of 5.
 Shots: (s1) Aaron's direction as text cards (`../DIRECTION.md`, his words, quoted). (s2) four tiles: TUNING, CAPO, HAND,
 NOTES, the capo tile marked GIVEN.
 
-- `l06` [s1] The last film, AO-082, chained the best tool at each step and found that reading the tuning and capo
+- `l06` [s1] The last film on this blog chained the best tool at each step, and found that reading the tuning and capo
   decided whether a tab came out right.
 - `l07` [s1] So this time the job was set as a constraints problem. A note can only be played where the tuning puts
   that pitch, above the capo, and within reach of the fretting hand.
 - `l08` [s2] The capo is given: a person filming knows where it is. The tuning is found. The hand's reach is read from
   the video. And the notes come from the best note models measured so far:
-  AO-082's on these songs, and on the new recordings a newer one.
+  the last film's on these songs, and on the new recordings a newer one.
 - `l09` [s2] Chords and song analysis are left out.
 
 ## ch03 · Where the hand can reach (2:30)
@@ -96,7 +96,7 @@ Listen: the nylon recording 31.0 to 35.0 s.
 
 - `l18` [s1] A person finds a tuning by looking and listening: which strings ring open, one clear chord shape, which
   notes the hand can reach.
-- `l19` [s2] On the nylon song, AO-082's best answer said the first string was a D. The fingers say C. In this G minor grip a fourth
+- `l19` [s2] On the nylon song, the last film's best answer said the first string was a D. The fingers say C. In this G minor grip a fourth
   finger presses the first string at the second fret just as a D sounds. On a D string that would be an E, and no E is
   ever heard.
 - `l20` [s3] Shown the video, the notes and the hand's band, Opus named all eighteen strings of the three songs. Later,

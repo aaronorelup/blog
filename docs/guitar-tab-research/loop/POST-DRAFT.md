@@ -53,7 +53,7 @@ The app should ask the person one thing, where the capo is. It can find the tuni
 
 ## How the hand's reach works
 
-A hand tracker called MediaPipe finds the fingertips in every frame, but it can't tell you which fret a fingertip is on. So Claude looks at a frame, finds the fret wires and names a few of them by counting from the nut or reading the dots on the neck. Every other fret follows from the math of fret spacing, and a tracker carries that model of the neck through the video as the guitar moves around.
+A hand tracker called MediaPipe finds the fingertips in most frames, but it can't tell you which fret a fingertip is on. So Claude looks at a frame, finds the fret wires and names a few of them by counting from the nut or reading the dots on the neck. Every other fret follows from the math of fret spacing, and a tracker carries that model of the neck through the video as the guitar moves around.
 
 The band is the frets under the fingertips, plus one either side, counted from the capo. Open strings are always allowed, and when the hand is lost there's no band at all. Then a second Claude, which never saw the answer key, checks the band every ten seconds and wherever it looks unsure, and fixes it. A note that could be played in three or four places can now be played in one or two (3.4 to 1.4 on average).
 
