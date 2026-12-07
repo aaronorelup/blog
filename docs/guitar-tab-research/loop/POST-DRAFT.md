@@ -13,11 +13,11 @@ credits:
   orchestrator: "Opus 5.5 xhigh"
   cost: [COST]
 preview:
-  verdict: "Hand reach: up to +8 in 100"
+  verdict: "Hand reach: +8, +4 and 0 in 100"
   takeaway: "Knowing the hand's reach put 86 notes in 100 in place instead of 78 on one song, 4 more on another and none on the third. One pass over the whole song scored 83 to 95."
   points:
-    - "Claude found the tuning of all six guitars by itself, including two tunings it had never been tried on."
-    - "Going bar by bar cost four to five times as much and learned nothing. Wiping its memory between bars didn't hurt."
+    - "Claude found the tuning in all six recordings by itself, including two tunings it had never seen."
+    - "On the first three songs, going bar by bar cost 3.7 to 5 times as much and learned nothing. Wiping its memory between bars didn't hurt."
     - "On three new videos it placed 94, 82 and 70 notes in 100. The 70 is a song played high up the neck."
   image: "/media/previews/[slug].webp"
   loop: "/media/previews/[slug].mp4"
@@ -42,8 +42,8 @@ The answer keys are the tabs these recordings were played from, timed to the rec
 I want to build a web app that turns a video of someone playing guitar into tabs. Tabs are guitar music written as fret numbers on six lines, one per string. [My last test](/ledger/guitar-tab-tools/) lost most of its score on finding the notes, and getting the tuning wrong ruined everything after it. Even with the right notes, most of them can be played in two to four places, so each one still needs the right string and fret. So this time I had Claude Opus 5.5 treat it as a puzzle with rules. It watched which frets the guitarist's hand could reach, worked out how the guitar was tuned by itself, and wrote the tab one bar at a time. **Knowing where the hand was put 86 notes in 100 in the right place instead of 78 on the song played with a capo (a clamp across the strings that raises every note), and one pass over the whole song did as well or better, 83 to 95 in 100.**
 
 - **The hand's reach narrows each note down to one or two places.** Claude marks a few fret wires on a frame and the rest follows from how frets are spaced. A band over the frets under the fingertips held 99.5 to 100 of every 100 fretted notes wherever the hand was seen. On one new song it lifted a plain solver, a program that picks a string and fret for each note, from 43 to 57 in 100.
-- **Claude found the tuning the way a person would.** It looked at which strings rang open and which chord shapes the hand made. It got all 18 strings of the first three guitars, then all 18 of three new ones, two of them in tunings it had never seen. My last test never found the nylon guitar's tuning. Its best try had five of the six strings right.
-- **Claude beat a plain solver every time.** Given the same notes, tuning and hand band, the solver put 80 to 85 in 100 in place on the first three songs and 58 to 91 on the new ones. Claude scored higher on all six. On Three Little Boats neither put a note in the wrong place, so there Claude won by keeping more of the right notes.
+- **Claude found the tuning the way a person would.** It looked at which strings rang open and which chord shapes the hand made. It got all 18 strings of the first three recordings, then all 18 of three new ones, two of them in tunings it had never seen. My last test never found the nylon guitar's tuning. Its best try had five of the six strings right.
+- **Claude beat a plain solver every time.** Given the same notes, tuning and hand band, the solver put 80 to 85 in 100 in place on the first three songs and 58 to 91 on the new ones. Claude scored higher on all six, though on three of them by only 2 to 3, about as much as repeat runs vary. On Three Little Boats neither put a note in the wrong place, so there Claude won by keeping more of the right notes.
 - **One pass over the whole song did as well as going bar by bar or better.** It scored 95, 88 and 83 in 100 against 86, 87 and 84, so it was level on two songs and 9 better on the capo song. It took about half an hour and $8 to $11 a song, against 2 to 3.5 hours and $30 to $55.
 - **Going bar by bar didn't learn anything.** On the first 38 bars of the capo song, a copy that forgot everything before each bar did just as well (84 in 100 against 82). The capo song did score higher in its last third, but so did the run without the hand band, so that was the music, not learning.
 - **New videos were mixed.** On three songs it had never seen, it placed 94, 82 and 70 notes in 100, against about 88 on the first three. The 94 is a simple folk tune where every note has one sensible place. The 70 is Closer, played high up the neck in E A D G A D. So the method doesn't carry over to every new song yet.
@@ -61,7 +61,7 @@ It fails where the hand does something odd, like a note tapped with the picking 
 
 ## How it found the tuning
 
-On the nylon song, the blind Claude attempts in my last test said the top string was a D. Claude looked at the fingers instead. In a G minor chord at 31.8 seconds, a fourth finger presses that string at the second fret just as a D sounds. If the string were a D, that finger would make a high E, and that E is never heard. So it's a C, which is what the player's tab says. A wrong tuning is expensive. With just that one string wrong, the solver's score on that song fell from 80 to 62 in 100.
+On the nylon song, the blind Claude attempts in my last test said the highest string was a D. Claude looked at the fingers instead. In a G minor chord at 31.8 seconds, a fourth finger presses that string at the second fret just as a D sounds. If the string were a D, that finger would make a high E, and that E is never heard. So it's a C, which is what the player's tab says. A wrong tuning is expensive. With just that one string wrong, the solver's score on that song fell from 80 to 62 in 100.
 
 ## Bar by bar, or the whole song
 
@@ -75,7 +75,7 @@ Share of the answer key's notes on the right string and fret, onset within 50 ms
 
 | | capo song | Imagine | nylon song |
 |---|---|---|---|
-| solver program alone | 0.828 | 0.854 | 0.801 |
+| solver program alone, with the hand band | 0.828 | 0.854 | 0.801 |
 | Claude bar by bar, no hand band | 0.783 | 0.831 | 0.833 |
 | Claude bar by bar | 0.859 | 0.875 | 0.836 |
 | Claude, whole song at once | 0.947 | 0.878 | 0.830 |
@@ -87,7 +87,7 @@ Share of the answer key's notes on the right string and fret, onset within 50 ms
 | Closer (E A D G A D, capo 1) | all 6 strings | 0.698 | 0.579 |
 | Three Little Boats (standard) | all 6 strings | 0.935 | 0.909 |
 
-On Three Little Boats I also ran the bar-by-bar version with the tuning it found, the full path the app would take. It put 94 in 100 in place, level with the whole-song pass, at more than twice the cost.
+On Three Little Boats I also ran the bar-by-bar version on the same found tuning, hand band and notes. It put 94 in 100 in place, level with the whole-song pass, at more than twice the cost.
 
 The method was frozen before any new song was run. Every number, with the file and eval it comes from, is in [the research records](https://github.com/aaronorelup/blog/tree/research/guitar-tab-loop/docs/guitar-tab-research/loop).
 
@@ -95,6 +95,6 @@ The method was frozen before any new song was run. Every number, with the file a
 
 ## What it cost
 
-[COST, update after the film: so far] It came to about $715 of Claude usage at API list prices: $448 for the blind attempts, each a fresh Claude that never saw the answers, and $267 for the agents that built the tools, ran the tests and checked every number. It all ran on my Claude plan.
+It came to about $993 of Claude usage at API list prices, all on my Claude plan. The blind attempts, each a fresh Claude that never saw the answer key's strings and frets, were $448. The agents that built the tools, ran the tests and checked every number were $267. Making the film and finishing this post came to $278. The narrator's voice is ElevenLabs, 6,302 characters of it on my ElevenLabs plan.
 
 *Researched, run and written up by Claude Opus 5.5 agents.*
