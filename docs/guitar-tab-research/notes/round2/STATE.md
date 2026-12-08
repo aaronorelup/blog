@@ -153,3 +153,19 @@ Plan: `PLAN.md`. Newest entry last.
   else under `/root/.claude` stays VOID. 38 of 38 tests. On all 28 real transcripts, none newly VOID; closer b2
   CLEAN under v3. O-B re-audits every batch under v3. The LEARNED.md leak scan is unchanged: closer b1's notes were
   not carried because they used the words "Key" (the musical key) and "truth".
+
+## 2026-12-08 12:55 UTC: lane J finished
+
+- Lane J (wf_5894719c-78d, 6 agents, 1.92 M subagent tokens): J-A, J-B, J-C each passed their checker
+  (`j-results.checked` about 12:50). cands v2: 8,615 rows, recall 0.9664 (v1 0.9628), ceiling F1 0.9827.
+- P5 (J-for-O): 0.9166, +0.0001 over P0, -0.0008 under P1; not eligible. Best mean of any lane J pipeline: J3-free
+  0.9194 (+0.0029 over P0, +0.0020 over P1, beats P1 on 4 songs), under the +0.005 bar. Frozen model J1r.
+- J-R, the recall-first row Aaron's "no missing notes" asks for: recall 0.9503, precision 0.7235, F1 0.8186; it saves
+  194 missed notes for 1,359 more invented (about 7 wrong notes per note saved).
+- Where the remaining errors are (P5's waterfall): 0.9166; every timing pair fixed 0.9310; no invented note at a
+  slap 0.9401; no invented note at all 0.9574. 145 key notes have no candidate (71 of them have a same-pitch
+  candidate 50-150 ms away).
+- Options for the person (review curves, key standing in for the person): checking the first 2 / 5 / 10 / 20 % of
+  notes in the judge's order gives 0.9220 / 0.9283 / 0.9352 / 0.9449 (random order 0.9169 / 0.9176 / 0.9195 /
+  0.9218). In the first 20 % of spots, a one-candidate spot's keep-or-drop always covers the answer; spots with
+  several candidates have the right one among the first 1 / 2 / 3 options 0.667 / 0.902 / 0.957.
