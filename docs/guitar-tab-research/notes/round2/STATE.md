@@ -194,3 +194,22 @@ Plan: `PLAN.md`. Newest entry last.
   execve argv string that is a prefix of the attempt's own folder, with the audit CLEAN and no opened path outside
   the folder, is not a hit; run_o.sh unchanged. Only ids longer than 18 characters can be hit this way.
 - Disk 14 GB free.
+
+## 2026-12-08 14:35 UTC: lane O finished; every development lane done; STOP dev-84
+
+- Lane O (wf_10867698-070): O-B ran all planned batches: 81 batches, all kept after the lead's audit v2 and v3 and
+  the strace ruling (81 of 81 CLEAN under v3, 0 hits under the ruling), $114.33 at list prices (design estimate
+  $115-135). A3 cut. Every unit passed its checker (`p6.checked` 14:27).
+- P6 (P5 plus Opus's decisions on the 776 doubtful notes, rule chosen leave-one-song-out: override 0.2-0.6 on every
+  song): **0.9205** (capo 0.9507, tuning 0.8329, standard 0.9281, closer 0.8976, september 0.9725, boats 0.9412;
+  e5364-e5369). The best nested mean of round 2: +0.0039 over P5, +0.0031 over P1, beats P1 on 4 of 6 songs; not
+  eligible (needs +0.005). Invents 303 (P5 291), misses 361 (P5 394). Repeats' range under the rule 0.0006.
+- Opus against the judge on the same doubtful notes: 0.7101 against 0.6817 right (McNemar p 0.109); inside
+  0.2-0.6 0.7158 against 0.6674 (p 0.047); on capo the other way (0.6533 against 0.8000). Brier 0.1903 against
+  0.2179. "The pitfalls checklist helps" is not shown: A0 (no checklist) 0.7213 on the core band, above every M
+  repeat (0.6956 / 0.6838 / 0.7026). A2 (judge's probability hidden) 0.6440, level with the judge. Options: one
+  candidate spots right at the first / second option 0.727 / 0.994; several candidates 0.447 / 0.663 / 0.812 at 1/2/3.
+- Every development lane is done (C, H, J, O); no round 2 pipeline is eligible under BUILD.md's rule, so the pick
+  rule falls back to P1 unless X finds otherwise. X, the freeze, the held-out runs and lane R start after the reset
+  (2026-12-09 11:00 UTC); remove the STOP file then.
+- Weekly window 85 % at 14:26 UTC: `dev-84` crossed; STOP written (`dev-84`). Nothing is running.
