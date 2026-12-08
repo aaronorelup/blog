@@ -337,3 +337,9 @@ Plan: `PLAN.md`. Newest entry last.
   0.9110 (-0.0407). Mean over the five 0.9315. P1 stays ahead of P0 on four of five. Missed notes carry the drop
   (recall -0.047 to -0.072 on noise, phone line, phone video); invented notes grow only on the phone line (octave and
   ring) and in the small room (slaps).
+
+## 2026-12-08 21:05 UTC: checkpoint
+
+- Lane R done (entry above). The post workflow and the film-plan workflow are running.
+- App build session (session_01UUo1x1dKLhiHACQ3J9wyop): running, its work filed as guitar-tab-app / the-app (take #633),
+  $81.5 at list prices by 20:59, porting the note finder. Asked it for its review harness link for Aaron's 3 p.m. CT break.
