@@ -501,3 +501,31 @@ binding direction: `../DIRECTION.md`. Heavy files in `/home/user/gtv/loop/` (G/l
   in R2 by media:push), the film's length in the opening, the cost ($278 for the film and finishing the post, so
   about $993 with the $448 blind calls and $267 of earlier agents; report-self $544.71 at 19:36), draft: false.
   check, build, 475 unit tests and 33 e2e (desktop, the box's Chromium) passed.
+
+## 2026-12-08: Aaron's notes after watching the film (direction for the next round, after the weekly reset)
+
+His verdict: "I loved this a lot ... I think it does show that the method does work." On L1 placing all 628 notes of
+the nylon song from the key's notes: "this is the first time we ever hit 100% on a single song ... a huge milestone."
+No action now: "I don't have enough usage limit to do it until we reset on Tuesday. So this will be the next thing we
+do to continue this." His full words are in the HQ session report for this session (project guitar-tab-app).
+
+What he meant by bar by bar (we built it differently): "I didn't mean that it shouldn't be able to see the other bars.
+I meant as a process, it does it bar by bar, but it's still one session that does the whole song through. The bar by
+bar idea was just so that it can learn and improve its method as it goes and critically think about it." So the next
+design is W2's one whole-song session, working through it bar by bar, seeing every bar, writing its own rules as it
+goes. L2's fresh writer per bar (and E6's wipe) tested something he did not ask for.
+
+The next experiment he set: placement only. "Let's assume that it knows the tuning, it knows the capo location, and it
+knows all the notes, and we're just trying to place it on the fretboard correctly. That should be what we're trying to
+figure out at this step." Give the model better instructions, tools and process to make song-by-song judgement calls:
+- Two hands on the fretboard (taps, hammer-ons from the picking hand): reason that more frets are reachable at once.
+- A rule it writes and applies, e.g. "the right hand only plays the bass notes": constrain those notes to the right
+  hand's reach and the rest to the left hand. Untested; he wants it tried. The app's user may also give such a rule
+  ("I don't know the tablature, but I do know that the right hand is only playing the bass notes").
+- A fast or blurred shift: reason that a note was played where the hand was a moment before or after, when that is the
+  only place it could be reached.
+- Check the video against the audio. Measured so far: the capo song's picture is 7 to 15 ms off (under half a frame),
+  standard 0, the nylon song not measured; E1's misses were the hand tracker 0.03 to 0.17 s late on a tap or a blurred
+  shift, not an A/V offset.
+- Harder songs next: more notes, strummed open chords, a moving neck, both hands hammering on and off. "even though
+  we're getting really good scores, I feel like we're doing things in the medium, the easy to medium difficulty range".
