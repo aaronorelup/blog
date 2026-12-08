@@ -372,3 +372,15 @@ Plan: `PLAN.md`. Newest entry last.
   stream removed (the crops cut away the players' on-screen tabs), their keys (string and fret), the audio pipeline's
   note lists for the later rungs, setups. The three h2 songs are held back as that study's own final test.
 - Session: session_01UUo1x3CWAMqcCAuseQuMWJ ("Tabs from the video alone"), records on a new branch research/video-only.
+
+## 2026-12-08 22:00 UTC: AO-112 is live
+
+- Workflow `notes2-post` (wf_0737ab8c-155, 9 agents, 2.75 M subagent tokens): written, three fact-check and reading
+  rounds; the lead fixed the last round's 7 fact and 12 reading items (among them: the judge's row stated as a tie, the
+  gap a person's check closes stated as two fifths and three fifths, the false-alarm sessions "at first thrown out and
+  then kept", the filters explained once, the research link narrowed to round2/results/) and added two bar charts.
+- Published on Aaron's OK: main ffa257ae, deployed 21:56 UTC (version.json shows it; /ledger/guitar-notes-round-two/
+  answers 200). `npm run check` 0 errors (--strict on the post 0), build, 475 tests pass; e2e post, cards and ledger
+  specs: desktop all pass (33), the phone projects cannot launch on this box (its browser build is missing), as before.
+- Not yet in the post: the film (in production), the card's picture and loop (from the film), credits.cost (measured
+  with the film, as round 1's costs.md).
