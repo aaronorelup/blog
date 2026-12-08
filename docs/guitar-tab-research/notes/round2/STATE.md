@@ -362,3 +362,15 @@ Plan: `PLAN.md`. Newest entry last.
 - Workflow `notes2-film-make` (wf_3d7f8fb8-d8c): script fixes, kit items and narration, nine chapters built and
   rendered each with its own verifier, join and master, whole-film QC on three lenses with fix rounds, web files and
   the final check. Aaron asked for the post's link when it is live and a notice when the film is.
+
+## 2026-12-08 21:40 UTC: a new study, tabs from the video alone
+
+- Aaron asked (about 21:35 UTC) for a new session, Opus 5.5 xhigh, to test how much tab information a silent video
+  gives, spoon-feeding information rung by rung and scoring each rung in ways that show shifted-but-impressive work
+  (string and fret accuracy, error histograms, shift-invariant scores, hand position, technique), and whether video
+  helps the audio pipeline (string and fret choice beyond a pitch-only layout, technique flags such as right-hand taps
+  and the left hand over the fretboard).
+- Handoff in R2: `handoff/video-tab/2026-12-08/` (740 MB): the six development songs' cropped videos with the audio
+  stream removed (the crops cut away the players' on-screen tabs), their keys (string and fret), the audio pipeline's
+  note lists for the later rungs, setups. The three h2 songs are held back as that study's own final test.
+- Session: session_01UUo1x3CWAMqcCAuseQuMWJ ("Tabs from the video alone"), records on a new branch research/video-only.
