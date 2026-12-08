@@ -250,3 +250,8 @@ Plan: `PLAN.md`. Newest entry last.
   method, setting or threshold changes; recorded with diffs and SHA-256 before the first batch as a deviation found
   after the freeze and before any held-out score was seen; the HO checker verifies it. Caveat kept as on the
   development songs: attempt folder ids carry the slug (Hurt is a well-known song).
+- 17:05 UTC: the held-out O runner applied the shim with exactly the three changes, and set a default the lead lets
+  stand (no `ho-p6-ruling.2`): held-out ids are 21-24 characters, so a cut-argv strace hit can occur; a batch admitted
+  under `o-strace-ruling` (all four conditions, by code) enters P6's combination of the three repeats, while each
+  repeat's own score stays as `run_o.sh` made it (not rescored, as "scored once" requires); the record names any such
+  batch. Admission is decided from the strace and the audit, never from a score.
