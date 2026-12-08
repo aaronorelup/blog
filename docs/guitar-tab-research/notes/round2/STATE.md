@@ -66,3 +66,15 @@ Plan: `PLAN.md`. Newest entry last.
   workflow `notes2-k-finish` (wf_566e9229-11b): a fixer and an independent verifier per song, and the A7 training-set
   check. The h2 records are committed only after their verifier passes.
 - Disk 9.5 GB free. Ledger: nothing stuck.
+
+## 2026-12-08 11:25 UTC: lane K finished
+
+- Workflow `notes2-k-finish` (wf_566e9229-11b, 7 agents, 2.1 M subagent tokens): each audit applied by a fixer and
+  passed by an independent verifier on the first round. Final keys (SHA-256): h2-rise e8021e842479... (640 notes;
+  text-only changes; primary key, the without-roll-doubts variant d8e1082868be... (636) is the sensitivity row),
+  h2-footprints 4ebbd9bb0bd3... (278; records only; note content moved off git), h2-hurt 7622ebed1025... (335; two
+  added notes not in the recording deleted, one ghost note to conf tab; boats' key confirmed untouched).
+- A7 (`notes/heldout/h2-trainsets.md`): none of h2-rise, h2-footprints, h2-hurt or closer is in a public training
+  list of any tool round 2 scores (GAPS, the Leduc set, GuitarSet, Slakh, MAESTRO, MedleyDB-Pitch, MusicNet and
+  others). h2-footprints is Evan Handyside's own piece, not Shorter's standard, and was posted after every tool.
+- The h2 records are committed now; experiment lanes still never open them before the freeze.
