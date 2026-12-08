@@ -127,3 +127,18 @@ Plan: `PLAN.md`. Newest entry last.
   VOID to CLEAN, both voided only by an ellipsis (round 1's n3-standard-res-1 among them); none newly VOID. No Opus
   batch has run since boats b1; O-B checks v2 before its first batch.
 - Disk 8.6 GB free.
+
+## 2026-12-08 12:50 UTC: lane C finished
+
+- Correction to the 09:05 entry: `c-views` had no checker pass then; C-A's checker passed `c-views`, `c-screen` and
+  `c-v5` at 12:12.
+- Lane C (wf_7177aa9b-580, 4 agents, 1.26 M subagent tokens): C-A (views V0s, V1-V4, V5 Demucs; 108 tool outputs;
+  `c-screen` and `c-v5` late, 10:58 and 11:49) and C-C passed their checkers (`p2`, `p3` v2 checked 12:43).
+- P2 (vote5+filters, each tool's input chosen leave-one-song-out): nested mean 0.9167 (+0.0002 over P0, -0.0007
+  under P1; 3 songs up, 3 down). Not eligible. dev24 guard passes. P3 (fusion on the chosen view means): 0.9157, and
+  fails the dev24 guard (fusion -0.0051).
+- Aaron's question (cleaning before the guitar models): it helps some tools alone (gaps on V4 +0.0066 against its
+  control -0.0003; gaps-paper only as an extra look averaged with the recording, +0.0033; fl V0+V3 +0.0083 on all six
+  songs, no control run; Basic Pitch +0.02 to +0.03), hurts Transkun on V3 (-0.0203), and inside the vote it hardly
+  moves anything: the switches chosen on five songs gain +0.0014 on them and about 0 on the sixth. From P0 to P2 it
+  finds 11 more notes (missed at slaps 115 to 100) and invents 11 more (slap ghosts 105 to 116).

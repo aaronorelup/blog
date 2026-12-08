@@ -185,25 +185,39 @@ as O-K passed it, with the fixed `bin/audit_o.py` (below); nothing else in the h
   `813c4014…5646` and agents JSON `1aa44500…3912`. Of the 42 files O-K passed, 26 are byte-identical; the 16 others
   are the audit and its tests (below) and the inputs and briefs rebuilt from J-for-O.
 
-### Deviation from what O-K passed: the audit's ellipsis rule (the lead's fix)
+### Deviation from what O-K passed: the audit's ellipsis rule (the lead's fix, two versions)
 
-- `bin/audit_o.py` `d9dbd796…5fd592` (O-K passed) -> `4ca30ebb…f4d1a9` (lead, marker `o-audit-fix`, 11:46:14Z).
-  The diff is one regex (line 57): `\.\.(?:/…)?` -> `\.\.(?!\.)(?:/…)?`, a `..` followed by another `.` is text.
-- `tests/test_audit.py` `6aa4c874…` -> `06c65ebd…`: 7 tests added (4 ellipsis cases CLEAN; `cd ..`, an ellipsis then
-  `../`, and `../../o2` in written text VOID). Fixed audit 19 of 19; the O-K-passed audit 15 of 19 (fails exactly
-  the 4 ellipsis cases); the 12 old tests pass on the fixed audit.
 - Why: boats M r1 b1 read VOID only because Opus wrote "44.93, 45.52, ..., 49.04" into `LEARNED.md`; the `..` of the
-  ellipsis resolved to `/home/user/o2`. Fixed audit on it: CLEAN, 66 tool calls, 0 violations (equal to the lead's
-  re-audit); strace hits 0; no token of its transcript has a `..` path component at all.
-- O-B's check of the fix (`markers/o-audit-fix.failed`, 11:50:11Z; evidence `O/ob/audit-check/`): one real escape
-  passes the fixed audit: a directory named with three or more dots, then a climb (`mkdir ... && cat
-  .../../../o2-<other>/answer.json`), VOID under the O-K-passed audit, CLEAN under the fixed one, 4 of 4 forms.
-  `run_o.sh`'s strace check matches only absolute `/home/user/…` paths (strace writes relative paths as given) and
-  the guard watch does not cover `/home/user/o2`, so relative climbs into another attempt's folder (`x/../../o2-…`
-  too, in both versions) are caught by none of the three. A one-line alternative (`\.{2,}(?:/…)?`) passes the 19
-  tests and voids the 4 forms; not applied, the lead decides. No batch started until the lead answered.
-- Round 1, for the record only: 0 of its 7 Opus attempts read VOID by the same ellipsis rule (all 7 CLEAN under
-  `audit_e3.py`, and unchanged with the rule); round 1's numbers are not changed.
+  ellipsis resolved to `/home/user/o2`, which O-A's copy of the audit forbids (critic F3).
+- `bin/audit_o.py`: `d9dbd796…5fd592` (O-K passed) -> fix 1 `4ca30ebb…f4d1a9` (lead, 11:46:14Z) -> **fix 2
+  `ef04a139…e3e676`** (lead, marker `o-audit-fix` v2, 12:16:53Z; checked by O-B, `o-audit-fix.checked` 12:19:10Z).
+  Every batch from 12:19 runs with fix 2.
+  - Fix 1, one regex (line 57): `\.\.(?:/…)?` -> `\.\.(?!\.)(?:/…)?`, a `..` followed by another `.` is text. Its
+    tests 19 of 19; the O-K-passed audit 15 of 19 (fails exactly the 4 ellipsis cases). **Failed by O-B**
+    (`o-audit-fix.failed.1150`, 11:50:11Z): it lets a real escape through, a directory named with three or more
+    dots, then a climb (`mkdir ... && cat .../../../o2-<other>/answer.json`): VOID under the O-K-passed audit, CLEAN
+    under fix 1, 4 of 4 forms. And `run_o.sh`'s strace check matches only absolute `/home/user/…` strings (strace
+    writes relative paths as given) and the guard watch does not cover `/home/user/o2`, so a relative climb into
+    another attempt's folder (`x/../../o2-…`) was caught by none of the three in any version.
+  - Fix 2: the dot run is resolved whole (`\.{2,}(?:/…)?`, O-B's candidate: `...` and `.../x` are inside,
+    `.../../..` climbs), and every relative token with an inner `..` component is joined to the folder and classified
+    (new `rel_dotdot`). `tests/test_audit.py` `6aa4c874…` -> `331b764f…`: 30 of 30 on fix 2; the 12 O-K-passed tests
+    pass on it too. O-B's probe of 19 forms (`O/ob/audit-check/probe2.out`): no form is VOID under the O-K-passed
+    audit and CLEAN under fix 2 except the intended text cases (an ellipsis, `.../x`); fix 2 newly voids the name
+    climbs (5 forms). Regression on every real transcript (`regression.out`): round 1's 7 attempts and 2 harness
+    dummies and boats b1 agree between the O-K-passed audit and fix 2 except n3-standard-res-1 and boats b1, both
+    VOID to CLEAN by an ellipsis alone; boats b1 under fix 2: CLEAN, 66 calls, 0 violations, strace hits 0.
+  - Left open in every version, not caused by either fix: a climb through the shell's own folder (`$PWD/..`,
+    `$(pwd)/..`) or a path built at run time is not seen by the pattern audit, and `run_o.sh`'s strace grep drops
+    lines that start with the attempt's own folder (`/home/user/o2/<id>/../o2-<other>`). O-B covers it with a
+    read-only runner check, `O/ob/xscan.py`: every path of the attempt's strace normalised (relative ones from the
+    attempt folder) against the same roots and exemptions as `run_o.sh`; self-test 3 of 3 planted escapes flagged,
+    boats b1 0 flags. It does not change `run_o.sh`'s keep decision; a flag holds new chains and goes to the lead.
+- No main batch started before fix 2 was checked (the first at 12:19:22).
+- Round 1, for the record only: under its own `audit_e3.py`, 0 of its 7 Opus attempts read VOID by the same ellipsis
+  rule (that audit lists the attempts' root `/home/user/e3` itself as outside, not forbidden); under O-A's copy as
+  O-K passed it, 1 of 7 would have (n3-standard-res-1, "p@t p@t ..." in a heredoc). Round 1's numbers are not
+  changed.
 
 ### Batches
 

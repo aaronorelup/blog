@@ -446,3 +446,301 @@ fusion+filters. Found / invented / missed on boats 217 / 14 / 15, as the vote.
   since 11:29:44. `olib.judge(S, 'jforo')` loads all six songs (776 band notes; C's and H's extra columns accepted).
 - **X:** P5 lists `J/out/J-for-O/<S>/notes.csv`, `loso.json`; fit-on-six `J/frozen/`.
 - **J-C:** `J/HANDOFF.md` (run folder).
+
+# Part 3, unit J-C: the judge's results
+
+Unit J-C of `../BUILD.md`, built 2026-12-08 11:46-12:25 UTC by the J-C builder, from parts 1 and 2 and `J/HANDOFF.md`.
+No `h2-*` file was listed, opened or run (every script calls `r2lib.guard_slug`). No STOP file at any job start.
+J-B's checker passed `cands-v2`, `j-for-o` and `p5` (12:07:14); no `.failed` marker of lane J exists, so nothing
+needed a fix. Everything here is a report: P5 stays lane J's eligible pipeline (BUILD change 6).
+
+## Inputs
+
+- cands v2 and lane J's, C's (v2.1) and H's (U3 v1) columns, read from J-B's snapshot `J/snap/v2-jch1/` (the files P5
+  read, SHA-256 equal to their checked markers).
+- P5 (`J/out/J-for-O/<S>/prob.csv`, `notes.csv`, `loso.json`), the arms' files and scores of part 2.
+- GuitarSet dev24 for J3d: the 24 clips of `/home/user/notes/dev/guitarset/devset.json` and round 1's dev runs of the
+  five tools (fl, gaps, gaps-paper, Transkun, Basic Pitch), the dev truth CSVs for the label step.
+- References of record: S0's vote5+filters (P0) and fusion+filters (P1), eval ids as in part 1.
+
+## Runs (gtr-run lane notes2/J)
+
+| run | what | cores | wall s | slot wait s |
+|---|---|---|---|---|
+| r1979 | `jc.py report` test (failed at the ceilings step; not of record) | nolock | 21.3 | |
+| r1982 | job E: `jc.py jr` (J-R: the chosen arms' four-song fits, thresholds, the frozen J-R), then `armsc.py` J3-cands, both modes | 2 | 541.5 | 155.8 |
+| r1981 | `rescore.py`: J-R's six lists | nolock | 13.4 | |
+| r1983 | `rescore.py`: J3-cands, both modes (12 lists) | nolock | 27.4 | |
+| r1985 | `jc.py report` test (not of record) | nolock | 21.8 | |
+| r1989 | job F: `d24.py build` (dev24 table, features, labels; 60 s), then `armsc.py` J3g and J3d, both modes | 2 | 438.5 | 406.1 |
+| r1990 | `rescore.py`: J3g and J3d, both modes (24 lists) | nolock | 50.2 | |
+| r1991 | `jc.py report` of record: gate, P5's review curves, doubt lists, coverage, ceilings | nolock | 31.5 | |
+
+Slot time: 16.3 slot-minutes of 20. Outside gtr-run (seconds each, one thread): a check of `jc.py`'s threshold choice,
+spots and coverage on boats from P5's file (no fit); the dev24 build of one clip twice and one test fit of `FitterD`
+(7 s; its scratch files deleted); `jc_tables.py` and `jc_film.py` (no key, no fit).
+
+## Code (`/home/user/notes/runs/round2/J/bin/`, new; `jh.py`, `arms.py`, `jlib.py`, `feats.py` unchanged)
+
+J-B's `jh.py` and `arms.py` are pinned by SHA-256 in the `j-for-o` marker, so J-C's code is in new files:
+- `jc.py` 5e7ae96e24a9 (the report of record): `jr` (J-R) and `report`. Job E's `jr` ran with 21040a33c001; the
+  report part was edited at 11:58 while job E ran, and the J-R files written after that had recorded the newer
+  SHA-256 (8ded07d165c2), corrected to the one that ran (`code_note` in each). The `jr` path is the same in all three.
+- `armsc.py` 16b8c238f09e: `arms.py` plus three arms (J3-cands: a row subset; J3g: a column drop; J3d: the same
+  plus dev24 rows in every fit) and the unit name.
+- `d24.py` 8b2ced5446b1: dev24's table and features with lane J's own code (staged links under `J/stage/d24/`),
+  the label step, `derived()` (J3d's column drop) and `FitterD`.
+- `jc_tables.py` 0411e615de2d, `jc_film.py` 740240c7e4b9: the tables below and the film data, from the files above.
+
+## The gate
+
+Design-J's gate: the six-song mean beats vote5+filters (P0) by 0.005 or more and no song is below P0 by more than
+0.005. BUILD's pick rule 1 (with the lead's B1): beats fusion+filters (P1) by 0.005 or more, no song lower than both
+P0 and P1 by more than 0.005, and beats P1 on at least four songs. CLI F1 of record (6 decimals; the worst drops here
+are from those, so J1's is 0.0020 where part 2 gave 0.0021 from rounded values).
+
+| pipeline | capo | tuning | standard | closer | september | boats | mean | minus P0 | worst below P0 | design gate | minus P1 | worst below both | beats P1 on | BUILD eligible |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| J-vote | 0.9567 | 0.8256 | 0.9249 | 0.8921 | 0.9627 | 0.9374 | 0.9166 | +0.0001 | 0.0000 | no | -0.0008 | 0.0000 | 3 | no |
+| J0 | 0.9574 | 0.8235 | 0.9235 | 0.8928 | 0.9627 | 0.9374 | 0.9162 | -0.0003 | 0.0021 | no | -0.0012 | 0.0021 | 3 | no |
+| J1 | 0.9569 | 0.8275 | 0.9282 | 0.8929 | 0.9627 | 0.9353 | 0.9173 | +0.0007 | 0.0020 | no | -0.0002 | 0.0020 | 3 | no |
+| J1r | 0.9549 | 0.8304 | 0.9297 | 0.8920 | 0.9627 | 0.9374 | 0.9178 | +0.0013 | 0.0019 | no | +0.0004 | 0.0000 | 3 | no |
+| J2c | 0.9568 | 0.8265 | 0.9241 | 0.8915 | 0.9651 | 0.9353 | 0.9166 | +0.0001 | 0.0020 | no | -0.0008 | 0.0020 | 3 | no |
+| J2h | 0.9575 | 0.8268 | 0.9273 | 0.8888 | 0.9627 | 0.9374 | 0.9167 | +0.0002 | 0.0029 | no | -0.0007 | 0.0005 | 2 | no |
+| J3 | 0.9574 | 0.8250 | 0.9291 | 0.8915 | 0.9639 | 0.9391 | 0.9177 | +0.0012 | 0.0006 | no | +0.0003 | 0.0006 | 3 | no |
+| **P5 (J-for-O)** | 0.9568 | 0.8250 | 0.9235 | 0.8929 | 0.9639 | 0.9374 | **0.9166** | +0.0001 | 0.0014 | no | -0.0008 | 0.0006 | 3 | **no** |
+| J3-cands | 0.9573 | 0.8283 | 0.9256 | 0.8902 | 0.9639 | 0.9409 | 0.9177 | +0.0012 | 0.0016 | no | +0.0003 | 0.0000 | 3 | no |
+| J3g | 0.9565 | 0.8269 | 0.9273 | 0.8913 | 0.9639 | 0.9394 | 0.9175 | +0.0010 | 0.0004 | no | +0.0001 | 0.0000 | 3 | no |
+| J3d | 0.9540 | 0.8266 | 0.9244 | 0.8872 | 0.9627 | 0.9374 | 0.9154 | -0.0011 | 0.0045 | no | -0.0021 | 0.0021 | 2 | no |
+| J0-free | 0.9564 | 0.8238 | 0.9206 | 0.8903 | 0.9688 | 0.9391 | 0.9165 | -0.0000 | 0.0043 | no | -0.0009 | 0.0018 | 3 | no |
+| J1-free | 0.9519 | 0.8275 | 0.9204 | 0.8867 | 0.9674 | 0.9414 | 0.9159 | -0.0006 | 0.0050 | no | -0.0015 | 0.0026 | 2 | no |
+| J1r-free | 0.9517 | 0.8318 | 0.9164 | 0.8892 | 0.9639 | 0.9401 | 0.9155 | -0.0010 | 0.0086 | no | -0.0019 | 0.0001 | 2 | no |
+| J2c-free | 0.9540 | 0.8313 | 0.9228 | 0.8901 | 0.9651 | 0.9427 | 0.9177 | +0.0012 | 0.0027 | no | +0.0003 | 0.0000 | 4 | no |
+| J2h-free | 0.9553 | 0.8287 | 0.9254 | 0.8889 | 0.9675 | 0.9425 | 0.9181 | +0.0015 | 0.0028 | no | +0.0006 | 0.0004 | 2 | no |
+| J3-free | 0.9552 | 0.8322 | 0.9266 | 0.8899 | 0.9650 | 0.9474 | 0.9194 | +0.0029 | 0.0018 | no | +0.0020 | 0.0000 | 4 | no |
+| J3-cands-free | 0.9517 | 0.8300 | 0.9254 | 0.8902 | 0.9651 | 0.9425 | 0.9175 | +0.0010 | 0.0050 | no | +0.0001 | 0.0000 | 3 | no |
+| J3g-free | 0.9373 | 0.8273 | 0.9239 | 0.8814 | 0.9651 | 0.9409 | 0.9127 | -0.0039 | 0.0194 | no | -0.0048 | 0.0079 | 1 | no |
+| J3d-free | 0.9432 | 0.8269 | 0.9280 | 0.8825 | 0.9639 | 0.9414 | 0.9143 | -0.0022 | 0.0135 | no | -0.0031 | 0.0067 | 2 | no |
+| J-R (recall-first) | 0.7716 | 0.8332 | 0.8052 | 0.7718 | 0.8653 | 0.8643 | 0.8186 | -0.0979 | 0.1851 | no | -0.0988 | 0.1669 | 0 | no |
+
+**No lane J pipeline passes either gate.** P5 is +0.0001 over P0 and -0.0008 under P1; it beats P1 on three songs.
+The best mean, J3-free (a report, not eligible: J-for-O is anchored), is +0.0029 over P0 and +0.0020 over P1 and
+beats P1 on four songs, below the 0.005 both gates need. Under design-J's rule J's output is the doubt list, and the
+vote (or another lane's pipeline) stays primary; under BUILD's rule X decides among all lanes.
+
+Eval ids of the lists new in this part (capo to boats): J-R e5250-e5255; J3-cands e5256-e5261, J3-cands-free
+e5262-e5267; J3g e5274-e5279, J3g-free e5280-e5285; J3d e5286-e5291, J3d-free e5292-e5297. The others are in part 2.
+Six-song P / R / missed / invented: P0 0.9307 / 0.9036 / 401 / 283; P1 0.9191 / 0.9163 / 340 / 373; P5 0.9287 /
+0.9053 / 394 / 291; J3-free 0.9298 / 0.9097 / 371 / 311.
+
+## J3-cands: how much the extra candidates matter (report)
+
+J3's columns on the u5 pool only: the rows with n5 >= 1 (6,835 of 8,615; capo 1,552, tuning 1,010, standard
+1,248, closer 1,856, september 706, boats 463), no lo05-only and no view-only row; features as computed on cands v2
+(the context columns still see the other rows), labels recomputed on the subset. The pool's recall is 0.9877 / 0.8822
+/ 0.9499 / 0.9443 / 0.9880 / 0.9828 (mean 0.9558, ceiling F1 0.9770) against cands v2's 0.9664 (0.9827).
+
+| list | mean | against J3 on cands v2 |
+|---|---|---|
+| J3-cands anchored | 0.9177 | 0.0000 (J3 0.9177) |
+| J3-cands free | 0.9175 | -0.0019 (J3-free 0.9194) |
+
+The anchored decision flips 26 / 24 candidates (drop / add) on u5. The lo05 and view rows raise the ceiling by 0.0057
+on the mean but the anchored list gains nothing from them; in the free mode they are worth 0.0019 (J3-free's gain
+over J3-cands-free: tuning +0.0022, boats +0.0049, capo +0.0035, closer -0.0003, standard +0.0012, september -0.0001).
+
+## J3d: GuitarSet dev24 as extra rows (report)
+
+- **dev24 rows** (`d24.py build`, in r1989): per clip the five tools' dev runs, lo05, round 1's cluster and range rules
+  (standard tuning, no capo), lane J's features, the label step on the dev truth: 4,599 rows, 2,860 key notes, 2,756
+  found (recall 0.9636; per clip 0.900 to 1.000). Lane C's and H's columns do not exist there (missing in those rows).
+- **The column drop** (`d24.derived`, declared before any J3d number): every column from gaps-paper or Basic Pitch,
+  read as every input from them: their own columns (`has_`, `on_`, `dt_`, `vel_`, `conf_`, lane C's `@V*` columns of
+  either), the mean roll of fl, gaps and gaps-paper and lo05 decoded from it (`*_mean`, `onM_`, `frM_`, `conf_lo05`,
+  `has_lo05`), the counts that include them (`n5`, `n_riley`, `n5_prev`, `n5_next`, `n_strong50`, `max_n5_semi`,
+  `conf5max`, `n_members`, `sim_`, `ring_`, `on_spread`) and lane C's ring-model columns (fitted on the vote's notes).
+  J3's 151 columns become 85 (lane J 36, C 39, H 10). The anchored decision still keeps the vote (n5 >= 3) as its
+  rule, not as a feature.
+- **The comparison arm J3g** = the same 85 columns without dev24 (design-J: J3d is kept only if it beats the same arm
+  without dev24 by LOSO). dev24 is weighted as one song in total in every fit (each of its rows the same weight).
+
+| list | capo | tuning | standard | closer | september | boats | mean | drop / add (six songs) |
+|---|---|---|---|---|---|---|---|---|
+| J3 (151 columns) | 0.9574 | 0.8250 | 0.9291 | 0.8915 | 0.9639 | 0.9391 | 0.9177 | 8 / 33 |
+| J3g (85, no dev24) | 0.9565 | 0.8269 | 0.9273 | 0.8913 | 0.9639 | 0.9394 | 0.9175 | 23 / 19 |
+| J3d (85, + dev24) | 0.9540 | 0.8266 | 0.9244 | 0.8872 | 0.9627 | 0.9374 | 0.9154 | 39 / 12 |
+| J3g-free | 0.9373 | 0.8273 | 0.9239 | 0.8814 | 0.9651 | 0.9409 | 0.9127 | |
+| J3d-free | 0.9432 | 0.8269 | 0.9280 | 0.8825 | 0.9639 | 0.9414 | 0.9143 | |
+
+dev24 lowers the anchored arm by 0.0021 (J3d below J3g on all six songs) and raises the free arm by
+0.0016 (capo +0.0059, standard +0.0041); by design-J's rule dev24 is not kept. Dropping every gaps-paper and Basic
+Pitch input costs J3 0.0002 anchored and 0.0067 free.
+
+## J-R: the recall-first row ("no missing notes"; a report, not eligible)
+
+Per song S: J-for-O's arm for S; that arm fitted on four of the five other songs gives the out-of-fold p of the
+fifth (never S; for the five songs these are the fits `jh.nested` made for S, refitted: the five-song refit equals
+J-for-O's `prob.csv` for S within 5.0e-10 on all six songs); the free threshold t is the highest on the J-R grid whose
+mean recall over the five songs is 0.95 or more (the lowest if none); S's list keeps p >= t on J-for-O's outer p for
+S, then the 60 ms rule and round 1's range and strings filters. Recall is measured after those. Grid (declared before
+any J-R number): 0.80 to 0.20 by 0.025 (the free grid), then 0.175, 0.15, 0.125, 0.10, 0.09 ... 0.01; 0.95 was reached
+in every fold.
+
+| song | arm | t | inner mean recall (five songs) | F1 | P | R | missed | invented | eval | P5: P / R |
+|---|---|---|---|---|---|---|---|---|---|---|
+| capo | J2c | 0.02 | 0.9539 | 0.7716 | 0.6336 | 0.9865 | 11 | 465 | e5250 | 0.9482 / 0.9656 |
+| tuning | J3 | 0.125 | 0.9518 | 0.8332 | 0.8053 | 0.8631 | 86 | 131 | e5251 | 0.8654 / 0.7882 |
+| standard | J0 | 0.03 | 0.9509 | 0.8052 | 0.6956 | 0.9558 | 30 | 284 | e5252 | 0.9502 / 0.8984 |
+| closer | J1 | 0.04 | 0.9524 | 0.7718 | 0.6502 | 0.9495 | 58 | 587 | e5253 | 0.9008 / 0.8851 |
+| september | J3 | 0.02 | 0.9547 | 0.8653 | 0.7711 | 0.9856 | 6 | 122 | e5254 | 0.9685 / 0.9592 |
+| boats | J1r | 0.04 | 0.9519 | 0.8643 | 0.7852 | 0.9612 | 9 | 61 | e5255 | 0.9394 / 0.9353 |
+| **six songs** | | | | **0.8186** | **0.7235** | **0.9503** | **200** | **1,650** | | 0.9287 / 0.9053 |
+
+- **What "no missing notes" costs:** J-R misses 200 key notes where P5 misses 394, P0 401 and P1 340, and invents
+  1,650 where P5 invents 291, P0 283 and P1 373: about 7 more wrong notes for each missed note it saves. Its invented
+  notes by kind: timing 70, slap 727, ring 408, octave 207, other 238; missed: timing 69, slap 37, ring 13, tab 32,
+  other 49 (P5: invented 53 / 105 / 57 / 28 / 48, missed 53 / 114 / 18 / 68 / 141).
+- The tuning song is the exception: the other five songs reach 0.95 at t = 0.125, which keeps only 0.863 of tuning's
+  key notes (its candidates hold 0.911).
+- **Frozen J-R** (`J/frozen/J-R.json`): the frozen J-for-O model (J1r, `J/frozen/J-for-O.joblib`, SHA-256
+  be9b39ad3037) with t = 0.06, the highest grid value whose mean recall over the six songs on J1r's five-song fits'
+  out-of-fold p (`out/v2/J1r/<S>/prob.csv`) is 0.95 or more (0.9507; per song 0.9828 / 0.8822 / 0.9558 / 0.9408 /
+  0.9856 / 0.9569). For `frozen-rules-2.json` (BUILD: J-R's threshold).
+
+## The person: review curves (ORACLE-type: the key stands in for the person)
+
+From the final list, the first N candidates of an order are checked (N = 2, 5, 10, 20 % of the key's notes), each set
+to its label; an unchecked kept candidate of the same pitch within 60 ms of a confirmed one is dropped (part 1's
+rule). Orders: the model's (`doubt_rank` in `prob.csv`: |p - boundary|), the vote's (two- and three-tool candidates
+first), random (seed 20261208). Six-song mean F1:
+
+| list | order | 0 % | 2 % | 5 % | 10 % | 20 % |
+|---|---|---|---|---|---|---|
+| **P5** | model, most doubtful first | 0.9166 | 0.9220 | 0.9283 | 0.9352 | 0.9449 |
+| **P5** | the vote's order | 0.9166 | 0.9209 | 0.9241 | 0.9323 | 0.9461 |
+| **P5** | random (seed 20261208) | 0.9166 | 0.9169 | 0.9176 | 0.9195 | 0.9218 |
+| J-vote | the vote's order | 0.9166 | 0.9209 | 0.9246 | 0.9326 | 0.9461 |
+| J-vote | random | 0.9166 | 0.9169 | 0.9175 | 0.9195 | 0.9217 |
+
+P5 at 10 %, model / vote / random per song: capo 0.9684 / 0.9731 / 0.9598; tuning 0.8510 / 0.8401 / 0.8303; standard
+0.9392 / 0.9431 / 0.9235; closer 0.9093 / 0.9089 / 0.8977; september 0.9784 / 0.9760 / 0.9663; boats 0.9651 / 0.9526
+/ 0.9394. The model's order leads the vote's by 0.001 to 0.004 at 2 to 10 % (on four songs of six at 10 %) and
+trails it by 0.0012 at 20 %; both are far ahead of random (+0.013 to +0.024 at 10 and 20 %).
+
+Every arm's anchored list (six-song mean at 2 / 5 / 10 / 20 %; part 2's runs and this part's):
+
+| arm | model's order | the vote's order | random |
+|---|---|---|---|
+| J0 | 0.9216 / 0.9280 / 0.9357 / 0.9461 | 0.9207 / 0.9244 / 0.9328 / 0.9461 | 0.9165 / 0.9171 / 0.9191 / 0.9214 |
+| J1 | 0.9224 / 0.9280 / 0.9349 / 0.9448 | 0.9218 / 0.9253 / 0.9326 / 0.9460 | 0.9176 / 0.9181 / 0.9201 / 0.9222 |
+| J1r | 0.9231 / 0.9293 / 0.9370 / 0.9456 | 0.9217 / 0.9252 / 0.9325 / 0.9461 | 0.9182 / 0.9188 / 0.9209 / 0.9231 |
+| J2c | 0.9222 / 0.9289 / 0.9348 / 0.9445 | 0.9212 / 0.9245 / 0.9325 / 0.9460 | 0.9168 / 0.9174 / 0.9191 / 0.9214 |
+| J2h | 0.9223 / 0.9291 / 0.9361 / 0.9460 | 0.9210 / 0.9247 / 0.9325 / 0.9458 | 0.9171 / 0.9176 / 0.9195 / 0.9218 |
+| J3 | 0.9225 / 0.9297 / 0.9367 / 0.9452 | 0.9222 / 0.9253 / 0.9333 / 0.9460 | 0.9180 / 0.9187 / 0.9206 / 0.9230 |
+| J3-cands | 0.9230 / 0.9304 / 0.9365 / 0.9467 | 0.9225 / 0.9253 / 0.9334 / 0.9462 | 0.9184 / 0.9195 / 0.9209 / 0.9233 |
+| J3g | 0.9224 / 0.9285 / 0.9350 / 0.9435 | 0.9215 / 0.9253 / 0.9326 / 0.9460 | 0.9179 / 0.9185 / 0.9206 / 0.9229 |
+| J3d | 0.9214 / 0.9278 / 0.9353 / 0.9448 | 0.9195 / 0.9239 / 0.9315 / 0.9458 | 0.9157 / 0.9164 / 0.9184 / 0.9207 |
+
+## Doubt lists (P5)
+
+`J/out/J-for-O/<S>/doubt.csv` (key-free): `rank,cand_id,onset,pitch,p,choice,alt_kind,alt_cand_id,alt_pitch,alt_onset,
+alt_p,alt_choice`, one row per spot and alternative (a spot without one has one row, the alt fields empty). Spots
+partition the candidates, most doubtful first: the first candidate (by `doubt_rank`) not yet in a spot seeds one; its
+alternatives are the candidates not yet in a spot within 50 ms a semitone, an octave or a twelfth away (pitch
+alternatives) or of the same pitch 50 to 150 ms away (timing alternatives). `choice` is P5's keep or drop.
+
+| | capo | tuning | standard | closer | september | boats | six songs |
+|---|---|---|---|---|---|---|---|
+| spots | 1,523 | 1,065 | 1,184 | 1,619 | 657 | 396 | 6,444 |
+| of one candidate | 1,140 | 798 | 803 | 1,107 | 488 | 264 | 4,600 |
+| of several | 383 | 267 | 381 | 512 | 169 | 132 | 1,844 |
+
+Alternatives shown, six songs: octave 1,119, timing 699, twelfth 314, semitone 39.
+
+**P5's mistakes inside the first spots.** A mistake is a kept candidate the list's own matching leaves unmatched
+(invented, 291) or the candidate matched to a key note the list misses (a fixable miss, 249); 145 missed key notes
+have no candidate at all (unreachable). Of the 540 fixable mistakes, the first N spots (N = 2, 5, 10, 20 % of the
+key's notes; 79, 196, 393, 784 spots holding 125, 311, 642, 1,284 candidates) hold 43 (8.0 %), 92 (17.0 %), 156
+(28.9 %) and 258 (47.8 %).
+
+**Coverage** (lane O's definition: the right answer is the key-matched pattern of the spot's candidates; the options
+are P5's own pattern first, then the other patterns by their likelihood under independent p; "strict" also counts a
+spot as not covered when a key note no candidate has lies within 50 ms of its seed). Six songs:
+
+| spots | of | n | right among the first 1 / 2 / 3 options | strict: 1 / 2 / 3 | key note without a candidate within 50 ms |
+|---|---|---|---|---|---|
+| first 20 % (784) | one candidate | 385 | 267 / 385 / 385 (0.694 / 1 / 1) | 257 / 373 / 373 | 12 |
+| first 20 % | several | 399 | 266 / 360 / 382 (0.667 / 0.902 / 0.957) | 262 / 355 / 376 | 6 |
+| the band (seed 0.2 <= p < 0.8) | one candidate | 349 | 231 / 349 / 349 (0.662 / 1 / 1) | 222 / 338 / 338 | 11 |
+| the band | several | 378 | 235 / 335 / 360 (0.622 / 0.886 / 0.952) | 232 / 331 / 355 | 5 |
+| all | one candidate | 4,600 | 4,329 / 4,600 / 4,600 (0.941 / 1 / 1) | 4,231 / 4,484 / 4,484 | 116 |
+| all | several | 1,844 | 1,588 / 1,751 / 1,807 (0.861 / 0.950 / 0.980) | 1,554 / 1,712 / 1,765 | 43 |
+
+For one-candidate spots two options (keep, drop) cover the answer by construction (BUILD critic C4); the first
+option is right on 0.69 of the doubtful fifth's. For spots of several candidates, two options cover 0.90 and three
+0.96 of the doubtful fifth's.
+
+## Ceilings
+
+| | capo | tuning | standard | closer | september | boats | mean |
+|---|---|---|---|---|---|---|---|
+| recall, u5 pool (6,835 rows) | 0.9877 | 0.8822 | 0.9499 | 0.9443 | 0.9880 | 0.9828 | 0.9558 |
+| recall, cands v1 (7,335) | 0.9914 | 0.8997 | 0.9602 | 0.9547 | 0.9880 | 0.9828 | 0.9628 |
+| recall, cands v2 (8,615) | 0.9926 | 0.9108 | 0.9632 | 0.9565 | 0.9880 | 0.9871 | 0.9664 |
+| ceiling F1, u5 | 0.9938 | 0.9374 | 0.9743 | 0.9714 | 0.9940 | 0.9913 | 0.9770 |
+| ceiling F1, v1 | 0.9957 | 0.9472 | 0.9797 | 0.9768 | 0.9940 | 0.9913 | 0.9808 |
+| **ceiling F1, v2** | 0.9963 | 0.9533 | 0.9812 | 0.9778 | 0.9940 | 0.9935 | **0.9827** |
+| within the song, G0-G3 + C + H (ORACLE-type, part 2) | 0.9772 | 0.8620 | 0.9328 | 0.9061 | 0.9771 | 0.9518 | 0.9345 |
+| across songs, P5 (nested LOSO) | 0.9568 | 0.8250 | 0.9235 | 0.8929 | 0.9639 | 0.9374 | 0.9166 |
+
+- **Where the loss is** (ceiling, within, LOSO; design-J J5): J1 0.9827 / 0.9312 / 0.9173; J1r 0.9827 / 0.9324 /
+  0.9178; J2c 0.9827 / 0.9313 / 0.9166; J2h 0.9827 / 0.9292 / 0.9167; J3 0.9827 / 0.9312 / 0.9177. About 0.05 is lost
+  to evidence (ceiling to within) and 0.013 to 0.015 to transfer across songs (within to LOSO).
+- **Key notes no v2 candidate has: 145** (6 / 56 / 25 / 50 / 5 / 3), by the shared kinds: slap 37, ring 13, tab 42,
+  other 53 (timing is 0 by construction: the ceiling list has no unmatched estimate). 71 of the 145 have a candidate
+  of the same pitch 50 to 150 ms away (tuning 43 of 56: rolled chords timed as one in the key) and 35 one an octave
+  away within 50 ms.
+- **P5's error waterfall** (six-song mean, shared kinds): 0.9166; every timing pair fixed 0.9310; also no invented
+  note at a slap 0.9401; also no invented note at all (perfect precision) 0.9574. Above 0.957 every point must come
+  from key notes P5 misses (394, of which 68 tab-only and 145 with no candidate).
+- 95 on the mean lies between P5 with no invented note at a slap (0.9401) and P5 with no invented note at all
+  (0.9574): it needs nearly every invented note gone, or more found notes. The candidates allow it (0.983); the
+  evidence across songs does not (every arm of lane J 0.913 to 0.919).
+
+## Film (`/home/user/notes/runs/round2/film/J/`, numbers only)
+
+`three_bars_v2.json` (per song: the vote, P5 across songs, G0-G3 + C + H within the song), `waterfall_v2.json`,
+`review_v2.json` (P5's three orders), `jr_v2.json` (J-R against P5, P0 and P1: P, R, missed, invented); entries in
+`assets.json` ("drawn as numbers; ORACLE-type rows labelled so"). The candidate cloud, the disputed band and the
+sounds are not made.
+
+## Deviations from BUILD.md and the design, and why
+
+1. **New code files** (`jc.py`, `armsc.py`, `d24.py`): `jh.py` and `arms.py` are pinned by SHA-256 in J-B's
+   `j-for-o` marker and its checker's files, so they stay as J-B ran them.
+2. **J-R's grid extends below 0.20** (the free grid's floor): a mean recall of 0.95 needs nearly every candidate.
+   Declared in `jc.py` before any J-R number.
+3. **J-R's per-song arm** is J-for-O's arm for that song (its probabilities); the frozen J-R uses the frozen J-for-O
+   arm (J1r) for every song, with its threshold chosen over the six songs.
+4. **J3-cands** is a row subset of cands v2 with the v2 features (context columns computed on the whole table), not a
+   table rebuilt without lo05 and views; the anchored rule (n5 >= 3) is the same rows.
+5. **J3d's column drop** reads design-J's "without gaps-paper and Basic Pitch columns" as every input from them (n5,
+   the mean roll, lo05, the counts), so J3d is compared with J3g (the same columns, no dev24) as the design's rule
+   needs, not with J3. dev24's Basic Pitch run is round 1's default dev run, not the songs' hint version; it shapes
+   only dev24's candidate table (its columns are dropped). Lane C's and H's columns are missing in dev24's rows.
+6. **Spots and options** for the doubt list and coverage are defined here (design-J J4 names the alternatives, not
+   the grouping); coverage follows lane O's definition, with the strict count beside it.
+7. **Not done:** design-J J4's "applied plus refit" review curve (BUILD's row does not ask for it) and the film's
+   candidate cloud, disputed band and sounds.
+8. **Provenance:** jc.py's SHA-256 in J-R's files corrected to the version that ran (Code, above).
+
+## For the consumers
+
+- **X:** the gate table above (no lane J pipeline is eligible); J-R's lists `J/out/J-R/<S>/notes.csv` (+ `source.json`,
+  `loso.json`, CLI `J/out/scores_jc.json`) and its frozen threshold `J/frozen/J-R.json` (t = 0.06 with
+  `J-for-O.joblib`); ceilings and P5's waterfall in `J/out/jc_report.json`; J3-cands, J3g, J3d in `J/out/v2c1-u5/`
+  and `J/out/v2c1-d24/` (reports).
+- **Lane O (O-C):** P5's doubt lists `J/out/J-for-O/<S>/doubt.csv`; P5's review curves with the vote's and a random
+  order, and the coverage split, in `J/out/jc_report.json` (`six_review_P5`, `six_coverage`), for O's curves to sit
+  beside.
+- **J-C's checker:** marker `j-results`; `J/HANDOFF.md` section "J-C".
