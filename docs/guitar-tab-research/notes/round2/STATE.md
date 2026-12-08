@@ -214,9 +214,9 @@ Plan: `PLAN.md`. Newest entry last.
   (2026-12-09 11:00 UTC); remove the STOP file then.
 - Weekly window 85 % at 14:26 UTC: `dev-84` crossed; STOP written (`dev-84`). Nothing is running.
 
-## 2026-12-08 14:45 UTC: Aaron raises the limit to 98 %
+## 2026-12-08 15:55 UTC: Aaron raises the limit to 98 %
 
-- Aaron (14:40 UTC): "youcan keep going till 98% of the usage limit. is that enough?" The STOP file (`dev-84`) is
+- Aaron (about 15:50 UTC): "youcan keep going till 98% of the usage limit. is that enough?" The STOP file (`dev-84`) is
   removed; the directing session writes `all-96` at 96 % (BUILD.md, "Aaron's word"). Estimate: X and the freeze about
   3 %, the held-out runs with P6 about 6 to 8 %; lane R's runs and the post and film after the reset if needed.
 - Workflow `notes2-x` (wf_60e1a194-9e8): X (pick, table, frozen versions, the draft `frozen-rules-2.json`,
