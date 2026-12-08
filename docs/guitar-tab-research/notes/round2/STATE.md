@@ -255,3 +255,15 @@ Plan: `PLAN.md`. Newest entry last.
   under `o-strace-ruling` (all four conditions, by code) enters P6's combination of the three repeats, while each
   repeat's own score stays as `run_o.sh` made it (not rescored, as "scored once" requires); the record names any such
   batch. Admission is decided from the strace and the audit, never from a score.
+
+## 2026-12-08 17:40 UTC: held-out checkpoint
+
+- Weekly window 87 % at 17:37 UTC (86 % at 16:39). No line crossed.
+- HO runner: `ho-lists-h2-rise` at 17:29; h2-footprints' tools and views running (r2138-r2144, all exit 0). Its glue
+  (`HO/glue/gluelib.py`): four frozen files (lane C's `views.py`, `post_tool.py`, `cclib.py`, shared `ring.py`)
+  refuse every h2-* slug unconditionally, beside the freeze's guard; the glue runs each frozen file from X/frozen after
+  checking its SHA-256 against frozen-rules-2.json and replaces only those four `raise SystemExit` lines by a call to
+  the frozen `r2lib.guard_slug` (same line count). No method, setting or threshold changes. Same kind of deviation as
+  lane O's shim (ruling `ho-p6-ruling`): found after the freeze, before any held-out score; the HO checker verifies it.
+- P6: the O runner's shim is recorded in `results/heldout.md` part 2 before any batch; three h2-rise batches started,
+  none finished yet. Disk 13 GB free.
