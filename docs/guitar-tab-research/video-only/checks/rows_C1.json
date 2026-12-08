@@ -1,0 +1,14 @@
+{
+ "C|boats|full|CV|event_timing_f1": 0.204678,
+ "C|boats|full|chance|event_timing_f1": 0.23108,
+ "C|capo|full|CV|event_timing_f1": 0.48765,
+ "C|capo|full|chance|event_timing_f1": 0.303586,
+ "C|closer|full|CV|event_timing_f1": 0.49251,
+ "C|closer|full|chance|event_timing_f1": 0.296746,
+ "C|september|full|CV|event_timing_f1": 0.304348,
+ "C|september|full|chance|event_timing_f1": 0.246178,
+ "C|standard|full|CV|event_timing_f1": 0.462646,
+ "C|standard|full|chance|event_timing_f1": 0.266011,
+ "C|tuning|full|CV|event_timing_f1": 0.307831,
+ "C|tuning|full|chance|event_timing_f1": 0.258527
+}

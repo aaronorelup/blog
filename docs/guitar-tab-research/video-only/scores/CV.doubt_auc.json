@@ -1,0 +1,38 @@
+{
+ "boats": {
+  "n": 220,
+  "wrong": 7,
+  "auc_audio": 0.8145539906103286,
+  "auc_audio_video": 0.698859825620389
+ },
+ "capo": {
+  "n": 860,
+  "wrong": 74,
+  "auc_audio": 0.9033938518671343,
+  "auc_audio_video": 0.9345729317103363
+ },
+ "closer": {
+  "n": 1181,
+  "wrong": 145,
+  "auc_audio": 0.7780322194115298,
+  "auc_audio_video": 0.8050758886965783
+ },
+ "september": {
+  "n": 419,
+  "wrong": 13,
+  "auc_audio": 0.5954907161803713,
+  "auc_audio_video": 0.5353353543008715
+ },
+ "standard": {
+  "n": 666,
+  "wrong": 50,
+  "auc_audio": 0.906525974025974,
+  "auc_audio_video": 0.9157142857142857
+ },
+ "tuning": {
+  "n": 607,
+  "wrong": 84,
+  "auc_audio": 0.7033142128744423,
+  "auc_audio_video": 0.6610329600291359
+ }
+}

@@ -50,60 +50,51 @@ def key_tech(n):
     return t
 
 
+EPS = 1e-9
+
+
 def match(att, key, use_pos=True, ds=0, df=0):
-    """Assignment between attempt and key notes with |dt| <= TOL. Among feasible pairs, prefer exact string+fret,
-    then same string, then same fret, then smallest |dt|. Returns list of (i_att, j_key)."""
+    """One-to-one pairs with |dt| <= TOL, chosen greedily by preference: pairs that agree on string and fret first,
+    then on string only, then on fret only, then neither; within a tier, smaller |dt| first (fixed after the
+    independent check of 2026-12-09: the earlier Hungarian version maximised the number of pairs first)."""
     if not att or not key:
         return []
     ta = np.array([a["onset"] for a in att]); tk = np.array([k["onset"] for k in key])
-    order_k = np.argsort(tk); tks = tk[order_k]
-    rows, cols, costs = [], [], []
+    order_k = np.argsort(tk, kind="stable"); tks = tk[order_k]
+    cand = []
     for i, t in enumerate(ta):
-        lo = np.searchsorted(tks, t - TOL - 1e-9); hi = np.searchsorted(tks, t + TOL + 1e-9)
+        lo = np.searchsorted(tks, t - TOL - EPS); hi = np.searchsorted(tks, t + TOL + EPS, side="right")
         for jj in range(lo, hi):
-            j = order_k[jj]
-            dt = abs(t - tk[j])
-            c = dt / TOL * 0.1
+            j = int(order_k[jj]); dt = abs(t - tk[j])
+            if dt > TOL + EPS:
+                continue
+            tier = 0
             if use_pos:
                 sa = att[i].get("string"); fa = att[i].get("fret")
                 sa = None if sa is None else sa + ds
                 fa = None if fa is None else fa + df
                 same_s = sa is not None and sa == key[j]["string"]
                 same_f = fa is not None and fa == key[j]["fret"]
-                c += (0 if same_s else 1.0) + (0 if same_f else 0.6)
-            rows.append(i); cols.append(j); costs.append(c)
-    if not rows:
-        return []
-    # compress to a dense sub-problem on the involved indices (block-diagonal in time, but Hungarian is fine)
-    ui = sorted(set(rows)); uj = sorted(set(cols))
-    mi = {v: k for k, v in enumerate(ui)}; mj = {v: k for k, v in enumerate(uj)}
-    BIG = 1e6
-    pairs = []
-    # split into connected time blocks to keep matrices small
-    events = sorted(set(rows))
-    # simple blocking: sort attempt indices by time, cut when gap > 2*TOL
-    ai = sorted(ui, key=lambda i: ta[i])
-    blocks, cur = [], [ai[0]]
-    for a, b in zip(ai, ai[1:]):
-        if ta[b] - ta[a] > 2 * TOL + 1e-9:
-            blocks.append(cur); cur = []
-        cur.append(b)
-    blocks.append(cur)
-    edge = collections.defaultdict(dict)
-    for r, c_, w in zip(rows, cols, costs):
-        edge[r][c_] = w
-    for blk in blocks:
-        js = sorted({j for i in blk for j in edge[i]})
-        M = np.full((len(blk), len(js)), BIG)
-        jm = {j: k for k, j in enumerate(js)}
-        for bi, i in enumerate(blk):
-            for j, w in edge[i].items():
-                M[bi, jm[j]] = w
-        r_, c_ = linear_sum_assignment(M)
-        for a, b in zip(r_, c_):
-            if M[a, b] < BIG:
-                pairs.append((blk[a], js[b]))
+                tier = 0 if (same_s and same_f) else 1 if same_s else 2 if same_f else 3
+            cand.append((tier, dt, i, j))
+    cand.sort()
+    ua, uk, pairs = set(), set(), []
+    for tier, dt, i, j in cand:
+        if i in ua or j in uk:
+            continue
+        ua.add(i); uk.add(j); pairs.append((i, j))
     return pairs
+
+
+def match_times(ta, tk, tol=TOL):
+    """one-to-one, nearest first (global), inclusive tolerance; returns the number of matches"""
+    cand = sorted((abs(a - b), i, j) for i, a in enumerate(ta) for j, b in enumerate(tk) if abs(a - b) <= tol + EPS)
+    ua, uk, n = set(), set(), 0
+    for d, i, j in cand:
+        if i in ua or j in uk:
+            continue
+        ua.add(i); uk.add(j); n += 1
+    return n
 
 
 def f1(tp, n_att, n_key):
@@ -137,21 +128,12 @@ def score(attempt, key_override=None):
     def evts(ts):
         ts = sorted(ts); ev = []
         for t in ts:
-            if ev and t - ev[-1][0] <= 0.035:
+            if ev and t - ev[-1][0] <= 0.035 + EPS:
                 continue
             ev.append([t])
         return [e[0] for e in ev]
     ek = evts([k["onset"] for k in key]); ea = evts([a["onset"] for a in att])
-    used = set(); hit = 0; ki = 0
-    for t in ea:
-        best = None
-        for j, u in enumerate(ek):
-            if j in used or abs(t - u) > TOL:
-                continue
-            if best is None or abs(t - u) < abs(t - ek[best]):
-                best = j
-        if best is not None:
-            used.add(best); hit += 1
+    hit = match_times(ea, ek)
     Fe, Pe, Re = f1(hit, len(ea), len(ek))
     out["timing_events"] = {"f1": Fe, "p": Pe, "r": Re, "n_key_events": len(ek), "n_att_events": len(ea)}
     # exact tab
@@ -202,7 +184,7 @@ def score(attempt, key_override=None):
         at = [i for i, a in enumerate(att) if t in set(a.get("tech") or [])]
         if not kt and not at:
             continue
-        hit = sum(1 for i, j in tp_pairs if t in set(att[i].get("tech") or []) and t in key_tech(key[j]))
+        hit = match_times([att[i]["onset"] for i in at], [key[j]["onset"] for j in kt])
         Ft_, Pt, Rt = f1(hit, len(at), len(kt))
         tech[t] = {"key": len(kt), "att": len(at), "hit": hit, "f1": Ft_, "p": Pt, "r": Rt}
     # taps (events)
@@ -214,28 +196,20 @@ def score(attempt, key_override=None):
         at = [e["time"] for e in ev if kd == "any-percussive" or e["kind"] == kd]
         if not kt and not at:
             continue
-        used = set(); hit = 0
-        for t in sorted(at):
-            c = [(abs(t - u), j) for j, u in enumerate(kt) if j not in used and abs(t - u) <= 0.07]
-            if c:
-                used.add(min(c)[1]); hit += 1
+        hit = match_times(at, kt, 0.07)
         Ft_, Pt, Rt = f1(hit, len(at), len(kt))
         tech["event:" + kd] = {"key": len(kt), "att": len(at), "hit": hit, "f1": Ft_, "p": Pt, "r": Rt}
     if tech:
         out["technique"] = tech
     # doubtful-note flags: how many flagged notes have no timing+pitch match in the key
     if any("doubt" in a for a in att):
-        pm = match(att, key, use_pos=True)
-        # a note is "right" if it matches a key note in time and its implied pitch equals the key pitch
         right = set()
-        for i, j in pm:
-            a = att[i]
-            if a.get("pitch") is not None:
-                if a["pitch"] == key[j]["pitch"]:
-                    right.add(i)
-            elif a.get("string") and a.get("fret") is not None:
-                if tuning[6 - a["string"]] + capo + a["fret"] == key[j]["pitch"]:
-                    right.add(i)
+        for i, a in enumerate(att):
+            p = a.get("pitch")
+            if p is None and a.get("string") and a.get("fret") is not None and 1 <= a["string"] <= 6:
+                p = tuning[6 - a["string"]] + capo + a["fret"]
+            if p is not None and any(abs(k["onset"] - a["onset"]) <= TOL + EPS and k["pitch"] == p for k in key):
+                right.add(i)
         flagged = [i for i, a in enumerate(att) if a.get("doubt")]
         wrong = [i for i in range(len(att)) if i not in right]
         out["doubt"] = {"flagged": len(flagged), "flagged_wrong": sum(1 for i in flagged if i not in right),
@@ -246,43 +220,38 @@ def score(attempt, key_override=None):
 
 
 def score_with_time_shift(attempt, rng=0.3, step=0.01):
-    """score() plus the best single global time shift (by event F1) in [-rng, rng], and the scores after it."""
+    """score() plus the best single global time shift d (by event F1) in [-rng, rng], ties to the smallest |d|
+    (fixed after the independent check), and the scores after it."""
     import copy
     base = score(attempt)
     w = attempt.get("window") or [-1e9, 1e9]
-    best = (base["timing_events"]["f1"], 0.0)
-    for d in np.arange(-rng, rng + 1e-9, step):
+    K = load_key(attempt["song"])
+    key = sorted(k["onset"] for k in K["notes"] if w[0] <= k["onset"] < w[1])
+    ek = []
+    for t in key:
+        if not ek or t - ek[-1] > 0.035 + EPS: ek.append(t)
+    def evf(d):
+        att = sorted(a["onset"] + d for a in attempt["notes"] if w[0] <= a["onset"] + d < w[1])
+        ea = []
+        for t in att:
+            if not ea or t - ea[-1] > 0.035 + EPS: ea.append(t)
+        return f1(match_times(ea, ek), len(ea), len(ek))[0]
+    n = int(round(rng / step))
+    cands = sorted(range(-n, n + 1), key=lambda k: (abs(k), k))
+    best_f, best_k = evf(0.0), 0
+    for k in cands:
+        F = evf(k * step)
+        if F > best_f + 1e-12:
+            best_f, best_k = F, k
+    d = round(best_k * step, 3)
+    if best_k != 0:
         B = copy.deepcopy(attempt)
-        for n in B["notes"]:
-            n["onset"] += d
+        for x in B["notes"]:
+            x["onset"] += d
         for e in B.get("events") or []:
             e["time"] += d
-        K = load_key(attempt["song"])
-        # cheap event-level timing only
-        r = score(B)["timing_events"]["f1"] if False else None
-        key = [k["onset"] for k in K["notes"] if w[0] <= k["onset"] < w[1]]
-        att = [a["onset"] for a in B["notes"] if w[0] <= a["onset"] < w[1]]
-        ek = []; ea = []
-        for t in sorted(key):
-            if not ek or t - ek[-1] > 0.035: ek.append(t)
-        for t in sorted(att):
-            if not ea or t - ea[-1] > 0.035: ea.append(t)
-        used = set(); hit = 0
-        for t in ea:
-            c = [(abs(t - u), j) for j, u in enumerate(ek) if j not in used and abs(t - u) <= TOL]
-            if c:
-                used.add(min(c)[1]); hit += 1
-        F = f1(hit, len(ea), len(ek))[0]
-        if F > best[0] + 1e-9:
-            best = (F, float(round(d, 3)))
-    if best[1] != 0.0:
-        B = copy.deepcopy(attempt)
-        for n in B["notes"]:
-            n["onset"] += best[1]
-        for e in B.get("events") or []:
-            e["time"] += best[1]
         rs = score(B)
-        base["time_shift"] = {"shift_s": best[1], "timing_events_f1": rs["timing_events"]["f1"],
+        base["time_shift"] = {"shift_s": d, "timing_events_f1": rs["timing_events"]["f1"],
                               "tab_f1": rs["tab_exact"]["f1"], "on_matched": {k: rs.get("on_matched", {}).get(k) for k in
                               ("n", "string_acc", "fret_acc", "fret_within2", "pitch_acc", "string_acc_given_right_pitch")},
                               "shift_invariant_both": rs.get("shift_invariant", {}).get("both")}
