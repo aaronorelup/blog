@@ -130,12 +130,63 @@ on every song.
 
 ## The columns, cands v2
 
-PLACEHOLDER_V2
+Marker `c-cols-v2` at 10:33 UTC (due 11:30), run r1926, three minutes after `cands-v2` (8,615 rows: 1,955 / 1,373 /
+1,657 / 2,229 / 849 / 552). Every tool@view pair complete on all six songs at 10:31: the five tools on V0; gaps and
+gaps-paper on V0s, V1, V2, V3, V4; Basic Pitch on V1-V4. 64 `c_` columns: `c_has` for every pair, `c_on` and `c_fr` for
+the Riley pairs, per-tool view means (V0 and the cleaned views V1-V4; V0s is the control and stays out), `c_on_<t>@V1-V0`
+and `@mean-V0` for gaps and gaps-paper, and the audio columns of v1. The 7,335 v1 rows took their audio columns from
+the cache of r1818 (the code is unchanged since v1.1); 1,280 new rows were computed. The v1 rows of v2 rebuild the v1.2
+file byte for byte (`C/out/<S>/C.v1.2.csv`, SHA-256 equal to marker `c-cols-v1` v1.2). fl on V3 and V4 and the Demucs
+view V5 had not run by then.
+
+What the v2 columns know (the disputed set is v1's: new rows have n5 = 0):
+
+| column | all | disputed | disputed per song (capo, tuning, standard, closer, september, boats) |
+|---|---|---|---|
+| `c_on_gaps@V0` | 0.961 | 0.792 | 0.788, 0.684, 0.810, 0.703, 0.908, 0.860 |
+| `c_on_gaps@mean` (V0-V4) | 0.965 | 0.804 | 0.808, 0.712, 0.836, 0.711, 0.918, 0.841 |
+| `c_on_gaps-paper@V0` | 0.965 | 0.760 | 0.803, 0.643, 0.719, 0.817, 0.721, 0.854 |
+| `c_on_gaps-paper@mean` (V0-V4) | 0.969 | 0.777 | 0.821, 0.669, 0.769, 0.828, 0.708, 0.865 |
+| `c_has_bp@V0` | 0.684 | 0.447 | 0.522, 0.564, 0.462, 0.500, 0.358, 0.278 |
+| `c_has_bp@mean` (V0-V4) | 0.808 | 0.516 | 0.618, 0.621, 0.554, 0.569, 0.439, 0.297 |
+| `c_on_gaps-paper@V1-V0` | 0.726 | 0.582 | 0.499, 0.695, 0.631, 0.470, 0.598, 0.599 |
+| `c_on_gaps@V1-V0` | 0.463 | 0.456 | 0.453, 0.524, 0.530, 0.462, 0.356, 0.411 |
+
+The view means of both GAPS checkpoints rank the disputed candidates better than the recording alone on five songs of
+six each (gaps: not boats, -0.019; gaps-paper: not september, -0.013). "gaps-paper's roll rises when the percussive
+part goes" (V1 minus V0) is evidence on four songs of six (0.58 mean), as the pilot found on crops (0.63-0.83); for
+gaps it is not. Basic Pitch's presence on the views carries more than on the recording (0.52 against 0.45), little
+either way.
 
 ## Runs (gtr-run, lane notes2/C, 2 cores each)
 
-PLACEHOLDER_RUNS
+| run | what | cores | wall s |
+|---|---|---|---|
+| r1795 | test: ring model fit, standard (scratch) | 2 (slot) | 5.3 |
+| r1802 | test: columns on lane J's pilot candidates, standard and boats (scratch) | 2 (slot) | 49.0 |
+| r1808 | ringsub v2 crop check: resynth on three songs, gaps-paper on three 60 s crops | 2 (slot) | 292.1 |
+| r1812 | test: HPSS around each candidate equals the whole-song HPSS (boats, max difference 0.0) | 2 (slot) | 23.0 |
+| r1818 | `C.csv` on cands v1, six songs (ring model, percussive share, V0 columns) | 2 (slot) | 182.8 |
+| r1831, r1832 | film: ring taken away and left, capo 30-40 and standard 40-50 | none (light) | 15.0, 10.8 |
+| r1842, r1845 | v1 sidecars with the exact column meanings (`C.csv` byte-identical) | none (light, cached) | 35.2, 41.3 |
+| r1852 | v1.1: `pitch_tau_s` filled; gaps-paper@V2 columns | none (light, cached) | 42.0 |
+| r1900 | v1.2: gaps-paper on V0s, V1, V3, V4 | none (light, cached) | 42.2 |
+| r1926 | v2 on cands v2 | none (light, cached) | 83.3 |
+
+Slot time 552 s (9.2 slot-minutes) of the 15 budgeted; the light runs without a slot 270 s more. A queued rewrite
+waited 22 minutes for a slot and was stopped before it started; it ran as r1842 without one. The checker's jobs are
+its own.
 
 ## Deviations from BUILD.md
 
-PLACEHOLDER_DEV
+- **Envelope of the decay fit:** moving median then running minimum, not the moving median alone (above; key-free,
+  fixed before any score). Bins that fit no decay take their note's median tau.
+- **Ring cuts and the candidate's own twin:** for a candidate's numbers, a ring cut within 50 ms of its onset by a note
+  of the candidate's own pitch is treated as not cut, so a candidate's ring columns do not depend on whether the vote
+  kept it. Not in the design; needed for the columns to mean the same for kept and dropped candidates.
+- **Extra columns:** the pass 1 versions (`_p1`) beside pass 2's, and `c_attack_raw_db` (the control); `c_ghost_of`
+  is -1 for "none" (an empty cell means missing in the column-file format).
+- **Columns added as the screen landed:** v1 at 07:51 with the original's columns only (no view was complete on six
+  songs), v1.1 and v1.2 as gaps-paper's views completed, v2 at 10:33 with every pair complete then. Each rewrite was
+  re-checked and passed.
+- **No V6:** the crop check failed its condition (above).

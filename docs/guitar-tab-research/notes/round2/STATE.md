@@ -46,3 +46,23 @@ Plan: `PLAN.md`. Newest entry last.
   ringing re-strikes from 595 back to 249, but H2 does not beat grid 2's crude gate (leave one song out 0.7629 against
   0.7736) and is level with round 1's haze; see `results/H-haze2.md`.
 - Disk 9.1 GB free; running jobs C-A V4 gaps-paper, H-A checks, H-B priors. Nothing stuck in the gtr-run ledger.
+
+## 2026-12-08 10:45 UTC: checkpoint T+3:45
+
+- Weekly window 69 % at 10:44 UTC (60 % at 08:56): about 5 % an hour, even after lane K's main work ended. The window
+  on this box from 08:56 to 10:45: 1.29 M output tokens, 25.8 M cache writes, 294 M cache reads; the burn follows the
+  number of agents running and their context sizes more than their output. No line crossed, no STOP file.
+- At this rate `dev-84` is crossed about 13:45 UTC, before P4 (14:30) and P6 (16:45). Priority when the window is
+  short, in order: (1) lane O's Opus batches and P5/P6 (Aaron's ask), (2) P2/P3 (cleaning), (3) P4 (haze v2),
+  (4) X and the freeze draft. Arm A3 is cut unless the window is under 75 % when A2 ends (E1). Lane R and the
+  held-out runs wait for the reset (2026-12-09 11:00 UTC) if needed; the freeze is committed before any h2 run either
+  way. The post and film were already after the reset.
+- Markers: `c-screen` 10:13 (due 10:15), `cands-v2` 10:30 (due 10:45), `c-cols-v2` 10:33 passed, `h-cols-v2a` 10:32,
+  `h-cols-v2` 10:33 passed, `h-cols-v1` passed at 09:43 after one fix round (failed at 09:09, two items). `c-v5` due
+  11:00. Checks of `c-screen` and `cands-v2` running.
+- Lane K: all three keys built, checked, repaired and audited (workflow wf_4c36ad4e-da3, 21 agents, 8.3 M subagent
+  tokens). Audits: h2-rise and h2-footprints fit for scoring with text fixes (h2-footprints' record named notes; it
+  is held back until fixed); h2-hurt fails item 4 (two added notes not in the recording, to delete). Finishing
+  workflow `notes2-k-finish` (wf_566e9229-11b): a fixer and an independent verifier per song, and the A7 training-set
+  check. The h2 records are committed only after their verifier passes.
+- Disk 9.5 GB free. Ledger: nothing stuck.

@@ -1,8 +1,8 @@
 # Round 2, unit C-A: the cleaned views and the screen (lane C)
 
-Builder record, written 2026-12-08 10:13 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
+Builder record, written 2026-12-08 10:30 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
 
-**Status:** partial at 10:15 UTC (c-screen v1): gaps-paper on V2, V1, V0s, V3, V4 and gaps on V2, V1, V0s, V3 done for all six songs; gaps on V4, Basic Pitch on V1-V4, fl on V3-V4 and V5 still running in lane C's chain
+**Status:** partial at 10:31 UTC: gaps-paper, gaps and Basic Pitch done on every view of the screen for all six songs; fl on V3 and V4, then V5, still running in lane C's chain (marker c-screen v1-partial written 10:13; v2 when fl is done)
 
 ## The views
 
@@ -43,12 +43,17 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 | V1 psub-m2 | 0.9050 (-0.0138) | 0.8360 (+0.0061) | 0.8890 (+0.0103) | 0.8336 (-0.0032) | 0.9617 (-0.0035) | 0.9401 (+0.0005) | 0.8943 (-0.0006) | 0.8759 | 0.9126 | 587 / 391 | 308, 101, 57 | 101 | e4269 e4270 e4271 e4272 e4273 e4274 |
 | V0s original delayed 256 samples (control) | 0.9205 (+0.0016) | 0.8296 (-0.0003) | 0.8789 (+0.0002) | 0.8345 (-0.0023) | 0.9641 (-0.0012) | 0.9396 (+0.0000) | 0.8945 (-0.0003) | 0.8780 | 0.9111 | 496 / 453 | 201, 105, 58 | 163 | e4275 e4276 e4277 e4278 e4279 e4280 |
 | V3 decaysub | 0.9366 (+0.0178) | 0.8308 (+0.0010) | 0.8519 (-0.0268) | 0.8112 (-0.0256) | 0.9628 (-0.0025) | 0.9234 (-0.0162) | 0.8861 (-0.0087) | 0.8666 | 0.9057 | 356 / 616 | 126, 80, 50 | 268 | e4413 e4414 e4415 e4416 e4417 e4418 |
+| V4 psub-m1-6db | 0.9287 (+0.0098) | 0.8337 (+0.0039) | 0.8975 (+0.0188) | 0.8428 (+0.0060) | 0.9664 (+0.0012) | 0.9396 (+0.0000) | 0.9015 (+0.0066) | 0.8897 | 0.9133 | 471 / 416 | 211, 97, 58 | 130 | e4503 e4504 e4505 e4506 e4507 e4508 |
 
 **bp** (each tool alone, no filters; change against V0 in brackets)
 
 | view | capo | tuning | standard | closer | september | boats | mean (6) | steel | nylon | invented / missed (6 songs) | invented slap, ring, octave | missed slap | eval ids |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | V0 original | 0.7087 | 0.6275 | 0.6636 | 0.7429 | 0.7029 | 0.6623 | 0.6846 | 0.7050 | 0.6642 | 2333 / 597 | 473, 852, 541 | 105 | e3820 e3821 e3822 e3823 e3824 e3825 |
+| V1 psub-m2 | 0.7719 (+0.0633) | 0.6415 (+0.0141) | 0.6722 (+0.0086) | 0.7692 (+0.0263) | 0.7683 (+0.0654) | 0.6689 (+0.0066) | 0.7153 (+0.0307) | 0.7378 | 0.6929 | 1928 / 590 | 359, 597, 529 | 102 | e4509 e4510 e4511 e4512 e4513 e4514 |
+| V2 hpss-m1 | 0.7957 (+0.0870) | 0.6265 (-0.0009) | 0.6791 (+0.0155) | 0.7818 (+0.0389) | 0.7510 (+0.0482) | 0.6780 (+0.0158) | 0.7187 (+0.0341) | 0.7522 | 0.6852 | 1745 / 653 | 269, 468, 589 | 121 | e4515 e4516 e4517 e4518 e4519 e4520 |
+| V3 decaysub | 0.7129 (+0.0042) | 0.6445 (+0.0170) | 0.6866 (+0.0230) | 0.7613 (+0.0184) | 0.7316 (+0.0287) | 0.7023 (+0.0400) | 0.7065 (+0.0219) | 0.7203 | 0.6928 | 2135 / 571 | 480, 725, 508 | 104 | e4521 e4522 e4523 e4524 e4525 e4526 |
+| V4 psub-m1-6db | 0.7353 (+0.0266) | 0.6396 (+0.0121) | 0.6835 (+0.0199) | 0.7697 (+0.0269) | 0.7453 (+0.0424) | 0.6545 (-0.0077) | 0.7047 (+0.0200) | 0.7295 | 0.6798 | 2069 / 577 | 407, 704, 545 | 109 | e4527 e4528 e4530 e4533 e4535 e4538 |
 
 **fl** (each tool alone, no filters; change against V0 in brackets)
 
@@ -65,25 +70,26 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 **Option lists** (exactly the views each tool was run on for all six songs, V0 first):
 
 - gaps-paper: V0, V2, V1, V0s, V3, V4
-- gaps: V0, V2, V1, V0s, V3
-- bp: V0
+- gaps: V0, V2, V1, V0s, V3, V4
+- bp: V0, V1, V2, V3, V4
 - fl: V0
 - transkun: V0
 
 
 ## Option lists for C-C
 
-`C/out/options.json`: gaps-paper: V0, V2, V1, V0s, V3, V4; gaps: V0, V2, V1, V0s, V3; bp: V0; fl: V0; transkun: V0.
+`C/out/options.json`: gaps-paper: V0, V2, V1, V0s, V3, V4; gaps: V0, V2, V1, V0s, V3, V4; bp: V0, V1, V2, V3, V4; fl: V0; transkun: V0.
 
 ## Runs (gtr-run, lane notes2/C, 2 cores each)
 
-18 runs, 140.1 slot-minutes in all.
+23 runs, 156.2 slot-minutes in all.
 
 | tool | runs | slot-minutes | run ids |
 |---|---|---|---|
 | c-views | 2 | 4.3 | r1789 r1797 |
 | riley-gaps-paper | 12 | 79.6 | r1799-r1897 |
-| riley-gaps | 4 | 56.2 | r1908-r1918 |
+| riley-gaps | 5 | 68.1 | r1908-r1919 |
+| bp-hint | 4 | 4.2 | r1920-r1925 |
 
 ## Deviations from BUILD.md and notes
 
