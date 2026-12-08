@@ -326,3 +326,14 @@ Plan: `PLAN.md`. Newest entry last.
 - Workflow `notes2-post` (wf_0737ab8c-155): AO-112 written in the landing clone (branch post/ao112-round2 from main),
   an independent fact-check of every number against these records and a WRITING.md reading, fix rounds; draft: true.
   The worse-audio section waits for `r-runs.checked`; the film slot stays a placeholder until the film exists.
+
+## 2026-12-08 20:50 UTC: lane R finished (worse recordings)
+
+- Lane R (wf_4d18b9ed-b11, 2 agents, 0.52 M subagent tokens): core recipes R0, R1, R4, R5, R7, R9 on the three
+  held-out songs, 146 runs (110.4 slot-minutes), every list scored once (e5498-e5527); `r-runs.checked` (seven items
+  pass; R0 byte-identical to the held-out lists; R9 remade twice equal, lag 0). Non-core R2, R3, R6, R8 not run.
+- The pick (P1) on worse copies, three-song mean (drop from 0.9516): MP3 64k 0.9541 (+0.0024), small room 0.9433
+  (-0.0084), pink noise 20 dB 0.9333 (-0.0183), phone video (room + noise + MP3) 0.9160 (-0.0357), narrowband phone line
+  0.9110 (-0.0407). Mean over the five 0.9315. P1 stays ahead of P0 on four of five. Missed notes carry the drop
+  (recall -0.047 to -0.072 on noise, phone line, phone video); invented notes grow only on the phone line (octave and
+  ring) and in the small room (slaps).
