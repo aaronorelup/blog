@@ -92,3 +92,21 @@ Plan: `PLAN.md`. Newest entry last.
 - Lane H's `H.csv` is on cands v2 for all six songs.
 - `p4` marker at 11:04 (due 14:30): P4, the haze v2 refiner, nested LOSO mean 0.916526 against vote5+filters
   0.916510. Not eligible (needs 0.9224). Its checker runs next.
+
+## 2026-12-08 12:00 UTC: lane H finished; lane O's audit fixed and its runner restarted
+
+- Lane H (wf_de670ad6-fe3, 6 agents, 2.05 M subagent tokens) finished; `p4` v2 passed its checker at 11:46 (v1 failed
+  one item, a miscount of key notes no tool has, fixed in the record; P4's lists unchanged). P4 nested LOSO 0.916526
+  against vote5+filters 0.916510: equal to the vote on five songs, two notes added on closer (one right). Not
+  eligible. The best option per song (oracle) beats the vote by only +0.0005 to +0.0034. Of the 179 key notes no
+  tool has (10/68/31/61/5/4), every arm with the dev24 prior finds 0; arms without it find 3 to 8 among many wrong
+  adds. H0 reproduces round 1 exactly on round 1's inputs; cents from the audio adds +0.0063 on tuning.
+- Lane O: the runner reported that the boats cost check (M r1 b1: 406 s, $1.75, strace 0) was audited VOID only by a
+  false positive: an ellipsis Opus wrote in LEARNED.md ("44.93, 45.52, ..., 49.04") read as `..`, resolved to
+  /home/user/o2. Left alone, every batch with an ellipsis would be void and its LEARNED.md not carried. The lead
+  stopped the O workflow (no batch was running), fixed `audit_o.py` (one regex: `..` followed by `.` is text;
+  SHA-256 d9dbd796... to 4ca30ebb...), added seven tests (19 of 19 pass; the O-K-passed audit fails exactly the four
+  ellipsis tests), re-audited boats b1 (CLEAN, 0 violations), wrote marker `o-audit-fix`, and resumed the workflow
+  from cache (O-A, O-K replayed) with a new O-B brief: check the fix, keep boats b1, four sessions at a time, record
+  the deviation; O-C's checker re-checks the fix. Known gap kept as it was: relative paths with an inner `..` are
+  not resolved by the pattern audit; the strace guard covers them.

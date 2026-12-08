@@ -49,7 +49,9 @@ was listed, opened or run by this unit; one process listing showed another lane'
   model's tail covers (0.3-1.2 s), measured key-free before either arm ran; so H4 on was built on H3o.
 - **The add step and residual onsets add nothing.** H5 (forward gain with explaining away, tau_add chosen per fold)
   0.8570 against H4's 0.8564. Its adds do not survive the next drops; the 18 to 132 residual-onset candidates a song
-  never stand at the end. **Key notes found that no tool has: 0 of 179** in every H-B arm (H2: 3).
+  never stand at the end. **Key notes found that no tool has: 0 of 179** in every arm with the prior (H4, H5, U1, U2,
+  U2rp, P4) and in the two arms whose lists keep the tools' notes (H0-refine, U2r); without the prior H3 6, H3o 5,
+  H3f 8 (H-A: H0-flat 6, H1 7, H1g 8, H2 3). (`p4` v1 said "0 in every H-B arm": its count left out H3, H3o and H3f.)
 - **As a refiner, the haze cannot beat vote5+filters.** U2 (the haze on the candidate table) 0.8570: precision 0.93 to
   0.99, but recall 0.64 to 0.88 (vote5+filters: 0.78 to 0.96); the drops at end threshold 0.5 (the one setting H2's
   folds chose) remove real notes the tools found. U2r (vote5+filters on, the rest only through adds): the nested choice keeps
@@ -66,6 +68,10 @@ was listed, opened or run by this unit; one process listing showed another lane'
   = U3 v1 from H4's model (10:33:06 UTC), both on cands v2; `p4` (11:04:47 UTC). U3 v1's final weight separates right
   from wrong candidates on cands v2 with AUC 0.930 / 0.816 / 0.880 / 0.830 / 0.911 / 0.905 (v2a, H2's model: 0.912 /
   0.790 / 0.854 / 0.830 / 0.884 / 0.881).
+- **Corrected after the check of `p4` v1** (`p4.failed`, 11:35:25 UTC; text only, `p4` v2 at 11:38:22 UTC): key notes
+  found that no tool has (above and in "Part 2: adds and notes no tool has"), the H3f row of the errors-by-kind table
+  (R 0.7246, P 0.7726) and H4's grid at gamma 0, beta 0.5 (P 0.971). P4's lists, `loso.json` and the frozen recipe are
+  unchanged.
 
 ## Runs (gtr-run lane notes2/H)
 
@@ -323,3 +329,300 @@ rebuilt from `steps.npz` and the recording's CQT; H-B or the film session).
   runs at that one setting. H1g (the attack gate) chose the same setting and scored higher than H2; H-B's arms may be
   worth building on H1g's tail rule as well as H2's (`--arm H1g` in `anneal.py`), as BUILD.md lets every built arm
   stay in P4's nested choice.
+
+## Part 2 (unit H-B): what was built
+
+Code in `/home/user/notes/runs/round2/H/bin/`; H-A's files are unchanged except `evidence.py` (one import, below).
+
+- **The checker's fix (`fgain.py`).** H-A's checker failed `h-cols-v1` on `h_dkl_add` and `h_explained_by_ringing`:
+  `model._forward_gain` started Newton at 0.1 x max((V - X0) / w), which tiny template weights make 1e9 to 1e25, and
+  did not converge. `fgain.py` finds the maximum of the concave forward gain inside a bracket (0, sum V / (sum w +
+  lam)] by a safeguarded Newton (bisection whenever Newton leaves the bracket). `evidence.py`, `evidence2.py` and
+  `anneal2.py` import it; `model.py` is unchanged. U3 v0 was rerun on the saved H2 runs (r1902, no haze rerun) and
+  `h-cols-v1` rewritten (v0.1, 09:17:19 UTC); the checker passed it (`h-cols-v1.checked`, every row of both columns
+  now agrees). Item 1 of the same failure (H0 tuning flat +0.0076) has no code fix; see the H0 section.
+- **H3, templates for every pitch (`learn2.py`).** (1) Round 1's per-pitch learner with S0's confident notes (tiers
+  conf5 and conf3: 792 / 503 / 571 / 1,014 / 405 / 207 notes) instead of round 1's fl-and-gaps-paper agreement; pitches
+  with 4 or more confident notes are fitted (10 / 13 / 15 / 13 / 16 / 14 pitches). (2) A pooled source-and-filter
+  template for every pitch: the fitted templates read at their partials 1-30 are decomposed in the log domain into a
+  partial-by-time shape per register (strings 6-5, 4-3, 2-1) plus a smooth body response over frequency (12 knots),
+  by alternating weighted least squares; every pitch's template is rebuilt from them through the CQT's measured response
+  to one sinusoid. (3) A fitted pitch keeps its own fit shrunk toward the pooled one, weight n / (n + 8). (4) A decay
+  per pitch, two versions: `pooled-<S>.npz` with ring.py's fitted decays (BUILD.md's H3), `pooledo-<S>.npz` with a
+  decay fitted on the frames the model's tail covers (below).
+- **The decay: ring.py's taus do not fit the model's tail.** ring.py (checked at 08:03) fits each partial's decay from
+  50 to 650 ms after the onset; the model's tail starts 300 ms after the onset and lasts up to 2 s. Measured key-free
+  before any H3 run, on confident notes with no note of the same pitch or octave in the next 1.3 s: the CQT magnitude
+  at the fundamental (plus half the octave) from 0.3 to 1.2 s decays with a median time constant of 0.72 s (capo),
+  1.18 s (tuning), 0.75 s (standard), against ring.py's 0.28 / 0.33 / 0.41 s for the same notes (round 1's
+  FluidSynth decay, median over the pitches: 0.84 s steel, 1.01 s nylon). Song medians of the own fit: 0.70 / 1.05 / 0.67 / 0.50 / 0.85 / 0.52 s; of ring.py over the
+  played range: 0.26 / 0.34 / 0.54 / 0.27 / 0.40 / 0.32 s. So both were run: **H3** (ring.py's decay, as BUILD.md
+  says) and **H3o** (own decay), both in the nested choice; H4 and later build on H3o, decided on that key-free
+  measurement before either was scored. A third, diagnostic version after P4 was delivered, **H3f** (pooled templates
+  with round 1's decay, `mk_pooledf.py`), separates the two changes.
+- **H4, the rolls prior (`prior.py`).** pi_k = logistic(c0 + c1 roll + c2 votes + c3 frame): roll = mean onset roll of
+  fl and gaps at the pitch (max within +-3 frames), votes = how many of fl, gaps and Transkun have the note within 50
+  ms, frame = mean frame roll of fl and gaps over the next 50 ms. **No gaps-paper or Basic Pitch input** (critic A6).
+  Fitted on GuitarSet dev24 only (24 clips, 154,170 candidates built like the haze's: every pitch 40-84 at every onset
+  cluster of fl, gaps, Transkun and flux onsets; 3,640 labelled right by a truth note within 50 ms): c0 -6.406,
+  c1 5.103 (roll), c2 1.006 (votes), c3 3.424 (frame); AUC in sample 0.996 (r1887, 9 s). In the haze: sparsity
+  lam_k = lam(n) ((1 - pi_k) / mean(1 - pi))^gamma, rank weight x attack x pi_k^beta, and a warm start a_k(0)
+  proportional to 0.05 + pi_k when gamma or beta > 0. gamma x beta in {0, 0.5, 1}^2, the full 3 x 3 (gamma = beta = 0
+  is H3o itself).
+- **H5, the add step (`anneal2.py`).** From step 20, every 5 steps: a candidate not standing (attack required, at
+  most twice) comes back at its best gain if its forward gain per unit mass, computed with every standing note allowed
+  to ring on to its natural end (explaining away), exceeds tau_add; at most 2 % of the standing set per add step;
+  round 1's add test is off. Residual onsets: after a 20-update fit with every start candidate on, where the harmonic
+  onset function of the positive residual at a pitch peaks above its 99.9th percentile over the song, the residual
+  holds at least 50 % of the recording under the pitch's attack template over 40 ms, and no candidate of that pitch is
+  within 30 ms, a new candidate starts at gain 0 and can enter only through the add step. tau_add in {0.1, 0.2, 0.4},
+  set from the key-free spread of U3 v0's `h_dkl_add` (its 90th percentile is 0.14 to 0.30 by song) before any run.
+- **U2 and U2r, the refiner (P4's arms).** U2: candidates = the rows of the candidate table in range (cands v1, pinned
+  as `H/cands_v1/`: the five tools at any vote count plus the mean roll decoded at 0.05, the design's U2 pools), plus
+  residual onsets; flat start or the prior's warm start. U2r: vote5+filters (S0's `ref/`, its own onsets) on, every
+  other table row and residual onset at gain 0, reachable only through adds; its thresholds are keep:add (a start kept
+  at final weight >= keep, keep -1 = every vote5+filters note; another candidate kept at >= add, 9 = never), so its
+  first option, every vote5+filters note and no add, is vote5+filters itself. Both at lam 0.3 and end threshold 0.5,
+  H2's tails, pooled templates with the own decay.
+- **The nested choice (`score2.py`).** Every new arm's options are its settings by (lam, end threshold, gamma, beta,
+  tau_add) and the final threshold (0.05 to 0.95; H-A's arms keep 0.20 to 0.95); one LOSO choice per song on the other
+  five songs' own runs (S0's `loso.choose`). **P4** is one nested choice among every option of every arm built
+  (H0-H5, U2, U2r, U2rp; 3,552 options): the arm, its setting and its threshold are all chosen for each song on the
+  other five. Fit on six (the frozen version) = the option with the best six-song mean. **U1** (the haze alone, a
+  report) is the same nested choice among the every-pitch arms only (H0 flat, H1, H1g, H2, H3, H3o, H4, H5; 490
+  options).
+- **U2rp** (added after U2r's first song showed why U2r cannot edit: its drops remove starts, and a removed start
+  cannot be kept by any keep threshold): U2r with `--protect-starts`, no vote5+filters note dropped during the run,
+  the keep threshold deciding each start on its final weight. Same grid as U2r. In the nested choice like every arm.
+
+## Part 2 (unit H-B): runs and budget (gtr-run lane notes2/H)
+
+| run | what | cores | wall s | slot wait s |
+|---|---|---|---|---|
+| r1881, r1885 | H3 template learner test on boats (r1881 stopped on a scalar bug, fixed) | 2 | 13.1, 25.9 | 16.0, 46.9 |
+| r1887 | H4 prior fitted on GuitarSet dev24 | 2 | 9.5 | 0 |
+| r1890 | smoke test: `anneal2.py` reproduces H-A's H2 capo segment run (weights within 1.2e-7, standing sets equal) | 2 | 15.1 | 0 |
+| r1894, r1895, r1901, r1906 | debug: U2r, H5 and residual-onset paths on boats; the fixed forward gain; `evidence2.py` on boats (outputs to scratch) | 1 thread, nolock | 16.1, 12.7, 8.2, 3.1 | |
+| r1902 | U3 v0 rerun with the fixed forward gain, six songs (the `h-cols-v1` fix) | 1 thread, nolock | 40.4 | |
+| r1914 | chain 1: H3 templates for six songs; H3o and H4's 3 x 3 grid; H3 (ring.py's decay) | 2 | 2,897.6 | 117.4 |
+| r1939 | chain 2: U2r, U2, H5, the film segments (H4, H5); the cands-v2 hook ran inside it: `h-cols-v2a`, `h-cols-v2` | 2 | 2,867.9 | 0 |
+| r1948 | chain 4: H5 on standard (skipped in chain 2, see Deviations); U2rp | 2 | 913.6 | 24.4 |
+| r1952 | chain 5: H3f (diagnostic) | 2 | 358.6 | 556.7 |
+| r1965, r1966 | after the check of `p4` v1: `report2.py` with the no-tool count over every arm (r1965 stopped at once on the wrong interpreter, no output) | 1 thread, nolock | 0.2, 4.8 | |
+
+**Slot time: 118.4 slot-minutes** (r1914 48.3, r1939 47.8, r1948 15.2, r1952 6.0, the four small runs 1.1) against
+the unit's 120; the nolock runs used one thread for 85 s in all. The grid was counted before launch (critic G2, 09:07
+UTC): templates 5, H3o and H4's nine points at H2's measured 7 slot-minutes a point for six songs 62, H3 7, H5 21,
+U2 and U2r 35, evidence 5: about 137 slot-minutes, under 180 (the 120 by half), so H4 kept its full 3 x 3 grid. Measured,
+an H4 point took about 4.5 slot-minutes for six songs (the prior's runs stop at step 64). Dollars were not measured;
+the builder's estimate is inside the unit's $50 with its checker. H1s, H3b, H3c and H6 were not built (BUILD.md's cut
+list, items 2 and 3): the budget was spent by 11:20, and none of them addresses the limit the runs show (the drops'
+recall loss).
+
+## Part 2: scores, leave one song out (whole songs)
+
+Every list re-scored through `shared/bin/score.sh` (gtr-eval 0.12.1; eval ids); the in-process F1 equals the CLI's to
+6 decimals on every list.
+
+| arm | capo | tuning | standard | closer | september | boats | mean |
+|---|---|---|---|---|---|---|---|
+| H2 (H-A, the base) | 0.8503 e4083 | 0.6449 e4084 | 0.7388 e4085 | 0.7453 e4086 | 0.8097 e4087 | 0.7883 e4088 | 0.7629 |
+| H3 (pooled templates, ring.py's decay) | 0.8323 e4539 | 0.6336 e4540 | 0.7447 e4541 | 0.6741 e4542 | 0.8072 e4543 | 0.7658 e4544 | 0.7429 |
+| H3o (pooled templates, own decay) | 0.8553 e4545 | 0.6720 e4546 | 0.7305 e4547 | 0.7017 e4548 | 0.8083 e4549 | 0.7657 e4550 | 0.7556 |
+| H3f (pooled templates, round 1's decay; diagnostic) | 0.8304 e5049 | 0.6780 e5050 | 0.7150 e5051 | 0.7070 e5052 | 0.7892 e5053 | 0.7494 e5054 | 0.7448 |
+| **H4** (H3o + the rolls prior) | 0.9232 e4551 | 0.7612 e4552 | 0.8595 e4553 | 0.8002 e4554 | 0.9031 e4555 | 0.8910 e4556 | **0.8564** |
+| H5 (H4 + add step, residual onsets) | 0.9246 e4727 | 0.7643 e4729 | 0.8567 e4731 | 0.8022 e4734 | 0.9031 e4735 | 0.8910 e4738 | 0.8570 |
+| U1 (nested over H0 flat-H5; report) | 0.9246 e4815 | 0.7643 e4818 | 0.8567 e4819 | 0.8022 e4822 | 0.9031 e4824 | 0.8910 e4825 | 0.8570 |
+| U2 (the candidate table) | 0.9225 e4557 | 0.7654 e4558 | 0.8560 e4559 | 0.8022 e4560 | 0.9074 e4561 | 0.8884 e4562 | 0.8570 |
+| U2r (vote5+filters + adds) | 0.9567 e4563 | 0.8256 e4564 | 0.9249 e4565 | 0.8917 e4566 | 0.9627 e4567 | 0.9374 e4568 | 0.9165 |
+| U2rp (U2r, starts protected) | 0.9567 e4740 | 0.8256 e4744 | 0.9249 e4746 | 0.8918 e4749 | 0.9627 e4750 | 0.9374 e4752 | 0.9165 |
+| **P4** (nested over every arm) | 0.9567 e4755 | 0.8256 e4756 | 0.9249 e4760 | 0.8918 e4761 | 0.9627 e4765 | 0.9374 e4767 | **0.916526** |
+| gaps-paper (S0 ref) | 0.9536 | 0.8217 | 0.8955 | 0.8812 | 0.9626 | 0.9420 | 0.9094 |
+| vote5+filters, P0 (S0 ref) | 0.9567 | 0.8256 | 0.9249 | 0.8917 | 0.9627 | 0.9374 | 0.916510 |
+| fusion+filters, P1 (S0 ref) | 0.9385 | 0.8470 | 0.9160 | 0.8893 | 0.9713 | 0.9425 | 0.9174 |
+
+Choices (`out/<arm>/loso.json`): H3, H3o, H3f at lam 0.3, end threshold 0.5, theta 0.50 to 0.60. H4: gamma 1, beta 0.5,
+theta 0.05 for every fold. H5: gamma 1, beta 0.5 and theta 0.05 for every fold, tau_add 0.4 (capo, closer), 0.2
+(tuning, september, boats), 0.1 (standard). U2: gamma 1, beta 0.5, theta 0.05, round 1's add test (tau_add 0.2 on
+tuning). U2r: every vote5+filters note, no add (keep -1, add never), every fold. U2rp: gamma 1, beta 0.5, tau_add 0.2,
+every vote5+filters note plus any other candidate standing at final weight 0.3 or more (keep -1, add 0.3), every fold
+but standard (U2r's first option, tied within 0.0001 on the other five). **P4** follows U2rp and U2r: on five songs
+U2rp's -1:0.3, on standard U2r's -1:9; its lists equal vote5+filters on five songs and add 2 notes on closer (1
+right). **P4 fit on six:** U2rp, gamma 1, beta 0.5, tau_add 0.2, keep -1, add 0.3 (six-song mean 0.916662);
+recipe in `out/P4/loso.json` ("frozen"); fallback P1 (BUILD.md rule 5). ORACLE (the best of P4's 3,552 options on the
+song itself): +0.0005 / +0.0034 / +0.0008 / +0.0021 / +0.0012 / +0.0020 over vote5+filters, so even a choice made on
+the song's own key gains at most 0.0034 from the haze.
+
+**H4's grid** (six-song mean F1 at theta 0.05; best common theta when it is not 0.05; precision and recall at 0.05):
+
+| gamma \ beta | 0 | 0.5 | 1 |
+|---|---|---|---|
+| 0 | 0.7607 at theta 0.55 (H3o) | 0.8357 (P 0.971, R 0.737) | 0.8308 (P 0.973, R 0.729) |
+| 0.5 | 0.7990 at theta 0.60 | 0.8548 (P 0.968, R 0.768) | 0.8495 (P 0.970, R 0.759) |
+| 1 | 0.8041 at theta 0.60 | **0.8564** (P 0.966, R 0.772) | 0.8517 (P 0.969, R 0.763) |
+
+The prior works through both entries (six-song means at one common threshold, against H3o's 0.7607): the sparsity
+weight alone (beta 0) +0.04, the rank and warm start alone (gamma 0) +0.075, both +0.096. With beta > 0 the final threshold no longer matters (the best is the lowest, 0.05): what stands
+at the end is kept, and the precision is 0.97.
+
+**Errors by kind** (S0's `kinds.py`, six songs summed, at the LOSO choices):
+
+| arm | invented: ring, timing, slap, octave, other | missed: timing, slap, ring, tab, other | P (mean) | R (mean) |
+|---|---|---|---|---|
+| H2 | 249, 44, 166, 81, 131 | 44, 279, 63, 146, 562 | 0.8113 | 0.7242 |
+| H3 | 313, 32, 225, 107, 221 | 32, 317, 61, 149, 561 | 0.7629 | 0.7261 |
+| H3o | 245, 31, 234, 104, 219 | 31, 302, 59, 145, 523 | 0.7835 | 0.7330 |
+| H3f | 254, 34, 272, 113, 212 | 34, 289, 64, 148, 545 | 0.7726 | 0.7246 |
+| H4 | 23, 18, 53, 15, 20 | 18, 280, 61, 138, 439 | 0.9661 | 0.7720 |
+| H5 | 23, 16, 52, 15, 20 | 16, 281, 62, 138, 436 | 0.9669 | 0.7725 |
+| U2 | 23, 21, 50, 15, 18 | 21, 281, 59, 133, 439 | 0.9665 | 0.7726 |
+| U2r | 58, 47, 105, 28, 45 | 47, 115, 20, 73, 146 | 0.9307 | 0.9036 |
+| U2rp, P4 | 58, 47, 105, 28, 46 | 47, 114, 20, 73, 146 | 0.9306 | 0.9037 |
+
+U2r's counts are vote5+filters' (S0's baseline totals). The prior cuts the haze's invented notes to a fifth (671 to
+129 against H2) but leaves its missed notes near 940: the haze alone still misses 2.3 times as many notes as the vote
+(about 940 against 401), most of them "other" (not timing, slap, ring or tab).
+
+**Templates, read from H3, H3o, H3f** (the same tails and setting): the pooled per-song templates are worse than round
+1's learned ones at round 1's decay (H3f 0.7448 against H2 0.7629, -0.018, lower on five songs); the decay fitted on
+the model's tail window is better than round 1's with the pooled templates (H3o 0.7556 against H3f, +0.011) and
+ring.py's is worse (H3 0.7429). So of the design's H3, the decay per song helps a little and the pooling of templates
+across pitches hurts; the prior (H4) is built on H3o and carries that -0.007 against H2's templates.
+
+## Part 2: Aaron's two points on the new arms
+
+**Share decided per step** (at each song's LOSO run; a candidate's decision step = its last removal, never back):
+
+| arm | max share decided in one step | steps to 50 % / 90 % decided | removal-order AUC (right above wrong), per song |
+|---|---|---|---|
+| H2 (H-A) | 0.100 | 7 / 23-26 | 0.972 / 0.903 / 0.943 / 0.927 / 0.938 / 0.981 |
+| H3 | 0.100 | 7-8 / 23-27 | 0.969 / 0.907 / 0.947 / 0.917 / 0.935 / 0.980 |
+| H3o | 0.100 | 7 / 23-27 | 0.973 / 0.906 / 0.948 / 0.919 / 0.936 / 0.980 |
+| H4 | 0.100 | 7 / 22-23 | 0.990 / 0.930 / 0.975 / 0.959 / 0.966 / 0.992 |
+| H5 | 0.100 | 7 / 22-23 | 0.991 / 0.931 / 0.976 / 0.960 / 0.966 / 0.992 |
+| U2 | 0.074-0.092 | fewer than half of the candidates are ever removed | 0.966 / 0.912 / 0.947 / 0.899 / 0.965 / 0.958 |
+| U2r | 0.028-0.037 | (the same) | 0.963 / 0.889 / 0.941 / 0.896 / 0.965 / 0.930 |
+| U2rp | 0.007-0.038 | (the same) | 0.977 / 0.905 / 0.958 / 0.926 / 0.986 / 0.973 |
+
+Every annealed arm keeps the cap (10 % of the standing set per step); on the candidate table (U2, U2r, U2rp) no step
+decides even that. The prior makes the removal order better on every song (H4 against H3o: +0.012 to +0.040).
+
+**A length per note.** Recall of real repeated notes (key notes re-plucking a pitch whose key note started 50 ms to
+1.5 s before and still sounds; 117 on the six songs) and offset F1 (mir_eval, onsets 50 ms, offsets within 20 % of the
+key note or 50 ms; weak, since the keys' offsets are the tabs' note values), on the LOSO lists:
+
+| arm | re-plucks found, per song | total | offset F1 per song |
+|---|---|---|---|
+| H0 flat | 11/17 6/12 3/4 31/67 16/17 0/0 | 67 (0.573) | 0.234 0.210 0.333 0.310 0.313 0.144 |
+| H1 | 14/17 6/12 3/4 26/67 15/17 0/0 | 64 (0.547) | 0.214 0.142 0.314 0.275 0.272 0.133 |
+| H1g | 12/17 6/12 3/4 31/67 10/17 0/0 | 62 (0.530) | 0.259 0.254 0.343 0.282 0.360 0.162 |
+| H2 | 11/17 6/12 3/4 27/67 14/17 0/0 | 61 (0.521) | 0.239 0.242 0.327 0.160 0.337 0.266 |
+| H3o | 14/17 6/12 3/4 25/67 14/17 0/0 | 62 (0.530) | 0.254 0.250 0.334 0.143 0.364 0.274 |
+| H4 | 15/17 6/12 3/4 23/67 14/17 0/0 | 61 (0.521) | 0.277 0.316 0.391 0.189 0.435 0.313 |
+| H5 | 15/17 6/12 3/4 24/67 14/17 0/0 | 62 (0.530) | 0.277 0.312 0.392 0.192 0.435 0.313 |
+| U2rp, P4 (vote5+filters' notes, the haze's ends) | 17/17 8/12 3/4 47/67 15/17 0/0 | 90 (0.769) | 0.285 0.376 0.426 0.216 0.498 0.367 |
+| vote5+filters (its own offsets) | the same 90 | 90 (0.769) | 0.522 0.381 0.599 0.463 0.392 0.462 |
+
+The haze alone finds about half of the real re-plucks whatever its tail rule (H2's test 61, H0's attack rule 67). On
+the same notes, the haze's fitted ends score below the tools' own offsets on five songs (above on september): the
+end of a note is not yet something the haze measures better than the guitar models. (U2r's and U2rp's lists hold the
+same notes; their ends differ because U2rp's starts all stay in the fit to the end.)
+
+## Part 2: adds and notes no tool has
+
+At each song's LOSO run: candidates standing at the end that were off at the start or brought back by an add, right
+(a key note of the pitch within 50 ms) or wrong; and the residual-onset candidates.
+
+| arm | adds standing, right / wrong, per song | residual-onset candidates; standing right / wrong |
+|---|---|---|
+| H3o (round 1's add test) | 0/10, 2/36, 1/22, 13/95, 0/2, 0/1 | (none built) |
+| H4 (round 1's add test) | 0/0, 0/0, 0/0, 3/1, 0/0, 0/0 | (none built) |
+| H5 (the add step) | 0/0, 0/0, 0/0, 2/0, 0/0, 0/0 | 28, 23, 132, 62, 51, 18; 0 / 0 |
+| U2 | 0/1, 2/0, 1/0, 3/1, 0/0, 0/0 | 215, 90, 252, 180, 258, 86; 0 / 0 |
+| U2r (no prior) | 2/30, 2/6, 6/24, 12/21, 1/9, 0/15 | 222, 121, 284, 193, 272, 98; 0 / 12 |
+| U2rp | 0/0, 0/0, 6/17, 1/1, 0/0, 0/0 | the same; 0 / 1 |
+
+**Key notes found that no tool on the original audio has** (no note of the pitch within 50 ms in fl, gaps,
+gaps-paper, Transkun or Basic Pitch; 10 / 68 / 31 / 61 / 5 / 4, 179 in all), at each arm's LOSO list, matched one to
+one: **0 in every arm with the prior** (H4, H5, U1, U2, U2rp, P4) and in the two arms whose lists keep the tools' notes
+(H0-refine; U2r, whose nested choice keeps vote5+filters unchanged); without the prior the haze alone finds a few:
+H3 6, H3o 5, H3f 8, and H-A's H0-flat 6, H1 7, H1g 8, H2 3. With the prior, an add that no tool supports has a rank
+weight of pi^0.5, so it is dropped again at the next step; without it (U2r) the adds that stand are four fifths wrong
+(23 right, 105 wrong over six songs). H5's add step finds no note the tools missed.
+
+| arm | capo (10) | tuning (68) | standard (31) | closer (61) | september (5) | boats (4) | of 179 |
+|---|---|---|---|---|---|---|---|
+| H0-flat (H-A) | 0 | 1 | 1 | 4 | 0 | 0 | 6 |
+| H0-refine (H-A) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| H1 (H-A) | 2 | 2 | 1 | 1 | 1 | 0 | 7 |
+| H1g (H-A) | 2 | 2 | 1 | 3 | 0 | 0 | 8 |
+| H2 (H-A) | 0 | 1 | 1 | 1 | 0 | 0 | 3 |
+| H3 | 2 | 1 | 1 | 2 | 0 | 0 | 6 |
+| H3o | 1 | 1 | 1 | 1 | 1 | 0 | 5 |
+| H3f | 3 | 1 | 1 | 3 | 0 | 0 | 8 |
+| H4, H5, U1, U2, U2r, U2rp, P4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+(`out/report2.md`, r1966. `p4` v1 said "0 in every H-B arm": `report2.py` then counted only H2, H4, H5, U2, U2r, U2rp
+and P4, and H3, H3o, H3f were left out; it now counts every arm.)
+
+## Part 2: U3 v1 and the v2 files for lane J
+
+- `h-cols-v2a` (10:32:36 UTC): `cands/<S>/H.csv` on cands v2 (marker `cands-v2`, 10:30:51) from H2's model, H-A's
+  recipe with the fixed forward gain; a copy is kept in `H/out/v2a/<S>/`. Rows 1,955 / 1,373 / 1,657 / 2,229 / 849 /
+  552; matched to a haze candidate 1,603 / 976 / 1,232 / 1,942 / 669 / 448.
+- `h-cols-v2` (10:33:06 UTC): **U3 v1**, the same ten columns from H4's model (`evidence2.py`), each song at the setting
+  its own fold chose without it (gamma 1, beta 0.5 for every fold; `settings_chosen_on` = the other five songs). Matched
+  1,602 / 974 / 1,235 / 1,938 / 666 / 447; standing 740 / 420 / 533 / 864 / 348 / 190. All six files pass
+  `shared/bin/table.py`. The forward gain (`h_dkl_add`) uses the scalar lam 0.3, not the prior's per-candidate lam.
+- **Separation** (AUC of `h_w_final` for right against wrong rows of cands v2; key side, record only): U3 v1 0.930 /
+  0.816 / 0.880 / 0.830 / 0.911 / 0.905, v2a 0.912 / 0.790 / 0.854 / 0.830 / 0.884 / 0.881. Whether J gains from
+  either is J's ablation (J2h).
+- Both were made inside chain 2 between two songs (the hook `v2hook.sh`), 2 minutes after `cands-v2` appeared.
+
+## Part 2: for the film
+
+`film/H/assets.json` now holds 76 entries (H-A's 64 kept): the six 30 s segments run at H4's chosen setting (gamma 1,
+beta 0.5) and at H5's (with tau_add 0.2 and residual onsets), every step, each step's note ends (`tail_end_steps`), the
+prior per candidate (`prior_pi`), the residual-onset flag (`resid`), the starting set (`start_on`), 22 MB in all.
+With the prior, the wall of candidates thins in 64 steps (no step above 10 %) to a set whose precision on the whole
+songs is 0.97. Data only; no audio was made.
+
+## Part 2: deviations from BUILD.md, and why
+
+1. **H3's decay.** BUILD.md: d_p from ring.py's fitted decays. Run as H3; but ring.py's time constants are fitted 50 to
+   650 ms after the onset, where the model's tail covers 0.3 to 2 s, and measured key-free (before any H3 run) they
+   are 2 to 3.5 times shorter than the recording's decay over that window. So H3o (decay fitted on the tail window,
+   `learn2.py`) was built too and H4 on was built on it, decided before either was scored. Both stay in P4's and U1's
+   nested choice.
+2. **H3's pooled template** is estimated from the per-pitch fitted templates (log-domain alternating least squares of
+   a register-by-partial-by-time source and a smooth body response, then rebuilt through the measured CQT response),
+   not by multiplicative updates of the source-filter parameters against the confident notes as the design wrote.
+3. **H5's add step**: the explaining-away test is one forward gain computed with every standing note ringing to its
+   natural end (no cuts, no fitted ends), not a per-note extension of the octave, twelfth and two octaves below. Its
+   rank under the prior (pi^beta) is the arm's own (H4's) rule.
+4. **U2 and U2r on cands v1** (the five tools at any vote count plus the lo05 pool: the design's U2 candidates), pinned
+   as `H/cands_v1/` because J-B replaced `cands.csv` with v2 during the runs. P4's frozen recipe therefore needs only
+   the five tools on the original audio, not lane C's views.
+5. **U2rp** is an arm the design does not list (U2r with the starts protected from drops), added after U2r's first song
+   showed that U2r's keep threshold cannot act on starts the drops already removed. It is in the nested choice like
+   every arm; it is what P4 picks on five songs.
+6. **The final threshold grid** of the new arms starts at 0.05 (H-A's arms: 0.20), extended after capo's H4 curve
+   peaked at the grid's edge; chosen leave one song out like the rest.
+7. **H5 on standard ran in chain 4, not chain 2**: the cands-v2 hook's loop variable was not local, and the chain's
+   H5 iteration meant for standard ran boats (a second time, identical); fixed in `v2hook.sh`, standard run in r1948.
+8. **The `h-cols-v1` fix ran outside a slot** (r1902, one thread, 40 s, `--nolock`), so lane J had the corrected v1
+   columns at once instead of after a slot wait; chain 1 held the lane's slot then.
+9. **Not built:** H1s, H3b, H3c, H6 (cut list items 2 and 3; budget), and C+ (no cleaned audio was frozen by lane C).
+   **Not measured here:** the tail ratio before and after H2 (H-A's open item).
+10. **H0's tuning-flat reproduction** stays outside 0.005: the checker's isolation and the decision it needs are in the
+    H0 section above.
+
+## Part 2: for consumers
+
+- **X:** P4 = `H/out/P4/<S>/notes.csv` with `source.json`, `H/out/P4/loso.json` (per song the choice, the songs it was
+  chosen on, the record line and eval id; `fit_on_six` and the frozen recipe: `learn2.py`, `anneal2.py ... --arm U2rp
+  --cands union-r --resid --tm pooledo --protect-starts --grid 0.3:0.5:1:0.5:0.2`, `emit2.py <run> -1:0.3`). Marker
+  `p4` (v1 11:04:47 UTC; v2 11:38:22 UTC, the record's text fix only, every listed file unchanged). P4 is not eligible (0.916526 against the 0.9224 it needs). U1 (report) = `H/out/U1/`.
+- **Lane J:** `cands/<S>/H.csv` is U3 v1 on cands v2 (`h-cols-v2`); the v2 file from H2's model is in
+  `H/out/v2a/<S>/` if J wants the ablation.
+- **The round-1 handoff copies** (`/home/user/gtv/notes/<S>/haze2-<arm>/`) are written for P4 and U1.

@@ -240,3 +240,209 @@ ahead by up to 0.002 (0.9438 to 0.9461). Both are far ahead of a random order.
 - **Lane O fallback** (BUILD: if J-for-O is not ready by T+5:30): `J/out/J1/<S>/prob.csv` (outer LOSO probabilities,
   anchored decision and doubt rank).
 - Markers: `j-harness` and `j-arms`, both 07:47:06 UTC.
+
+# Part 2, unit J-B: cands v2, the evidence arms and J-for-O (P5)
+
+Unit J-B of `../BUILD.md`, built 2026-12-08 07:51-11:45 UTC by the J-B builder, from J-A's files and `J/HANDOFF.md`.
+No `h2-*` file was listed, opened or run (every script calls `r2lib.guard_slug`; folder listings filter `h2-`). No
+STOP file at any job start. J-A's checker passed both of J-A's markers (`j-harness.checked`, `j-arms.checked`
+08:48), so nothing of J-A's needed a fix.
+
+## Markers and times
+
+| marker | due (UTC) | written (UTC) | what |
+|---|---|---|---|
+| `cands-v2` | 10:45 | 10:30:51 | `cands/<S>/cands.csv` and `cands.json` v2, six songs; lane J's `J.csv` on v2 followed at 10:46 (r1940, listed in `j-for-o`) |
+| `j-for-o` | 12:15 | 11:29:44 | `J/out/J-for-O/<S>/prob.csv`, `band.json`, `loso.json`, `J/frozen/J-for-O.joblib` and `.json` |
+| `p5` | 12:15 | 11:29:44 | `J/out/J-for-O/<S>/notes.csv` and `source.json`, `loso.json`, CLI scores |
+
+## Inputs (versions used, late rule not needed)
+
+- **cands v1**: S0's table (marker `s0-all`, checked), 7,335 rows, kept in `cands/<S>/v1/` with J-A's `J.csv`.
+- **Lane C's view notes** for the v2 pools: every (tool, view) pair complete on all six songs by the 10:30 cutoff
+  (`tools/<S>/<view>/<tool>/source.json` made at or before 10:30 with `notes_sha256` equal to its `notes.csv`): 14 pairs,
+  gaps and gaps-paper on V0s, V1, V2, V3, V4; Basic Pitch on V1 to V4 (C-A runs r1806-r1843 per song, then batches
+  r1864, r1870, r1880, r1897, r1908, r1912, r1916, r1918, r1920, r1922, r1923, r1925). fl on V3 and V4 landed at
+  10:57 and V5 was not run by then: not in v2.
+- **Lane C's columns**: `c-cols-v2` v2 (10:33:04, checked 10:34:44, 64 `c_` columns) for job B; `c-cols-v2` v2.1
+  (10:58:30, checked 11:00:05, 74 `c_` columns: fl on V3 and V4 added, the 64 unchanged) for J2c and J3 of record
+  (job C). No newer checked version existed at 11:45.
+- **Lane H's columns**: `h-cols-v2` (U3 v1 from H4's model, 10:33:06, checked 10:40:35, 10 `h_` columns, each song's
+  setting chosen by its own fold without it; `table.py`'s refusal rule applied). `h-cols-v2a` (H2's model) was not
+  needed.
+- Each arm run read a frozen copy of the checked files (`J/snap/v2-jch/`, `J/snap/v2-jch1/`, with `snap.json`
+  holding the markers and SHA-256), taken only when the file's SHA-256 equalled its marker's and the `.checked`
+  file was newer than the marker.
+
+## Runs (gtr-run lane notes2/J)
+
+| run | what | cores | wall s | slot wait s |
+|---|---|---|---|---|
+| r1940 | `feats.py`: `cands/<S>/J.csv` (153 `j_` columns) on cands v2 | 2 | 118.0 | 804 |
+| r1949 | job B: `arms.py` J-vote, J0, J1, J1r, J2c, J2h, J3 on snapshot v2-jch (C v2, H v2), both modes, `--six` | 2 | 1021.1 | 620 |
+| r1951 | `rescore.py`: 54 lists of job B (J-vote, J0, J1, J1r, J2h, both modes) | nolock | 116.8 | |
+| r1955 | job C: `arms.py` J2c, J3 on snapshot v2-jch1 (C v2.1, H v2), both modes, `--six` | 2 | 512.7 | 333 |
+| r1956 | `rescore.py`: J-for-O's six lists | nolock | 12.1 | |
+| r1958 | `rescore.py`: J2c, J3 of job C, both modes (24 lists) | nolock | 48.8 | |
+| r1961 | job D: `infocheck.py` on snapshot v2-jch1 (G4, G5) | 2 | 113.7 | 0 |
+
+Slot time: 29.4 slot-minutes of 40. Outside gtr-run: `cands2.py` (1.2 s), `cands2_recall.py` (six CLI scores, about
+40 s), `snap.py`, `jforo.py` (seconds each, no fit), and one smoke test of the new arm code on cands v1 with a
+two-option grid (1 thread, 77 s, not of record; files deleted). Two queued jobs were withdrawn before they got a
+slot (a J2c test on v1 at 07:58, J0-J1r on v2 alone at 10:46, replaced by job B once C's and H's v2 columns were
+checked).
+
+## Code added or changed (`/home/user/notes/runs/round2/J/bin/`)
+
+- `cands2.py` (new, key-free): cands v2 append-only on v1 (below). `cands2_recall.py` (new, key side): the table's
+  recall by the shared `score.py`, and a per-pool report. `go_cands2.sh`, `go_feats2.sh`, `jobB.sh`, `jobC.sh`,
+  `jobD.sh`, `finish.sh`, `wait_until.sh`: the steps as run.
+- `snap.py` (new): the frozen copies of checked column files.
+- `jh.py`: `load()` joins any lanes on any root with `table.py`'s refusals (`_join`), reads a non-number as missing
+  (none met), `lane_cols()` and `arm_cols()` (J2c = J1 + every `c_` column present on all six songs, J2h = J1 + every
+  `h_` column, J3 = J1r + both), `lane_files()`. J-A's code paths unchanged (J-vote on v2 is byte-identical to v1's).
+- `arms.py`: `--lanes`, `--modes`, `--six` (the frozen version per arm: option chosen by LOSO over the six songs on
+  the five-song fits' out-of-fold probabilities, as `jh.fit_six`, model fitted on six, `<arm>/frozen.joblib` +
+  `frozen.json`), arms J2c, J2h, J3, `--unit`; source.json gains `column_files` and `post`.
+- `infocheck.py`: `--lanes`, sets by arm name (J2c, J2h, J3) or with `c` / `h` prefixes.
+- `jforo.py` (new): the J-for-O choice, its files, the band with the cap, the frozen copy (no fit, no key).
+- SHA-256 (first 12) at the runs of record: `jh.py` and `arms.py` as listed in the `j-for-o` marker; `jlib.py`
+  5d6d8bb26df2 and `feats.py` cde40e76966a unchanged from J-A.
+
+## cands v2 (BUILD.md "The candidate table")
+
+Rule: every v1 row kept with its `cand_id`, onset, offset, pitch, `n5` and order (checked by code before the swap:
+all 7,335); a view note joins the v1 row of its pitch whose onset is nearest within 50 ms (`tools` gains
+`tool@view`); the rest are clustered by round 1's rule, then the range rule; a new row's onset and offset are its
+members' medians, `n5` = 0, its id by the id rule with the v1 ids taken first (0 collisions). `tools` sorted by view
+(V0, V0s, V1-V4) then tool.
+
+| | capo | tuning | standard | closer | september | boats | six songs |
+|---|---|---|---|---|---|---|---|
+| rows v1 | 1,647 | 1,098 | 1,358 | 2,027 | 727 | 478 | 7,335 |
+| new rows (view notes only) | 308 | 275 | 299 | 202 | 122 | 74 | 1,280 |
+| rows v2 | 1,955 | 1,373 | 1,657 | 2,229 | 849 | 552 | 8,615 |
+| v1 rows that gained a view member | 1,438 | 941 | 1,176 | 1,739 | 640 | 402 | 6,336 |
+| recall v1 | 0.9914 | 0.8997 | 0.9602 | 0.9547 | 0.9880 | 0.9828 | 0.9628 |
+| **recall v2** (CLI) | 0.9926 | 0.9108 | 0.9632 | 0.9565 | 0.9880 | 0.9871 | **0.9664** |
+| key notes found, v1 to v2 | 808 to 809 | 565 to 572 | 652 to 654 | 1,097 to 1,099 | 412 | 228 to 229 | 3,762 to 3,775 |
+| ceiling F1 v2 (v1) | 0.9963 (0.9957) | 0.9533 (0.9472) | 0.9812 (0.9797) | 0.9778 (0.9768) | 0.9940 (0.9940) | 0.9935 (0.9913) | 0.9827 (0.9808) |
+
+Eval ids of the v2 recall (lane J, method `cands-v2`): e4529, e4531, e4532, e4534, e4536, e4537.
+Per pool (v1 plus that pair alone; six-song mean recall, rows): bp@V2 0.9658, 8,001; bp@V1 0.9640, 7,810; bp@V4
+0.9635, 7,612; gaps@V2 0.9633, 7,397; gaps@V1 0.9633, 7,395; bp@V3 0.9631, 7,650; gaps@V4 0.9630, 7,350;
+gaps-paper@V1 0.9630, 7,376; gaps@V3, gaps-paper@V2, V3, V4 0.9628 (adds rows, no key note); gaps and gaps-paper on
+V0s 0.9628, 7,335 (no new row). Design-J's pool rule (+0.002 recall for at most 10 % more rows) would keep only
+bp@V2; per BUILD critic A2 it is a report and every pair stays (`J/out/cands_v2_report.json`).
+
+## Arms on cands v2 (nested LOSO, gtr-eval CLI through `score.sh`)
+
+All arms on the same table (cands v2, the same `cands_sha256` per song). Anchored = keep a vote candidate when
+p >= a, add another when p >= b; free = keep when p >= t; both then the 60 ms rule and round 1's range and strings
+filters. "Worst" = the largest drop below vote5+filters on one song (0 = never below).
+
+| pipeline | capo | tuning | standard | closer | september | boats | mean | vs vote5+filters | worst | eval ids |
+|---|---|---|---|---|---|---|---|---|---|---|
+| vote5+filters (S0 ref) | 0.9567 | 0.8256 | 0.9249 | 0.8917 | 0.9627 | 0.9374 | 0.9165 | | | |
+| fusion+filters (S0 ref) | 0.9385 | 0.8470 | 0.9160 | 0.8893 | 0.9713 | 0.9425 | 0.9174 | | | |
+| J-vote (v2) | 0.9567 | 0.8256 | 0.9249 | 0.8921 | 0.9627 | 0.9374 | 0.9166 | +0.0001 | 0 | e4995-e5000 |
+| J0 | 0.9574 | 0.8235 | 0.9235 | 0.8928 | 0.9627 | 0.9374 | 0.9162 | -0.0003 | 0.0021 | e5001-e5006 |
+| J1 | 0.9569 | 0.8275 | 0.9282 | 0.8929 | 0.9627 | 0.9353 | 0.9173 | +0.0008 | 0.0021 | e5013-e5018 |
+| J1r | 0.9549 | 0.8304 | 0.9297 | 0.8920 | 0.9627 | 0.9374 | 0.9178 | +0.0013 | 0.0018 | e5025-e5030 |
+| J2c (C v2.1) | 0.9568 | 0.8265 | 0.9241 | 0.8915 | 0.9651 | 0.9353 | 0.9166 | +0.0001 | 0.0021 | e5079-e5084 |
+| J2h | 0.9575 | 0.8268 | 0.9273 | 0.8888 | 0.9627 | 0.9374 | 0.9167 | +0.0002 | 0.0029 | e5037-e5042 |
+| J3 (C v2.1) | 0.9574 | 0.8250 | 0.9291 | 0.8915 | 0.9639 | 0.9391 | 0.9177 | +0.0012 | 0.0006 | e5091-e5096 |
+| J0-free | 0.9564 | 0.8238 | 0.9206 | 0.8903 | 0.9688 | 0.9391 | 0.9165 | -0.0000 | 0.0043 | e5007-e5012 |
+| J1-free | 0.9519 | 0.8275 | 0.9204 | 0.8867 | 0.9674 | 0.9414 | 0.9159 | -0.0006 | 0.0050 | e5019-e5024 |
+| J1r-free | 0.9517 | 0.8318 | 0.9164 | 0.8892 | 0.9639 | 0.9401 | 0.9155 | -0.0010 | 0.0085 | e5031-e5036 |
+| J2c-free | 0.9540 | 0.8313 | 0.9228 | 0.8901 | 0.9651 | 0.9427 | 0.9177 | +0.0012 | 0.0027 | e5085-e5090 |
+| J2h-free | 0.9553 | 0.8287 | 0.9254 | 0.8889 | 0.9675 | 0.9425 | 0.9181 | +0.0016 | 0.0028 | e5043-e5048 |
+| J3-free | 0.9552 | 0.8322 | 0.9266 | 0.8899 | 0.9650 | 0.9474 | 0.9194 | +0.0029 | 0.0018 | e5097-e5102 |
+| **J-for-O = P5** | 0.9568 | 0.8250 | 0.9235 | 0.8929 | 0.9639 | 0.9374 | **0.9166** | +0.0001 | 0.0014 | e5061-e5066 |
+
+- J-vote on v2 is byte-identical to J-vote on v1 on all six songs (append-only keeps every v1 row's `n5`; new rows
+  have `n5` = 0).
+- In process, job B's J2c and J3 on C v2 (64 columns) were 0.9164 and 0.9170 anchored, 0.9165 and 0.9190 free
+  (`J/out/v2/arms_v2.json`); the v2.1 rows above are the ones of record.
+- No arm reaches design-J's gate (+0.005 over vote5+filters, no song below by more than 0.005); the best mean,
+  J3-free, is +0.0029 with no song below by more than 0.0018. P5 is 0.0008 under fusion+filters, so it is not
+  eligible under BUILD's pick rule (J-C states the gate formally).
+- Anchored flips over six songs (drop / add): J0 8/10, J1 4/22, J1r 5/25, J2c 5/21, J2h 20/20, J3 8/33.
+
+## Information checks for G4 (lane C) and G5 (lane H) (ORACLE-type reports: they read the keys; nothing is dropped)
+
+Within-song F1 (five time blocks, the song's own key, free p >= 0.5 and the filters; `J/out/info_v2.json`, r1961):
+
+| set (columns) | capo | tuning | standard | closer | september | boats | mean |
+|---|---|---|---|---|---|---|---|
+| J-vote | 0.9567 | 0.8256 | 0.9249 | 0.8921 | 0.9627 | 0.9374 | 0.9166 |
+| J1 (53) | 0.9765 | 0.8629 | 0.9282 | 0.8956 | 0.9771 | 0.9471 | 0.9312 |
+| J1r (67) | 0.9728 | 0.8641 | 0.9359 | 0.8966 | 0.9759 | 0.9490 | 0.9324 |
+| J2c (127) | 0.9803 | 0.8550 | 0.9307 | 0.8998 | 0.9771 | 0.9451 | 0.9313 |
+| J2h (63) | 0.9765 | 0.8610 | 0.9267 | 0.8950 | 0.9759 | 0.9404 | 0.9292 |
+| J3 (151) | 0.9772 | 0.8518 | 0.9285 | 0.8972 | 0.9807 | 0.9515 | 0.9312 |
+| G0-G3 (122) | 0.9790 | 0.8627 | 0.9327 | 0.8990 | 0.9760 | 0.9471 | 0.9327 |
+| G0-G3 + C (196) | 0.9772 | 0.8569 | 0.9312 | 0.9028 | 0.9771 | 0.9492 | 0.9324 |
+| G0-G3 + H (132) | 0.9790 | 0.8639 | 0.9314 | 0.8990 | 0.9771 | 0.9471 | 0.9329 |
+| G0-G3 + C + H (206) | 0.9772 | 0.8620 | 0.9328 | 0.9061 | 0.9771 | 0.9518 | 0.9345 |
+
+Lane C's and H's columns add at most 0.002 within songs (G0-G3 to all four groups: +0.0018, most on closer); across
+songs they add 0.000 to +0.001 (J1 to J2c, J2h, J3 above). Single-feature AUCs (mean over six songs, songs above
+0.5): among the vote's candidates (real against invented), the best of lane C is `c_on_gaps@V3` 0.808 (6 of 6),
+above every lane J column (best `on_mean` 0.794); of lane H `h_w_final` 0.795 (6 of 6) and `h_standing` 0.735 (6 of
+6). Among the dropped candidates (real against not), `c_on_gaps-paper@mean` 0.836 (6 of 6) against `on_mean` 0.839;
+of lane H `h_death_step` 0.706 (6 of 6). Columns pointing the same way on all six songs: C 59 of 74 (kept), 54 of 74
+(dropped); H 5 of 10, 2 of 10.
+
+## J-for-O = P5
+
+Per song S the arm is chosen among J0, J1, J1r, J2c, J2h, J3 (anchored) on its inner out-of-fold mean F1 over the
+five other songs (models fitted on four, never S), ties within 0.0001 to the earliest; the list for S is that arm's
+anchored decision for S.
+
+| song | arm | option (a, b) | inner mean: J0 / J1 / J1r / J2c / J2h / J3 | flips drop / add | CLI F1 |
+|---|---|---|---|---|---|
+| capo | J2c | 0.25, 0.60 | 0.9097 / 0.9102 / 0.9113 / 0.9114 / 0.9111 / 0.9112 | 0 / 4 | 0.9568 |
+| tuning | J3 | 0.40, 0.60 | 0.9354 / 0.9353 / 0.9360 / 0.9377 / 0.9354 / 0.9390 | 1 / 14 | 0.8250 |
+| standard | J0 | 0.30, 0.65 | 0.9192 / 0.9173 / 0.9175 / 0.9176 / 0.9179 / 0.9179 | 1 / 3 | 0.9235 |
+| closer | J1 | 0.30, 0.65 | 0.9228 / 0.9240 / 0.9237 / 0.9241 / 0.9241 / 0.9239 | 4 / 2 | 0.8929 |
+| september | J3 | 0.25, 0.75 | 0.9075 / 0.9075 / 0.9088 / 0.9080 / 0.9076 / 0.9092 | 1 / 0 | 0.9639 |
+| boats | J1r | 0.10, 0.65 | 0.9135 / 0.9137 / 0.9139 / 0.9137 / 0.9133 / 0.9136 | 0 / 0 | 0.9374 |
+
+(Closer: J1 0.92401 against J2c 0.92405 and J2h 0.92407, within the 0.0001 tie, so the earlier J1.) **P5
+six-song mean 0.9166** (CLI e5061-e5066; in process 0.91658), the same as vote5+filters to 0.0001 and 0.0008 under
+fusion+filters. Found / invented / missed on boats 217 / 14 / 15, as the vote.
+
+- **The band for lane O** (`J/out/J-for-O/band.json`): 0.2 <= p < 0.8 holds 776 candidates over the six songs (capo
+  119, tuning 129, standard 161, closer 295, september 35, boats 37), under the 978 cap (BUILD lead decision 3), so
+  lo and hi stay 0.2 and 0.8. The six `prob.csv` come from four arms (each song's chosen arm).
+- **The frozen version** (`J/frozen/J-for-O.joblib`, `J-for-O.json`): for each arm the option chosen by LOSO over
+  the six songs on its five-song fits' out-of-fold probabilities (`--six`, as `jh.fit_six`); the arm with the
+  highest such mean, ties to the earliest: J0 0.9173 (a 0.35, b 0.65), J1 0.9176 (0.30, 0.60), **J1r 0.9192 (0.25,
+  0.65)**, J2c 0.9191 (0.35, 0.60), J2h 0.9183 (0.40, 0.60), J3 0.9190 (0.25, 0.70). J1r (67 columns, lane J's own;
+  no lane C or H input), fitted on all six songs, model SHA-256 be9b39ad3037; the held-out band is 0.2 to 0.8.
+- The rule's choice moves between arms whose inner means differ by 0.0001 to 0.004, so P5 is the vote with a few
+  flips; the six-song choice of the frozen arm is optimistic as BUILD's pick rule says (the six songs chose it).
+
+## Deviations from BUILD.md and the design, and why
+
+1. **V0s in the pools.** BUILD says v2 adds the tools on lane C's "cleaned views"; V0s (the original delayed by half
+   a hop, lead decision 1) is one of C's views and an option in C2, so its gaps and gaps-paper notes are in v2. They
+   add no row and no key note (every V0s note joins a v1 row); they only add `tool@V0s` to `tools`.
+2. **A pair enters only if complete on all six songs by the cutoff**, so every song (and every held-out song after
+   the freeze) gets the same candidate recipe. fl on V3, V4 (10:57) and V5 are not in v2.
+3. **J2c and J3 of record use C v2.1** (checked 11:00, the checked `c-cols-v2` at the run); J0, J1, J1r, J2h were
+   run once on the snapshot with C v2 (they read no `c_` column, so v2.1 changes nothing for them).
+4. **The free mode was run for every arm** (a report, as in J-A), and J-vote again on v2 as the reproduction check.
+5. **The frozen arm** is chosen among the arms by the six-song LOSO mean of each arm's frozen option, the fit-on-six
+   analogue of the per-song choice; BUILD names the frozen model but not this rule.
+6. **`cands-v2` lists the table only.** J's own `J.csv` on v2 was written at 10:46 (r1940, 804 s waiting for a slot)
+   and is listed in `j-for-o`.
+
+## For the consumers
+
+- **Lane O (O-B):** `J/out/J-for-O/<S>/prob.csv` (cand_id, onset, offset, pitch, support = n5, conf = p, kept,
+  doubt_rank), `source.json` (arm, option, `post`), `band.json` (0.2, 0.8; 776), `cands/<S>/cands.csv` v2; ready
+  since 11:29:44. `olib.judge(S, 'jforo')` loads all six songs (776 band notes; C's and H's extra columns accepted).
+- **X:** P5 lists `J/out/J-for-O/<S>/notes.csv`, `loso.json`; fit-on-six `J/frozen/`.
+- **J-C:** `J/HANDOFF.md` (run folder).
