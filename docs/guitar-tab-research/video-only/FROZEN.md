@@ -35,3 +35,5 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
   the guitar there.
 - V5d: one fresh agent per window, same brief, on [0.1 D, 0.1 D + 20] and [0.7 D, 0.7 D + 20].
 - Scored once with `scripts/score.py`; checked by two independent checkers per domain, as on the dev songs.
+- 2026-12-09 about 00:20 UTC, before any held-out song was scored: the scorer was corrected to the written definitions
+  after the independent check (CHECKS.md). The methods did not change; all dev numbers were rescored.
