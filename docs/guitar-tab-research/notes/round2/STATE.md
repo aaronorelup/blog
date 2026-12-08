@@ -223,3 +223,17 @@ Plan: `PLAN.md`. Newest entry last.
   `run_heldout.sh`, lane O's held-out brief) and R-prep (lane R's `degrade.py` and `recipes.json`, frozen now and not
   tuned on any result), each with an independent checker. The directing session lands the freeze on origin/main after
   X-K passes, then the held-out runs start.
+
+## 2026-12-08 16:55 UTC: the freeze is on main; held-out runs launched
+
+- X (wf_60e1a194-9e8, 6 agents, 1.38 M subagent tokens): R-prep passed its checker (`r-recipes.checked` 16:21);
+  X failed its first check (two fitted templates P4 reads and the rule text not listed), fixed, passed
+  (`x-pick.checked` v2). **The pick is P1 (fusion+filters)**: no round 2 pipeline is eligible; the rule's own LOSO
+  number chooses P1 on all six folds, 0.9174. Fallback P1.
+- The lead checked the draft (scan clean, 25 random files' SHA-256 equal, BUILD.md SHA-256 equal) and landed it:
+  `docs/guitar-tab-research/notes/round2/frozen-rules-2.json` on origin/main, commit cc7a2f08 at 16:46:44 UTC
+  (`npm run check` 0 errors, build, 475 tests pass); version.json shows cc7a2f0 on main at 16:49. `r2lib.guard_slug`
+  now allows h2-* slugs. A copy is on this branch beside the round's records.
+- Workflow `notes2-heldout` (wf_485e9dc2-dba): the HO runner makes every no-Opus list per song from X/frozen
+  (key-free), the O runner makes P6 (M three times, audit v3, strace ruling, rule 0.2-0.6 / 0.5) as each song's lists
+  land, then one scoring pass and an independent checker. Weekly window 86 % at 16:39 UTC; `all-96` at 96 %.
