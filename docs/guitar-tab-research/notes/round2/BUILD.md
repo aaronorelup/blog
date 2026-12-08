@@ -423,7 +423,9 @@ batches have priority over every other unit: the directing session does not writ
 at `all-88`. `dev-84` is written as before. (b) Arm A3 is cut (decision 4; marker `a3-cut`). (c) X (the pick and the
 freeze draft), the freeze, the held-out runs and lane R move to after the weekly reset (2026-12-09 11:00 UTC); the
 freeze is still committed before any `h2-*` run. (d) Lane O's audit: `audit_o.py` v2 (marker `o-audit-fix`): an
-ellipsis is text, a dot-run or inner `..` that climbs out of the folder is a violation; every batch is audited by v2.
+ellipsis is text, a dot-run or inner `..` that climbs out of the folder is a violation; v3 (12:44) adds one exact
+exemption: a Read of the attempt's own saved tool output (the CLI's tool-results file of its own session); every
+batch is audited by the latest version and re-audited under it.
 
 **The stop file.** The directing session reads the weekly window at each checkpoint. When a line is crossed it writes
 `/home/user/notes/runs/round2/STOP` with the line's name (`dev-84`, `opus-85`, `all-88`). Every unit checks the file

@@ -142,3 +142,14 @@ Plan: `PLAN.md`. Newest entry last.
   songs, no control run; Basic Pitch +0.02 to +0.03), hurts Transkun on V3 (-0.0203), and inside the vote it hardly
   moves anything: the switches chosen on five songs gain +0.0014 on them and about 0 on the sixth. From P0 to P2 it
   finds 11 more notes (missed at slaps 115 to 100) and invents 11 more (slap ghosts 105 to 116).
+
+## 2026-12-08 12:45 UTC: Opus batches running; audit v3
+
+- O-B passed audit fix v2 at 12:19 and started the batches: 18 attempt folders by 12:40 (M r1 on capo, tuning,
+  standard, closer, september; A0 begun), four at a time. Audits under v2: 13 of 14 CLEAN.
+- O-B's request (12:34): closer M r1 b2 was VOID only because the claude CLI saved a 43 KB tool output of that very
+  session to `/root/.claude/projects/<attempt slug>/<its session id>/tool-results/` and the model Read it. Lead's
+  fix v3 (marker `o-audit-fix` v3, 12:44): that exact file, Read only, own session id, counts as inside; everything
+  else under `/root/.claude` stays VOID. 38 of 38 tests. On all 28 real transcripts, none newly VOID; closer b2
+  CLEAN under v3. O-B re-audits every batch under v3. The LEARNED.md leak scan is unchanged: closer b1's notes were
+  not carried because they used the words "Key" (the musical key) and "truth".
