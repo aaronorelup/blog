@@ -78,3 +78,17 @@ Plan: `PLAN.md`. Newest entry last.
   list of any tool round 2 scores (GAPS, the Leduc set, GuitarSet, Slakh, MAESTRO, MedleyDB-Pitch, MusicNet and
   others). h2-footprints is Evan Handyside's own piece, not Shorter's standard, and was posted after every tool.
 - The h2 records are committed now; experiment lanes still never open them before the freeze.
+
+## 2026-12-08 11:35 UTC: C-B done, P4 in early
+
+- C-B (wf_4cb8efc1-34f) finished, every item passed by its checker: `ring` v1.1, `c-cols-v1` v1.2, `c-cols-v2` v2.1
+  (8,615 rows, 74 columns; v2's 64 columns unchanged cell for cell). No V6: ring-subtracted audio as a model input
+  loses found notes on two of three pilot crops. Key-side AUCs (record only): view means beat the recording (gaps
+  0.804 against 0.792, gaps-paper 0.777 against 0.760; five songs of six), the delayed control V0s is flat (0.757);
+  fl's rise from the recording to its cleaned views is the strongest new signal (0.62 on all six songs).
+- Lead's decision: no column file v2.2 for V5 (Demucs). `c-v5` was only starting at 11:20; J's `j-for-o` (12:15) and
+  lane O already build on v2.1, and a late change of inputs would cost a re-run and its check. C-C uses V5's tool
+  runs directly in P2/P3 if `c-v5` is in by its own due time.
+- Lane H's `H.csv` is on cands v2 for all six songs.
+- `p4` marker at 11:04 (due 14:30): P4, the haze v2 refiner, nested LOSO mean 0.916526 against vote5+filters
+  0.916510. Not eligible (needs 0.9224). Its checker runs next.

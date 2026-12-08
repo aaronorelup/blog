@@ -44,7 +44,8 @@ an `h2-*` song was listed, opened or run.
 | boats | 231 | 159 (29) | 228 (3) | 13,434 | 0.23 / 0.36 | 1.13 |
 
 For lane H (H3's d_p): `pitch_tau_s[p]` is pass 2's amplitude time constant per MIDI pitch (median over the notes
-within 2 semitones of each note's median over partials 1-3; the song median where there are fewer than 3);
+within 2 semitones of each note's median over partials 1-3; inside the played range the song median where there are
+fewer than 3, outside it the nearer end's value, so every pitch 0-127 has one since ring v1.1);
 `ring.decay_per_frame(model, hop_s)` gives exp(-hop_s / tau) per pitch.
 
 ## Ringsub v2 as a model input: the crop check (critic E3)
@@ -99,7 +100,8 @@ reproduced by independent code, max relative difference 9.9e-06; `c-cols-v1.chec
 candidates a song recomputed, 0 differ; strace of an evidence job: 0 truth paths). The checker's one note (lane H's
 `pitch_tau_s` was NaN outside each song's played range, against its own description) is fixed in **v1.1** (07:58,
 run r1852): every pitch 0-127 has a value (outside the played range, the nearer end's); the fit and every row are
-unchanged. The same run found gaps-paper on V2 complete on all six songs and added its columns (26 in all).
+unchanged (re-checked, passed at 08:03). The same run found gaps-paper on V2 complete on all six songs and added its
+columns (26 in all).
 
 | column (v1.1) | all | disputed | disputed per song |
 |---|---|---|---|
@@ -111,7 +113,7 @@ The mean of the original and the HPSS view ranks the disputed candidates better 
 six (september is the exception, -0.028), as the pilot found on crops; the HPSS view alone does not (three of six).
 
 **v1.2** (09:16, run r1900): gaps-paper finished on every screen view, so its columns on V0s, V1, V3 and V4 joined
-(40 columns; the mean is now over V0, V1, V2, V3, V4; V0s, the half-hop-delayed original with nothing removed, is the
+(39 columns; the mean is now over V0, V1, V2, V3, V4; V0s, the half-hop-delayed original with nothing removed, is the
 control and stays out of the mean). gaps-paper's onset roll, disputed candidates:
 
 | view | all | disputed | disputed per song (capo, tuning, standard, closer, september, boats) |
@@ -164,7 +166,7 @@ one of v2's 64 columns is unchanged cell for cell. fl's onset roll on the disput
 (0.605 to 0.633)**, the steadiest single piece of lane C's evidence. The Demucs view V5 had not run by then and is in
 no column file.
 
-## Runs (gtr-run, lane notes2/C, 2 cores each)
+## Runs (gtr-run, lane notes2/C)
 
 | run | what | cores | wall s |
 |---|---|---|---|
@@ -183,6 +185,14 @@ no column file.
 Slot time 552 s (9.2 slot-minutes) of the 15 budgeted; the light runs without a slot 308 s more. A queued rewrite
 waited 22 minutes for a slot and was stopped before it started; it ran as r1842 without one. The checker's jobs are
 its own.
+
+## For the consumers
+
+- Lane J (G4) and lane O: `cands/<S>/C.csv` is v2.1 on cands v2 (checked 11:00). v2's 64 columns are inside it
+  unchanged; v1.2 on cands v1 is kept as `C/out/<S>/C.v1.2.csv`.
+- Lane H (H3): `C/out/<S>/ringmodel.npz` of ring v1.1 (checked 08:03); `pitch_tau_s` and `ring.decay_per_frame`.
+- V5 (Demucs) was still running at 11:20 and is in no column file. `evidence.py` adds it in about a minute (audio
+  columns cached) once `c-v5` is out, if the directing session wants it; that would be a v2.2 and needs its check.
 
 ## Deviations from BUILD.md
 

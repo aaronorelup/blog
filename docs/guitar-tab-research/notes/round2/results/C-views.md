@@ -1,6 +1,6 @@
 # Round 2, unit C-A: the cleaned views and the screen (lane C)
 
-Builder record, written 2026-12-08 10:58 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
+Builder record, written 2026-12-08 11:08 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
 
 **Status:** screen complete at 10:57 UTC (c-screen v2); V5 running in lane C's chain (marker c-v5 when done)
 
@@ -77,6 +77,23 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 - fl: V0, V3, V4
 - transkun: V0
 
+
+## Against the control V0s (gaps-paper and gaps, the tools run on V0s)
+
+Six-song mean F1 of each view minus V0s's, and the songs (of six) on which the view beats V0s. Each tool alone; inside the vote is C-C's question.
+
+| tool | view | mean minus V0s | songs above V0s |
+|---|---|---|---|
+| gaps-paper | V0 | +0.0002 | 4 (capo, tuning, standard, september) |
+| gaps-paper | V2 | -0.0154 | 2 (tuning, standard) |
+| gaps-paper | V1 | -0.0078 | 3 (tuning, standard, boats) |
+| gaps-paper | V3 | -0.0038 | 2 (standard, closer) |
+| gaps-paper | V4 | -0.0007 | 4 (tuning, standard, september, boats) |
+| gaps | V0 | +0.0003 | 3 (tuning, closer, september) |
+| gaps | V2 | -0.0048 | 1 (standard) |
+| gaps | V1 | -0.0003 | 3 (tuning, standard, boats) |
+| gaps | V3 | -0.0084 | 2 (capo, tuning) |
+| gaps | V4 | +0.0069 | 5 (capo, tuning, standard, closer, september) |
 
 ## Option lists for C-C
 

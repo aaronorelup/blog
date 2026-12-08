@@ -1,4 +1,4 @@
-# NOTES round 2, lane H: the haze, version 2 (part 1, unit H-A)
+# NOTES round 2, lane H: the haze, version 2 (part 1, unit H-A; part 2, unit H-B)
 
 Unit H-A of `../BUILD.md`, built 2026-12-08 07:00-09:00 UTC by the H-A builder; lane H continues with H-B (part 2) from
 `/home/user/notes/runs/round2/H/HANDOFF.md`. Code and runs: `/home/user/notes/runs/round2/H/` (`bin/`, `out/`, `logs/`).
@@ -35,6 +35,37 @@ was listed, opened or run by this unit; one process listing showed another lane'
   songs): the haze alone stays a weak transcriber, as the design said. Its use is the per-note evidence: **U3 v0**,
   `cands/<S>/H.csv` on cands v1, delivered (marker `h-cols-v1`, 08:44:38 UTC). Its final weight alone separates right
   from wrong candidates with AUC 0.80 to 0.91 per song.
+
+## In short, part 2 (unit H-B, 2026-12-08 08:53-11:30 UTC)
+
+- **The rolls prior is the haze's one large step.** H4 (H3o plus a prior per candidate from the rolls and votes of fl,
+  gaps and Transkun, fitted on GuitarSet dev24 only, no gaps-paper or Basic Pitch input) reaches **0.8564** leave one
+  song out, +0.0935 over H2 (0.7629) and +0.1008 over H3o. Every fold chose gamma 1, beta 0.5 and the lowest final
+  threshold, 0.05: precision 0.966, recall 0.772 on the mean. Invented notes fall from 671 (H2, six songs) to 129;
+  ringing re-strikes from 249 to 23. Still below every tool (gaps-paper 0.9094).
+- **Templates for every pitch did not help.** Pooled per-song templates with a decay fitted on the model's own tail
+  window (H3o) 0.7556, with ring.py's decay (H3, BUILD.md's) 0.7429, against H2's round-1 templates 0.7629. ring.py's
+  time constants (fitted 50-650 ms after the onset) are 2 to 3.5 times shorter than the decay over the frames the
+  model's tail covers (0.3-1.2 s), measured key-free before either arm ran; so H4 on was built on H3o.
+- **The add step and residual onsets add nothing.** H5 (forward gain with explaining away, tau_add chosen per fold)
+  0.8570 against H4's 0.8564. Its adds do not survive the next drops; the 18 to 132 residual-onset candidates a song
+  never stand at the end. **Key notes found that no tool has: 0 of 179** in every H-B arm (H2: 3).
+- **As a refiner, the haze cannot beat vote5+filters.** U2 (the haze on the candidate table) 0.8570: precision 0.93 to
+  0.99, but recall 0.64 to 0.88 (vote5+filters: 0.78 to 0.96); the drops at end threshold 0.5 (the one setting H2's
+  folds chose) remove real notes the tools found. U2r (vote5+filters on, the rest only through adds): the nested choice keeps
+  vote5+filters unchanged on every song. U2rp (the starts protected from drops, so the final weight decides): 2 notes
+  added on closer, 1 right. **P4 = 0.916526** (nested over every option of every arm built), vote5+filters 0.916510,
+  fusion+filters 0.9174: **not eligible** (the rule needs 0.9224). Its frozen version (fit on six) is U2rp keeping every
+  vote5+filters note and adding any other candidate standing at final weight 0.3 or more.
+- **Aaron's first point holds for every new arm:** no step decides more than 10.0 % of the candidates; half are decided
+  by step 7, nine tenths by step 22 to 27; the removal order ranks right above wrong better with the prior (AUC
+  0.930-0.992 for H4, against H2's 0.903-0.981).
+- **Aaron's second point, lengths:** the fitted note ends score lower than vote5+filters' own offsets on offset F1 on
+  five of six songs (a weak measure: the keys' offsets are the tabs' note values).
+- **Delivered:** `h-cols-v1` fixed (the forward-gain solver; checker passed), `h-cols-v2a` (10:32:36 UTC) and `h-cols-v2`
+  = U3 v1 from H4's model (10:33:06 UTC), both on cands v2; `p4` (11:04:47 UTC). U3 v1's final weight separates right
+  from wrong candidates on cands v2 with AUC 0.930 / 0.816 / 0.880 / 0.830 / 0.911 / 0.905 (v2a, H2's model: 0.912 /
+  0.790 / 0.854 / 0.830 / 0.884 / 0.881).
 
 ## Runs (gtr-run lane notes2/H)
 
