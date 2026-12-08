@@ -65,7 +65,50 @@ report; the ring model enters as evidence (below).
 
 ## The columns, cands v1
 
-PLACEHOLDER_V1
+Marker `c-cols-v1` at 07:51 UTC (due 09:30). No screen view was complete on all six songs then (gaps-paper on V2 had
+landed on four), so v1 carries the original's columns, the percussive share and the ring model's:
+`c_has_<t>@V0` for the five tools, `c_on_<t>@V0` and `c_fr_<t>@V0` for fl, gaps and gaps-paper, `c_perc_share`,
+`c_ring_explained`, `c_attack_resid_db`, `c_ghost_of` (pass 2), the same three from pass 1 (`_p1`) and
+`c_attack_raw_db` (the attack rise on the recording itself: the control for what the ring model adds). 19 columns;
+1,647 / 1,098 / 1,358 / 2,027 / 727 / 478 rows (capo / tuning / standard / closer / september / boats), the rows of
+cands v1. `shared/bin/table.py` joins all six. Exact meanings in each `C.json`.
+
+**What the columns know** (`cdiag.py`, key side, measuring only: AUC of real against invented, label = a key note of
+the pitch within 50 ms; "disputed" = candidates two to four of the five tools have: 186 / 218 / 244 / 459 / 92 / 66, of
+them 97 / 147 / 160 / 289 / 80 / 38 real). Mean of the six songs, then the disputed AUC per song:
+
+| column | all | disputed | disputed per song (capo, tuning, standard, closer, september, boats) |
+|---|---|---|---|
+| `c_on_gaps@V0` | 0.956 | 0.792 | 0.788, 0.684, 0.810, 0.703, 0.908, 0.860 |
+| `c_on_gaps-paper@V0` | 0.959 | 0.760 | 0.803, 0.643, 0.719, 0.817, 0.721, 0.854 |
+| `c_on_fl@V0` | 0.955 | 0.728 | 0.734, 0.606, 0.768, 0.705, 0.867, 0.689 |
+| `c_attack_resid_db_p1` | 0.755 | 0.566 | 0.519, 0.482, 0.513, 0.624, 0.526, 0.729 |
+| `c_attack_raw_db` (control) | 0.766 | 0.557 | 0.454, 0.530, 0.580, 0.639, 0.470, 0.666 |
+| `c_attack_resid_db` | 0.752 | 0.549 | 0.494, 0.451, 0.519, 0.587, 0.510, 0.735 |
+| `c_ring_explained` (higher = invented) | 0.308 | 0.477 | 0.542, 0.527, 0.421, 0.428, 0.578, 0.367 |
+| `c_ring_explained_p1` | 0.346 | 0.463 | 0.516, 0.537, 0.404, 0.430, 0.525, 0.368 |
+| `c_perc_share` (higher = invented) | 0.476 | 0.424 | 0.251, 0.496, 0.506, 0.476, 0.382, 0.435 |
+
+The ring model's columns separate real from invented over all candidates (0.69 for "less explained by a ring" and
+0.75 for the residual rise), but among the disputed ones they add little and not on every song: the residual rise
+beats the raw rise on three songs of six (pass 2 minus raw: capo +0.040, september +0.041, boats +0.069; tuning
+-0.079, standard -0.061, closer -0.053). It is evidence for lane J to weigh, not a filter; J's information checks decide.
+
+Both v1 items passed their checker at 07:57 (`ring.checked`: every saved row of both passes of all six songs
+reproduced by independent code, max relative difference 9.9e-06; `c-cols-v1.checked`: 5,700 cells of 50 random
+candidates a song recomputed, 0 differ; strace of an evidence job: 0 truth paths). The checker's one note (lane H's
+`pitch_tau_s` was NaN outside each song's played range, against its own description) is fixed in **v1.1** (07:58,
+run r1852): every pitch 0-127 has a value (outside the played range, the nearer end's); the fit and every row are
+unchanged. The same run found gaps-paper on V2 complete on all six songs and added its columns (26 in all).
+
+| column (v1.1) | all | disputed | disputed per song |
+|---|---|---|---|
+| `c_on_gaps-paper@V0` | 0.959 | 0.760 | 0.803, 0.643, 0.719, 0.817, 0.721, 0.854 |
+| `c_on_gaps-paper@V2` | 0.957 | 0.749 | 0.797, 0.645, 0.750, 0.767, 0.668, 0.866 |
+| `c_on_gaps-paper@mean` (V0 + V2) | 0.962 | 0.769 | 0.815, 0.650, 0.765, 0.819, 0.694, 0.872 |
+
+The mean of the original and the HPSS view ranks the disputed candidates better than the original on five songs of
+six (september is the exception, -0.028), as the pilot found on crops; the HPSS view alone does not (three of six).
 
 ## The columns, cands v2
 

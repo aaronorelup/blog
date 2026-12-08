@@ -32,3 +32,17 @@ Plan: `PLAN.md`. Newest entry last.
   `notes2-s0` wf_72884d67-3ff, `notes2-c` (C-A, C-C) wf_7177aa9b-580, `notes2-cb` wf_4cb8efc1-34f,
   `notes2-h` (H-A, H-B) wf_de670ad6-fe3, `notes2-j` (J-A, J-B, J-C) wf_5894719c-78d, `notes2-o` (O-A, O-K, O-B, O-C)
   wf_10867698-070. X (the pick and the freeze draft) is launched by the directing session once P2-P6 are in.
+
+## 2026-12-08 09:05 UTC: checkpoint T+2:00
+
+- Weekly window 60 % at 08:56 UTC (48 % at 06:35). No stop line crossed; no STOP file. Most of the rise is lane K's
+  answer-key work (2.07 M output tokens over 18 agents); the five build workflows together about 1.4 M so far.
+  Forecast to the freeze about 74 to 80 %, under `dev-84`. Next reading at 10:45.
+- Markers due by now, all in and passed by their checkers: `s0-base`, `s0-all`, `c-views` (V1 to V4 and V0s), `ring`
+  v1.1, `c-cols-v1` v1.1 (26 columns), `j-harness`. Early: `j-arms` passed, `o-harness` passed (O-K), `h-cols-v1`
+  (H-A U3 v0) delivered, its checker running.
+- First numbers: J's harness reproduces vote5+filters (mean 0.9166 by the CLI). H: the annealed schedule spreads the
+  decisions (at most 10 % a step) and ranks better (AUC up on all six songs), and the per-note length rule (H2) takes
+  ringing re-strikes from 595 back to 249, but H2 does not beat grid 2's crude gate (leave one song out 0.7629 against
+  0.7736) and is level with round 1's haze; see `results/H-haze2.md`.
+- Disk 9.1 GB free; running jobs C-A V4 gaps-paper, H-A checks, H-B priors. Nothing stuck in the gtr-run ledger.
