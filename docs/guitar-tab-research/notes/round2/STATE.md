@@ -343,3 +343,11 @@ Plan: `PLAN.md`. Newest entry last.
 - Lane R done (entry above). The post workflow and the film-plan workflow are running.
 - App build session (session_01UUo1x1dKLhiHACQ3J9wyop): running, its work filed as guitar-tab-app / the-app (take #633),
   $81.5 at list prices by 20:59, porting the note finder. Asked it for its review harness link for Aaron's 3 p.m. CT break.
+
+## 2026-12-08 21:30 UTC: Aaron's OK to publish AO-112
+
+- Aaron, about 21:28 UTC, on hearing the post would stay a draft until his OK: "oh, you already have my okay. and you
+  didn't even give me a review harness to review the draft anyways. but you're preapproved for things like that
+  anyways". So AO-112 is published (draft: false) once its fact-check and reading pass, and the film is added to it when
+  it is done (voice, render and checks proceed without a stop for review). Anything for him to look at goes on the
+  Projects page (guitar-tab-app, work getting-every-note-round-two, take #627).
