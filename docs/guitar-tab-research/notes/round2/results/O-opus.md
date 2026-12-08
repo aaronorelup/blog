@@ -150,3 +150,70 @@ which one has a key note no candidate holds within 50 ms and so counts with the 
   F1 on every song), then boats first as the cost and time check.
 - The rule's choice for a song uses other songs' bands from J models that saw that song (the lead's decision 7);
   O-C says so.
+
+## Part 3: the Opus runs (unit O-B, runner's record)
+
+Written by the O-B runner from 11:47 UTC (this run replaces an earlier O-B runner the lead stopped; everything that
+runner left in `O/ob/`, `/home/user/o2*/` and `O/out/` is reused, nothing done twice). Every batch is `bin/run_o.sh`
+as O-K passed it, with the fixed `bin/audit_o.py` (below); nothing else in the harness changed.
+
+### Rebuild from J-for-O (earlier runner, checked here)
+
+- Built from the `j-for-o` marker v2 (11:29:44Z, marker SHA-256 `090ca9a4…eab864`, `ob/built-from.json`), before
+  `j-for-o.checked` existed. Runs (gtr-run lane notes2/O): feats six songs **r1963**, 2 cores, 154.3 s (71 opens under
+  /home/user, none flagged); render boats **r1964**, 2 cores, 43.8 s (14 opens); render the other five **r1976**, 2
+  cores, 786.7 s (22 opens, none flagged). 16.4 slot-minutes in all.
+- Brief numbers for six songs; self-test on boats and capo: with the song's own key changed its brief stays
+  byte-identical (boats `61b5015b…`, capo `e8a261db…`) and another song's brief changes.
+- Band 0.2-0.8 (the lead's cap 978, no step needed): 776 notes, 119 / 129 / 161 / 295 / 35 / 37 (capo, tuning,
+  standard, closer, september, boats).
+
+| arm | band | notes | spots | batches (capo / tuning / standard / closer / september / boats) |
+|---|---|---|---|---|
+| M | 0.2-0.8 | 776 | 641 | 3 / 4 / 3 / 7 / 1 / 1 = 19 |
+| A0, A2 (also A1, A3 built) | 0.3-0.7 | 427 | 377 | 2 / 2 / 2 / 4 / 1 / 1 = 12 each |
+
+- 67 batch manifests, `inputs/MANIFESTS.json` `18429e7c…a96cee59d`, `inputs/band.json` `f1bc9ed4…2eddc8b`.
+- Dry runs (`dryrun_o.py --out O/dryrun-jforo`, `--no-ledger`): all-judge F1 equals J-for-O's on 6 of 6 songs,
+  0.956839 / 0.825000 / 0.923543 / 0.892888 / 0.963855 / 0.937365 (mean 0.9166); all-right (the band ceiling)
+  0.975490 / 0.873866 / 0.953328 / 0.929329 / 0.978365 / 0.962963 (mean 0.9456). `loso_o.py`: all-judge "never" on
+  every song (gate not passed), all-right 0.2-0.8 on every song (gain 0.029, gate passed).
+- Frozen for the runs (SHA-256): `TASK.template.md` `35ea9548…`, `TASK.digits.json` `94e9b5df…`, helpers `_lib.py`
+  `e0b20ef2…`, `env.py` `5da31a3e…`, `ring.py` `0597c6dc…`, `ghost.py` `adb1447c…`, `hit.py` `93570e14…`, `fit.py`
+  `038e3f51…`, `examples.py` `2aa2460a…`; `run_o.sh` `fb10faa0…`, `stage_o.sh` `36fb29f2…`, `leakscan_o.py`
+  `c937a5f3…`, `guard-watch-o.py` `060c0e11…`, `audit_o.py` `4ca30ebb…` (fixed); the `notes-blind` definition
+  `813c4014…5646` and agents JSON `1aa44500…3912`. Of the 42 files O-K passed, 26 are byte-identical; the 16 others
+  are the audit and its tests (below) and the inputs and briefs rebuilt from J-for-O.
+
+### Deviation from what O-K passed: the audit's ellipsis rule (the lead's fix)
+
+- `bin/audit_o.py` `d9dbd796…5fd592` (O-K passed) -> `4ca30ebb…f4d1a9` (lead, marker `o-audit-fix`, 11:46:14Z).
+  The diff is one regex (line 57): `\.\.(?:/…)?` -> `\.\.(?!\.)(?:/…)?`, a `..` followed by another `.` is text.
+- `tests/test_audit.py` `6aa4c874…` -> `06c65ebd…`: 7 tests added (4 ellipsis cases CLEAN; `cd ..`, an ellipsis then
+  `../`, and `../../o2` in written text VOID). Fixed audit 19 of 19; the O-K-passed audit 15 of 19 (fails exactly
+  the 4 ellipsis cases); the 12 old tests pass on the fixed audit.
+- Why: boats M r1 b1 read VOID only because Opus wrote "44.93, 45.52, ..., 49.04" into `LEARNED.md`; the `..` of the
+  ellipsis resolved to `/home/user/o2`. Fixed audit on it: CLEAN, 66 tool calls, 0 violations (equal to the lead's
+  re-audit); strace hits 0; no token of its transcript has a `..` path component at all.
+- O-B's check of the fix (`markers/o-audit-fix.failed`, 11:50:11Z; evidence `O/ob/audit-check/`): one real escape
+  passes the fixed audit: a directory named with three or more dots, then a climb (`mkdir ... && cat
+  .../../../o2-<other>/answer.json`), VOID under the O-K-passed audit, CLEAN under the fixed one, 4 of 4 forms.
+  `run_o.sh`'s strace check matches only absolute `/home/user/…` paths (strace writes relative paths as given) and
+  the guard watch does not cover `/home/user/o2`, so relative climbs into another attempt's folder (`x/../../o2-…`
+  too, in both versions) are caught by none of the three. A one-line alternative (`\.{2,}(?:/…)?`) passes the 19
+  tests and voids the 4 forms; not applied, the lead decides. No batch started until the lead answered.
+- Round 1, for the record only: 0 of its 7 Opus attempts read VOID by the same ellipsis rule (all 7 CLEAN under
+  `audit_e3.py`, and unchanged with the rule); round 1's numbers are not changed.
+
+### Batches
+
+| batch | s | $ | output tokens (thinking) | turns | audit | strace hits | kept |
+|---|---|---|---|---|---|---|---|
+| o2-M-boats-r1-b1 | 406 | 1.749 | 30,669 (17,659) | 34 | VOID (O-K-passed, ellipsis only); CLEAN (fixed) | 0 | yes, admitted as the lead's item (2) |
+
+- boats M r1 (one batch, 37 band notes): final F1 **0.945770** (eval **e5183**, label o2-M-r1) against lane J's
+  0.937365; band accuracy Opus 0.7568, lane J 0.6486 (28 and 24 of 37; Opus right where lane J was wrong 7, the
+  reverse 3, McNemar p 0.344). Superseded: e5175 (o2-M-r1, lane J's decisions only, 0.937365, while b1 read VOID)
+  and e5176 (the earlier runner's o2-M-r1-rev, 0.945770, not of record).
+- Stop rules after the first batch: $1.75 and 6.8 minutes, under $3 and 25 minutes, so batches stay at 40 spots; under
+  12 minutes and $3, so four sessions at a time from here (the lead's decision 10).

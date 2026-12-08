@@ -418,6 +418,13 @@ Binding, like the rest of this file. Numbers refer to `CRITIC.md`.
 9. **B1, yes.** Eligibility (rule 1 of the pick) also needs the pipeline to beat P1 on at least four of the six songs.
 10. **F1, yes.** If the boats batch took under 12 minutes and $3, lane O runs four sessions at a time from then on.
 
+**The lead's changes of 2026-12-08 12:20 UTC (window 77 % at 12:04, about 6 % an hour).** (a) Lane O's Opus
+batches have priority over every other unit: the directing session does not write `opus-85`; Opus batches stop only
+at `all-88`. `dev-84` is written as before. (b) Arm A3 is cut (decision 4; marker `a3-cut`). (c) X (the pick and the
+freeze draft), the freeze, the held-out runs and lane R move to after the weekly reset (2026-12-09 11:00 UTC); the
+freeze is still committed before any `h2-*` run. (d) Lane O's audit: `audit_o.py` v2 (marker `o-audit-fix`): an
+ellipsis is text, a dot-run or inner `..` that climbs out of the folder is a violation; every batch is audited by v2.
+
 **The stop file.** The directing session reads the weekly window at each checkpoint. When a line is crossed it writes
 `/home/user/notes/runs/round2/STOP` with the line's name (`dev-84`, `opus-85`, `all-88`). Every unit checks the file
 before starting a new job, arm, view or Opus batch: `dev-84` stops new development jobs that are not already running

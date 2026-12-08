@@ -110,3 +110,20 @@ Plan: `PLAN.md`. Newest entry last.
   from cache (O-A, O-K replayed) with a new O-B brief: check the fix, keep boats b1, four sessions at a time, record
   the deviation; O-C's checker re-checks the fix. Known gap kept as it was: relative paths with an inner `..` are
   not resolved by the pattern audit; the strace guard covers them.
+
+## 2026-12-08 12:20 UTC: checkpoint T+5:15
+
+- Weekly window 77 % at 12:04 UTC (`allowed_warning`, past 75 %): about 6 % an hour. Lead's changes (BUILD.md, before
+  "The stop file"): Opus batches first and stopped only at `all-88` (no `opus-85`); A3 cut (marker `a3-cut`); X, the
+  freeze, the held-out runs and lane R after the reset (2026-12-09 11:00 UTC). Builders already running (C-C, J-C)
+  finish and are checked.
+- Markers since 10:45, all passed: `c-screen` (11:49), `c-v5` (11:49), `c-views` re-check, `cands-v2`, `j-for-o`
+  (11:29), `p5` (11:29), `p4` v2. `p2`, `p3` in at 11:57, check running.
+- Lane O: O-B's check failed the lead's audit fix v1 (11:50): the lookahead let a dot-run folder climb out
+  (`.../../../o2-x/answer.json`), and a relative climb with an inner `..` (`x/../../o2-x`) was caught by neither
+  version nor by strace (its hits grep matches absolute paths only). Fix v2 (marker `o-audit-fix` v2, 12:16): O-B's
+  candidate regex (the whole dot run resolved against the folder) and a new rule resolving every relative token with
+  an inner `..`; 30 of 30 tests; on every real transcript (round 1's nine and boats b1) old and new agree except two
+  VOID to CLEAN, both voided only by an ellipsis (round 1's n3-standard-res-1 among them); none newly VOID. No Opus
+  batch has run since boats b1; O-B checks v2 before its first batch.
+- Disk 8.6 GB free.

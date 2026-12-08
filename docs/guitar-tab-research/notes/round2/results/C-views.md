@@ -1,8 +1,8 @@
 # Round 2, unit C-A: the cleaned views and the screen (lane C)
 
-Builder record, written 2026-12-08 11:08 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
+Builder record, written 2026-12-08 11:49 UTC. Numbers only. Design: `../design-C.md` (C1, C6); binding: `../BUILD.md` (C-A row, the lead's decision 1). Work folder `/home/user/notes/runs/round2/C/` (`bin/`, `views/<S>/<V>.json` recipes, `logs/`, `out/`); tool outputs `/home/user/notes/runs/round2/tools/<S>/<view>/<tool>/` (notes.csv, float16 rolls `<S>.npz` for the Riley models, source.json). Every score below is gtr-eval 0.12.1 `notes` through `shared/bin/score.sh` (lane C, method `<tool>@<view>`, fold `screen`), eval ids in the last column. Nothing of an h2-* song was opened, listed or run.
 
-**Status:** screen complete at 10:57 UTC (c-screen v2); V5 running in lane C's chain (marker c-v5 when done)
+**Status:** complete at 11:49 UTC: views V0s and V1-V5 of the six songs; the screen (96 tool outputs on V0s and V1-V4) and gaps-paper and gaps on V5 (12 more); markers c-views (07:11), c-screen (v1-partial 10:13, v2 10:58, v3 11:49 with V5 in the option lists), c-v5 (11:49)
 
 ## The views
 
@@ -14,9 +14,9 @@ Builder record, written 2026-12-08 11:08 UTC. Numbers only. Design: `../design-C
 | V2 | hpss-m1: the same with margin 1 (the HPSS harmonic part) | `views.py` | r1789, r1797 |
 | V3 | decaysub: per bin, the ring predicted from 3 frames back (decaying peak hold, 1.2 s at 100 Hz falling as f^-0.6, within 0.1-2.5 s) pushed down to -10 dB, STFT 4096 / hop 441 | `views.py` | r1789, r1797 |
 | V4 | psub-m1-6db: X (1 - 0.5 M_p), margin 1 | `views.py` | r1789, r1797 |
-| V5 | demucs-nodrums: the recording minus htdemucs_6s's drums stem (demucs 4.1.0, `--shifts 0`, `--float32`, 2 threads; weights `5c90dfd2-34c22ccb.th`, SHA-256 `34c22ccb381c6f9f...`, in each recipe) | `views_demucs.py` | see the run list |
+| V5 | demucs-nodrums: the recording minus htdemucs_6s's drums stem (demucs 4.1.0, `--shifts 0`, `--float32`, 2 threads; weights `adefossez/HTDemucs-6s` `5c90dfd2.safetensors` at revision 3c5ee475, SHA-256 `d2a1745f0744721f...`, run offline, in each recipe) | `views_demucs.py` | r1950, capo r1971 |
 
-The gain is computed on the mono recording and applied to each channel (mono view float32, stereo PCM 24-bit; V0s keeps 16-bit). Each recipe `C/views/<S>/<V>.json` holds the parameters, the script's SHA-256 and the SHA-256 of input and output; `views.py --verify <recipe>` (V5: `views_demucs.py --verify`) remakes a view and compares. View audio is deleted after its last tool ran.
+The gain is computed on the mono recording and applied to each channel (mono view float32, stereo PCM 24-bit; V0s keeps 16-bit). Each recipe `C/views/<S>/<V>.json` holds the parameters, the script's SHA-256 and the SHA-256 of input and output; `verify_view.py <recipe>` remakes a view and compares (a float WAV up to its PEAK chunk's write time, see the notes). View audio is deleted after its last tool ran; only the recipes are left in `C/views/`.
 
 Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilot's hpss-m1 crop to 2.4e-7 (max abs). A whole-song HPSS view equals a crop only when the crop starts on the 512-sample hop grid (then max abs diff 0 one second in from the edges); the pilot crops (40, 70, 25 s) start off the grid, so V1, V2 and V4 differ from them by about -32 dB RMS (standard, V2). V3 (hop 441, on the grid) equals the pilot's decaysub crops exactly from 5-10 s after the crop start.
 
@@ -33,6 +33,7 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 | V0s original delayed 256 samples (control) | 0.9535 (-0.0001) | 0.8203 (-0.0014) | 0.8938 (-0.0017) | 0.8818 (+0.0006) | 0.9614 (-0.0012) | 0.9443 (+0.0024) | 0.9092 (-0.0002) | 0.9097 | 0.9087 | 347 / 418 | 142, 70, 50 | 130 | e4093 e4094 e4095 e4097 e4100 e4101 |
 | V3 decaysub | 0.9531 (-0.0005) | 0.8088 (-0.0129) | 0.8952 (-0.0003) | 0.8868 (+0.0056) | 0.9603 (-0.0023) | 0.9283 (-0.0137) | 0.9054 (-0.0040) | 0.9117 | 0.8991 | 285 / 475 | 102, 57, 33 | 158 | e4219 e4220 e4221 e4222 e4223 e4224 |
 | V4 psub-m1-6db | 0.9287 (-0.0249) | 0.8343 (+0.0126) | 0.9009 (+0.0054) | 0.8789 (-0.0023) | 0.9639 (+0.0013) | 0.9446 (+0.0026) | 0.9085 (-0.0009) | 0.9028 | 0.9143 | 415 / 380 | 222, 58, 48 | 94 | e4234 e4235 e4237 e4240 e4241 e4242 |
+| V5 demucs-nodrums | 0.9444 (-0.0092) | 0.8217 (+0.0000) | 0.8958 (+0.0003) | 0.8824 (+0.0012) | 0.9626 (+0.0000) | 0.9399 (-0.0021) | 0.9078 (-0.0016) | 0.9075 | 0.9080 | 370 / 408 | 166, 70, 50 | 118 | e5055 e5056 e5057 e5058 e5059 e5060 |
 
 **gaps** (each tool alone, no filters; change against V0 in brackets)
 
@@ -44,6 +45,7 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 | V0s original delayed 256 samples (control) | 0.9205 (+0.0016) | 0.8296 (-0.0003) | 0.8789 (+0.0002) | 0.8345 (-0.0023) | 0.9641 (-0.0012) | 0.9396 (+0.0000) | 0.8945 (-0.0003) | 0.8780 | 0.9111 | 496 / 453 | 201, 105, 58 | 163 | e4275 e4276 e4277 e4278 e4279 e4280 |
 | V3 decaysub | 0.9366 (+0.0178) | 0.8308 (+0.0010) | 0.8519 (-0.0268) | 0.8112 (-0.0256) | 0.9628 (-0.0025) | 0.9234 (-0.0162) | 0.8861 (-0.0087) | 0.8666 | 0.9057 | 356 / 616 | 126, 80, 50 | 268 | e4413 e4414 e4415 e4416 e4417 e4418 |
 | V4 psub-m1-6db | 0.9287 (+0.0098) | 0.8337 (+0.0039) | 0.8975 (+0.0188) | 0.8428 (+0.0060) | 0.9664 (+0.0012) | 0.9396 (+0.0000) | 0.9015 (+0.0066) | 0.8897 | 0.9133 | 471 / 416 | 211, 97, 58 | 130 | e4503 e4504 e4505 e4506 e4507 e4508 |
+| V5 demucs-nodrums | 0.9273 (+0.0085) | 0.8299 (+0.0000) | 0.8817 (+0.0030) | 0.8371 (+0.0003) | 0.9653 (+0.0000) | 0.9396 (+0.0000) | 0.8968 (+0.0020) | 0.8820 | 0.9116 | 482 / 444 | 201, 101, 53 | 155 | e5177 e5178 e5179 e5180 e5181 e5182 |
 
 **bp** (each tool alone, no filters; change against V0 in brackets)
 
@@ -71,8 +73,8 @@ Check against the pilot: `views.py`'s code on the pilot crop reproduces the pilo
 
 **Option lists** (exactly the views each tool was run on for all six songs, V0 first):
 
-- gaps-paper: V0, V2, V1, V0s, V3, V4
-- gaps: V0, V2, V1, V0s, V3, V4
+- gaps-paper: V0, V2, V1, V0s, V3, V4, V5
+- gaps: V0, V2, V1, V0s, V3, V4, V5
 - bp: V0, V1, V2, V3, V4
 - fl: V0, V3, V4
 - transkun: V0
@@ -89,27 +91,31 @@ Six-song mean F1 of each view minus V0s's, and the songs (of six) on which the v
 | gaps-paper | V1 | -0.0078 | 3 (tuning, standard, boats) |
 | gaps-paper | V3 | -0.0038 | 2 (standard, closer) |
 | gaps-paper | V4 | -0.0007 | 4 (tuning, standard, september, boats) |
+| gaps-paper | V5 | -0.0014 | 4 (tuning, standard, closer, september) |
 | gaps | V0 | +0.0003 | 3 (tuning, closer, september) |
 | gaps | V2 | -0.0048 | 1 (standard) |
 | gaps | V1 | -0.0003 | 3 (tuning, standard, boats) |
 | gaps | V3 | -0.0084 | 2 (capo, tuning) |
 | gaps | V4 | +0.0069 | 5 (capo, tuning, standard, closer, september) |
+| gaps | V5 | +0.0023 | 5 (capo, tuning, standard, closer, september) |
 
 ## Option lists for C-C
 
-`C/out/options.json`: gaps-paper: V0, V2, V1, V0s, V3, V4; gaps: V0, V2, V1, V0s, V3, V4; bp: V0, V1, V2, V3, V4; fl: V0, V3, V4; transkun: V0.
+`C/out/options.json`: gaps-paper: V0, V2, V1, V0s, V3, V4, V5; gaps: V0, V2, V1, V0s, V3, V4, V5; bp: V0, V1, V2, V3, V4; fl: V0, V3, V4; transkun: V0.
 
 ## Runs (gtr-run, lane notes2/C, 2 cores each)
 
-25 runs, 182.6 slot-minutes in all.
+30 runs, 222.2 slot-minutes in all.
 
 | tool | runs | slot-minutes | run ids |
 |---|---|---|---|
 | c-views | 2 | 4.3 | r1789 r1797 |
-| riley-gaps-paper | 12 | 79.6 | r1799-r1897 |
-| riley-gaps | 5 | 68.1 | r1908-r1919 |
+| riley-gaps-paper | 13 | 90.5 | r1799-r1953 |
+| riley-gaps | 6 | 79.2 | r1908-r1967 |
 | bp-hint | 4 | 4.2 | r1920-r1925 |
 | riley-fl | 2 | 26.4 | r1938 r1945 |
+| demucs-nodrums | 2 | 17.7 | r1950 r1971 |
+| verify-view | 1 | 0.0 | r1977 |
 
 ## Deviations from BUILD.md and notes
 
@@ -127,9 +133,21 @@ Six-song mean F1 of each view minus V0s's, and the songs (of six) on which the v
 - **Pilot crops.** The pilot's HPSS crops start off the 512-sample hop grid, so the whole-song V1, V2 and V4 are not
   equal to them sample for sample (about -32 dB RMS apart on standard V2); they are equal to a crop that starts on the
   grid (max abs diff 0), and `views.py` on the pilot's crop reproduces the pilot's file to 2.4e-7.
-- **Demucs weights** came from demucs 4.1.0's own download address for `htdemucs_6s` (`5c90dfd2-34c22ccb.th`,
-  54,996,327 bytes; its SHA-256 `34c22ccb381c6f9fdbf324f04e1e2fe21aaaf293f5ded163a162697ff9a02ddd` begins with the
-  hash in the file name), into the shared cache `/home/user/gtr/cache/torch/hub/checkpoints/`.
+- **Demucs weights.** This demucs 4.1.0 looks `htdemucs_6s` up on the Hugging Face hub first, so V5 used
+  `adefossez/HTDemucs-6s` at revision `3c5ee475be622df764938de97e4281a7b07ffa58`, `5c90dfd2.safetensors`, 54,885,744
+  bytes, SHA-256 `d2a1745f0744721f6b8ca5bf469b67c651ea5ed1b52998cab033b2158609d411` (cached in
+  `/home/user/gtr/cache/hf/`). The legacy file downloaded first (`5c90dfd2-34c22ccb.th` in the torch cache, SHA-256
+  `34c22ccb381c6f9f...`) was not used. `views_demucs.py` was then changed to run offline on that snapshot and check
+  its SHA-256 before the run (no change to the audio path); tuning, standard, closer, september and boats were made by
+  the changed script, and capo's V5 was made again by it (r1971) so all six recipes name the weights used. The two
+  capo makes: stems and stereo view byte-identical; mono view identical except the write time (next item); so the
+  tools run on the first make (r1953, r1967) saw the same samples. The first recipe is kept as `V5.first.json`.
+- **Float WAVs carry their write time.** libsndfile writes a PEAK chunk with the time of writing into every float WAV,
+  so the mono views (V1-V5, float32) never remake byte for byte, while every sample does; the stereo views (PCM
+  24-bit) and V0s (16-bit) do. `views.py --verify` compares whole files and so reports the mono file as different;
+  `C/bin/verify_view.py <recipe>` remakes the view and, for a float WAV, finds the write time that makes the remade
+  file's SHA-256 equal to the recipe's (capo V5: equal except the write time, 11:05:34 UTC; gtr-run r1977), and prints
+  the SHA-256 of the samples alone.
 - **Film:** 10 s clips (stereo, 16-bit) of capo 30-40 s and standard 40-50 s for the original, every view and what
   each view took away, in `/home/user/notes/runs/round2/film/C/clips/`, listed in `film/C/assets.json`.
 - **h2 guard:** a process listing at 07:15 UTC showed lane K's process names with an h2 slug (ffmpeg and a check
