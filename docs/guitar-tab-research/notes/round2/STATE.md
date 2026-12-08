@@ -267,3 +267,11 @@ Plan: `PLAN.md`. Newest entry last.
   lane O's shim (ruling `ho-p6-ruling`): found after the freeze, before any held-out score; the HO checker verifies it.
 - P6: the O runner's shim is recorded in `results/heldout.md` part 2 before any batch; three h2-rise batches started,
   none finished yet. Disk 13 GB free.
+
+## 2026-12-08 18:25 UTC: held-out checkpoint
+
+- Weekly window 88 % at 18:17 UTC. No line crossed.
+- Lists: `ho-lists-h2-rise` 17:29, `ho-lists-h2-footprints` 17:58, `ho-lists-h2-hurt` 18:17 (64 HO jobs since 17:40,
+  all exit 0). P6: `ho-p6-h2-rise` 17:48, `ho-p6-h2-footprints` 18:04; h2-hurt's three repeats running. 17 held-out
+  Opus batches finished, all CLEAN under audit v3, $19.89. Nothing scored yet except each repeat by run_o.sh.
+- Disk 13 GB free.

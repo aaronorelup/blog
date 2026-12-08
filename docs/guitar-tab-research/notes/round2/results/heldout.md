@@ -2,6 +2,116 @@
 
 Part 1 (the HO runner: lists and scores) and part 2 (the O runner: P6) are written by their units.
 
+## Part 1: the lists (HO runner r2-ho-run)
+
+Written by the HO runner of the held-out runs (2026-12-08, 16:52-18:20 UTC). Numbers only: no key, tab or audio of any
+held-out song, and no score: nothing here opened a key or scored a list (the scoring step scores each list once,
+later). Work folder `/home/user/notes/runs/round2/HO/<slug>/` (not in git).
+
+### Before running
+
+- The freeze: `frozen-rules-2.json` on origin/main (commit cc7a2f08, 16:46:44 UTC); `X/frozen-rules-2.json` SHA-256
+  67f3acf9... equals origin/main's copy, so `r2lib.guard_slug` allows `h2-*`.
+- `X/frozen/*` against `files_sha256`: **139 of 139 equal** at 16:52, 17:59 and 18:17 UTC; the only other files under
+  `X/frozen/` are 36 bytecode and numba cache files in `__pycache__` (none elsewhere). The two round-1 scripts that
+  `run_heldout.sh` calls outside `X/frozen/` (`methods/riley/riley_post.py`, `dev-tools/bin/mid2notes.py`) equal their
+  frozen copies in `code/r1/lib/`; `riley_post.py` checks the three weights' SHA-256 itself.
+- The STOP file was absent at every check (before each song's run, before each marker).
+
+### Setup per song (`HO/<slug>/setup.json`, from the held-out record, never from a key)
+
+| slug | record, section | tuning (MIDI, string 6 first) | capo | strings | Basic Pitch range (frozen rule) | length |
+|---|---|---|---|---|---|---|
+| h2-rise | `h2-rise.md`, Tuning and capo (step 3): D A D G B E | 38 45 50 55 59 64 | 4 | steel | 89.8-1318.5 Hz | 189.781 s |
+| h2-footprints | `h2-footprints.md`, Tuning and capo (step 3): D G B G B E | 38 43 47 55 59 64 | 4 | nylon | 89.8-1318.5 Hz | 149.143 s |
+| h2-hurt | `h2-hurt.md`, Tuning and capo: standard | 40 45 50 55 59 64 | 0 | nylon | 80.0-1046.5 Hz | 92.949 s |
+
+### Procedure
+
+`bash X/frozen/run_heldout.sh <slug> HO/<slug>` (SHA-256 c3b3c31d..., unchanged) through the glue below: the five tools
+on the original audio (round 1's commands), lane C's views V0s V1 V2 V3 V4 by the frozen recipes and the 15 tool-view
+pairs, then the 15 stages of `xheld.py` (facts, hits, confident, r1methods, ring, cands1, cands2, feats, p2p3, learn,
+anneal_p4, anneal_u1, emit, japply, collect), every heavy step through gtr-run lane `notes2/heldout`, one chain at a
+time, songs in the order h2-rise, h2-footprints, h2-hurt. Lists: `HO/<slug>/lists/<row>/notes.csv` and `manifest.json`.
+The views were deleted after their tools ran; their recipes stay in `HO/<slug>/root/C/views/<slug>/`.
+
+### The glue fix (a deviation from `frozen-rules-2.json`, found after the freeze and before any held-out list existed)
+
+- **What failed.** h2-rise's first run: the five tools on the original audio ran (r2100-r2104, outputs kept), then the
+  frozen `views.py` refused the slug (r2105, exit 1, "refused: h2-* song (guard)"). Four frozen files refuse an `h2-*`
+  slug unconditionally, beside `r2lib.guard_slug`, which the freeze lifted: `code/C/bin/views.py` lines 51-52 (in
+  `guard`), `code/C/bin/post_tool.py` lines 37-38 (in `main`), `code/C/bin/cclib.py` lines 61-62 (in `guard`, used by
+  the p2p3 stage) and `code/shared/bin/ring.py` lines 102-103 (in `guard`, "belt and braces", used by the ring, learn
+  and anneal stages). The first failed in the run; the other three were found by reading the code on the procedure's
+  path and fixed at the same time, so no tool ran twice. X's test used boats, a development song, so this path had no
+  test before (X-pick.md, deviation 5).
+- **The fix, glue only.** `HO/glue/gluelib.py` (SHA-256 d2252a29...) and a mirror folder `HO/glue/mirror/`:
+  `run_heldout.sh` there is a symlink to the frozen file, `code/shared` a symlink to the frozen folder, and three
+  wrappers (`bin/xheld.py` db3cc66c..., `code/C/bin/views.py` 49fd86d7..., `code/C/bin/post_tool.py` a790fc49...) run
+  the frozen files. Every frozen file the glue runs is SHA-256 checked against `frozen-rules-2.json` before it runs.
+  In the four files only, the one line `raise SystemExit("refused: ...")` under `if <slug>.startswith("h2-"):` is
+  replaced at load time by `__import__("gluelib").guard_slug(<slug>)`, which calls the frozen `r2lib.guard_slug` (it
+  still refuses `h2-*` while `frozen-rules-2.json` is not on origin/main). Same line count; no bytecode of a patched
+  module read or written; the files on disk unchanged (the hash checks above). It changes which songs the code
+  accepts, not any method, setting or threshold.
+- h2-rise was then run again (r2106-r2136: the tools of step 1 skipped, their outputs present); h2-footprints and
+  h2-hurt ran once each through the glue, with no failure.
+
+### Runs
+
+| slug | gtr-run (lane notes2/heldout, label "HO <slug> ...") | runs | cores | slot-minutes | CPU minutes | wall (UTC) |
+|---|---|---|---|---|---|---|
+| h2-rise | r2100-r2136 (r2105 the refusal above) | 37 | 2 each | 33.0 | 57.1 | 8.0 min (16:55-17:03) + 25.6 min (17:03-17:29) |
+| h2-footprints | r2138-r2174 | 36 | 2 each | 28.6 | 46.2 | 29.1 min (17:29-17:58) |
+| h2-hurt | r2177-r2212 | 36 | 2 each | 17.7 | 29.8 | 18.1 min (17:58-18:17) |
+
+Ids in between belong to other lanes (lane O's held-out builds ran on the other slot). Total 79.3 slot-minutes. Lane
+K's earlier work on these songs used the same lane name; the lists' runs are r2100 and later, labelled "HO".
+
+### The lists (note counts; nothing scored)
+
+| list | h2-rise | h2-footprints | h2-hurt |
+|---|---|---|---|
+| pick (= P1, byte-identical) | 656 | 284 | 333 |
+| P0 vote5+filters | 648 | 284 | 328 |
+| P1 fusion+filters | 656 | 284 | 333 |
+| P2 C2 | 657 | 280 | 327 |
+| P3 C3 (report row) | 657 | 285 | 332 |
+| P4 haze v2 | 649 | 284 | 327 |
+| P5 J-for-O | 647 | 285 | 329 |
+| U1 (report) | 528 | 239 | 255 |
+| J1 (report) | 645 | 287 | 330 |
+| J-R (report) | 844 | 320 | 402 |
+| fl+filters | 708 | 294 | 345 |
+| gaps+filters | 637 | 278 | 328 |
+| gaps-paper+filters | 634 | 289 | 335 |
+| transkun+filters | 649 | 276 | 349 |
+| bp+filters | 1136 | 461 | 501 |
+| vote3+filters | 654 | 289 | 330 |
+| gate+filters | 634 | 278 | 328 |
+| lists per song | 19 | 19 | 19 |
+
+The 19 include vote5+filters and fusion+filters under their own names as well as P0 and P1 (byte-identical copies).
+P6 is not made here (Opus; part 2). Candidate tables for the ORACLE rows (inputs only, scored later): cands v1
+1,372 / 531 / 630 rows, cands v2 1,614 / 642 / 736 (242 / 111 / 106 new rows from the view pairs).
+
+**Markers** `markers/ho-lists-<slug>` (every list with SHA-256 and note count, `manifest.json`, P5's `prob.csv`, the
+key-free files `run_p6_heldout.md` step 1 copies, the run ids): h2-rise 17:29:12, h2-footprints 17:58:49, h2-hurt
+18:17:15 UTC.
+
+### Notes
+
+1. `post_tool.py` looks for a view's recipe under round 2's own `C/views/<slug>/`, so the held-out view tools'
+   `source.json` carry `view_recipe: null`; the recipes are in `HO/<slug>/root/C/views/<slug>/`. Metadata only: cands
+   v2 checks each pair's `notes_sha256`, which is equal.
+2. The views' recipes name the glue wrapper as their script and command (the wrapper runs the frozen `views.py`,
+   7601c11f..., after its check).
+3. Not run here: `kinds.py` and the candidates' recall and ceiling F1, which read the keys; they belong to the scoring
+   step. Their inputs, the cands v1 and v2 tables, are made by `run_heldout.sh`.
+4. h2-rise's sensitivity row (its without-roll-doubts key) uses the same lists; only the scoring differs.
+5. Film: `film/HO/` holds 10 s (30-40 s, a window fixed in advance) of h2-hurt's original and of its view V4, 16-bit
+   stereo WAV, cut from the view before `run_heldout.sh` deleted it (no extra compute), with `assets.json`.
+
 ## Part 2: P6 runs (O runner r2-ho-p6)
 
 Written by the O runner of the held-out runs (2026-12-08, from 16:50 UTC). Numbers only: no key, tab or audio of any
@@ -132,3 +242,55 @@ Diffs against the frozen originals (`diff original copy`):
 songs boats and capo, with their three dev repeats, it writes lists byte-identical to `O/out/P6/<S>/notes.csv`.
 Before the build, the development records `O/inputs/build-opens-{feats,render}.strace.json` were saved in
 `HO-p6/backup/`; each held-out build's strace summary is kept in `HO-p6/<slug>/` and the development files restored.
+
+### h2-rise
+
+- Step 1: 11 key-free files copied from `HO/h2-rise/` (P5's prob.csv and notes.csv, cands, J, facts, hits) and the frozen brief; SHA-256 in the marker.
+- Step 2 feats: gtr-run r2137 (lane notes2/O, 2 cores, 37.3 s), exit 0, flagged 0, `/gtv/truth` strings in the strace log 0.
+- Step 2 render: gtr-run r2139 (lane notes2/O, 2 cores, 61.4 s), exit 0, flagged 0, `/gtv/truth` strings in the strace log 0.
+- `O/inputs/band.json` and `O/key/letters.json` byte-identical after the build; brief = frozen `heldout.json`; letters of h2-rise = `letters_heldout.json`: True. Band 0.2-0.8: 116 candidates, 88 spots, 3 batches (40/40/8 spots).
+
+| batch | s | $ | output tokens (thinking) | turns | audit v3 | strace hits | ruling | LEARNED in | kept |
+|---|---|---|---|---|---|---|---|---|---|
+| o2-M-h2-rise-r1-b1 | 340 | 1.35 | 22460 (11248) | 25 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r1-b2 | 352 | 1.42 | 27091 (14146) | 30 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r1-b3 | 141 | 0.68 | 12296 (5998) | 21 | CLEAN | 0 | - | yes | yes |
+| o2-M-h2-rise-r2-b1 | 453 | 1.83 | 31213 (18788) | 34 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r2-b2 | 353 | 1.58 | 29158 (17374) | 31 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r2-b3 | 155 | 0.82 | 14173 (6708) | 25 | CLEAN | 0 | - | yes | yes |
+| o2-M-h2-rise-r3-b1 | 350 | 1.41 | 26720 (14099) | 34 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r3-b2 | 358 | 1.59 | 28458 (16548) | 30 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-rise-r3-b3 | 153 | 0.86 | 13544 (6939) | 24 | CLEAN | 0 | - | yes | yes |
+
+- 9 batches, 9 kept; $11.53 at list prices (the result lines), 44.2 session-minutes.
+- Repeat r1: 3 batches, 14.8 min wall, $3.45, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r1): yes.
+- Repeat r2: 3 batches, 16.8 min wall, $4.23, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r2): yes.
+- Repeat r3: 3 batches, 15.3 min wall, $3.85, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r3): yes.
+- P6 list `HO/h2-rise/lists/P6/notes.csv` (SHA-256 `40192a25bdb7b1cd...`): the frozen rule over 3 repeat(s); 116 candidates decided, 72 in 0.2-0.6, 72 overridden there, 17 changed against P5; 642 notes (P5 647). Not scored here.
+
+### h2-footprints
+
+- Step 1: 11 key-free files copied from `HO/h2-footprints/` (P5's prob.csv and notes.csv, cands, J, facts, hits) and the frozen brief; SHA-256 in the marker.
+- Step 2 feats: gtr-run r2175 (lane notes2/O, 2 cores, 27.8 s), exit 0, flagged 0, `/gtv/truth` strings in the strace log 0.
+- Step 2 render: gtr-run r2176 (lane notes2/O, 2 cores, 21.6 s), exit 0, flagged 0, `/gtv/truth` strings in the strace log 0.
+- `O/inputs/band.json` and `O/key/letters.json` byte-identical after the build; brief = frozen `heldout.json`; letters of h2-footprints = `letters_heldout.json`: True. Band 0.2-0.8: 29 candidates, 29 spots, 1 batches (29 spots).
+
+| batch | s | $ | output tokens (thinking) | turns | audit v3 | strace hits | ruling | LEARNED in | kept |
+|---|---|---|---|---|---|---|---|---|---|
+| o2-M-h2-footprints-r1-b1 | 276 | 1.30 | 27917 (17440) | 21 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-footprints-r2-b1 | 275 | 1.39 | 24666 (15184) | 24 | CLEAN | 0 | - | no | yes |
+| o2-M-h2-footprints-r3-b1 | 235 | 1.09 | 20505 (11023) | 20 | CLEAN | 1 | admitted | no | admitted |
+
+- 3 batches, 3 kept; $3.78 at list prices (the result lines), 13.1 session-minutes.
+- Repeat r1: 1 batches, 4.8 min wall, $1.30, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r1): yes.
+- Repeat r2: 1 batches, 4.8 min wall, $1.39, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r2): yes.
+- Repeat r3: 1 batches, 4.3 min wall, $1.09, run_o.sh exit 0, scored by run_o.sh once (lane notes2/O, label o2-M-r3): yes.
+- P6 list `HO/h2-footprints/lists/P6/notes.csv` (SHA-256 `39a58870f119e4d9...`): the frozen rule over 3 repeat(s); 29 candidates decided, 16 in 0.2-0.6, 16 overridden there, 7 changed against P5; 286 notes (P5 285). Not scored here.
+- o2-M-h2-footprints-r3-b1 had 1 strace hit with its audit CLEAN: an execve whose argv string strace cut at 32
+  characters (`"/home/user/o2/o2-M-h2-footprints"...`). Under the lead's `o-strace-ruling` (`O/ob/strace_ruling.py`:
+  execve only, the cut string a prefix of its own folder, audit v3 CLEAN, 25,117 open lines with none outside the
+  folder; O-B's xscan 0 flags) it is not a hit, so it is kept (run_p6_heldout.md step 3) and its answer enters P6's
+  combination (copied to `HO-p6/h2-footprints/admitted/r3/answers/b1.json`, SHA-256 equal to the attempt's
+  `answer.json`). run_o.sh had not kept it at run time, so repeat r3's score of record (made once by run_o.sh) holds
+  lane J's decisions for its spots; it is not rescored (held-out: each repeat scored once). The default was sent to
+  the lead before it happened (no `ho-p6-ruling.2` came).
