@@ -97,6 +97,14 @@ The inputs changed by design (H2.0): the cents offset from the audio (-10 agains
 round 1's frozen tool lists from `r2lib` (the fl and gaps lists round 1's haze read are other copies of the same runs,
 onsets within about 1 ms). Not isolated (it is higher, not lower).
 
+**Isolated by H-A's checker** (`markers/h-cols-v1.failed`, 09:09 UTC; `haze.py` unchanged, inputs swapped, scored by
+the gtr-eval CLI at round 1's own choice, lam 0.3, theta 0.55): cents -9 (round 1's, from the key) with round 1's tool
+copies gives **0.651643** (347 of 437), round 1 exactly; cents -9 with S0's copies 0.652256 (+0.0007); cents -10 (from
+the audio, as built) with round 1's copies 0.657944 (+0.0063). So the haze code reproduces round 1 exactly on round 1's
+inputs, and the +0.0076 is the key-free cents offset (H2.0, by design) plus +0.0007 to +0.0013 from the tool copies.
+No code change can move the number of record without reading the key's cents; the checker cannot waive the 0.005 band,
+so **accepting "exact on round 1's inputs" as the H0 check is the directing session's decision** (H-B, 2026-12-08).
+
 ## Aaron's first point: share decided per step
 
 A candidate's decision step is its last removal if it never came back. At each song's LOSO choice (H0: flat lam 0.3;

@@ -110,6 +110,24 @@ unchanged. The same run found gaps-paper on V2 complete on all six songs and add
 The mean of the original and the HPSS view ranks the disputed candidates better than the original on five songs of
 six (september is the exception, -0.028), as the pilot found on crops; the HPSS view alone does not (three of six).
 
+**v1.2** (09:16, run r1900): gaps-paper finished on every screen view, so its columns on V0s, V1, V3 and V4 joined
+(40 columns; the mean is now over V0, V1, V2, V3, V4; V0s, the half-hop-delayed original with nothing removed, is the
+control and stays out of the mean). gaps-paper's onset roll, disputed candidates:
+
+| view | all | disputed | disputed per song (capo, tuning, standard, closer, september, boats) |
+|---|---|---|---|
+| V0 the recording | 0.959 | 0.760 | 0.803, 0.643, 0.719, 0.817, 0.721, 0.854 |
+| V0s control (delayed, nothing removed) | 0.960 | 0.757 | 0.806, 0.639, 0.720, 0.818, 0.708, 0.852 |
+| V1 psub-m2 | 0.962 | 0.771 | 0.797, 0.723, 0.738, 0.782, 0.711, 0.877 |
+| V2 hpss-m1 | 0.957 | 0.749 | 0.797, 0.645, 0.750, 0.767, 0.668, 0.866 |
+| V3 decaysub | 0.961 | 0.774 | 0.845, 0.622, 0.763, 0.830, 0.757, 0.827 |
+| V4 psub-m1-6db | 0.962 | 0.767 | 0.803, 0.681, 0.732, 0.817, 0.700, 0.869 |
+| mean of V0-V4 | 0.964 | 0.777 | 0.821, 0.669, 0.769, 0.828, 0.708, 0.865 |
+
+The control moves the disputed AUC by -0.002 on the mean, so the views' gains are the cleaning, not the half-hop
+shift. The mean of the five views beats the recording on five songs of six (september -0.013); no single view does
+on every song.
+
 ## The columns, cands v2
 
 PLACEHOLDER_V2
