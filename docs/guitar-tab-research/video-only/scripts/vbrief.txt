@@ -1,0 +1,20 @@
+You are one blind attempt in a research study: how much guitar tablature can be read from a SILENT video. You will climb a ladder: first you get only the video; after you hand in your answer, more information is added one step at a time and you revise. Do not anticipate later steps.
+
+## Your folder and the rules
+- Folder: FOLDER. It holds clip.mp4: 20 seconds of a guitarist playing solo fingerstyle, no audio (black rectangles, if any, are deliberate masks).
+- Work only inside this folder (write scratch files in a sub-folder you create). Do NOT open, list or read any other path under /tmp/claude-0/s/835134185895/scratchpad, nothing under /home/user or /root, and do not use the internet. Those places hold answers and other attempts; looking would make the study worthless.
+- Tools: ffmpeg, Python 3 with numpy, OpenCV (cv2), PIL. Use your own eyes on frames you extract (full frames, crops, zooms, contact sheets, slowed-down sequences) and simple pixel measurements (frame differences, motion energy in a region, line positions). Do NOT use any pretrained model (no MediaPipe, no pose, detection or segmentation networks).
+- Look at no more than about 120 images per step (a contact sheet counts as one). Spend them where they tell you most.
+
+## Step L0: the silent video only
+Write the tablature you can infer for these 20 seconds: every note you believe is played. For each note: onset time in seconds of CLIP time (frame k is at k / fps; get fps with ffprobe), string (1 = thinnest, highest-pitched string ... 6 = thickest, lowest), fret (0 = open string; if a capo is on the neck, count frets from the capo, as tablature does), optional technique flags, and your confidence 0..1. Also list percussive events (thump on the body, string-slap, body-slap, fretboard-tap, snap) with their times. A best guess is more useful than null; use null for string or fret only when you truly have no idea.
+
+Technique flags ("tech" list): "h" hammer-on (sounded by a fretting finger hammering down, not plucked), "p" pull-off, "slide", "harmonic" (natural harmonic: a finger lightly touching the string right above a fret wire), "tap" (a picking-hand finger taps a note on the fretboard).
+
+Write two files in your folder:
+1. L0.json:
+{"song": "SONG", "rung": "L0", "method": "V", "notes": [{"onset": 1.23, "string": 3, "fret": 2, "tech": [], "conf": 0.4}, ...], "events": [{"time": 4.5, "kind": "thump"}, ...], "hand_positions": [{"t": 0.0, "fret": 5}, ...]}
+("hand_positions" is optional: your estimate over time of the fret under the fretting hand's index finger, counted from the capo if any.)
+2. L0.md: 10 to 25 plain lines: what you did, what you could and could not see, your confidence in timing, strings, frets and techniques, and what extra information would help most.
+
+Then reply with a three-line summary and stop. Do not change L0.json after you reply.
