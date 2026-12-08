@@ -15,3 +15,15 @@ Plan: `PLAN.md`. Newest entry last.
 - Projects page: work "Getting every note, round two" (take #627), step "Notes round two: toward 95 to 98".
 - Workflow `notes2-heldout-keys` (wf_4c36ad4e-da3): lane K, three new songs (slots steel / nylon / other, slugs h2-*).
 - Workflow `notes2-design` (wf_09d874dc-dff): designs for lanes C, H, J, O with pilots, then BUILD.md and a critic.
+
+## 2026-12-08 06:55-07:10 UTC: designs in, build launched
+
+- Design workflow done (6 agents, 1.9 M subagent tokens, 90 min): `design-{C,H,J,O}.md`, `BUILD.md` (synthesis),
+  `CRITIC.md` (32 changes applied, 10 open items). Pilot folders under `/home/user/notes/runs/round2/design-*/`.
+- Pilot headlines: C: cleaned audio helps gaps-paper inside the vote (+0.005 to +0.022 on three slap-dense crops) and
+  hurts fl; time-gated slap removal fails even with the key's taps. H: the annealed schedule spreads the decisions as
+  Aaron asked but needs a real end-of-note rule; the fixed decay rings 1.24-1.48x too loud on standard. J: a per-note
+  judge trained across songs does not beat the vote yet (+0.0006); its use is the doubt list. O: Opus must be right on
+  more than 64 % of band notes to gain; round 1's comparable edits were right on 32 %.
+- The lead's decisions on the critic's ten items are in `BUILD.md` (section before "Briefing a builder").
+- Weekly window 48 % at 06:35 UTC. Build T0 about 07:10 UTC; due times in `BUILD.md` from T0.
