@@ -27,3 +27,8 @@ Plan: `PLAN.md`. Newest entry last.
   more than 64 % of band notes to gain; round 1's comparable edits were right on 32 %.
 - The lead's decisions on the critic's ten items are in `BUILD.md` (section before "Briefing a builder").
 - Weekly window 48 % at 06:35 UTC. Build T0 about 07:10 UTC; due times in `BUILD.md` from T0.
+- 07:00 UTC build launched (T0), six workflows, each unit a builder plus an independent checker; shared brief
+  `/home/user/notes/runs/round2/BRIEF.md`, hand-off markers in `/home/user/notes/runs/round2/markers/`:
+  `notes2-s0` wf_72884d67-3ff, `notes2-c` (C-A, C-C) wf_7177aa9b-580, `notes2-cb` wf_4cb8efc1-34f,
+  `notes2-h` (H-A, H-B) wf_de670ad6-fe3, `notes2-j` (J-A, J-B, J-C) wf_5894719c-78d, `notes2-o` (O-A, O-K, O-B, O-C)
+  wf_10867698-070. X (the pick and the freeze draft) is launched by the directing session once P2-P6 are in.
