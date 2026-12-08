@@ -275,3 +275,20 @@ Plan: `PLAN.md`. Newest entry last.
   all exit 0). P6: `ho-p6-h2-rise` 17:48, `ho-p6-h2-footprints` 18:04; h2-hurt's three repeats running. 17 held-out
   Opus batches finished, all CLEAN under audit v3, $19.89. Nothing scored yet except each repeat by run_o.sh.
 - Disk 13 GB free.
+
+## 2026-12-08 18:55 UTC: the held-out songs are scored
+
+- Workflow `notes2-heldout` (wf_485e9dc2-dba, 4 agents, 1.26 M subagent tokens) finished; `ho-scores.checked` (all seven
+  items pass). Lists: 19 per song from X/frozen plus P6; 79.3 slot-minutes; P6 18 Opus batches, all kept, $20.10.
+- **The pick (P1, fusion+filters, named in advance): 0.9516** on the three new songs (h2-rise 0.9367, h2-footprints
+  0.9751, h2-hurt 0.9431; e5415, e5458, e5478); P 0.9453, R 0.9581, 77 invented and 57 missed of 1,253 key notes.
+  On h2-rise's without-roll-doubts key 0.9350 (mean 0.9511). Pick minus P0 +0.0050 [-0.0013, +0.0109].
+- **P6 (Opus): 0.9472**, 0.0045 under the pick [-0.0102, +0.0007], level with P5 (0.9475). On the doubtful band Opus
+  was right 0.630 against the judge's 0.640 (n 189, p 0.88); on development it was 0.710 against 0.682. Opus's edge
+  did not carry to new songs.
+- Every row except Basic Pitch scored higher on the new songs than on development (P1 0.9174 to 0.9516), as in round 1
+  (0.9005 to 0.9343): these songs are easier; the order changed (P6 led P1 on development, trails here).
+- ORACLE (the key stands in for a person): candidates' ceiling 0.9926; checking 10 % / 20 % of notes in the judge's
+  doubt order lifts P5 from 0.9475 to 0.9665 / 0.9738 (Opus's order on P6: 0.9677 / 0.9740; random at 20 % about 0.951).
+- The directing session added the checker's four notes to `results/heldout.md`. Next: lane R if the window allows,
+  then the post and film.
