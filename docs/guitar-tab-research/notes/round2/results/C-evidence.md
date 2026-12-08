@@ -158,6 +158,12 @@ part goes" (V1 minus V0) is evidence on four songs of six (0.58 mean), as the pi
 gaps it is not. Basic Pitch's presence on the views carries more than on the recording (0.52 against 0.45), little
 either way.
 
+**v2.1** (10:58, run r1946): fl finished on V3 and V4 on all six songs, so its columns joined (74 `c_` columns); every
+one of v2's 64 columns is unchanged cell for cell. fl's onset roll on the disputed candidates: V0 0.728, V3 0.743, V4
+0.730, mean 0.739; **its rise from the recording to the mean of its views (`c_on_fl@mean-V0`) is 0.62 on every song
+(0.605 to 0.633)**, the steadiest single piece of lane C's evidence. The Demucs view V5 had not run by then and is in
+no column file.
+
 ## Runs (gtr-run, lane notes2/C, 2 cores each)
 
 | run | what | cores | wall s |
@@ -172,8 +178,9 @@ either way.
 | r1852 | v1.1: `pitch_tau_s` filled; gaps-paper@V2 columns | none (light, cached) | 42.0 |
 | r1900 | v1.2: gaps-paper on V0s, V1, V3, V4 | none (light, cached) | 42.2 |
 | r1926 | v2 on cands v2 | none (light, cached) | 83.3 |
+| r1946 | v2.1: fl on V3, V4 | none (light, cached) | 37.4 |
 
-Slot time 552 s (9.2 slot-minutes) of the 15 budgeted; the light runs without a slot 270 s more. A queued rewrite
+Slot time 552 s (9.2 slot-minutes) of the 15 budgeted; the light runs without a slot 308 s more. A queued rewrite
 waited 22 minutes for a slot and was stopped before it started; it ran as r1842 without one. The checker's jobs are
 its own.
 
@@ -187,6 +194,6 @@ its own.
 - **Extra columns:** the pass 1 versions (`_p1`) beside pass 2's, and `c_attack_raw_db` (the control); `c_ghost_of`
   is -1 for "none" (an empty cell means missing in the column-file format).
 - **Columns added as the screen landed:** v1 at 07:51 with the original's columns only (no view was complete on six
-  songs), v1.1 and v1.2 as gaps-paper's views completed, v2 at 10:33 with every pair complete then. Each rewrite was
-  re-checked and passed.
+  songs), v1.1 and v1.2 as gaps-paper's views completed, v2 at 10:33 with every pair complete then, v2.1 at 10:58
+  with fl's views. Each rewrite was re-checked and passed (v2.1 at 11:00).
 - **No V6:** the crop check failed its condition (above).
