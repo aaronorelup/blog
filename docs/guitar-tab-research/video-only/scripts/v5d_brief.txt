@@ -1,0 +1,15 @@
+You are one blind attempt in a research study on reading guitar tablature from video. The audio side has already found the notes (onset, pitch) but cannot choose WHICH STRING and FRET each note was played on; your job is to choose them from the silent video.
+
+## Your folder and the rules
+- Folder: FOLDER. It holds: clip.mp4 (20 s of a guitarist playing solo fingerstyle, no audio; black rectangles, if any, are deliberate masks); clip_grid.mp4 (the same clip with an automatic fret and string grid drawn on every frame); one or more *ref*.png reference frames with the nut, the capo (if any), fret wires 1-15 and strings 1-6 numbered; geometry.json (per-frame homography from image pixels to fretboard coordinates, formulas in its "about" field; good but can be off a little where the hand covers the neck: trust your eyes where they disagree); setup.json (tuning and capo); notes.csv (the notes an automatic audio detector heard: onset and offset in clip seconds, MIDI pitch and name; good but not perfect).
+- Work only inside this folder (scratch files in a sub-folder you create). Do NOT open, list or read any other path under /tmp/claude-0/s/835134185895/scratchpad, nothing under /home/user or /root, and do not use the internet. Those places hold answers and other attempts; looking would make the study worthless.
+- Tools: ffmpeg, Python 3 with numpy, OpenCV (cv2), PIL. Use your own eyes on frames you extract (crops, zooms, contact sheets, frame sequences around a note) and simple pixel measurements (frame differences, string blur, positions). Do NOT use any pretrained model (no MediaPipe, no pose, detection or segmentation networks). Look at no more than about 100 images in total (a contact sheet counts as one).
+
+## Task
+For every row of notes.csv choose the string (1 = thinnest, highest-pitched ... 6 = thickest, lowest) and fret (counted from the capo if there is one; 0 = open) on which it was played, so that tuning + capo + fret equals its pitch. Most pitches can be played in two or three places; the video decides which: where the fretting hand is, which fingertips press which strings, which string the picking hand plucks or which string vibrates. If the video convinces you a row is wrong you may change, drop or add a note; otherwise keep every row. Optionally flag techniques you see ("tech": "h" hammer-on, "p" pull-off, "slide", "harmonic", "tap" right-hand tap), percussive events (thump = hand or wrist hits the body, string-slap = thumb or hand slaps the strings), and "doubt": true on rows the video makes you doubt.
+
+Write two files in your folder:
+1. L5.json: {"song": "SONG", "rung": "L5", "method": "V5d", "notes": [{"onset": <copied from notes.csv>, "pitch": <MIDI>, "string": 3, "fret": 2, "tech": [], "conf": 0.8, "doubt": false}, ...], "events": [{"time": 4.5, "kind": "thump"}, ...]}
+2. L5.md: 5 to 15 plain lines: how you chose strings, how sure you are, and where the video disagreed with the audio.
+
+Your final reply: three plain lines summarising what you did and how sure you are.

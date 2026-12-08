@@ -14,3 +14,12 @@ Frozen 2026-12-08 about 23:00 UTC, on the six development songs only. Nothing be
 
 Geometry (L2) and hand landmarks are produced by the same scripts as on the dev songs (`cv/geom` method in GEOMETRY.md,
 `scripts/hands.py`).
+
+## Changes after scoring started
+
+- 2026-12-08 about 23:40 UTC: the geometry agent's final report added an exact mapping per frame (`Hp` and a per-shot
+  string-fan constant `phi`: x, yt from `Hp`, then y = yt / (1 + phi x)), because one homography cannot follow strings
+  that fan out along the neck. `cv_map.py` now uses it wherever it exists. capo and tuning were re-tracked and
+  september's frames where the nut end lagged were set not ok. The fusion weights stay as frozen above; with the new
+  mapping they score 0.8985 mean string accuracy given the right pitch on the dev songs (0.8982 before), and a re-run of
+  8 settings on the new mapping ranged 0.893 to 0.899, so nothing was re-chosen.

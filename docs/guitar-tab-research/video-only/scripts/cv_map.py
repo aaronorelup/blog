@@ -17,9 +17,12 @@ def canon_to_fs(xy):
     return np.stack([n, s], -1)
 
 
-def apply_H(H, pts):
+def apply_H(H, pts, phi=None):
     p = np.concatenate([pts, np.ones((len(pts), 1))], 1) @ np.asarray(H).reshape(3, 3).T
-    return p[:, :2] / p[:, 2:3]
+    q = p[:, :2] / p[:, 2:3]
+    if phi is not None:  # exact string fan: y = yt / (1 + phi * x)
+        q[:, 1] = q[:, 1] / (1 + phi * q[:, 0])
+    return q
 
 
 def main(song):
@@ -27,6 +30,8 @@ def main(song):
     g = json.load(open(f"cv/geom/{song}.json"))
     gf = {f["i"]: f for f in g["frames"]}
     gi = np.array(sorted(gf))
+    PHI = {sh["name"]: sh.get("phi") for sh in g.get("shots", [])}
+    EXACT = "--approx" not in sys.argv
     F = d["frames"]; N = len(F)
     out = {k: np.full((N, 5, 2), np.nan) for k in ("fret_tips", "pick_tips")}
     out["fret_mcp"] = np.full((N, 4, 2), np.nan)
@@ -40,10 +45,13 @@ def main(song):
             continue
         geom_ok[k] = bool(G.get("ok", True))
         H = G["H"]
+        phi = None
+        if EXACT and G.get("Hp") is not None and PHI.get(G.get("shot")) is not None:
+            H = G["Hp"]; phi = PHI[G["shot"]]
         hs = []
         for h in f["hands"]:
             P = np.array(h["pts"])[:, :2]
-            C = apply_H(H, P)
+            C = apply_H(H, P, phi)
             hs.append((C[[0, 5, 9, 13, 17]].mean(0)[0], P, C))
         if not hs:
             continue
