@@ -237,3 +237,16 @@ Plan: `PLAN.md`. Newest entry last.
 - Workflow `notes2-heldout` (wf_485e9dc2-dba): the HO runner makes every no-Opus list per song from X/frozen
   (key-free), the O runner makes P6 (M three times, audit v3, strace ruling, rule 0.2-0.6 / 0.5) as each song's lists
   land, then one scoring pass and an independent checker. Weekly window 86 % at 16:39 UTC; `all-96` at 96 %.
+
+## 2026-12-08 17:00 UTC: ruling on P6 for the held-out songs
+
+- The held-out O runner found (16:55, before running anything on an h2 song) that the frozen lane O harness accepts
+  only the six development songs: `stage_o.sh` refuses any other slug and `build_o.py`'s key-free audit hook allows
+  only the six songs' files. As frozen, P6 could not run on a held-out song; X's checker had tested the procedure on
+  boats only. Default would have been the frozen fallback, P6 = P5.
+- Lead's ruling (marker `ho-p6-ruling`, "shim"): run P6 with Opus through glue only: a shim that adds the slug to
+  `build_o.py`'s allowlist (olib.SONGS stays six, band.json and key/letters.json byte-identical), and copies of
+  `run_o.sh` and `stage_o.sh` with three changes (admit the three h2 slugs, call the copy, stop on `all-96`). No
+  method, setting or threshold changes; recorded with diffs and SHA-256 before the first batch as a deviation found
+  after the freeze and before any held-out score was seen; the HO checker verifies it. Caveat kept as on the
+  development songs: attempt folder ids carry the slug (Hurt is a well-known song).
