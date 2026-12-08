@@ -427,6 +427,12 @@ ellipsis is text, a dot-run or inner `..` that climbs out of the folder is a vio
 exemption: a Read of the attempt's own saved tool output (the CLI's tool-results file of its own session); every
 batch is audited by the latest version and re-audited under it.
 
+**Aaron's word of 2026-12-08 14:40 UTC: "you can keep going till 98% of the usage limit".** So the round goes on
+past 88 %: X with lane R's recipes, the freeze, the held-out runs and P6 on the held-out songs, in that order. The
+STOP file is removed; the directing session writes `all-96` at 96 % (no new job, arm, view or batch; running ones
+finish and record), leaving room under 98 % for work in flight. Lane R's runs and the post and film come after the
+reset if the window does not allow them.
+
 **The stop file.** The directing session reads the weekly window at each checkpoint. When a line is crossed it writes
 `/home/user/notes/runs/round2/STOP` with the line's name (`dev-84`, `opus-85`, `all-88`). Every unit checks the file
 before starting a new job, arm, view or Opus batch: `dev-84` stops new development jobs that are not already running
