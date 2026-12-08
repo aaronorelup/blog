@@ -316,3 +316,13 @@ Plan: `PLAN.md`. Newest entry last.
   in-app feedback with screenshots, accounts with per-account limits and no IPs, invite-only first, users own their
   work with a development licence and an opt-in to showcase, pay-as-you-go compute, never the Claude subscription).
 - This session keeps round 2: lane R, then the AO-112 post and film, now that the window allows them today.
+
+## 2026-12-08 20:25 UTC: the window really reset; the post starts
+
+- Weekly window 1 % at 19:42, 2 % at 19:57, 3 % at 20:13 UTC (resets 2026-12-09 11:00 UTC): Aaron's reset is real, so
+  the post and film need not wait for tomorrow. The app build session (Aaron's priority) shares the window; this
+  session keeps its own use lean.
+- Lane R: R0, R1, R4, R5 done on all three songs, R7 running, R9 last; 107 jobs, all exit 0.
+- Workflow `notes2-post` (wf_0737ab8c-155): AO-112 written in the landing clone (branch post/ao112-round2 from main),
+  an independent fact-check of every number against these records and a WRITING.md reading, fix rounds; draft: true.
+  The worse-audio section waits for `r-runs.checked`; the film slot stays a placeholder until the film exists.
