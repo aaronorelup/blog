@@ -23,3 +23,15 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
   september's frames where the nut end lagged were set not ok. The fusion weights stay as frozen above; with the new
   mapping they score 0.8985 mean string accuracy given the right pitch on the dev songs (0.8982 before), and a re-run of
   8 settings on the new mapping ranged 0.893 to 0.899, so nothing was re-chosen.
+
+## The held-out run (rules fixed before the songs arrive)
+
+- Sanitize: the same frame-grid and scene-cut check; mask any tab, note name or caption found, and record it.
+- Hands: `scripts/hands.py` on every frame. Geometry: one geometry agent with the same brief as on the dev songs and the
+  same scripts (`cv/geom/scripts`, copied to `scripts/geom/`), output in the same format with `Hp` and `phi`.
+- B, F, CV onsets, CV L6: exactly as above, whole songs.
+- V ladder: one Opus 5.5 agent per song, L0 to L6, same brief and rung messages, on the window
+  [0.3 D, 0.3 D + 20 s] (D = video length), moved later in 5 s steps only if the frame grid shows the camera is off
+  the guitar there.
+- V5d: one fresh agent per window, same brief, on [0.1 D, 0.1 D + 20] and [0.7 D, 0.7 D + 20].
+- Scored once with `scripts/score.py`; checked by two independent checkers per domain, as on the dev songs.
