@@ -300,3 +300,19 @@ Plan: `PLAN.md`. Newest entry last.
   window was reset early.
 - Lane R (wf_4d18b9ed-b11): R0 done on all three songs (samples equal to the input; its lists are checked against the
   held-out lists by the checker), R1 running; 45 jobs, all exit 0. Disk 12 GB free.
+
+## 2026-12-08 19:40 UTC: Aaron reset the weekly limit; the app build session starts
+
+- Aaron reset his weekly Claude limit (about 19:35 UTC; the 19:23 reading of 0 % was this) and asked for the guitar tab
+  app to be built and deployed live on aaronorelup.com before the window resets naturally (about 4 a.m. CT), by a
+  sub-session on Fable 5.2 (effort xhigh) using Opus 5.5 subagents, with a Command Center project and review harness as
+  the only channel for anything that needs him; he works until 6 p.m. CT and unblocks it in 15-minute breaks.
+- Handoff bundle (the picked pipeline P1, the three Riley checkpoints, the model code, the frozen round-2 folder, the env
+  list, `P1-RUN.md`) uploaded to R2: `handoff/guitar-tab-app/2026-12-08/notes-p1-bundle.tar.gz` (273 MB, SHA-256
+  4f733c6b...).
+- Build session: session_01UUo1x1dKLhiHACQ3J9wyop ("Guitar tab app v1: build and deploy live"), source this repo's
+  research/guitar-notes branch, brief with Aaron's requirements (solo fingerstyle video to the tab actually played,
+  tuning/capo form, edit and re-layout, doubt-ordered review, a corrected steady-tempo version, honest failure display,
+  in-app feedback with screenshots, accounts with per-account limits and no IPs, invite-only first, users own their
+  work with a development licence and an opt-in to showcase, pay-as-you-go compute, never the Claude subscription).
+- This session keeps round 2: lane R, then the AO-112 post and film, now that the window allows them today.
