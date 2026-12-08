@@ -292,3 +292,11 @@ Plan: `PLAN.md`. Newest entry last.
   doubt order lifts P5 from 0.9475 to 0.9665 / 0.9738 (Opus's order on P6: 0.9677 / 0.9740; random at 20 % about 0.951).
 - The directing session added the checker's four notes to `results/heldout.md`. Next: lane R if the window allows,
   then the post and film.
+
+## 2026-12-08 19:35 UTC: lane R checkpoint
+
+- The session's rate-limit event at 19:23 UTC reads the weekly window at 0 % ("allowed", no warning), resets
+  2026-12-09 11:00 UTC as before; 88 % was read at 18:17. Recorded as read; the next readings will show whether the
+  window was reset early.
+- Lane R (wf_4d18b9ed-b11): R0 done on all three songs (samples equal to the input; its lists are checked against the
+  held-out lists by the checker), R1 running; 45 jobs, all exit 0. Disk 12 GB free.
