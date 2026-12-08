@@ -180,3 +180,17 @@ Plan: `PLAN.md`. Newest entry last.
 - Disk: the file-access watch writes 50 to 80 MB of log per batch (1.3 GB in /home/user/o2-guard so far); free space
   fell from 8.6 to 7.0 GB in 45 minutes. The lead deleted an unused 8.3 GB clone of the OMAPS piano dataset in its
   own scratchpad (nothing in round 2 refers to it): 16 GB free.
+
+## 2026-12-08 13:50 UTC: checkpoint T+6:45
+
+- Weekly window 83 % at 13:45 UTC (82 % at 13:17): about 2 % an hour. No line crossed.
+- Lane O: 70 attempt folders: M r1, r2, r3 nearly complete on all six songs, A0 complete, A2 begun (A3 cut). 66
+  finished batches cost $93.14 (from the transcripts). Audits at run time: 64 CLEAN, 2 VOID (boats r1 b1 and closer
+  r1 b2, both cleared by the lead's audit v2 and v3 and admitted).
+- O-B's request (2) at 13:13: strace's default 32-character string limit cut an argv string (`python3 .../mk.py
+  /home/user/o2/o2-M-standard-r2-b2` logged as `"/home/user/o2/o2-M-standard-r2-b"...`), so run_o.sh's own-folder
+  exemption missed it and the batch was not kept. The lead checked the trace: strace prints file names in full, and
+  all 40,235 openat lines of that batch stay inside its own folder. Lead's ruling (marker `o-strace-ruling`): a cut
+  execve argv string that is a prefix of the attempt's own folder, with the audit CLEAN and no opened path outside
+  the folder, is not a hit; run_o.sh unchanged. Only ids longer than 18 characters can be hit this way.
+- Disk 14 GB free.
