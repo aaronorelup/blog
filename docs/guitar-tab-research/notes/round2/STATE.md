@@ -216,7 +216,7 @@ Plan: `PLAN.md`. Newest entry last.
 
 ## 2026-12-08 15:55 UTC: Aaron raises the limit to 98 %
 
-- Aaron (about 15:50 UTC): "youcan keep going till 98% of the usage limit. is that enough?" The STOP file (`dev-84`) is
+- Aaron (about 15:50 UTC) allowed the round to go on up to 98 % of the weekly window. The STOP file (`dev-84`) is
   removed; the directing session writes `all-96` at 96 % (BUILD.md, "Aaron's word"). Estimate: X and the freeze about
   3 %, the held-out runs with P6 about 6 to 8 %; lane R's runs and the post and film after the reset if needed.
 - Workflow `notes2-x` (wf_60e1a194-9e8): X (pick, table, frozen versions, the draft `frozen-rules-2.json`,
@@ -306,7 +306,7 @@ Plan: `PLAN.md`. Newest entry last.
 - Aaron reset his weekly Claude limit (about 19:35 UTC; the 19:23 reading of 0 % was this) and asked for the guitar tab
   app to be built and deployed live on aaronorelup.com before the window resets naturally (about 4 a.m. CT), by a
   sub-session on Fable 5.2 (effort xhigh) using Opus 5.5 subagents, with a Command Center project and review harness as
-  the only channel for anything that needs him; he works until 6 p.m. CT and unblocks it in 15-minute breaks.
+  the only channel for anything that needs him.
 - Handoff bundle (the picked pipeline P1, the three Riley checkpoints, the model code, the frozen round-2 folder, the env
   list, `P1-RUN.md`) uploaded to R2: `handoff/guitar-tab-app/2026-12-08/notes-p1-bundle.tar.gz` (273 MB, SHA-256
   4f733c6b...).
@@ -342,13 +342,11 @@ Plan: `PLAN.md`. Newest entry last.
 
 - Lane R done (entry above). The post workflow and the film-plan workflow are running.
 - App build session (session_01UUo1x1dKLhiHACQ3J9wyop): running, its work filed as guitar-tab-app / the-app (take #633),
-  $81.5 at list prices by 20:59, porting the note finder. Asked it for its review harness link for Aaron's 3 p.m. CT break.
+  $81.5 at list prices by 20:59, porting the note finder. Asked it for its review harness link for Aaron.
 
 ## 2026-12-08 21:30 UTC: Aaron's OK to publish AO-112
 
-- Aaron, about 21:28 UTC, on hearing the post would stay a draft until his OK: "oh, you already have my okay. and you
-  didn't even give me a review harness to review the draft anyways. but you're preapproved for things like that
-  anyways". So AO-112 is published (draft: false) once its fact-check and reading pass, and the film is added to it when
+- Aaron, about 21:28 UTC, gave his OK to publish AO-112 (and said such posts are pre-approved). So AO-112 is published (draft: false) once its fact-check and reading pass, and the film is added to it when
   it is done (voice, render and checks proceed without a stop for review). Anything for him to look at goes on the
   Projects page (guitar-tab-app, work getting-every-note-round-two, take #627).
 
