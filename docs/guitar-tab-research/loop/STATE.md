@@ -507,7 +507,7 @@ binding direction: `../DIRECTION.md`. Heavy files in `/home/user/gtv/loop/` (G/l
 His verdict: "I loved this a lot ... I think it does show that the method does work." On L1 placing all 628 notes of
 the nylon song from the key's notes: "this is the first time we ever hit 100% on a single song ... a huge milestone."
 No action now: "I don't have enough usage limit to do it until we reset on Tuesday. So this will be the next thing we
-do to continue this." His full words are in the HQ session report for this session (project guitar-tab-app).
+do to continue this." The quotes here are his own words, cut down; the HQ session report keeps the key sentences.
 
 What he meant by bar by bar (we built it differently): "I didn't mean that it shouldn't be able to see the other bars.
 I meant as a process, it does it bar by bar, but it's still one session that does the whole song through. The bar by
