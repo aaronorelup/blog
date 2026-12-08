@@ -351,3 +351,14 @@ Plan: `PLAN.md`. Newest entry last.
   anyways". So AO-112 is published (draft: false) once its fact-check and reading pass, and the film is added to it when
   it is done (voice, render and checks proceed without a stop for review). Anything for him to look at goes on the
   Projects page (guitar-tab-app, work getting-every-note-round-two, take #627).
+
+## 2026-12-08 21:40 UTC: the film's plan and script done; production started
+
+- Workflow `notes2-film-plan` (wf_6d1bd961-87d, 7 agents, 2.23 M subagent tokens): `FILM-PLAN-2.md` (9 chapters, about
+  9:14, 775 words, three small new kit items) and `FILM-SCRIPT-2.md` (three fact-check rounds, 14 errors fixed; the
+  last round left six small fixes, applied first in production). The lead took the plan's defaults on its twelve
+  decisions (Footprints a card only; Rise and Hurt 4 s with credits; ch02 Steal My Girl 30.5-35.1 s; two decimals for
+  development numbers; no costs on screen).
+- Workflow `notes2-film-make` (wf_3d7f8fb8-d8c): script fixes, kit items and narration, nine chapters built and
+  rendered each with its own verifier, join and master, whole-film QC on three lenses with fix rounds, web files and
+  the final check. Aaron asked for the post's link when it is live and a notice when the film is.
