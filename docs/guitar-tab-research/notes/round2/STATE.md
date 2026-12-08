@@ -384,3 +384,13 @@ Plan: `PLAN.md`. Newest entry last.
   specs: desktop all pass (33), the phone projects cannot launch on this box (its browser build is missing), as before.
 - Not yet in the post: the film (in production), the card's picture and loop (from the film), credits.cost (measured
   with the film, as round 1's costs.md).
+
+## 2026-12-08 23:27 UTC: held-out songs handed to the video-only study
+
+- The video-only study (its own session, branch research/video-only) froze its methods at 831c2a52 (pushed 23:24:20
+  UTC) and asked for the three held-out songs. The lead checked the commit on origin before answering.
+- Handed over in R2 (private), `handoff/video-tab/2026-12-08-heldout/`, 28 files, 397.5 MiB, rclone check 0
+  differences: per song the silent cut the round-2 tools got (frames checked: no tab, title or caption), the keys the
+  held-out scores of record used (hashes equal) plus h2-rise's variant-fold key, P1 (byte-equal to the list of record)
+  and the five raw single-tool lists from the frozen held-out run, and the setups from the lane K records. Nothing of it
+  in git.
