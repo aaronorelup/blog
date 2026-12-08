@@ -169,3 +169,14 @@ Plan: `PLAN.md`. Newest entry last.
   notes in the judge's order gives 0.9220 / 0.9283 / 0.9352 / 0.9449 (random order 0.9169 / 0.9176 / 0.9195 /
   0.9218). In the first 20 % of spots, a one-candidate spot's keep-or-drop always covers the answer; spots with
   several candidates have the right one among the first 1 / 2 / 3 options 0.667 / 0.902 / 0.957.
+
+## 2026-12-08 13:05 UTC: checkpoint T+6:00
+
+- Weekly window 81 % at 12:59 UTC (80 % at 12:44): about 4.4 % an hour now that only lane O works. Forecast:
+  `dev-84` about 13:40 (no development unit is running then), `all-88` about 14:35. Batches cut by `all-88` run after
+  the reset, before the freeze.
+- Lane O: O-B passed audit v3 at 12:51. 33 attempt folders at 13:00 (M r1 on all six songs, A0 on all six, M r2
+  begun); cost per batch from the transcripts $0.54 to $2.31. Every batch under the 6-dollar cap.
+- Disk: the file-access watch writes 50 to 80 MB of log per batch (1.3 GB in /home/user/o2-guard so far); free space
+  fell from 8.6 to 7.0 GB in 45 minutes. The lead deleted an unused 8.3 GB clone of the OMAPS piano dataset in its
+  own scratchpad (nothing in round 2 refers to it): 16 GB free.

@@ -189,9 +189,10 @@ as O-K passed it, with the fixed `bin/audit_o.py` (below); nothing else in the h
 
 - Why: boats M r1 b1 read VOID only because Opus wrote "44.93, 45.52, ..., 49.04" into `LEARNED.md`; the `..` of the
   ellipsis resolved to `/home/user/o2`, which O-A's copy of the audit forbids (critic F3).
-- `bin/audit_o.py`: `d9dbd796…5fd592` (O-K passed) -> fix 1 `4ca30ebb…f4d1a9` (lead, 11:46:14Z) -> **fix 2
-  `ef04a139…e3e676`** (lead, marker `o-audit-fix` v2, 12:16:53Z; checked by O-B, `o-audit-fix.checked` 12:19:10Z).
-  Every batch from 12:19 runs with fix 2.
+- `bin/audit_o.py`: `d9dbd796…5fd592` (O-K passed) -> fix 1 `4ca30ebb…f4d1a9` (lead, 11:46:14Z) -> fix 2
+  `ef04a139…e3e676` (lead, 12:16:53Z; checked by O-B 12:19:10Z) -> **fix 3 `01d2517e…2f7b89`** (lead, 12:44:39Z;
+  checked by O-B, `o-audit-fix.checked` 12:51:33Z). Batches that ended from 12:19 to 12:44 were audited with fix 2,
+  later ones with fix 3; every finished batch was re-audited with fix 3 (below).
   - Fix 1, one regex (line 57): `\.\.(?:/…)?` -> `\.\.(?!\.)(?:/…)?`, a `..` followed by another `.` is text. Its
     tests 19 of 19; the O-K-passed audit 15 of 19 (fails exactly the 4 ellipsis cases). **Failed by O-B**
     (`o-audit-fix.failed.1150`, 11:50:11Z): it lets a real escape through, a directory named with three or more
@@ -213,7 +214,19 @@ as O-K passed it, with the fixed `bin/audit_o.py` (below); nothing else in the h
     read-only runner check, `O/ob/xscan.py`: every path of the attempt's strace normalised (relative ones from the
     attempt folder) against the same roots and exemptions as `run_o.sh`; self-test 3 of 3 planted escapes flagged,
     boats b1 0 flags. It does not change `run_o.sh`'s keep decision; a flag holds new chains and goes to the lead.
+  - Fix 3, at O-B's request (`o-audit-fix.request.1234`): o2-M-closer-r1-b2 read VOID only because the claude CLI
+    saved one of its long tool outputs (43.1 KB) under `/root/.claude/projects/<the attempt folder>/<its own session
+    id>/tool-results/` and told the model to Read it. Fix 3 counts exactly that Read as inside (Read only, one init
+    session id, one file name after normalisation). Tests 38 of 38; O-B's 19-form probe equal to fix 2's; O-B's 10
+    probes of the exemption (`probe_v3.out`): only that Read is CLEAN; another session id, another attempt's folder, a
+    deeper path, a climb out, the session transcript, two init ids, a Bash cat of the same file, a Glob or Grep over
+    it stay VOID.
+  - Re-audit of every finished batch with fix 3 at 12:51 (`ob/reaudit.py`): 21 of 21 CLEAN, strace hits 0, xscan 0
+    flags. o2-M-closer-r1-b2 admitted as boats b1 was (its `LEARNED.md` not carried: b3 had started); the new chains
+    held 1.7 minutes (12:50:05 to 12:51:45) until fix 3 was checked.
 - No main batch started before fix 2 was checked (the first at 12:19:22).
+- The leak scan of a carried `LEARNED.md` is unchanged: closer M r1 b1's failed it on "Key" (the musical key) and
+  "truth" ("not yet checked against the truth"), so b2 started without it, as `run_o.sh` is built to do.
 - Round 1, for the record only: under its own `audit_e3.py`, 0 of its 7 Opus attempts read VOID by the same ellipsis
   rule (that audit lists the attempts' root `/home/user/e3` itself as outside, not forbidden); under O-A's copy as
   O-K passed it, 1 of 7 would have (n3-standard-res-1, "p@t p@t ..." in a heredoc). Round 1's numbers are not
