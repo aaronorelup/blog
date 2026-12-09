@@ -1,6 +1,6 @@
 # Independent checks of the dev-song scores
 
-Run 2026-12-09 about 00:05 UTC as one workflow: for each of four domains, two checkers wrote their own scoring code
+Run 2026-12-08 about 23:25 UTC as one workflow: for each of four domains, two checkers wrote their own scoring code
 from the written definitions alone (no access to the study's scorer, scores or numbers), one using optimal one-to-one
 matching and one greedy matching; then a third agent compared the three sets row by row and read all the code.
 Keys were read from R2 into memory only. Rows: `checks/rows_<domain><checker>.json` (numbers only).
@@ -33,7 +33,7 @@ L5 and L6 string accuracy 0.967 to 1.000, closer L6 base rate of wrong notes 0.1
 
 ## Second check: the held-out run and the 17 extra development windows
 
-Run 2026-12-09 about 02:30 UTC, the same way (two checkers per domain with their own code, one reconcile agent).
+Run 2026-12-09 about 00:30 UTC, the same way (two checkers per domain with their own code, one reconcile agent).
 
 | Domain | Rows | Disagreements beyond tolerance | Verdict |
 |---|---|---|---|

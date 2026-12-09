@@ -17,7 +17,7 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
 
 ## Changes after scoring started
 
-- 2026-12-08 about 23:40 UTC: the geometry agent's final report added an exact mapping per frame (`Hp` and a per-shot
+- 2026-12-08 about 23:10 UTC: the geometry agent's final report added an exact mapping per frame (`Hp` and a per-shot
   string-fan constant `phi`: x, yt from `Hp`, then y = yt / (1 + phi x)), because one homography cannot follow strings
   that fan out along the neck. `cv_map.py` now uses it wherever it exists. capo and tuning were re-tracked and
   september's frames where the nut end lagged were set not ok. The fusion weights stay as frozen above; with the new
@@ -35,17 +35,22 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
   the guitar there.
 - V5d: one fresh agent per window, same brief, on [0.1 D, 0.1 D + 20] and [0.7 D, 0.7 D + 20].
 - Scored once with `scripts/score.py`; checked by two independent checkers per domain, as on the dev songs.
-- 2026-12-09 about 00:20 UTC, before any held-out song was scored: the scorer was corrected to the written definitions
+- 2026-12-08 about 23:40 UTC, before any held-out song was scored: the scorer was corrected to the written definitions
   after the independent check (CHECKS.md). The methods did not change; all dev numbers were rescored.
-- 2026-12-09 about 01:00 UTC, held-out run, before any held-out score: the h2-rise vision agent reported at L2 that the
+- 2026-12-09 about 00:02 UTC, held-out run, before any held-out score: the h2-rise vision agent reported at L2 that the
   supplied grid's string lines sit one string too high; a check of the geometry QA frames confirmed it for the whole
   video (fret lines correct; h2-footprints and h2-hurt not affected). The geometry agent also had to add an
   optical-flow tracker for h2-hurt's handheld shots. F is reported twice on h2-rise: as delivered (primary, the frozen
   run) and with the string coordinate moved by one string (secondary, "stringfix").
   The L3 message to the h2-rise agent added one sentence confirming its own L2 finding ("its string lines sit one
   string too high on this video; keep your own string numbering"); no other rung message differed.
-- 2026-12-09 about 01:30 UTC: the held-out folder names carry the song titles (h2-rise, h2-footprints, h2-hurt), and so
+- 2026-12-09 about 00:07 UTC: the held-out folder names carry the song titles (h2-rise, h2-footprints, h2-hurt), and so
   do three dev ids (closer, september, boats). The h2-hurt ladder agent wrote that knowing the id "Hurt" biased its L0
   chord reading; no other agent's notes mention a song identity. From its L1 message on, the h2-hurt agent was asked
   to read only what the video shows. The held-out L5 window agents for h2-footprints and h2-hurt get neutral folder
   names and song ids (ho-B, ho-C); the two h2-rise window agents had already started under "h2-rise".
+
+Note added 2026-12-09 00:55 UTC: the clock times on the lines above were first written as estimates, and four of
+them were wrong (some read later than the events they come before). They are corrected here from the session log and
+the commit times; the order of events did not change. Every held-out deviation was recorded in a commit (ba16434 at
+00:02:58, ca7049d at 00:08:42) before the first held-out score (00:11).
