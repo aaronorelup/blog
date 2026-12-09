@@ -20,7 +20,7 @@ class AoBlind extends HTMLElement {
 
     for (const r of rows) {
       r.el.classList.add('ao-blind-row');
-      r.el.style.setProperty('--ao-cols', String(r.figs.length));
+      r.el.style.setProperty('--ao-cols', String(Math.min(r.figs.length, 5))); // more than five wrap into lines of five
       const title = r.el.getAttribute('data-row');
       if (title) r.el.prepend(h('p', { class: 'ao-blind-title', text: title }));
       r.figs.forEach((f) => {
