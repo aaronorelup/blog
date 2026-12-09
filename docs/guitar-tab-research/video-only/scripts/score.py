@@ -97,10 +97,30 @@ def match_times(ta, tk, tol=TOL):
     return n
 
 
+def string_acc_pitch_first(att, key, tuning, capo):
+    """tie-free: each attempt note with an implied pitch is paired one-to-one (nearest first, 50 ms) with a key note of
+    the SAME pitch; returns (fraction of those pairs on the same string, number of pairs)."""
+    cand = []
+    for i, a in enumerate(att):
+        sa, fa = a.get("string"), a.get("fret")
+        if sa is None or fa is None or not 1 <= sa <= 6:
+            continue
+        p = tuning[6 - sa] + capo + fa
+        for j, k in enumerate(key):
+            if k["pitch"] == p and abs(k["onset"] - a["onset"]) <= TOL + EPS:
+                cand.append((abs(k["onset"] - a["onset"]), i, j))
+    cand.sort(); ua, uk, same, n = set(), set(), 0, 0
+    for d, i, j in cand:
+        if i in ua or j in uk:
+            continue
+        ua.add(i); uk.add(j); n += 1; same += att[i]["string"] == key[j]["string"]
+    return (same / n if n else None), n
+
+
 def f1(tp, n_att, n_key):
-    p = tp / n_att if n_att else 0.0
+    p = tp / n_att if n_att else None
     r = tp / n_key if n_key else 0.0
-    return (2 * p * r / (p + r) if p + r else 0.0), p, r
+    return (2 * p * r / (p + r) if (p is not None and p + r) else 0.0), p, r
 
 
 def tab_scores(att, key, ds=0, df=0):
@@ -165,6 +185,8 @@ def score(attempt, key_override=None):
         if same_pitch:
             out["on_matched"]["string_acc_given_right_pitch"] = float(np.mean([att[i]["string"] == key[j]["string"] for i, j in same_pitch]))
             out["on_matched"]["n_right_pitch"] = len(same_pitch)
+        sp, nsp = string_acc_pitch_first(att, key, tuning, capo)
+        out["on_matched"]["string_acc_pitch_first"] = sp; out["on_matched"]["n_pitch_first"] = nsp
     # shift-invariant: best global fret shift, string shift, both
     if any(a.get("string") is not None for a in att):
         best = {}

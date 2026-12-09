@@ -1,0 +1,140 @@
+{
+ "h2-rise|ladder": {
+  "V": {
+   "str_pitch_first": 0.9846153846153847,
+   "n": 65
+  },
+  "B": {
+   "str_pitch_first": 0.7076923076923077,
+   "n": 65
+  },
+  "F": {
+   "str_pitch_first": 0.8461538461538461,
+   "n": 65
+  },
+  "F_stringfix": {
+   "str_pitch_first": 0.8615384615384616,
+   "n": 65
+  }
+ },
+ "h2-rise|w1": {
+  "V": {
+   "str_pitch_first": 1.0,
+   "n": 75
+  },
+  "B": {
+   "str_pitch_first": 0.8026315789473685,
+   "n": 76
+  },
+  "F": {
+   "str_pitch_first": 0.9473684210526315,
+   "n": 76
+  },
+  "F_stringfix": {
+   "str_pitch_first": 0.9342105263157895,
+   "n": 76
+  }
+ },
+ "h2-rise|w2": {
+  "V": {
+   "str_pitch_first": 0.9855072463768116,
+   "n": 69
+  },
+  "B": {
+   "str_pitch_first": 0.7391304347826086,
+   "n": 69
+  },
+  "F": {
+   "str_pitch_first": 0.8695652173913043,
+   "n": 69
+  },
+  "F_stringfix": {
+   "str_pitch_first": 0.9130434782608695,
+   "n": 69
+  }
+ },
+ "h2-footprints|ladder": {
+  "V": {
+   "str_pitch_first": 1.0,
+   "n": 37
+  },
+  "B": {
+   "str_pitch_first": 1.0,
+   "n": 37
+  },
+  "F": {
+   "str_pitch_first": 1.0,
+   "n": 37
+  }
+ },
+ "h2-footprints|w1": {
+  "V": {
+   "str_pitch_first": 1.0,
+   "n": 33
+  },
+  "B": {
+   "str_pitch_first": 1.0,
+   "n": 33
+  },
+  "F": {
+   "str_pitch_first": 1.0,
+   "n": 33
+  }
+ },
+ "h2-footprints|w2": {
+  "V": {
+   "str_pitch_first": 1.0,
+   "n": 39
+  },
+  "B": {
+   "str_pitch_first": 1.0,
+   "n": 39
+  },
+  "F": {
+   "str_pitch_first": 1.0,
+   "n": 39
+  }
+ },
+ "h2-hurt|ladder": {
+  "V": {
+   "str_pitch_first": 0.9868421052631579,
+   "n": 76
+  },
+  "B": {
+   "str_pitch_first": 0.9736842105263158,
+   "n": 76
+  },
+  "F": {
+   "str_pitch_first": 0.8552631578947368,
+   "n": 76
+  }
+ },
+ "h2-hurt|w1": {
+  "V": {
+   "str_pitch_first": 0.9692307692307692,
+   "n": 65
+  },
+  "B": {
+   "str_pitch_first": 0.9692307692307692,
+   "n": 65
+  },
+  "F": {
+   "str_pitch_first": 0.9230769230769231,
+   "n": 65
+  }
+ },
+ "h2-hurt|w2": {
+  "V": {
+   "str_pitch_first": 1.0,
+   "n": 77
+  },
+  "B": {
+   "str_pitch_first": 1.0,
+   "n": 77
+  },
+  "F": {
+   "str_pitch_first": 1.0,
+   "n": 77
+  }
+ }
+}

@@ -30,3 +30,27 @@ After the fix the study's 358 numbers agree with the greedy checker on every row
 matching checker within 0.03 (14 rows differ by more than 0.005, all from optimal against greedy pairing in tied
 chords). 47 numbers changed in all; the largest: standard L4 tab F1 after the best time shift 0.565 to 0.595, tuning
 L5 and L6 string accuracy 0.967 to 1.000, closer L6 base rate of wrong notes 0.186 to 0.155. No conclusion changed.
+
+## Second check: the held-out run and the 17 extra development windows
+
+Run 2026-12-09 about 02:30 UTC, the same way (two checkers per domain with their own code, one reconcile agent).
+
+| Domain | Rows | Disagreements beyond tolerance | Verdict |
+|---|---|---|---|
+| HA, held-out vision ladder (3 songs x 7 rungs) | 126 | 0 | the reconcile agent's own scorer reproduced all 126 to 1e-9 |
+| HB, held-out string choice (9 windows + whole songs) | 74 | 0 | two whole-song rows differ by 0.0004 between greedy and pair-count-first matching |
+| HC, held-out video-only onsets | 3 (+3 chance) | 0 | chance rows were in the score file but not exported to the check |
+| HD, held-out flags and doubt | 20 | 1 | percussive precision of an attempt that reported no events was 0.0; it is undefined. Fixed: the scorer now reports null |
+| E, 17 development L5 windows | 102 | 2 | not a bug but ties: in chords, "string right given the right pitch" could move by up to 0.07 depending on which of several equally good pairings the matcher picks (closer w1 and w3, layout B) |
+
+Because of the ties in domain E, the write-up now measures string choice with a tie-free pitch-first pairing (each note
+paired with the nearest key note of the same pitch within 50 ms). Every method scores a little lower under it; the win,
+tie and loss counts between the methods are unchanged (RESULTS.md section 2).
+
+### Third check: the pitch-first measure
+
+One more independent agent wrote its own code for the pitch-first measure from the definition alone (without reading my
+scorer or my numbers) and computed all 99 rows that use it: dev L5 windows for B, F and V, held-out windows for B, F,
+F_stringfix and V, and the whole-song rows. All 99 agree with mine to within 1e-9. It also tried the four places where
+the definition leaves a choice (window end open or closed, the attempt's own pitch field or the pitch implied by
+string and fret, the order of candidates tied on time, the 50 ms edge): none of them changes any row.

@@ -55,33 +55,37 @@ What each rung adds, plainly:
 
 ## 2. The key question: given the audio's notes, does the video choose string and fret better than a layout from the pitches alone?
 
-Yes, by a wide margin. "String right" is measured only on notes whose pitch was right, so audio errors do not count.
+Yes, by a wide margin. "String right" is measured only on notes whose pitch was right, so audio errors do not count:
+each note of a method is paired with the nearest key note of the same pitch within 50 ms, and we ask whether the string
+is the same. (The checkers showed that the first version of this measure, which reused the general note matching,
+could move by up to 0.07 in chords where several pairings tie; this pitch-first version has no ties. Rankings and
+win counts are the same under both.)
 
 **23 twenty-second windows** (the 6 ladder windows at L5 plus 17 more windows, each read by a fresh blind agent given
 everything up to L5 at once):
 
-| Method | mean string right | note-weighted | min over windows | mean exact tab F1 | wrong-string notes |
+| Method | mean string right | note-weighted | min over windows | mean exact tab F1 | wrong-string notes (of about 1530) |
 |---|---|---|---|---|---|
-| B, pitch-only layout (Viterbi, least hand movement) | 0.84 | 0.84 | 0.39 | 0.74 | 235 |
-| F, B plus video hand position from computer vision | 0.90 | 0.90 | 0.69 | 0.80 | 143 |
-| V, vision agent | 0.98 | 0.98 | 0.90 | 0.89 | 28 |
+| B, pitch-only layout (Viterbi, least hand movement) | 0.82 | 0.80 | 0.33 | 0.74 | 300 |
+| F, B plus video hand position from computer vision | 0.89 | 0.88 | 0.59 | 0.80 | 177 |
+| V, vision agent | 0.98 | 0.98 | 0.88 | 0.89 | 36 |
 
 V beats B on 17 windows, ties on 5 (first-position passages where every pitch has one sensible place) and loses on 1
 (by 0.001). V beats F on 17, ties on 5, loses on 1. F beats B on 16 and ties on 7. The video removes about 9 out of 10
 of the string mistakes the pitch-only layout makes. The gain is largest where the arrangement moves up the neck:
-closer windows 0.39-0.64 (B) against 0.90-1.00 (V).
+closer windows 0.33-0.67 (B) against 0.88-0.99 (V).
 
 **Whole songs, computer-vision fusion only** (the vision agent was run on windows, not whole songs):
 
 | Song | B string right | F string right | B tab F1 | F tab F1 |
 |---|---|---|---|---|
 | boats | 1.000 | 1.000 | 0.942 | 0.942 |
-| capo | 0.805 | 0.885 | 0.747 | 0.826 |
-| closer | 0.609 | 0.778 | 0.455 | 0.640 |
-| september | 0.757 | 0.805 | 0.722 | 0.773 |
-| standard | 0.924 | 0.948 | 0.818 | 0.848 |
+| capo | 0.796 | 0.880 | 0.747 | 0.826 |
+| closer | 0.512 | 0.720 | 0.455 | 0.640 |
+| september | 0.744 | 0.796 | 0.722 | 0.773 |
+| standard | 0.893 | 0.925 | 0.818 | 0.848 |
 | tuning | 0.975 | 0.979 | 0.826 | 0.829 |
-| mean | 0.845 | 0.899 | 0.752 | 0.810 |
+| mean | 0.820 | 0.883 | 0.752 | 0.810 |
 
 Why it works: the box the video puts the fretting hand in (its lowest fingertip's fret, -1 to +4) holds the true fret
 for 88-100 % of fretted notes on every song (boats 100, capo 94, closer 88, september 100, standard 100, tuning 100).
@@ -147,22 +151,24 @@ Per song, exact tab F1 at L0 / L3 / L5: h2-rise 0.10 (0.55 after its 0.09 s shif
 (strings 100 % right on timed notes) / 0.51 / 0.96; h2-hurt 0.05 / 0.30 / 0.93. The same pattern as the development
 songs: the silent video alone gives strings and rough frets, onsets double it, pitches finish it.
 
-String choice given the pitches, 9 held-out windows (ladder window plus two more per song):
+String choice given the pitches (string right, pitch-first, as above), 9 held-out windows (ladder window plus two
+more per song):
 
 | | pitch-only layout B | fusion F | vision agent V |
 |---|---|---|---|
-| h2-rise, 3 windows | 0.81, 0.80, 0.82 | 0.87, 0.95, 0.90 (string-fixed 0.86, 0.93, 0.91) | 0.99, 1.00, 0.99 |
+| h2-rise, 3 windows | 0.71, 0.80, 0.74 | 0.85, 0.95, 0.87 (string-fixed 0.86, 0.93, 0.91) | 0.99, 1.00, 0.99 |
 | h2-footprints, 3 windows | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 |
-| h2-hurt, 3 windows | 0.97, 0.97, 1.00 | 0.86, 0.94, 1.00 | 0.99, 0.97, 1.00 |
-| mean of 9 | 0.93 | 0.95 | 0.99 |
+| h2-hurt, 3 windows | 0.97, 0.97, 1.00 | 0.86, 0.92, 1.00 | 0.99, 0.97, 1.00 |
+| mean of 9 | 0.91 | 0.94 | 0.99 |
+| wrong-string notes (of about 537) | 56 | 39 | 5 |
 
-Whole songs (string right given the right pitch, then tab F1): h2-rise B 0.78 / 0.69, F 0.91 / 0.84, F string-fixed
-0.93 / 0.87; h2-footprints B = F = 1.00 / 0.98; h2-hurt B 0.99 / 0.93, F 0.94 / 0.89. The h2-rise variant key without
-the roll-order doubts gives the same picture (B 0.79, F 0.91, V 0.99-1.00 on the windows).
+Whole songs (string right, then tab F1): h2-rise B 0.74 / 0.69, F 0.90 / 0.84, F string-fixed 0.92 / 0.87;
+h2-footprints B = F = 1.00 / 0.98; h2-hurt B 0.99 / 0.93, F 0.94 / 0.89. The h2-rise variant key without the
+roll-order doubts gives the same picture.
 
 So on the held-out songs: the vision agent again beats or ties the pitch-only layout on every window; it only has
-room to help where the arrangement moves up the neck (h2-rise). The computer-vision fusion helps on h2-rise (+0.13)
-and hurts on h2-hurt (-0.04), whose handheld, steep, cut-up camera views put the fingertips in the wrong cells
+room to help where the arrangement moves up the neck (h2-rise). The computer-vision fusion helps on h2-rise (+0.16 over
+the whole song) and hurts on h2-hurt (-0.05), whose handheld, steep, cut-up camera views put the fingertips in the wrong cells
 (only 52 % of frames had a usable fretting hand). The fusion needs a steady, frontal view; the vision agent coped
 with both.
 
@@ -175,8 +181,8 @@ h2-footprints 0.832 to 0.850, h2-hurt 0.725 to 0.720.
 
 Good for:
 1. **Choosing string and fret for the audio's notes.** This is the clear win. Given the pitches, a vision agent picks
-   the right string 98-99 % of the time where a least-movement layout gets 84-93 %, and removes about 9 in 10 of the
-   layout's string mistakes. It matters most where the player moves up the neck (closer, capo, september, h2-rise);
+   the right string 98-99 % of the time where a least-movement layout gets 82-91 %, and removes about 9 in 10 of the
+   layout's string mistakes (dev 300 to 36, held-out 56 to 5). It matters most where the player moves up the neck (closer, capo, september, h2-rise);
    in first-position passages there is nothing to choose and all methods tie.
 2. **Flagging doubtful notes.** The vision agents' "doubt" flags were right 34 of 40 times (85 %) across both sets,
    against 5-22 % base rates. Many wrong audio notes are percussive hits heard as pitches, and the video sees the hand
@@ -184,7 +190,8 @@ Good for:
 3. **String slaps, sometimes**: capo 13 of 13 and standard 6 flags all real, but none of h2-rise's 8 were flagged,
    so this is not reliable yet.
 4. **Hand position** for cheap computer vision: the fretting-hand box holds the true fret 88-100 % of the time on
-   steady frontal shots, worth +5 points of string accuracy at zero token cost.
+   steady frontal shots, worth +3 to +7 points of string accuracy at zero token cost on steady
+   frontal shots, but it costs 4 points on h2-hurt's handheld views.
 
 Not good for:
 1. **A tab from the silent video alone.** About half the notes, exact tab F1 0.15-0.25 (0.3-0.4 after fixing one
