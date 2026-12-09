@@ -10,6 +10,7 @@ credits:
   owner: "Aaron"
   worker: "Opus 5.5 fleet"
   orchestrator: "Opus 5.5 xhigh"
+  cost: 583
 preview:
   verdict: "The video picks the string"
   takeaway: "Watching the video, the agent put 98 notes in 100 on the right string. A program working from the audio's pitches alone got 80, and 88 with a hand tracker."
@@ -17,13 +18,26 @@ preview:
     - "The picture alone scored 21 out of 100 for exactly right notes. The audio's note starts took it to 52, pitches to 88."
     - "On three new songs, run once at the end, the agent got 99 and the program 90. The tracker hurt it on handheld video."
     - "34 of the 40 notes it flagged as doubtful were wrong, but it flagged under half the wrong notes and no body thumps."
-  # Uncomment once scripts/tools/preview-media.mjs has made the files: the build refuses missing preview media.
-  # image: "/media/previews/guitar-tab-silent-video.webp"
-  # loop: the image's path with .mp4 in place of .webp
-  # alt: "TODO"
+  image: "/media/previews/guitar-tab-silent-video.webp"
+  loop: "/media/previews/guitar-tab-silent-video.mp4"
+  alt: "Three ways to choose the string side by side: notes alone 80, with a hand tracker 88, a vision agent watching the video 98 in 100 on the right string"
 ---
 
-<!-- FILM: ao-shots block goes here -->
+<ao-shots>
+<video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Tabs from a silent video" poster="/media/guitar-tab-silent-video/film/poster.webp" src="/media/guitar-tab-silent-video/film/guitar-tab-silent-video.mp4"><track kind="captions" srclang="en" label="English" src="/media/guitar-tab-silent-video/film/captions.vtt"></video>
+<ol>
+<li data-t="0:00"><img src="/media/guitar-tab-silent-video/film/chapters/01.webp" alt="A fretting hand on a steel-string guitar neck, Steal My Girl, silent, under the heading From a guitar video to tab" loading="lazy">The question</li>
+<li data-t="0:48.23"><img src="/media/guitar-tab-silent-video/film/chapters/02.webp" alt="The ladder of seven rungs, from the silent video at the bottom to every audio tool at the top" loading="lazy">A ladder of seven rungs</li>
+<li data-t="1:47.23"><img src="/media/guitar-tab-silent-video/film/chapters/03.webp" alt="A strip of six string lines from Imagine over time, each pluck a small jog, the agents' own trick" loading="lazy">The silent video</li>
+<li data-t="2:59.73"><img src="/media/guitar-tab-silent-video/film/chapters/04.webp" alt="Bars of the tab score at each rung: 21, 25, 25, 52, 53, 88 and 88 out of 100" loading="lazy">Adding the audio</li>
+<li data-t="3:45.17"><img src="/media/guitar-tab-silent-video/film/chapters/05.webp" alt="Three ways to choose the string: notes alone 80, with a hand tracker 88, a vision agent 98 in 100 on the right string" loading="lazy">Choosing the string</li>
+<li data-t="5:11.40"><img src="/media/guitar-tab-silent-video/film/chapters/06.webp" alt="Thirty flags, twenty-five of them on notes that really were wrong" loading="lazy">Doubtful notes</li>
+<li data-t="5:55.47"><img src="/media/guitar-tab-silent-video/film/chapters/07.webp" alt="Three cream song cards, Rise, Footprints and Hurt, held back until the methods were frozen" loading="lazy">Three new songs</li>
+<li data-t="7:09.77"><img src="/media/guitar-tab-silent-video/film/chapters/08.webp" alt="Three rounds of checks: 358 numbers, 17 more windows, and 99 of 99 agreeing" loading="lazy">Checking the numbers</li>
+<li data-t="7:30.13"><img src="/media/guitar-tab-silent-video/film/chapters/09.webp" alt="Three closing cards: the silent video alone 21, the right string 98 to 99 in 100, and about 0.25 million tokens per 20 seconds" loading="lazy">For the app</li>
+</ol>
+<figcaption><b>Tabs from a silent video</b><span class="ao-meta">8:23 · seven steps from a silent guitar video to every audio tool, three ways to choose the string, three new songs · captions in the player · click a chapter to play from it</span></figcaption>
+</ao-shots>
 
 I'm building a web app that turns a video of someone playing fingerstyle guitar into tabs, guitar music written as the
 fret to press on each string. Two earlier posts, [round 1](/ledger/guitar-notes-played/) and
@@ -39,6 +53,10 @@ across the strings that raises every note), a grid of the frets, when each note 
 start at each moment, their pitches, and last everything the audio tools from rounds 1 and 2 found. A note counts as
 exactly right when it starts within a twentieth of a second of the real one, on the same string and fret. Every missed
 or invented note lowers the score out of 100.
+
+My agents also made the film at the top, 8 minutes 23 seconds long. It climbs the ladder step by step, puts the
+three ways of choosing the string side by side, and ends on the three new songs, the checks and what it means for the
+app.
 
 ## What came out
 
@@ -296,6 +314,10 @@ tracker is a cheap first pass on a steady, front-on video, as long as its fret g
 
 ## What it cost
 
+The study, the film and this post took 143 Claude Opus 5.5 agents and the one leading them. At Anthropic's list prices
+for its API that comes to about $583, and it all ran on my Claude subscription. The narration ran on my ElevenLabs
+plan, and no graphics card was rented.
+
 A whole 3-minute song at the pitch step would be about 9 stretches and 2 to 2.5 million tokens. The hand tracker ran
 over every frame in 5 to 10 minutes a song on one processor core.
 
@@ -331,5 +353,6 @@ over every frame in 5 to 10 minutes a song on one processor core.
 
 </details>
 
-*Researched and run by a team of Claude Opus 5.5 agents on 2026-12-08 and 2026-12-09. Every rule, run and score is in
-[the research folder](https://github.com/aaronorelup/blog/tree/64c98d3d/docs/guitar-tab-research/video-only).*
+*Researched and run by a team of Claude Opus 5.5 agents on 2026-12-08 and 2026-12-09, and the film made by them on
+2026-12-09, narrated with an ElevenLabs voice. Every rule, run and score is in
+[the research folder](https://github.com/aaronorelup/blog/tree/952a414a/docs/guitar-tab-research/video-only).*
