@@ -394,3 +394,12 @@ Plan: `PLAN.md`. Newest entry last.
   held-out scores of record used (hashes equal) plus h2-rise's variant-fold key, P1 (byte-equal to the list of record)
   and the five raw single-tool lists from the frozen held-out run, and the setups from the lane K records. Nothing of it
   in git.
+
+## 2026-12-09 02:20 UTC: the film is live
+
+- The round-2 film (9:12, nine chapters, captions) passed its per-chapter checks and the whole-film picture, sound and
+  story checks with no blocking finding, and is at the top of AO-112 (main 55e565a6, version.json confirmed).
+- Before landing: an independent review fixed the film sentence (the judge's notes are never played) and three alt texts;
+  three narration moments were transcribed again with four methods and no word is missing (1:46.8 "its slaps" is the
+  one worth a listen); the round's cost was measured and recounted independently to the cent (`costs.md`).
+- AO-112's "What it cost" section and credits now carry the measured figures: about $1,300 at list prices, the film $255.
