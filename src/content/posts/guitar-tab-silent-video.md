@@ -1,7 +1,7 @@
 ---
 id: "AO-114"
-title: "How much of a guitar tab an AI can read from a silent video"
-summary: "Claude agents started from the picture alone and got one more clue from the audio at each step. I also tested whether the video helps choose the string for each note the audio hears."
+title: "What the video adds when an AI writes a guitar tab"
+summary: "Claude agents watched guitar videos with the sound off, then got one more clue at each step up to the audio's notes. Does watching help pick each note's string?"
 date: 2026-12-09
 topic: "agents"
 project: []
@@ -12,11 +12,11 @@ credits:
   orchestrator: "Opus 5.5 xhigh"
 preview:
   verdict: "The video picks the string"
-  takeaway: "Given the audio's pitches, a Claude agent watching the video put 98 notes in 100 on the right string. A program working from the pitches alone got 82."
+  takeaway: "Watching the video, the agent put 98 notes in 100 on the right string. A program working from the audio's pitches alone got 80, and 88 with a hand tracker."
   points:
-    - "The silent video alone got 21 notes in 100 exactly right. The audio's note start times took it to 52, its pitches to 88."
-    - "On three new songs, run once, it was 99 against 91. A token-free hand tracker got 94, worse on handheld video."
-    - "34 of the 40 notes it flagged as doubtful were really wrong. It missed most thumps, harmonics and hammer-ons."
+    - "The picture alone scored 21 out of 100 for exactly right notes. The audio's note starts took it to 52, pitches to 88."
+    - "On three new songs, run once at the end, the agent got 99 and the program 90. The tracker hurt it on handheld video."
+    - "34 of the 40 notes it flagged as doubtful were wrong, but it flagged under half the wrong notes and no body thumps."
   # Uncomment once scripts/tools/preview-media.mjs has made the files: the build refuses missing preview media.
   # image: "/media/previews/guitar-tab-silent-video.webp"
   # loop: the image's path with .mp4 in place of .webp
@@ -25,40 +25,39 @@ preview:
 
 <!-- FILM: ao-shots block goes here -->
 
-I'm building a web app that turns a video of someone playing fingerstyle guitar into tabs, guitar music written as
-the fret to press on each string. Two earlier posts, [round 1](/ledger/guitar-notes-played/) and
-[round 2](/ledger/guitar-notes-round-two/), were about getting the notes from the sound. This one asks what the
-picture adds. **Watching the video with the sound off, a Claude agent got 21 notes in 100 exactly right. With the
-audio's pitches it reached 88, and from there the video chose each note's string far better than a program working
-from the pitches alone, 98 times in 100 against 82.** On three new songs, run once at the end, that was 99 against 91.
+I'm building a web app that turns a video of someone playing fingerstyle guitar into tabs, guitar music written as the
+fret to press on each string. Two earlier posts, [round 1](/ledger/guitar-notes-played/) and
+[round 2](/ledger/guitar-notes-round-two/), were about getting the notes from the sound. This one asks what the picture adds.
+**With the sound off, a Claude agent scored 21 out of 100. With the audio's pitches it reached 88.** The same note can
+often be played on two or three strings, and there the video helped most. **Watching, the agent put 98 notes in 100 on
+the right string. A program working from the pitches alone got 80.** On three new songs, run once at the end, it was 99
+against 90.
 
-My agents also made the film at the top, about 7 minutes long. It climbs the test step by step, puts the three ways
-of choosing the string side by side, and ends on the three new songs and the checks.
-
-The test is a ladder of seven steps. At the bottom an agent gets only the silent video, and each step up hands it one
-more clue: the tuning and the capo (a clamp across the strings that raises every note), a grid of the frets, when each
-note starts in the audio, how many start there, their pitches, and last everything the audio tools have. A note is
-exactly right when it starts within 50 ms of the real one on the same string and fret, and every missed or invented
-note lowers the score out of 100.
+The test is a ladder of seven steps, on six fingerstyle songs whose real tabs I have, timed to the recordings. At the
+bottom an agent gets only the silent video, and each step up hands it one more clue: the tuning and the capo (a clamp
+across the strings that raises every note), a grid of the frets, when each note starts in the audio, how many notes
+start at each moment, their pitches, and last everything the audio tools from rounds 1 and 2 found. A note counts as
+exactly right when it starts within a twentieth of a second of the real one, on the same string and fret. Every missed
+or invented note lowers the score out of 100.
 
 ## What came out
 
-- **The silent video gives a rough tab.** It found about half the notes, and on those it named the right string 70
-  times in 100 and the right fret 54 times.
-- **Its timing runs early**, by 0.03 to 0.14 seconds, because the finger moves before the string sounds.
+- **The silent video gives a rough tab.** It found about 4 notes in 10, and about half of what it marked wasn't a real
+  note. On the ones it timed right it named the right string 70 times in 100 and the right fret 54. Its timing often
+  ran early, by 0.03 to 0.14 seconds on six of the nine songs, probably because the finger moves before the string
+  sounds.
 - **Two clues from the audio did most of the work.** Knowing when each note starts lifted the score from 25 to 52, and
   the pitches lifted it to 88. The tuning, the capo and the fret grid had added 4.
-- **Given the pitches, the agent was right about the string 98 times in 100.** A program placing each note where the
-  hand moves least got 82, and with a hand tracker 89. The agent cut the program's wrong-string notes from 300 to 36,
-  and the gain was biggest where the player goes up the neck.
-- **Its doubt flags are worth showing to a person.** 34 of the 40 notes it called doubtful were really wrong, where the
-  audio's lists had 5 to 22 wrong notes in 100.
-- **It mostly misses playing techniques**, like body thumps, harmonics and hammer-ons.
-- **The hand tracker uses no AI tokens and needs a steady, front-on view.** Added to the program, it lifted Closer
-  from 51 to 72 notes in 100 on the right string, and cost 5 on Hurt's handheld shots.
-- **The three new songs looked the same**, 15 from the silent video, 51 with note starts and 94 with pitches.
-- **The agent is the expensive part**, about 0.2 to 0.3 million tokens, the word pieces a model reads and writes, for
-  every 20 seconds of music.
+- **The video helped most where the player goes up the neck.** The agent cut the program's wrong-string notes from 300
+  to 36.
+- **A hand tracker is the cheap middle ground.** This software finds the fingertips in every frame, and it lifted the
+  program to 88. Beyond a fret grid an agent draws once per song, it uses no AI tokens, the word pieces a model reads
+  and writes. It needs a steady, front-on view.
+- **Its doubt flags are worth showing to a person.** A note it called doubtful was really wrong 34 times in 40, where
+  the audio's lists had 4 to 22 wrong notes in 100. But it caught only 34 of the 76 wrong notes.
+- **It mostly misses playing techniques**, like thumping the guitar's body or sounding a note with the fretting hand
+  alone.
+- **The agent is the expensive part**, about 0.2 to 0.3 million tokens for every 20 seconds of music.
 
 ## The ladder
 
@@ -73,7 +72,7 @@ note lowers the score out of 100.
 <tr><td>+ the pitches</td><td>88</td><td>94</td></tr>
 <tr><td>+ all the audio tools</td><td>88</td><td>93</td></tr>
 </tbody></table>
-<figcaption><b>Notes exactly right at each step</b> The average of one 20-second stretch per song, one agent per song all the way up.</figcaption>
+<figcaption><b>Score for exactly right notes, out of 100</b> The average of one 20-second stretch per song, one agent per song all the way up.</figcaption>
 </ao-bars>
 
 Each song got one Claude Opus 5.5 agent on a fixed 20-second stretch, the same agent from the bottom step to the top,
@@ -82,8 +81,9 @@ but used no other AI model and no internet.
 
 <details><summary>Every step, song by song, and the other measures</summary>
 
-Notes exactly right, out of 100. In brackets, after the one time shift of the whole stretch that helped most, when one
-helped.
+Score for exactly right notes, out of 100. In brackets, after the one time shift of the whole stretch that helped
+most, when one helped. The score counts missed and invented notes together. As a plain share, 69 of the 417 real
+notes were exactly right at the bottom step, 202 once the note starts came in, and 369 with the pitches.
 
 | song | silent | + tuning | + grid | + starts | + counts | + pitches | + all |
 |---|---|---|---|---|---|---|---|
@@ -108,9 +108,11 @@ and within two are shares of the notes it timed right.
 | + all the audio tools | 94 | 98 | 97 | 98 | 98 |
 
 - The tuning and the capo helped by making chord shapes make musical sense. September went from 42 to 60.
-- The fret grid added almost nothing. Every agent had already built its own from the frets and the dots on the neck,
-  within about a tenth of a fret of the one it was given.
-- The steps, the methods and the scoring were written down before any attempt was scored.
+- On the six songs the fret grid added almost nothing. Every agent had already built its own from the frets and the
+  dots on the neck, within about a tenth of a fret of the one it was given. On the new songs it added 6, nearly all
+  on Footprints.
+- The steps, the methods and the scoring were written down before any attempt was scored, except the string measure,
+  which was changed after the checks (see Checking the numbers).
 - The answer keys are the arrangers' tabs timed to the recordings. None of the agents being tested saw them.
 - How many notes start at each moment added nothing measurable.
 
@@ -128,10 +130,11 @@ seconds early and scored 0, and moving the whole stretch by that amount lifted i
 - The fret mistakes weren't one fixed offset, like every fret read one too high, which would show up as one wrong
   amount far more often than the rest. Of 143 frets at the second step, 92 were right and no single wrong amount came
   up more than 15 times.
-- Notes seen in the picture came 0.03 to 0.12 seconds early on four of the six songs.
+- Notes seen in the picture came 0.03 to 0.12 seconds early on four of the six songs. On Closer the best shift went
+  the other way, by 0.24 seconds.
 - Strings were often right and frets often not. A finger resting on a string looks a lot like one pressing it.
-- A hand tracker, MediaPipe, finds the fingertips in every frame. Peaks of motion around the picking hand, moved 60 ms
-  later, found the note starts at about twice chance on a close-up camera and barely above it on a wide shot.
+- The hand tracker, MediaPipe, finds the fingertips in every frame. Peaks of motion around the picking hand, moved 60
+  ms later, found the note starts at about twice chance on a close-up camera and barely above it on a wide shot.
 - Steal My Girl and Closer scored 49 on timing, where random starts, the same number of them, would score 30 and 29.
   Imagine scored 46 against 26. Three Little Boats scored 20, below the 23 of random starts.
 - The agents did better on wide shots by watching the strings rather than the hand. On September their timing score
@@ -141,67 +144,73 @@ seconds early and scored 0, and moving the whole stretch by that amount lifted i
 
 ## Choosing the string
 
-Once the audio has the notes, the video's job is to say where each one was played, since the same pitch can often be
-played on more than one string. Three methods got the audio's notes and chose a string and fret for each.
+Three methods got the audio's notes and chose a string and fret for each.
 
 - **The program** places each note where the fretting hand moves least. It's what the app could do today without the
   video.
-- **The program with the hand tracker** adds where MediaPipe puts the fretting hand on a map of the neck.
-- **The agent** is a fresh Claude Opus 5.5 agent watching the video, with every clue up to the pitches.
+- **The program with the hand tracker** adds where the tracker puts the fretting hand on a map of the neck.
+- **The agent** is Claude Opus 5.5 watching the video with every clue up to the pitches: the ladder's agent on its
+  stretch, and a fresh agent on each of the others.
 
 <ao-bars max="100" unit="in 100">
 <table><thead><tr><th>Method</th><th>Six songs, 23 stretches</th><th>Three new songs, 9 stretches</th></tr></thead>
 <tbody>
-<tr><td>The program, from the pitches alone</td><td>82</td><td>91</td></tr>
-<tr><td>The program with the hand tracker</td><td>89</td><td>94</td></tr>
+<tr><td>The program, from the pitches alone</td><td>80</td><td>90</td></tr>
+<tr><td>The program with the hand tracker</td><td>88</td><td>93</td></tr>
 <tr><td>The agent watching the video</td><td>98</td><td>99</td></tr>
 </tbody></table>
-<figcaption><b>Notes on the right string</b> Counted only on notes whose pitch the audio got right, so its mistakes don't count against the video.</figcaption>
+<figcaption><b>Share of notes on the right string</b> All stretches' notes together, counted only on notes whose pitch the audio got right, so its mistakes don't count against the video.</figcaption>
 </ao-bars>
 
-The agent beat the program on 17 of the 23 stretches, tied on 5 and lost one by 0.1 in 100. The ties are passages in
-the first few frets, where every pitch has one sensible place. On Closer, played high up the neck, the program got 33
-to 67 in 100 per stretch and the agent 88 to 99.
+The agent beat the program on 17 of the 23 stretches, tied on 5 and lost one by less than 0.1 in 100, one wrong-string
+note each. The ties are passages in the first few frets, where every pitch has one sensible place. On Closer, played
+high up the neck, the program got 33 to 67 in 100 per stretch and the agent 88 to 99.
 
-[An earlier test](/ledger/guitar-tab-hand-reach/) placed notes using the frets the hand could reach. The hand tracker
-here mostly knows the same thing, where the hand is. The agent also sees which string vibrates.
+[An earlier test](/ledger/guitar-tab-hand-reach/) placed notes using the frets the hand could reach. Its 70 in 100 on
+Closer counted string and fret on every note of the whole song, a stricter measure than this one. The hand tracker
+knows mostly the same thing. The agent also sees which string vibrates.
 
 <details><summary>Why the hand tracker helps, and whole songs</summary>
 
+- Averaged stretch by stretch instead of note by note, the share on the right string was 82 for the program, 89 with
+  the tracker and 98 for the agent.
 - A box from one fret below the fretting hand's lowest fingertip to four above held the real fret for 88 to 100 of
   every 100 fretted notes on every song. One fingertip landing on the exact string and fret was right only 48 to 74
   times in 100.
-- Across the 23 stretches the exact scores were 74 for the program, 80 with the tracker and 89 for the agent.
+- Across the 23 stretches the average scores for exactly right notes were 74 for the program, 80 with the tracker and
+  89 for the agent.
 - The agent was run on stretches, not whole songs. Whole songs, out of 100:
 
 | song | program, string right | with tracker, string right | program, exact | with tracker, exact |
 |---|---|---|---|---|
-| Three Little Boats | 100.0 | 100.0 | 94.2 | 94.2 |
-| Steal My Girl | 79.6 | 88.0 | 74.7 | 82.6 |
-| Closer | 51.2 | 72.0 | 45.5 | 64.0 |
-| September | 74.4 | 79.6 | 72.2 | 77.3 |
-| Imagine | 89.3 | 92.5 | 81.8 | 84.8 |
-| A soft collision of breath | 97.5 | 97.9 | 82.6 | 82.9 |
-| average | 82.0 | 88.3 | 75.2 | 81.0 |
+| Three Little Boats | 100 | 100 | 94 | 94 |
+| Steal My Girl | 80 | 88 | 75 | 83 |
+| Closer | 51 | 72 | 45 | 64 |
+| September | 74 | 80 | 72 | 77 |
+| Imagine | 89 | 93 | 82 | 85 |
+| A soft collision of breath | 98 | 98 | 83 | 83 |
+| average | 82 | 88 | 75 | 81 |
 
 </details>
 
 ## Doubtful notes and playing techniques
 
-At the top step the agent was also asked to flag techniques and doubtful notes. Many wrong notes in the audio's list
-are percussive hits, a hand slapping the strings or thumping the body, that the audio tools hear as a pitch. The video
-sees the hand hit the guitar.
+The agent's doubt flags were usually right, and caught under half the wrong notes. Many wrong notes in the audio's
+list are percussive hits, a hand slapping the strings or thumping the body, that the audio tools hear as a pitch. The
+video sees the hand hit the guitar. Asked to flag playing techniques too, the agent mostly missed them.
 
 <details><summary>The flags, song by song</summary>
 
 - Doubtful notes, six songs: 25 of 30 really wrong (83 in 100), where 13 in 100 of the audio's notes were wrong. Steal
   My Girl 6 of 7, Closer 7 of 9, Imagine 3 of 4, A soft collision of breath 7 of 7, Three Little Boats 2 of 2,
-  September 0 of 1. New songs: 9 of 10, where 5 to 14 in 100 were wrong.
-- String slaps: all 13 found on Steal My Girl, all 6 percussion flags on Imagine real hits, none of Rise's 8.
-- Body thumps: 0 of 44 flagged.
-- Hammer-ons and pull-offs, on the songs whose answer keys mark them: 7 of 18 found, with 4 false flags. On the new
-  songs 0 of 8 hammer-ons, pull-offs and slides. The keys of three songs mark none, so the agents' 21 flags there
-  can't be judged.
+  September 0 of 1. New songs: 9 of 10, where 5 to 14 in 100 were wrong. The flags caught 25 of the 58 wrong notes on
+  the six songs and 9 of 18 on the new ones.
+- String slaps: all 13 found on Steal My Girl, but 4 of 11 on Imagine, 0 of 5 on Closer and 0 of 8 on Rise. All 6 of
+  Imagine's percussion flags were real hits.
+- Body thumps: 0 of 44 flagged, across all nine songs.
+- Hammer-ons and pull-offs, notes sounded by the fretting hand alone, on the songs whose answer keys mark them: 7 of 18
+  found, from 12 flags. On the new songs 0 of 8 hammer-ons, pull-offs and slides. The keys of three songs mark none,
+  so the agents' 21 flags there can't be judged.
 - Closer's 13 harmonics, bell-like notes from touching a string lightly, weren't flagged at the top step. One agent
   called them taps of the picking hand. Two fresh agents at the pitch step called them harmonics.
 - Most wrong audio notes over whole songs sit on percussive hits: 47 of 74 on Steal My Girl, 43 of 50 on Imagine, 77
@@ -215,22 +224,26 @@ sees the hand hit the guitar.
 ## Three new songs
 
 Rise, Footprints and Hurt, the new songs from round 2, were run once after the methods were frozen on the six old ones
-([commit 831c2a52](https://github.com/aaronorelup/blog/commit/831c2a52)). The agent again beat or tied the program on
-every stretch, and only had room to help on Rise, which moves up the neck. Over the whole song the hand tracker lifted
-Rise by 16 notes in 100 on the right string and cost Hurt 5, where only 52 in 100 frames showed a usable fretting
-hand. Three things went wrong in the
-run, and each was written down before any score.
+([the rules, frozen before the run](https://github.com/aaronorelup/blog/blob/831c2a52/docs/guitar-tab-research/video-only/FROZEN.md)).
+The agent again beat or tied the program on every stretch, and had room to help much only on Rise, which moves up the
+neck. Over the whole song the hand tracker lifted Rise by 16 notes in 100 on the right string and cost 5 on Hurt, which
+is filmed handheld. Three things went wrong in the run and two agents got an extra sentence, each written down before
+any score.
 
 <details><summary>What went wrong, and the numbers</summary>
 
 - The automatic fret grid put Rise's string lines one string too high. The agent on Rise spotted it at the grid step,
   and the grid's check frames confirmed it. The tracker method is reported as delivered and with the strings fixed.
-- Hurt is filmed handheld, so the agent that makes the grid had to add a tracker that follows the picture's motion.
-- The folder names carried the song titles. The agent on Hurt wrote that knowing the title biased its first chord
-  reading. The later agents on Footprints and Hurt got neutral names.
-- From the silent video the agents got 10, 30 and 5 notes in 100 exactly right on Rise, Footprints and Hurt. Note
-  starts took them to 73, 51 and 30, and pitches to 93, 96 and 93. On Footprints the silent video already had every
-  string right on the notes it timed right.
+- Because Hurt is handheld, the agent that makes the grid had to add a tracker that follows the picture's motion.
+  Only 52 in 100 of Hurt's frames showed a usable fretting hand.
+- The folder names carried the song titles. So did three of the six old songs' folders (Closer, September, Three
+  Little Boats). Only the agent on Hurt wrote that knowing the title biased it, in its first chord reading. The later
+  agents on Footprints and Hurt got neutral names.
+- Two agents got one extra sentence: Rise's confirming its own grid finding, Hurt's asking it to read only what the
+  video shows.
+- From the silent video the agents scored 10, 30 and 5 out of 100 on Rise, Footprints and Hurt. Note starts took them
+  to 73, 51 and 30, and pitches to 93, 96 and 93. On Footprints the silent video already had every string right on
+  the notes it timed right.
 
 Notes on the right string, out of 100, three stretches per song:
 
@@ -239,7 +252,8 @@ Notes on the right string, out of 100, three stretches per song:
 | Rise | 71, 80, 74 | 85, 95, 87 (strings fixed: 86, 93, 91) | 99, 100, 99 |
 | Footprints | 100, 100, 100 | 100, 100, 100 | 100, 100, 100 |
 | Hurt | 97, 97, 100 | 86, 92, 100 | 99, 97, 100 |
-| average of 9 | 91 | 94 | 99 |
+| average of the 9 stretches | 91 | 94 | 99 |
+| all 9 stretches' notes together | 90 | 93 | 99 |
 | wrong-string notes, of about 537 | 56 | 39 | 5 |
 
 - Whole songs, string right then exact: Rise, program 74 and 69, with tracker 90 and 84, strings fixed 92 and 87.
@@ -253,34 +267,32 @@ Notes on the right string, out of 100, three stretches per song:
 ## Checking the numbers
 
 Two checker agents per part of the study wrote their own scoring code from the written rules alone, and a third
-compared them row by row. They found three faults in the study's scorer and a missing baseline. After the fix 47
-numbers changed, none by more than about 3 in 100, and no conclusion changed.
+compared them row by row. They found three faults in the study's scorer, and one comparison was missing, what random
+note starts would score. After the fix 47 numbers changed, none by more than about 3 in 100, and no conclusion
+changed.
 
 <details><summary>What the checkers did</summary>
 
-- The checkers never saw the study's scorer or its numbers. One paired notes greedily and one optimally. The third read
-  all the code.
+- The checkers never saw the study's scorer or its numbers. One paired each note with its closest match first, the
+  other found the best pairing overall. The third read all the code.
 - The worst fault let the note matching give up an exact pair to gain two worse ones. The other two were how a tie
-  between time shifts was broken and how a wrong note was defined for the doubt flags. The missing baseline was what
-  random note starts would score.
-- After the fix all 358 numbers agreed with the greedy checker to within 0.5 in 100.
+  between time shifts was broken and how a wrong note was defined for the doubt flags.
+- After the fix all 358 numbers agreed with the closest-match checker to within 0.5 in 100.
 - The new songs and 17 extra stretches were checked the same way. All 126 numbers of the new songs' ladder were
-  reproduced, and one more fault was found and fixed, a precision reported as 0 where nothing was flagged.
+  reproduced, and one more fault was found and fixed, a hit rate reported as 0 where nothing was flagged.
 - In chords, the first string measure could move by up to 7 in 100 depending on which of several equally good pairings
-  got picked. The new one pairs each note with the nearest real note of the same pitch within 50 ms. Every method
-  scores a little lower under it, and the wins, ties and losses between them didn't change. One more agent wrote its
-  own code for it, and all 99 of its numbers matched.
+  got picked. The new one pairs each note with the nearest real note of the same pitch within 50 ms. It came in after
+  the new songs were scored. Averaged stretch by stretch, the first measure gave the agent 98 against the program's
+  84 on the six songs, and 99 against 93 on the new ones. The program and the tracker score a little lower under the
+  new one, the agent's score barely moved, and the wins, ties and losses between them didn't change. One more agent
+  wrote its own code for it, and all 99 of its numbers matched.
 
 </details>
 
 ## For the app
 
-The video's job is picking the string and fret for the notes the audio finds, and pointing a person at doubtful notes.
-It isn't good for a tab on its own, for timing, or yet for techniques. The hand tracker is a free first pass on a
-steady, front-on video, as long as its fret grid gets checked.
-
-The next test would send the agent only where the program and the hand tracker disagree or the player leaves the
-first few frets, to see how much of the 98 to 99 that keeps for a fraction of the tokens.
+The video's job is picking the string and fret for the audio's notes and pointing a person at doubtful ones. The hand
+tracker is a cheap first pass on a steady, front-on video, as long as its fret grid gets checked.
 
 ## What it cost
 
@@ -320,4 +332,4 @@ over every frame in 5 to 10 minutes a song on one processor core.
 </details>
 
 *Researched and run by a team of Claude Opus 5.5 agents on 2026-12-08 and 2026-12-09. Every rule, run and score is in
-[the research folder](https://github.com/aaronorelup/blog/tree/research/video-only/docs/guitar-tab-research/video-only).*
+[the research folder](https://github.com/aaronorelup/blog/tree/64c98d3d/docs/guitar-tab-research/video-only).*
