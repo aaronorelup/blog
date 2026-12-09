@@ -166,6 +166,8 @@ more per song):
 | note-weighted (share of notes on the right string) | 0.90 | 0.93 | 0.99 |
 | wrong-string notes (of about 537) | 56 | 39 | 5 |
 
+Of the layout's 56 wrong-string notes, 52 were on h2-rise (19, 15 and 18 in its three windows); the vision agent left 2 there.
+
 Whole songs (string right, then tab F1): h2-rise B 0.74 / 0.69, F 0.90 / 0.84, F string-fixed 0.92 / 0.87;
 h2-footprints B = F = 1.00 / 0.98; h2-hurt B 0.99 / 0.93, F 0.94 / 0.89. The h2-rise variant key without the
 roll-order doubts gives the same picture.
