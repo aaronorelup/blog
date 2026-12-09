@@ -10,6 +10,7 @@ credits:
   owner: "Aaron"
   worker: "Opus 5.5 fleet"
   orchestrator: "Opus 5.5 xhigh"
+  cost: 1302
 preview:
   verdict: "No new idea cleared the bar"
   takeaway: "The pick was round 1's averaged output of three guitar models, 93.4 last round. It scored 95.2 out of 100 on the easier new songs and 91.7 on the old ones."
@@ -17,7 +18,26 @@ preview:
     - "A person checking an AI judge's doubtful notes, a tenth as many as the real ones, lifts 94.8 to 96.6 if never wrong."
     - "On doubtful notes, Opus 5.5 led a per-note judge 71 to 68 in 100 on the old songs only. Its checklist showed no gain."
     - "Cleaning the audio and the start-with-every-note method tied last round's 5-tool vote. Worse audio cost up to 4 points."
+  image: "/media/previews/guitar-notes-round-two.webp"
+  loop: "/media/previews/guitar-notes-round-two.mp4"
+  alt: "Orange note candidates over a guitar recording's sound picture thin out step by step, leaving the kept notes drawn at their own lengths"
 ---
+
+<ao-shots>
+<video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Getting every note, round 2" poster="/media/guitar-notes-round-two/film/poster.webp" src="/media/guitar-notes-round-two/film/guitar-notes-round-two.mp4"><track kind="captions" srclang="en" label="English" src="/media/guitar-notes-round-two/film/captions.vtt"></video>
+<ol>
+<li data-t="0:00"><img src="/media/guitar-notes-round-two/film/chapters/01.webp" alt="Hands on a steel-string guitar neck with a capo, above the question 'Which notes were played?'" loading="lazy">Opening</li>
+<li data-t="0:44.70"><img src="/media/guitar-notes-round-two/film/chapters/02.webp" alt="Three new songs on sealed cards, Rise, Footprints and Hurt, with the stamp 'Saved before any score on these songs'" loading="lazy">Six songs, one rule</li>
+<li data-t="1:36.63"><img src="/media/guitar-notes-round-two/film/chapters/03.webp" alt="Three sound pictures of the same seconds of Steal My Girl: the recording, the slaps alone and the ringing alone" loading="lazy">Cleaning the audio</li>
+<li data-t="3:03.73"><img src="/media/guitar-notes-round-two/film/chapters/04.webp" alt="Thousands of orange note candidates over a guitar recording's sound picture at step 7 of 64, where no step decides more than 528 of the 5,274 candidates" loading="lazy">Every note, then fewer, again</li>
+<li data-t="4:21.27"><img src="/media/guitar-notes-round-two/film/chapters/05.webp" alt="Scores on the old songs when the answer key, standing in for a person, checks as many notes as a tenth and then a fifth of the real ones, most doubtful first: the judge's order 93.5 and 94.5, the vote's order 93.2 and 94.6, and a random order for comparison 91.9 and 92.2" loading="lazy">A judge for every note</li>
+<li data-t="5:13.10"><img src="/media/guitar-notes-round-two/film/chapters/06.webp" alt="The answer key above the judge's list and Opus's list on a few seconds of Imagine, Opus keeping a B3 the judge dropped" loading="lazy">Opus with a checklist</li>
+<li data-t="6:24.50"><img src="/media/guitar-notes-round-two/film/chapters/07.webp" alt="Two guitar videos, Rise and Hurt, beside a paper card for Footprints, each with its player and tuning" loading="lazy">Three new songs</li>
+<li data-t="7:32.57"><img src="/media/guitar-notes-round-two/film/chapters/08.webp" alt="Arrows from the pick's 95.2 on the original recordings to its scores on worse copies, a phone call the lowest at 91.1" loading="lazy">Worse recordings</li>
+<li data-t="8:38.80"><img src="/media/guitar-notes-round-two/film/chapters/09.webp" alt="Three cards for the app: the averaged output of three guitar models, a review list in the judge's order of doubt, a person fixing single notes" loading="lazy">What the app should run</li>
+</ol>
+<figcaption><b>Getting every note, round 2</b><span class="ao-meta">9:12 · four new ideas tried on six fingerstyle recordings, then scored on three new songs, and the pick on worse audio · the note lists played back · captions in the player · click a chapter to play from it</span></figcaption>
+</ao-shots>
 
 I'm building a web app that turns a video of someone playing fingerstyle guitar into tabs, guitar music written as fret
 numbers, and the first job is knowing which notes were played. In [the last post](/ledger/guitar-notes-played/) the
@@ -37,6 +57,10 @@ the songs' real notes, would take its list from 94.8 to 96.6 if every check were
 
 As in the last post, a note counts when its pitch is right and it starts within 50 ms of the real one, and every
 missed or invented note costs.
+
+My agents also made the film at the top, just over 9 minutes long. On a few seconds of two old songs it plays the real
+notes and then what three of the four ideas kept, so you can hear what each one missed and made up. Then it gives the
+scores on the three new songs and on worse audio.
 
 ## What came out
 
@@ -302,27 +326,31 @@ a phone video or a phone call about 4, mostly as missed notes.
 
 ## What it cost
 
-The Opus sessions cost about $114 at Anthropic's list prices on the old songs (81 sessions) and about $20 on the new
-ones (18).
+The round took one long day, 2026-12-08, and the film finished on 2026-12-09. The round's 217 agents and the one
+leading them, all Claude Opus 5.5, wrote 12.7 million tokens, the word pieces a model reads and writes, and re-read 2.5
+billion tokens of their own context from a cache, a stored copy that's cheaper to read. At Anthropic's list prices for
+its API that comes to about $1,300, and it all ran on my Claude subscription. The Opus sessions were about $114 of it
+on the old songs (81 sessions) and about $20 on the new ones (18), and the film about $255.
 
-<details><summary>What the records count</summary>
+<details><summary>The token counts</summary>
 
-For the rest, the records track my weekly Claude limit, which read 44% used when the round started and 88% by the
-time the new songs' lists were made. The workflows that counted their own agents and tokens:
+These come from the agents' own transcripts on the cloud box, measured just before the film went up. Prices are Opus
+5.5's per million tokens, as in the last post: $4 for input, $20 for output, $0.20 for a cache read, and $5 for a cache
+write kept 5 minutes or $8 for one kept an hour.
 
-| part | agents | tokens, each workflow's own count |
-|---|---|---|
-| the designs and their pilots | 6 | 1.9 million |
-| the three new answer keys | 21 | 8.3 million |
-| finishing the keys, and the training-list check | 7 | 2.1 million |
-| "every note, then fewer" | 6 | 2.05 million |
-| cleaning the audio | 4 | 1.26 million |
-| the judge | 6 | 1.92 million |
-| the pick, the rules file and the worse-audio recipes | 6 | 1.38 million |
-| the new songs' lists and scores | 4 | 1.26 million |
-| the worse-audio runs | 2 | 0.52 million |
+| part | agents | output tokens | cache reads | cache writes, 5 min and 1 hour | at list prices |
+|---|---|---|---|---|---|
+| the research | 72 | 6,969,370 | 1,589,185,182 | 80,915,451 and 0 | $862 |
+| the Opus sessions, old songs | 81 | 2,136,515 | 101,272,842 | 0 and 6,415,858 | $114 |
+| the Opus sessions, new songs | 18 | 356,950 | 16,216,251 | 0 and 1,214,399 | $20 |
+| writing this post | 9 | 580,968 | 91,397,944 | 3,053,709 and 0 | $45 |
+| the film | 37 | 2,659,143 | 717,092,876 | 11,611,353 and 0 | $255 |
+| the agent leading the round, its last four hours | 1 | 41,019 | 11,893,022 | 0 and 276,638 | $5 |
 
-Not counted there: the shared base, part of the cleaning, the Opus runs, this post, the film and the agent leading the round.
+Input that wasn't cached was 24,244 tokens in all. Not counted: the agent leading the round before then, whose log is no longer on the box, and landing the film. The
+narration ran on my ElevenLabs plan, and no graphics card was rented. My weekly Claude limit read 44% used when the round started and 88% by the time
+the new songs' lists were made. How the count was split, workflow by workflow, is in
+[the research folder](https://github.com/aaronorelup/blog/blob/research/guitar-notes/docs/guitar-tab-research/notes/round2/costs.md).
 
 </details>
 
@@ -330,5 +358,6 @@ Not counted there: the shared base, part of the cleaning, the Opus runs, this po
 
 The app itself, which a separate team of my agents is building now.
 
-*Researched and run by a team of Claude Opus 5.5 agents on 2026-12-08. Every run and score is in
+*Researched and run by a team of Claude Opus 5.5 agents on 2026-12-08, and the film made by them on 2026-12-08 and
+2026-12-09, narrated with an ElevenLabs voice. Every run and score is in
 [the research folder](https://github.com/aaronorelup/blog/tree/research/guitar-notes/docs/guitar-tab-research/notes/round2/results).*
