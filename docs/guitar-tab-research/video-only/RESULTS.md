@@ -6,7 +6,9 @@ results at each step"). The ladder, methods and scoring were declared before any
 videos is in SANITIZE.md; the methods frozen for the held-out songs are in FROZEN.md; the independent checks are in
 CHECKS.md. Numbers and counts only: no note, string or fret of any key appears here.
 
-All numbers below are after the scorer fix that the independent checkers asked for (CHECKS.md).
+All numbers below are after the scorer fix that the independent checkers asked for (CHECKS.md). A few figures were
+added on 2026-12-09 for the film and the post (note recall and precision at L0, the doubt flags' catch rate, slaps on
+the other songs, held-out note-weighted shares), each computed from the score files in this folder.
 
 ## 1. What a silent video gives, rung by rung (vision agents, six development songs)
 
@@ -36,12 +38,12 @@ Exact tab F1 per song (in brackets: after the single best global time shift, whe
 
 What each rung adds, plainly:
 - **L0, the silent video alone, gives a real but rough tab.** On the notes it times right, the agent names the right
-  string 70 % of the time (september 100 %, boats 91 %, tuning 90 %) and the right fret 54 %; 82 % of frets are within
-  2. It finds about half the notes. The best method on silent video was the agents' own: stabilise the neck and watch
+  string 70 % of the time (september 100 %, boats 91 %, tuning 90 %) and the right fret 54 %; 82 % of frets are within 2.
+  It catches about 4 in 10 notes at the right moment (note recall 0.39), and about half of what it marks is not a real note (precision 0.46); event timing F1 0.44. Fully right in time, string and fret: 69 of 417 notes (0.17 pooled), which the exact tab F1 of 0.21 rounds up because the agents marked fewer notes than there were. The best method on silent video was the agents' own: stabilise the neck and watch
   each string blur or get pushed sideways at the pluck (a "string kymograph").
 - **The impressive-but-shifted case is real, in time, not in frets.** Capo scored 0.00 exact at L0 because every
   onset was 0.12 s early; one global shift lifts it to 0.36 with strings 85 % right. Visual onsets came 0.03 to 0.12 s
-  early on four songs (the finger moves before the string sounds). There was no constant fret or string offset: the
+  early on four songs (the finger moves before the string sounds), and on two of the three held-out songs (0.09 and 0.14 s): six of nine. There was no constant fret or string offset: the
   fret-error histogram has no tall bar besides 0 (at L1, 92 of 143 at 0, then +2: 15, +1: 9, -1: 5).
 - **L1, the tuning and capo, helps a little** (frets, by making chord shapes make musical sense: september 0.42 to 0.60).
 - **L2, the fret grid, adds almost nothing for the agents:** every agent had already built its own grid from the frets
@@ -96,9 +98,10 @@ the information for computer vision, while the vision agents also read which str
 
 Vision agents at L6 (six ladder windows; techniques are scored only where the key marks them):
 - **Doubtful notes**: 30 notes flagged, 25 of them really wrong (83 %), against a base rate of 13 % wrong notes in the
-  audio's list. Per song: capo 6 of 7, closer 7 of 9, standard 3 of 4, tuning 7 of 7, boats 2 of 2, september 0 of 1.
+  audio's list. The flags caught 25 of the 58 wrong notes (43 %): usually right when they fire, but they miss more than
+  half. Per song: capo 6 of 7, closer 7 of 9, standard 3 of 4, tuning 7 of 7, boats 2 of 2, september 0 of 1.
 - **String slaps**: capo 13 of 13 found, all at the right time and labelled right; standard 6 flagged, all 6 real hits
-  (4 labelled string-slap correctly). **Body thumps were never flagged** (0 of 31 in the windows).
+  (4 labelled string-slap correctly). String slaps on the other songs: 4 of 16 found (closer 0 of 5, standard 4 of 11). **Body thumps were never flagged** (0 of 31 in the windows).
 - **Hammer-ons and pull-offs**, on the songs whose key marks them (boats, closer, september): 7 of 18 found, 4 false
   flags. On capo, standard and tuning the keys mark no legato at all, so the agents' 21 flags there cannot be judged.
 - **Natural harmonics** (closer, 13 in the window): not flagged at L6; one closer agent called the 12th-fret notes
@@ -160,6 +163,7 @@ more per song):
 | h2-footprints, 3 windows | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 |
 | h2-hurt, 3 windows | 0.97, 0.97, 1.00 | 0.86, 0.92, 1.00 | 0.99, 0.97, 1.00 |
 | mean of 9 | 0.91 | 0.94 | 0.99 |
+| note-weighted (share of notes on the right string) | 0.90 | 0.93 | 0.99 |
 | wrong-string notes (of about 537) | 56 | 39 | 5 |
 
 Whole songs (string right, then tab F1): h2-rise B 0.74 / 0.69, F 0.90 / 0.84, F string-fixed 0.92 / 0.87;
@@ -172,7 +176,7 @@ the whole song) and hurts on h2-hurt (-0.05), whose handheld, steep, cut-up came
 (only 52 % of frames had a usable fretting hand). The fusion needs a steady, frontal view; the vision agent coped
 with both.
 
-Held-out flags at L6: doubtful notes 9 of 10 really wrong (base rates 5-14 %); hammer-ons, pull-offs and slides
+Held-out flags at L6: doubtful notes 9 of 10 really wrong (base rates 5-14 %), catching 9 of the 18 wrong notes; hammer-ons, pull-offs and slides
 0 of 8 found; percussive hits 0 of 21 flagged on h2-rise. Video-only CV onsets: h2-rise 0.54 (chance 0.26),
 h2-footprints 0.30 (0.21), h2-hurt 0.36 (0.27). CV doubt AUC with video motion: h2-rise 0.798 to 0.813,
 h2-footprints 0.832 to 0.850, h2-hurt 0.725 to 0.720.
