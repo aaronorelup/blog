@@ -44,3 +44,8 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
   run) and with the string coordinate moved by one string (secondary, "stringfix").
   The L3 message to the h2-rise agent added one sentence confirming its own L2 finding ("its string lines sit one
   string too high on this video; keep your own string numbering"); no other rung message differed.
+- 2026-12-09 about 01:30 UTC: the held-out folder names carry the song titles (h2-rise, h2-footprints, h2-hurt), and so
+  do three dev ids (closer, september, boats). The h2-hurt ladder agent wrote that knowing the id "Hurt" biased its L0
+  chord reading; no other agent's notes mention a song identity. From its L1 message on, the h2-hurt agent was asked
+  to read only what the video shows. The held-out L5 window agents for h2-footprints and h2-hurt get neutral folder
+  names and song ids (ho-B, ho-C); the two h2-rise window agents had already started under "h2-rise".
