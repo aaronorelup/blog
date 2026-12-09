@@ -190,13 +190,13 @@ Good for:
 3. **String slaps, sometimes**: capo 13 of 13 and standard 6 flags all real, but none of h2-rise's 8 were flagged,
    so this is not reliable yet.
 4. **Hand position** for cheap computer vision: the fretting-hand box holds the true fret 88-100 % of the time on
-   steady frontal shots, worth +3 to +7 points of string accuracy at zero token cost on steady
-   frontal shots, but it costs 4 points on h2-hurt's handheld views.
+   steady frontal shots. Fused with the layout it adds 6 points of string accuracy on the development songs' mean
+   (21 on closer) and 16 on h2-rise at zero token cost, but it costs 5 points on h2-hurt's handheld views.
 
 Not good for:
 1. **A tab from the silent video alone.** About half the notes, exact tab F1 0.15-0.25 (0.3-0.4 after fixing one
    timing offset). Strings are often right, frets often not; fingers resting on strings look like fingers pressing.
-2. **Timing.** Visual onsets come 0.03-0.15 s early; the audio's onsets are far better.
+2. **Timing.** Visual onsets come 0.03-0.14 s early; the audio's onsets are far better.
 3. **Body thumps** (0 of 44 flagged in the windows), **harmonics** (mostly read as taps or fretted notes),
    **hammer-ons, pull-offs and slides** (7 of 26 found across both sets where the keys mark them, plus false flags).
 4. **Computer-vision fusion on handheld or steep views** (h2-hurt) and wherever the geometry is off by a string
