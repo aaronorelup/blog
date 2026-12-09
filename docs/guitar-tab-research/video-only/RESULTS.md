@@ -25,6 +25,9 @@ next rung's inputs appeared. Mean over the six songs:
 | L5 | + audio pitches | 0.94 | 0.88 | 0.89 | 0.98 | 0.97 | 0.98 | 0.98 |
 | L6 | + all audio tools | 0.94 | 0.88 | 0.89 | 0.98 | 0.97 | 0.98 | 0.98 |
 
+A note counts as right in time when it starts within 50 ms (0.05 s) of the real one (LADDER.md); exact tab also needs
+the same string and fret.
+
 Exact tab F1 per song (in brackets: after the single best global time shift, when one helped):
 
 | Song | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
