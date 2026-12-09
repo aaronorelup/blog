@@ -122,6 +122,84 @@ window agent 0.20-0.29 M tokens for 20 seconds of music and 20-45 minutes. A who
 9 windows, 2-2.5 M tokens. The computer-vision fusion costs no tokens: MediaPipe on every frame took about 5-10 minutes
 per song on 1 CPU core; the geometry agent took about 25 minutes per song once (it anchors each camera shot by eye).
 
-## 6. Held-out songs
+## 6. Held-out songs (h2-rise, h2-footprints, h2-hurt), run once with the frozen methods
 
-See section 7 (filled in after the single held-out run).
+Handed over after the freeze (commit 831c2a5). Every method was run once, unchanged; the deviations, all recorded
+before any held-out score, are in FROZEN.md: the delivered geometry put h2-rise's string lines one string too high
+(found by the h2-rise vision agent and confirmed on the QA frames; F is reported as delivered and with the string
+fixed), the geometry agent had to add an optical-flow tracker for h2-hurt's handheld shots, and the folder names
+carried the song titles (the h2-hurt agent said the title biased its L0 chord reading; the later window agents for
+h2-footprints and h2-hurt got neutral names).
+
+The ladder on the held-out songs (vision agents, mean of three songs, 20-second windows):
+
+| Rung | event timing F1 | exact tab F1 | after best time shift | string right | fret right | fret within 2 |
+|---|---|---|---|---|---|---|
+| L0 | 0.47 | 0.15 | 0.32 | 0.56 | 0.45 | 0.79 |
+| L1 | 0.49 | 0.16 | 0.31 | 0.58 | 0.41 | 0.79 |
+| L2 | 0.49 | 0.22 | 0.38 | 0.58 | 0.49 | 0.81 |
+| L3 | 0.95 | 0.51 | 0.51 | 0.83 | 0.61 | 0.88 |
+| L4 | 0.95 | 0.51 | 0.51 | 0.78 | 0.60 | 0.84 |
+| L5 | 0.95 | 0.94 | 0.94 | 0.99 | 0.98 | 0.99 |
+| L6 | 0.95 | 0.93 | 0.93 | 0.99 | 0.98 | 0.99 |
+
+Per song, exact tab F1 at L0 / L3 / L5: h2-rise 0.10 (0.55 after its 0.09 s shift) / 0.73 / 0.93; h2-footprints 0.30
+(strings 100 % right on timed notes) / 0.51 / 0.96; h2-hurt 0.05 / 0.30 / 0.93. The same pattern as the development
+songs: the silent video alone gives strings and rough frets, onsets double it, pitches finish it.
+
+String choice given the pitches, 9 held-out windows (ladder window plus two more per song):
+
+| | pitch-only layout B | fusion F | vision agent V |
+|---|---|---|---|
+| h2-rise, 3 windows | 0.81, 0.80, 0.82 | 0.87, 0.95, 0.90 (string-fixed 0.86, 0.93, 0.91) | 0.99, 1.00, 0.99 |
+| h2-footprints, 3 windows | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 |
+| h2-hurt, 3 windows | 0.97, 0.97, 1.00 | 0.86, 0.94, 1.00 | 0.99, 0.97, 1.00 |
+| mean of 9 | 0.93 | 0.95 | 0.99 |
+
+Whole songs (string right given the right pitch, then tab F1): h2-rise B 0.78 / 0.69, F 0.91 / 0.84, F string-fixed
+0.93 / 0.87; h2-footprints B = F = 1.00 / 0.98; h2-hurt B 0.99 / 0.93, F 0.94 / 0.89. The h2-rise variant key without
+the roll-order doubts gives the same picture (B 0.79, F 0.91, V 0.99-1.00 on the windows).
+
+So on the held-out songs: the vision agent again beats or ties the pitch-only layout on every window; it only has
+room to help where the arrangement moves up the neck (h2-rise). The computer-vision fusion helps on h2-rise (+0.13)
+and hurts on h2-hurt (-0.04), whose handheld, steep, cut-up camera views put the fingertips in the wrong cells
+(only 52 % of frames had a usable fretting hand). The fusion needs a steady, frontal view; the vision agent coped
+with both.
+
+Held-out flags at L6: doubtful notes 9 of 10 really wrong (base rates 5-14 %); hammer-ons, pull-offs and slides
+0 of 8 found; percussive hits 0 of 21 flagged on h2-rise. Video-only CV onsets: h2-rise 0.54 (chance 0.26),
+h2-footprints 0.30 (0.21), h2-hurt 0.36 (0.27). CV doubt AUC with video motion: h2-rise 0.798 to 0.813,
+h2-footprints 0.832 to 0.850, h2-hurt 0.725 to 0.720.
+
+## 7. What the video is good for in the app, and what not
+
+Good for:
+1. **Choosing string and fret for the audio's notes.** This is the clear win. Given the pitches, a vision agent picks
+   the right string 98-99 % of the time where a least-movement layout gets 84-93 %, and removes about 9 in 10 of the
+   layout's string mistakes. It matters most where the player moves up the neck (closer, capo, september, h2-rise);
+   in first-position passages there is nothing to choose and all methods tie.
+2. **Flagging doubtful notes.** The vision agents' "doubt" flags were right 34 of 40 times (85 %) across both sets,
+   against 5-22 % base rates. Many wrong audio notes are percussive hits heard as pitches, and the video sees the hand
+   hit the guitar.
+3. **String slaps, sometimes**: capo 13 of 13 and standard 6 flags all real, but none of h2-rise's 8 were flagged,
+   so this is not reliable yet.
+4. **Hand position** for cheap computer vision: the fretting-hand box holds the true fret 88-100 % of the time on
+   steady frontal shots, worth +5 points of string accuracy at zero token cost.
+
+Not good for:
+1. **A tab from the silent video alone.** About half the notes, exact tab F1 0.15-0.25 (0.3-0.4 after fixing one
+   timing offset). Strings are often right, frets often not; fingers resting on strings look like fingers pressing.
+2. **Timing.** Visual onsets come 0.03-0.15 s early; the audio's onsets are far better.
+3. **Body thumps** (0 of 44 flagged in the windows), **harmonics** (mostly read as taps or fretted notes),
+   **hammer-ons, pull-offs and slides** (7 of 26 found across both sets where the keys mark them, plus false flags).
+4. **Computer-vision fusion on handheld or steep views** (h2-hurt) and wherever the geometry is off by a string
+   (h2-rise): the automatic geometry needs a check.
+5. **Cost at scale**: a vision agent costs about 0.2-0.3 M tokens per 20 seconds.
+
+## 8. Next experiment
+
+Run the vision agent only where it can matter: let the cheap pitch-only layout and the fusion run on the whole song,
+send the vision agent the windows where they disagree or where the layout leaves first position, and measure how much
+of the 98-99 % accuracy that keeps for a fraction of the tokens. Second: make the geometry check automatic (the
+string-line offset on h2-rise was visible on the QA frames) and give the agent the audio's percussive onsets so it can
+label thumps and slaps instead of finding them blind.

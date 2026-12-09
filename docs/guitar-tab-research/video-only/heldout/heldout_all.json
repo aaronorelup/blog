@@ -1,0 +1,4613 @@
+{
+ "ladder": {
+  "h2-rise|L0": {
+   "n_att": 58,
+   "n_key": 66,
+   "event_f1": 0.25742574257425743,
+   "tab_f1": 0.0967741935483871,
+   "string_acc": 0.4,
+   "fret_acc": 0.5333333333333333,
+   "fret_within2": 0.7333333333333333,
+   "pitch_acc": 0.4,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 6,
+   "fret_err_hist": {
+    "-3": 2,
+    "-1": 3,
+    "0": 8,
+    "7": 2
+   },
+   "string_err_hist": {
+    "-2": 3,
+    "-1": 5,
+    "0": 6,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.0967741935483871,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.09,
+    "timing_events_f1": 0.8200000000000001,
+    "tab_f1": 0.5528455284552845,
+    "on_matched": {
+     "n": 48,
+     "string_acc": 0.9166666666666666,
+     "fret_acc": 0.75,
+     "fret_within2": 0.9583333333333334,
+     "pitch_acc": 0.7291666666666666,
+     "string_acc_given_right_pitch": 0.9714285714285714
+    },
+    "shift_invariant_both": {
+     "f1": 0.5528455284552845,
+     "string_shift": 0,
+     "fret_shift": 0
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L1": {
+   "n_att": 58,
+   "n_key": 66,
+   "event_f1": 0.25742574257425743,
+   "tab_f1": 0.0967741935483871,
+   "string_acc": 0.4,
+   "fret_acc": 0.5333333333333333,
+   "fret_within2": 0.7333333333333333,
+   "pitch_acc": 0.4,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 6,
+   "fret_err_hist": {
+    "-3": 2,
+    "-1": 3,
+    "0": 8,
+    "7": 2
+   },
+   "string_err_hist": {
+    "-2": 3,
+    "-1": 5,
+    "0": 6,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.0967741935483871,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.09,
+    "timing_events_f1": 0.8200000000000001,
+    "tab_f1": 0.5528455284552845,
+    "on_matched": {
+     "n": 48,
+     "string_acc": 0.9166666666666666,
+     "fret_acc": 0.75,
+     "fret_within2": 0.9166666666666666,
+     "pitch_acc": 0.7291666666666666,
+     "string_acc_given_right_pitch": 0.9714285714285714
+    },
+    "shift_invariant_both": {
+     "f1": 0.5528455284552845,
+     "string_shift": 0,
+     "fret_shift": 0
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L2": {
+   "n_att": 58,
+   "n_key": 66,
+   "event_f1": 0.25742574257425743,
+   "tab_f1": 0.0967741935483871,
+   "string_acc": 0.4,
+   "fret_acc": 0.5333333333333333,
+   "fret_within2": 0.7333333333333333,
+   "pitch_acc": 0.4,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 6,
+   "fret_err_hist": {
+    "-3": 2,
+    "-1": 3,
+    "0": 8,
+    "7": 2
+   },
+   "string_err_hist": {
+    "-2": 3,
+    "-1": 5,
+    "0": 6,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.0967741935483871,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.09,
+    "timing_events_f1": 0.8200000000000001,
+    "tab_f1": 0.5853658536585366,
+    "on_matched": {
+     "n": 48,
+     "string_acc": 0.9166666666666666,
+     "fret_acc": 0.7916666666666666,
+     "fret_within2": 0.9583333333333334,
+     "pitch_acc": 0.7708333333333334,
+     "string_acc_given_right_pitch": 0.972972972972973
+    },
+    "shift_invariant_both": {
+     "f1": 0.5853658536585366,
+     "string_shift": 0,
+     "fret_shift": 0
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L3": {
+   "n_att": 63,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.7286821705426357,
+   "string_acc": 0.9322033898305084,
+   "fret_acc": 0.8305084745762712,
+   "fret_within2": 0.9491525423728814,
+   "pitch_acc": 0.8135593220338984,
+   "str_given_pitch": 0.9791666666666666,
+   "n_right_pitch": 48,
+   "fret_err_hist": {
+    "-3": 1,
+    "-2": 2,
+    "0": 49,
+    "1": 1,
+    "2": 4,
+    "3": 1,
+    "4": 1
+   },
+   "string_err_hist": {
+    "0": 55,
+    "1": 1,
+    "2": 3
+   },
+   "shift_both": {
+    "f1": 0.7286821705426357,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L4": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.7153284671532847,
+   "string_acc": 0.8769230769230769,
+   "fret_acc": 0.7846153846153846,
+   "fret_within2": 0.9230769230769231,
+   "pitch_acc": 0.7692307692307693,
+   "str_given_pitch": 0.98,
+   "n_right_pitch": 50,
+   "fret_err_hist": {
+    "-7": 2,
+    "-3": 1,
+    "-2": 2,
+    "0": 51,
+    "1": 3,
+    "2": 4,
+    "3": 1,
+    "4": 1
+   },
+   "string_err_hist": {
+    "-3": 2,
+    "-2": 2,
+    "0": 57,
+    "1": 1,
+    "2": 3
+   },
+   "shift_both": {
+    "f1": 0.7153284671532847,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L5": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.9343065693430657,
+   "string_acc": 0.9846153846153847,
+   "fret_acc": 0.9846153846153847,
+   "fret_within2": 0.9846153846153847,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9846153846153847,
+   "n_right_pitch": 65,
+   "fret_err_hist": {
+    "0": 64,
+    "4": 1
+   },
+   "string_err_hist": {
+    "0": 64,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.9343065693430657,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 2,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|L6": {
+   "n_att": 76,
+   "n_key": 66,
+   "event_f1": 0.9532710280373831,
+   "tab_f1": 0.9014084507042254,
+   "string_acc": 0.9846153846153847,
+   "fret_acc": 0.9846153846153847,
+   "fret_within2": 0.9846153846153847,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9846153846153847,
+   "n_right_pitch": 65,
+   "fret_err_hist": {
+    "0": 64,
+    "4": 1
+   },
+   "string_err_hist": {
+    "0": 64,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.9014084507042254,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 4,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": {
+    "flagged": 6,
+    "flagged_wrong": 6,
+    "base_wrong_rate": 0.14473684210526316,
+    "precision": 1.0,
+    "recall_of_wrong": 0.5454545454545454
+   }
+  },
+  "h2-footprints|L0": {
+   "n_att": 50,
+   "n_key": 37,
+   "event_f1": 0.8705882352941177,
+   "tab_f1": 0.2988505747126437,
+   "string_acc": 1.0,
+   "fret_acc": 0.35135135135135137,
+   "fret_within2": 0.8108108108108109,
+   "pitch_acc": 0.35135135135135137,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 13,
+   "fret_err_hist": {
+    "-3": 7,
+    "-2": 3,
+    "-1": 2,
+    "0": 13,
+    "1": 6,
+    "2": 6
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.2988505747126437,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "h": {
+     "key": 0,
+     "att": 7,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 0,
+     "att": 5,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-footprints|L1": {
+   "n_att": 40,
+   "n_key": 37,
+   "event_f1": 0.9736842105263158,
+   "tab_f1": 0.33766233766233766,
+   "string_acc": 1.0,
+   "fret_acc": 0.35135135135135137,
+   "fret_within2": 0.7027027027027027,
+   "pitch_acc": 0.35135135135135137,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 13,
+   "fret_err_hist": {
+    "-5": 2,
+    "-3": 9,
+    "-2": 4,
+    "-1": 1,
+    "0": 13,
+    "1": 3,
+    "2": 5
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.33766233766233766,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": null,
+   "doubt": null
+  },
+  "h2-footprints|L2": {
+   "n_att": 40,
+   "n_key": 37,
+   "event_f1": 0.9736842105263158,
+   "tab_f1": 0.5194805194805195,
+   "string_acc": 1.0,
+   "fret_acc": 0.5405405405405406,
+   "fret_within2": 0.7567567567567568,
+   "pitch_acc": 0.5405405405405406,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 20,
+   "fret_err_hist": {
+    "-3": 7,
+    "-2": 1,
+    "0": 20,
+    "1": 3,
+    "2": 4,
+    "3": 2
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.5194805194805195,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": null,
+   "doubt": null
+  },
+  "h2-footprints|L3": {
+   "n_att": 41,
+   "n_key": 37,
+   "event_f1": 0.961038961038961,
+   "tab_f1": 0.5128205128205128,
+   "string_acc": 1.0,
+   "fret_acc": 0.5405405405405406,
+   "fret_within2": 0.7567567567567568,
+   "pitch_acc": 0.5405405405405406,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 20,
+   "fret_err_hist": {
+    "-3": 7,
+    "-2": 1,
+    "0": 20,
+    "1": 3,
+    "2": 4,
+    "3": 2
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.5128205128205128,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-footprints|L4": {
+   "n_att": 40,
+   "n_key": 37,
+   "event_f1": 0.961038961038961,
+   "tab_f1": 0.5194805194805195,
+   "string_acc": 1.0,
+   "fret_acc": 0.5405405405405406,
+   "fret_within2": 0.7567567567567568,
+   "pitch_acc": 0.5405405405405406,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 20,
+   "fret_err_hist": {
+    "-3": 7,
+    "-2": 1,
+    "0": 20,
+    "1": 3,
+    "2": 4,
+    "3": 2
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.5194805194805195,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-footprints|L5": {
+   "n_att": 40,
+   "n_key": 37,
+   "event_f1": 0.961038961038961,
+   "tab_f1": 0.961038961038961,
+   "string_acc": 1.0,
+   "fret_acc": 1.0,
+   "fret_within2": 1.0,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 37,
+   "fret_err_hist": {
+    "0": 37
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.961038961038961,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-footprints|L6": {
+   "n_att": 40,
+   "n_key": 37,
+   "event_f1": 0.961038961038961,
+   "tab_f1": 0.961038961038961,
+   "string_acc": 1.0,
+   "fret_acc": 1.0,
+   "fret_within2": 1.0,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 37,
+   "fret_err_hist": {
+    "0": 37
+   },
+   "string_err_hist": {
+    "0": 37
+   },
+   "shift_both": {
+    "f1": 0.961038961038961,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": {
+    "flagged": 1,
+    "flagged_wrong": 1,
+    "base_wrong_rate": 0.075,
+    "precision": 1.0,
+    "recall_of_wrong": 0.3333333333333333
+   }
+  },
+  "h2-hurt|L0": {
+   "n_att": 66,
+   "n_key": 82,
+   "event_f1": 0.2809917355371901,
+   "tab_f1": 0.05405405405405405,
+   "string_acc": 0.29411764705882354,
+   "fret_acc": 0.47058823529411764,
+   "fret_within2": 0.8235294117647058,
+   "pitch_acc": 0.23529411764705882,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 4,
+   "fret_err_hist": {
+    "-3": 2,
+    "-2": 1,
+    "-1": 1,
+    "0": 8,
+    "1": 2,
+    "2": 2,
+    "3": 1
+   },
+   "string_err_hist": {
+    "-4": 1,
+    "-1": 2,
+    "0": 5,
+    "1": 3,
+    "2": 5,
+    "4": 1
+   },
+   "shift_both": {
+    "f1": 0.05405405405405405,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.14,
+    "timing_events_f1": 0.4958677685950414,
+    "tab_f1": 0.1081081081081081,
+    "on_matched": {
+     "n": 31,
+     "string_acc": 0.3870967741935484,
+     "fret_acc": 0.41935483870967744,
+     "fret_within2": 0.8709677419354839,
+     "pitch_acc": 0.25806451612903225,
+     "string_acc_given_right_pitch": 1.0
+    },
+    "shift_invariant_both": {
+     "f1": 0.1081081081081081,
+     "string_shift": 0,
+     "fret_shift": 0
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L1": {
+   "n_att": 68,
+   "n_key": 82,
+   "event_f1": 0.2362204724409449,
+   "tab_f1": 0.04,
+   "string_acc": 0.3333333333333333,
+   "fret_acc": 0.3333333333333333,
+   "fret_within2": 0.9333333333333333,
+   "pitch_acc": 0.2,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 3,
+   "fret_err_hist": {
+    "-5": 1,
+    "-2": 2,
+    "-1": 2,
+    "0": 5,
+    "2": 5
+   },
+   "string_err_hist": {
+    "-2": 2,
+    "-1": 2,
+    "0": 5,
+    "1": 1,
+    "2": 3,
+    "3": 2
+   },
+   "shift_both": {
+    "f1": 0.04,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.14,
+    "timing_events_f1": 0.45669291338582674,
+    "tab_f1": 0.02666666666666667,
+    "on_matched": {
+     "n": 29,
+     "string_acc": 0.20689655172413793,
+     "fret_acc": 0.27586206896551724,
+     "fret_within2": 0.8620689655172413,
+     "pitch_acc": 0.06896551724137931,
+     "string_acc_given_right_pitch": 1.0
+    },
+    "shift_invariant_both": {
+     "f1": 0.05333333333333334,
+     "string_shift": 3,
+     "fret_shift": -1
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "harmonic": {
+     "key": 0,
+     "att": 2,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L2": {
+   "n_att": 70,
+   "n_key": 82,
+   "event_f1": 0.23255813953488375,
+   "tab_f1": 0.05263157894736842,
+   "string_acc": 0.3333333333333333,
+   "fret_acc": 0.4,
+   "fret_within2": 0.9333333333333333,
+   "pitch_acc": 0.26666666666666666,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 4,
+   "fret_err_hist": {
+    "-5": 1,
+    "-2": 2,
+    "-1": 3,
+    "0": 6,
+    "2": 3
+   },
+   "string_err_hist": {
+    "-2": 2,
+    "-1": 2,
+    "0": 5,
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "shift_both": {
+    "f1": 0.05263157894736842,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.14,
+    "timing_events_f1": 0.4806201550387597,
+    "tab_f1": 0.03947368421052632,
+    "on_matched": {
+     "n": 31,
+     "string_acc": 0.1935483870967742,
+     "fret_acc": 0.2903225806451613,
+     "fret_within2": 0.8064516129032258,
+     "pitch_acc": 0.0967741935483871,
+     "string_acc_given_right_pitch": 1.0
+    },
+    "shift_invariant_both": {
+     "f1": 0.05263157894736842,
+     "string_shift": -1,
+     "fret_shift": -1
+    }
+   },
+   "technique": {
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L3": {
+   "n_att": 78,
+   "n_key": 82,
+   "event_f1": 0.9172932330827067,
+   "tab_f1": 0.3,
+   "string_acc": 0.5483870967741935,
+   "fret_acc": 0.45161290322580644,
+   "fret_within2": 0.9193548387096774,
+   "pitch_acc": 0.3870967741935484,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 24,
+   "fret_err_hist": {
+    "-5": 2,
+    "-3": 1,
+    "-2": 9,
+    "-1": 6,
+    "0": 28,
+    "1": 7,
+    "2": 7,
+    "3": 1,
+    "8": 1
+   },
+   "string_err_hist": {
+    "-4": 1,
+    "-3": 3,
+    "-2": 3,
+    "-1": 6,
+    "0": 34,
+    "1": 11,
+    "2": 1,
+    "3": 3
+   },
+   "shift_both": {
+    "f1": 0.3,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L4": {
+   "n_att": 80,
+   "n_key": 82,
+   "event_f1": 0.9172932330827067,
+   "tab_f1": 0.2962962962962963,
+   "string_acc": 0.4666666666666667,
+   "fret_acc": 0.4666666666666667,
+   "fret_within2": 0.8533333333333334,
+   "pitch_acc": 0.32,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 24,
+   "fret_err_hist": {
+    "-5": 2,
+    "-3": 6,
+    "-2": 9,
+    "-1": 5,
+    "0": 35,
+    "1": 7,
+    "2": 8,
+    "3": 1,
+    "4": 1,
+    "8": 1
+   },
+   "string_err_hist": {
+    "-4": 4,
+    "-3": 7,
+    "-2": 4,
+    "-1": 9,
+    "0": 35,
+    "1": 10,
+    "2": 1,
+    "3": 5
+   },
+   "shift_both": {
+    "f1": 0.2962962962962963,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L5": {
+   "n_att": 80,
+   "n_key": 82,
+   "event_f1": 0.9172932330827067,
+   "tab_f1": 0.925925925925926,
+   "string_acc": 0.9743589743589743,
+   "fret_acc": 0.9615384615384616,
+   "fret_within2": 0.9743589743589743,
+   "pitch_acc": 0.9743589743589743,
+   "str_given_pitch": 0.9868421052631579,
+   "n_right_pitch": 76,
+   "fret_err_hist": {
+    "-5": 1,
+    "-3": 1,
+    "0": 75,
+    "2": 1
+   },
+   "string_err_hist": {
+    "-1": 1,
+    "0": 76,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.925925925925926,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "h": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 3,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|L6": {
+   "n_att": 81,
+   "n_key": 82,
+   "event_f1": 0.9253731343283582,
+   "tab_f1": 0.9325153374233128,
+   "string_acc": 0.9746835443037974,
+   "fret_acc": 0.9620253164556962,
+   "fret_within2": 0.9746835443037974,
+   "pitch_acc": 0.9746835443037974,
+   "str_given_pitch": 0.987012987012987,
+   "n_right_pitch": 77,
+   "fret_err_hist": {
+    "-5": 1,
+    "-3": 1,
+    "0": 76,
+    "2": 1
+   },
+   "string_err_hist": {
+    "-1": 1,
+    "0": 77,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.9325153374233128,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": {
+    "shift_s": 0.0
+   },
+   "technique": {
+    "h": {
+     "key": 0,
+     "att": 1,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 4,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": {
+    "flagged": 3,
+    "flagged_wrong": 2,
+    "base_wrong_rate": 0.04938271604938271,
+    "precision": 0.6666666666666666,
+    "recall_of_wrong": 0.5
+   }
+  }
+ },
+ "l5_windows": {
+  "h2-rise|ladder": {
+   "V": {
+    "n_att": 71,
+    "n_key": 66,
+    "event_f1": 0.9714285714285713,
+    "tab_f1": 0.9343065693430657,
+    "string_acc": 0.9846153846153847,
+    "fret_acc": 0.9846153846153847,
+    "fret_within2": 0.9846153846153847,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9846153846153847,
+    "n_right_pitch": 65,
+    "fret_err_hist": {
+     "0": 64,
+     "4": 1
+    },
+    "string_err_hist": {
+     "0": 64,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.9343065693430657,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 2,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 8,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 13,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "B": {
+    "n_att": 71,
+    "n_key": 66,
+    "event_f1": 0.9714285714285713,
+    "tab_f1": 0.6715328467153285,
+    "string_acc": 0.7538461538461538,
+    "fret_acc": 0.7076923076923077,
+    "fret_within2": 0.7076923076923077,
+    "pitch_acc": 0.8769230769230769,
+    "str_given_pitch": 0.8070175438596491,
+    "n_right_pitch": 57,
+    "fret_err_hist": {
+     "-7": 2,
+     "-5": 10,
+     "-4": 5,
+     "-3": 2,
+     "0": 46
+    },
+    "string_err_hist": {
+     "-4": 2,
+     "-2": 1,
+     "-1": 11,
+     "0": 49,
+     "1": 2
+    },
+    "shift_both": {
+     "f1": 0.6715328467153285,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 8,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 13,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 71,
+    "n_key": 66,
+    "event_f1": 0.9714285714285713,
+    "tab_f1": 0.8029197080291971,
+    "string_acc": 0.8615384615384616,
+    "fret_acc": 0.8461538461538461,
+    "fret_within2": 0.8461538461538461,
+    "pitch_acc": 0.9692307692307692,
+    "str_given_pitch": 0.873015873015873,
+    "n_right_pitch": 63,
+    "fret_err_hist": {
+     "-5": 4,
+     "-4": 3,
+     "0": 55,
+     "4": 3
+    },
+    "string_err_hist": {
+     "-2": 1,
+     "-1": 5,
+     "0": 56,
+     "1": 3
+    },
+    "shift_both": {
+     "f1": 0.8029197080291971,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 8,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 13,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F_stringfix": {
+    "n_att": 71,
+    "n_key": 66,
+    "event_f1": 0.9714285714285713,
+    "tab_f1": 0.8175182481751825,
+    "string_acc": 0.8615384615384616,
+    "fret_acc": 0.8615384615384616,
+    "fret_within2": 0.8615384615384616,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.8615384615384616,
+    "n_right_pitch": 65,
+    "fret_err_hist": {
+     "-5": 3,
+     "-4": 5,
+     "0": 56,
+     "4": 1
+    },
+    "string_err_hist": {
+     "-1": 8,
+     "0": 56,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.8175182481751825,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 8,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 13,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  },
+  "h2-rise|w1": {
+   "V": {
+    "n_att": 77,
+    "n_key": 77,
+    "event_f1": 0.9724770642201834,
+    "tab_f1": 0.974025974025974,
+    "string_acc": 0.9868421052631579,
+    "fret_acc": 0.9868421052631579,
+    "fret_within2": 0.9868421052631579,
+    "pitch_acc": 0.9868421052631579,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 75,
+    "fret_err_hist": {
+     "-7": 1,
+     "0": 75
+    },
+    "string_err_hist": {
+     "0": 75,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.974025974025974,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 1,
+     "base_wrong_rate": 0.025974025974025976,
+     "precision": 1.0,
+     "recall_of_wrong": 0.5
+    }
+   },
+   "B": {
+    "n_att": 77,
+    "n_key": 77,
+    "event_f1": 0.9724770642201834,
+    "tab_f1": 0.7922077922077922,
+    "string_acc": 0.8026315789473685,
+    "fret_acc": 0.8026315789473685,
+    "fret_within2": 0.8026315789473685,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.8026315789473685,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-5": 6,
+     "-4": 9,
+     "0": 61
+    },
+    "string_err_hist": {
+     "-1": 15,
+     "0": 61
+    },
+    "shift_both": {
+     "f1": 0.7922077922077922,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 77,
+    "n_key": 77,
+    "event_f1": 0.9724770642201834,
+    "tab_f1": 0.935064935064935,
+    "string_acc": 0.9473684210526315,
+    "fret_acc": 0.9473684210526315,
+    "fret_within2": 0.9473684210526315,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9473684210526315,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-4": 4,
+     "0": 72
+    },
+    "string_err_hist": {
+     "-1": 4,
+     "0": 72
+    },
+    "shift_both": {
+     "f1": 0.935064935064935,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F_stringfix": {
+    "n_att": 77,
+    "n_key": 77,
+    "event_f1": 0.9724770642201834,
+    "tab_f1": 0.922077922077922,
+    "string_acc": 0.9342105263157895,
+    "fret_acc": 0.9342105263157895,
+    "fret_within2": 0.9342105263157895,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9342105263157895,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-4": 5,
+     "0": 71
+    },
+    "string_err_hist": {
+     "-1": 5,
+     "0": 71
+    },
+    "shift_both": {
+     "f1": 0.922077922077922,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  },
+  "h2-rise|w2": {
+   "V": {
+    "n_att": 73,
+    "n_key": 70,
+    "event_f1": 0.9803921568627451,
+    "tab_f1": 0.9510489510489512,
+    "string_acc": 0.9855072463768116,
+    "fret_acc": 0.9855072463768116,
+    "fret_within2": 0.9855072463768116,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9855072463768116,
+    "n_right_pitch": 69,
+    "fret_err_hist": {
+     "0": 68,
+     "4": 1
+    },
+    "string_err_hist": {
+     "0": 68,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.9510489510489512,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 9,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 12,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.0547945205479452,
+     "precision": 0.0,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "B": {
+    "n_att": 73,
+    "n_key": 70,
+    "event_f1": 0.9803921568627451,
+    "tab_f1": 0.7132867132867133,
+    "string_acc": 0.782608695652174,
+    "fret_acc": 0.7391304347826086,
+    "fret_within2": 0.7391304347826086,
+    "pitch_acc": 0.8985507246376812,
+    "str_given_pitch": 0.8225806451612904,
+    "n_right_pitch": 62,
+    "fret_err_hist": {
+     "-7": 2,
+     "-5": 10,
+     "-4": 4,
+     "-3": 2,
+     "0": 51
+    },
+    "string_err_hist": {
+     "-4": 1,
+     "-2": 2,
+     "-1": 11,
+     "0": 54,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.7132867132867133,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 9,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 12,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 73,
+    "n_key": 70,
+    "event_f1": 0.9803921568627451,
+    "tab_f1": 0.8391608391608392,
+    "string_acc": 0.8840579710144928,
+    "fret_acc": 0.8695652173913043,
+    "fret_within2": 0.8695652173913043,
+    "pitch_acc": 0.9710144927536232,
+    "str_given_pitch": 0.8955223880597015,
+    "n_right_pitch": 67,
+    "fret_err_hist": {
+     "-5": 5,
+     "-4": 3,
+     "0": 60,
+     "4": 1
+    },
+    "string_err_hist": {
+     "-2": 1,
+     "-1": 6,
+     "0": 61,
+     "1": 1
+    },
+    "shift_both": {
+     "f1": 0.8391608391608392,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 9,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 12,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F_stringfix": {
+    "n_att": 73,
+    "n_key": 70,
+    "event_f1": 0.9803921568627451,
+    "tab_f1": 0.881118881118881,
+    "string_acc": 0.9130434782608695,
+    "fret_acc": 0.9130434782608695,
+    "fret_within2": 0.9130434782608695,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9130434782608695,
+    "n_right_pitch": 69,
+    "fret_err_hist": {
+     "-5": 2,
+     "-4": 4,
+     "0": 63
+    },
+    "string_err_hist": {
+     "-1": 6,
+     "0": 63
+    },
+    "shift_both": {
+     "f1": 0.881118881118881,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 9,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 12,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 21,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  },
+  "h2-footprints|ladder": {
+   "V": {
+    "n_att": 40,
+    "n_key": 37,
+    "event_f1": 0.961038961038961,
+    "tab_f1": 0.961038961038961,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 37,
+    "fret_err_hist": {
+     "0": 37
+    },
+    "string_err_hist": {
+     "0": 37
+    },
+    "shift_both": {
+     "f1": 0.961038961038961,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "B": {
+    "n_att": 40,
+    "n_key": 37,
+    "event_f1": 0.961038961038961,
+    "tab_f1": 0.961038961038961,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 37,
+    "fret_err_hist": {
+     "0": 37
+    },
+    "string_err_hist": {
+     "0": 37
+    },
+    "shift_both": {
+     "f1": 0.961038961038961,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   },
+   "F": {
+    "n_att": 40,
+    "n_key": 37,
+    "event_f1": 0.961038961038961,
+    "tab_f1": 0.961038961038961,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 37,
+    "fret_err_hist": {
+     "0": 37
+    },
+    "string_err_hist": {
+     "0": 37
+    },
+    "shift_both": {
+     "f1": 0.961038961038961,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   }
+  },
+  "h2-footprints|w1": {
+   "V": {
+    "n_att": 34,
+    "n_key": 35,
+    "event_f1": 0.9565217391304348,
+    "tab_f1": 0.9565217391304348,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 33,
+    "fret_err_hist": {
+     "0": 33
+    },
+    "string_err_hist": {
+     "0": 33
+    },
+    "shift_both": {
+     "f1": 0.9565217391304348,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.029411764705882353,
+     "precision": 0.0,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "B": {
+    "n_att": 34,
+    "n_key": 35,
+    "event_f1": 0.9565217391304348,
+    "tab_f1": 0.9565217391304348,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 33,
+    "fret_err_hist": {
+     "0": 33
+    },
+    "string_err_hist": {
+     "0": 33
+    },
+    "shift_both": {
+     "f1": 0.9565217391304348,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   },
+   "F": {
+    "n_att": 34,
+    "n_key": 35,
+    "event_f1": 0.9565217391304348,
+    "tab_f1": 0.9565217391304348,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 33,
+    "fret_err_hist": {
+     "0": 33
+    },
+    "string_err_hist": {
+     "0": 33
+    },
+    "shift_both": {
+     "f1": 0.9565217391304348,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   }
+  },
+  "h2-footprints|w2": {
+   "V": {
+    "n_att": 39,
+    "n_key": 40,
+    "event_f1": 0.9870129870129869,
+    "tab_f1": 0.9873417721518987,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 39,
+    "fret_err_hist": {
+     "0": 39
+    },
+    "string_err_hist": {
+     "0": 39
+    },
+    "shift_both": {
+     "f1": 0.9873417721518987,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.0,
+     "precision": 0.0,
+     "recall_of_wrong": null
+    }
+   },
+   "B": {
+    "n_att": 39,
+    "n_key": 40,
+    "event_f1": 0.9870129870129869,
+    "tab_f1": 0.9873417721518987,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 39,
+    "fret_err_hist": {
+     "0": 39
+    },
+    "string_err_hist": {
+     "0": 39
+    },
+    "shift_both": {
+     "f1": 0.9873417721518987,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   },
+   "F": {
+    "n_att": 39,
+    "n_key": 40,
+    "event_f1": 0.9870129870129869,
+    "tab_f1": 0.9873417721518987,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 39,
+    "fret_err_hist": {
+     "0": 39
+    },
+    "string_err_hist": {
+     "0": 39
+    },
+    "shift_both": {
+     "f1": 0.9873417721518987,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": null,
+    "doubt": null
+   }
+  },
+  "h2-hurt|ladder": {
+   "V": {
+    "n_att": 80,
+    "n_key": 82,
+    "event_f1": 0.9172932330827067,
+    "tab_f1": 0.925925925925926,
+    "string_acc": 0.9743589743589743,
+    "fret_acc": 0.9615384615384616,
+    "fret_within2": 0.9743589743589743,
+    "pitch_acc": 0.9743589743589743,
+    "str_given_pitch": 0.9868421052631579,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-5": 1,
+     "-3": 1,
+     "0": 75,
+     "2": 1
+    },
+    "string_err_hist": {
+     "-1": 1,
+     "0": 76,
+     "2": 1
+    },
+    "shift_both": {
+     "f1": 0.925925925925926,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 3,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 4,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "B": {
+    "n_att": 80,
+    "n_key": 82,
+    "event_f1": 0.9172932330827067,
+    "tab_f1": 0.9135802469135802,
+    "string_acc": 0.9615384615384616,
+    "fret_acc": 0.9487179487179487,
+    "fret_within2": 0.9615384615384616,
+    "pitch_acc": 0.9743589743589743,
+    "str_given_pitch": 0.9736842105263158,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-5": 1,
+     "-4": 1,
+     "-3": 1,
+     "0": 74,
+     "2": 1
+    },
+    "string_err_hist": {
+     "-1": 2,
+     "0": 75,
+     "2": 1
+    },
+    "shift_both": {
+     "f1": 0.9135802469135802,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 4,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 80,
+    "n_key": 82,
+    "event_f1": 0.9172932330827067,
+    "tab_f1": 0.8024691358024691,
+    "string_acc": 0.8461538461538461,
+    "fret_acc": 0.8333333333333334,
+    "fret_within2": 0.8589743589743589,
+    "pitch_acc": 0.9743589743589743,
+    "str_given_pitch": 0.8552631578947368,
+    "n_right_pitch": 76,
+    "fret_err_hist": {
+     "-5": 1,
+     "-4": 1,
+     "0": 65,
+     "2": 2,
+     "4": 6,
+     "5": 3
+    },
+    "string_err_hist": {
+     "-1": 2,
+     "0": 66,
+     "1": 9,
+     "3": 1
+    },
+    "shift_both": {
+     "f1": 0.8024691358024691,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 3,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 4,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  },
+  "h2-hurt|w1": {
+   "V": {
+    "n_att": 69,
+    "n_key": 70,
+    "event_f1": 0.9491525423728814,
+    "tab_f1": 0.9064748201438848,
+    "string_acc": 0.9692307692307692,
+    "fret_acc": 0.9692307692307692,
+    "fret_within2": 0.9692307692307692,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9692307692307692,
+    "n_right_pitch": 65,
+    "fret_err_hist": {
+     "-5": 2,
+     "0": 63
+    },
+    "string_err_hist": {
+     "-1": 2,
+     "0": 63
+    },
+    "shift_both": {
+     "f1": 0.9064748201438848,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.057971014492753624,
+     "precision": 0.0,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "B": {
+    "n_att": 69,
+    "n_key": 70,
+    "event_f1": 0.9491525423728814,
+    "tab_f1": 0.9064748201438848,
+    "string_acc": 0.9692307692307692,
+    "fret_acc": 0.9692307692307692,
+    "fret_within2": 0.9692307692307692,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 0.9692307692307692,
+    "n_right_pitch": 65,
+    "fret_err_hist": {
+     "-5": 2,
+     "0": 63
+    },
+    "string_err_hist": {
+     "-1": 2,
+     "0": 63
+    },
+    "shift_both": {
+     "f1": 0.9064748201438848,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 69,
+    "n_key": 70,
+    "event_f1": 0.9491525423728814,
+    "tab_f1": 0.8633093525179856,
+    "string_acc": 0.9384615384615385,
+    "fret_acc": 0.9230769230769231,
+    "fret_within2": 0.9230769230769231,
+    "pitch_acc": 0.9846153846153847,
+    "str_given_pitch": 0.9375,
+    "n_right_pitch": 64,
+    "fret_err_hist": {
+     "-5": 2,
+     "0": 60,
+     "3": 1,
+     "4": 2
+    },
+    "string_err_hist": {
+     "-1": 2,
+     "0": 61,
+     "1": 2
+    },
+    "shift_both": {
+     "f1": 0.8633093525179856,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  },
+  "h2-hurt|w2": {
+   "V": {
+    "n_att": 79,
+    "n_key": 80,
+    "event_f1": 0.944,
+    "tab_f1": 0.9685534591194969,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 77,
+    "fret_err_hist": {
+     "0": 77
+    },
+    "string_err_hist": {
+     "0": 77
+    },
+    "shift_both": {
+     "f1": 0.9685534591194969,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 0,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.02531645569620253,
+     "precision": null,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "B": {
+    "n_att": 79,
+    "n_key": 80,
+    "event_f1": 0.944,
+    "tab_f1": 0.9685534591194969,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 77,
+    "fret_err_hist": {
+     "0": 77
+    },
+    "string_err_hist": {
+     "0": 77
+    },
+    "shift_both": {
+     "f1": 0.9685534591194969,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   },
+   "F": {
+    "n_att": 79,
+    "n_key": 80,
+    "event_f1": 0.944,
+    "tab_f1": 0.9685534591194969,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 77,
+    "fret_err_hist": {
+     "0": 77
+    },
+    "string_err_hist": {
+     "0": 77
+    },
+    "shift_both": {
+     "f1": 0.9685534591194969,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "p": {
+      "key": 1,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": null
+   }
+  }
+ },
+ "full": {
+  "h2-rise|B": {
+   "n_att": 656,
+   "n_key": 640,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.6913580246913581,
+   "string_acc": 0.750814332247557,
+   "fret_acc": 0.7361563517915309,
+   "fret_within2": 0.741042345276873,
+   "pitch_acc": 0.9315960912052117,
+   "str_given_pitch": 0.7832167832167832,
+   "n_right_pitch": 572,
+   "fret_err_hist": {
+    "-9": 7,
+    "-8": 1,
+    "-7": 10,
+    "-5": 76,
+    "-4": 57,
+    "-3": 8,
+    "-2": 3,
+    "0": 452
+   },
+   "string_err_hist": {
+    "-4": 5,
+    "-3": 1,
+    "-2": 15,
+    "-1": 119,
+    "0": 461,
+    "1": 10,
+    "2": 3
+   },
+   "shift_both": {
+    "f1": 0.6913580246913581,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|F": {
+   "n_att": 656,
+   "n_key": 640,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.8410493827160495,
+   "string_acc": 0.8910569105691057,
+   "fret_acc": 0.8959349593495934,
+   "fret_within2": 0.9008130081300812,
+   "pitch_acc": 0.975609756097561,
+   "str_given_pitch": 0.9083333333333333,
+   "n_right_pitch": 600,
+   "fret_err_hist": {
+    "-9": 7,
+    "-8": 1,
+    "-5": 19,
+    "-4": 23,
+    "-2": 3,
+    "0": 551,
+    "4": 6,
+    "5": 5
+   },
+   "string_err_hist": {
+    "-2": 9,
+    "-1": 39,
+    "0": 548,
+    "1": 17,
+    "2": 2
+   },
+   "shift_both": {
+    "f1": 0.8410493827160495,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-rise|F_stringfix": {
+   "n_att": 656,
+   "n_key": 640,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.8657407407407407,
+   "string_acc": 0.9138211382113821,
+   "fret_acc": 0.9186991869918699,
+   "fret_within2": 0.9235772357723577,
+   "pitch_acc": 0.9853658536585366,
+   "str_given_pitch": 0.9257425742574258,
+   "n_right_pitch": 606,
+   "fret_err_hist": {
+    "-9": 6,
+    "-8": 1,
+    "-5": 12,
+    "-4": 24,
+    "-2": 3,
+    "0": 565,
+    "4": 2,
+    "5": 2
+   },
+   "string_err_hist": {
+    "-2": 6,
+    "-1": 35,
+    "0": 562,
+    "1": 10,
+    "2": 2
+   },
+   "shift_both": {
+    "f1": 0.8657407407407407,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-footprints|B": {
+   "n_att": 284,
+   "n_key": 278,
+   "event_f1": 0.9797421731123389,
+   "tab_f1": 0.9750889679715302,
+   "string_acc": 1.0,
+   "fret_acc": 1.0,
+   "fret_within2": 1.0,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 274,
+   "fret_err_hist": {
+    "0": 274
+   },
+   "string_err_hist": {
+    "0": 274
+   },
+   "shift_both": {
+    "f1": 0.9750889679715302,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": null,
+   "doubt": null
+  },
+  "h2-footprints|F": {
+   "n_att": 284,
+   "n_key": 278,
+   "event_f1": 0.9797421731123389,
+   "tab_f1": 0.9750889679715302,
+   "string_acc": 1.0,
+   "fret_acc": 1.0,
+   "fret_within2": 1.0,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 274,
+   "fret_err_hist": {
+    "0": 274
+   },
+   "string_err_hist": {
+    "0": 274
+   },
+   "shift_both": {
+    "f1": 0.9750889679715302,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": null,
+   "doubt": null
+  },
+  "h2-hurt|B": {
+   "n_att": 333,
+   "n_key": 335,
+   "event_f1": 0.9309090909090909,
+   "tab_f1": 0.9311377245508983,
+   "string_acc": 0.9842271293375394,
+   "fret_acc": 0.9810725552050473,
+   "fret_within2": 0.9842271293375394,
+   "pitch_acc": 0.9936908517350158,
+   "str_given_pitch": 0.9873015873015873,
+   "n_right_pitch": 315,
+   "fret_err_hist": {
+    "-5": 3,
+    "-4": 1,
+    "-3": 1,
+    "0": 311,
+    "2": 1
+   },
+   "string_err_hist": {
+    "-1": 4,
+    "0": 312,
+    "2": 1
+   },
+   "shift_both": {
+    "f1": 0.9311377245508983,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 6,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 5,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "h2-hurt|F": {
+   "n_att": 333,
+   "n_key": 335,
+   "event_f1": 0.9309090909090909,
+   "tab_f1": 0.8862275449101796,
+   "string_acc": 0.9400630914826499,
+   "fret_acc": 0.9337539432176656,
+   "fret_within2": 0.9400630914826499,
+   "pitch_acc": 0.9905362776025236,
+   "str_given_pitch": 0.9426751592356688,
+   "n_right_pitch": 314,
+   "fret_err_hist": {
+    "-5": 3,
+    "-4": 1,
+    "0": 296,
+    "2": 2,
+    "3": 1,
+    "4": 11,
+    "5": 3
+   },
+   "string_err_hist": {
+    "-1": 4,
+    "0": 298,
+    "1": 14,
+    "3": 1
+   },
+   "shift_both": {
+    "f1": 0.8862275449101796,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 6,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 5,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  }
+ },
+ "cv_onsets": {
+  "h2-rise": {
+   "event_f1": 0.5378006872852233,
+   "chance_mean_100": 0.2570323418314274
+  },
+  "h2-footprints": {
+   "event_f1": 0.3,
+   "chance_mean_100": 0.20960491511857918
+  },
+  "h2-hurt": {
+   "event_f1": 0.3630252100840336,
+   "chance_mean_100": 0.2704646253913576
+  }
+ },
+ "cv_l6": {
+  "h2-rise": {
+   "n": 656,
+   "wrong": 49,
+   "auc_audio": 0.7978684060114986,
+   "auc_audio_video": 0.8131325017651212,
+   "a": {
+    "n_att": 656,
+    "n_key": 640,
+    "event_f1": 0.9628055260361318,
+    "tab_f1": 0.8410493827160495,
+    "string_acc": 0.8910569105691057,
+    "fret_acc": 0.8959349593495934,
+    "fret_within2": 0.9008130081300812,
+    "pitch_acc": 0.975609756097561,
+    "str_given_pitch": 0.9083333333333333,
+    "n_right_pitch": 600,
+    "fret_err_hist": {
+     "-9": 7,
+     "-8": 1,
+     "-5": 19,
+     "-4": 23,
+     "-2": 3,
+     "0": 551,
+     "4": 6,
+     "5": 5
+    },
+    "string_err_hist": {
+     "-2": 9,
+     "-1": 39,
+     "0": 548,
+     "1": 17,
+     "2": 2
+    },
+    "shift_both": {
+     "f1": 0.8410493827160495,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 1,
+      "att": 3,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 9,
+      "att": 7,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 2,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 74,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 57,
+      "att": 87,
+      "hit": 7,
+      "f1": 0.09722222222222221,
+      "p": 0.08045977011494253,
+      "r": 0.12280701754385964
+     },
+     "event:any-percussive": {
+      "key": 131,
+      "att": 87,
+      "hit": 22,
+      "f1": 0.2018348623853211,
+      "p": 0.25287356321839083,
+      "r": 0.16793893129770993
+     }
+    },
+    "doubt": {
+     "flagged": 3,
+     "flagged_wrong": 2,
+     "base_wrong_rate": 0.07469512195121951,
+     "precision": 0.6666666666666666,
+     "recall_of_wrong": 0.04081632653061224
+    }
+   },
+   "av": {
+    "n_att": 656,
+    "n_key": 640,
+    "event_f1": 0.9628055260361318,
+    "tab_f1": 0.8410493827160495,
+    "string_acc": 0.8910569105691057,
+    "fret_acc": 0.8959349593495934,
+    "fret_within2": 0.9008130081300812,
+    "pitch_acc": 0.975609756097561,
+    "str_given_pitch": 0.9083333333333333,
+    "n_right_pitch": 600,
+    "fret_err_hist": {
+     "-9": 7,
+     "-8": 1,
+     "-5": 19,
+     "-4": 23,
+     "-2": 3,
+     "0": 551,
+     "4": 6,
+     "5": 5
+    },
+    "string_err_hist": {
+     "-2": 9,
+     "-1": 39,
+     "0": 548,
+     "1": 17,
+     "2": 2
+    },
+    "shift_both": {
+     "f1": 0.8410493827160495,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 1,
+      "att": 3,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 9,
+      "att": 7,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "slide": {
+      "key": 2,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:string-slap": {
+      "key": 74,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 57,
+      "att": 87,
+      "hit": 7,
+      "f1": 0.09722222222222221,
+      "p": 0.08045977011494253,
+      "r": 0.12280701754385964
+     },
+     "event:any-percussive": {
+      "key": 131,
+      "att": 87,
+      "hit": 22,
+      "f1": 0.2018348623853211,
+      "p": 0.25287356321839083,
+      "r": 0.16793893129770993
+     }
+    },
+    "doubt": {
+     "flagged": 2,
+     "flagged_wrong": 2,
+     "base_wrong_rate": 0.07469512195121951,
+     "precision": 1.0,
+     "recall_of_wrong": 0.04081632653061224
+    }
+   }
+  },
+  "h2-footprints": {
+   "n": 284,
+   "wrong": 10,
+   "auc_audio": 0.8319343065693431,
+   "auc_audio_video": 0.85,
+   "a": {
+    "n_att": 284,
+    "n_key": 278,
+    "event_f1": 0.9797421731123389,
+    "tab_f1": 0.9750889679715302,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 274,
+    "fret_err_hist": {
+     "0": 274
+    },
+    "string_err_hist": {
+     "0": 274
+    },
+    "shift_both": {
+     "f1": 0.9750889679715302,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 0,
+      "att": 102,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 0,
+      "att": 102,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.035211267605633804,
+     "precision": 0.0,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "av": {
+    "n_att": 284,
+    "n_key": 278,
+    "event_f1": 0.9797421731123389,
+    "tab_f1": 0.9750889679715302,
+    "string_acc": 1.0,
+    "fret_acc": 1.0,
+    "fret_within2": 1.0,
+    "pitch_acc": 1.0,
+    "str_given_pitch": 1.0,
+    "n_right_pitch": 274,
+    "fret_err_hist": {
+     "0": 274
+    },
+    "string_err_hist": {
+     "0": 274
+    },
+    "shift_both": {
+     "f1": 0.9750889679715302,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 0,
+      "att": 1,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 0,
+      "att": 102,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 0,
+      "att": 102,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 1,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.035211267605633804,
+     "precision": 0.0,
+     "recall_of_wrong": 0.0
+    }
+   }
+  },
+  "h2-hurt": {
+   "n": 333,
+   "wrong": 18,
+   "auc_audio": 0.7249559082892416,
+   "auc_audio_video": 0.7197530864197531,
+   "a": {
+    "n_att": 333,
+    "n_key": 335,
+    "event_f1": 0.9309090909090909,
+    "tab_f1": 0.8862275449101796,
+    "string_acc": 0.9400630914826499,
+    "fret_acc": 0.9337539432176656,
+    "fret_within2": 0.9400630914826499,
+    "pitch_acc": 0.9905362776025236,
+    "str_given_pitch": 0.9426751592356688,
+    "n_right_pitch": 314,
+    "fret_err_hist": {
+     "-5": 3,
+     "-4": 1,
+     "0": 296,
+     "2": 2,
+     "3": 1,
+     "4": 11,
+     "5": 3
+    },
+    "string_err_hist": {
+     "-1": 4,
+     "0": 298,
+     "1": 14,
+     "3": 1
+    },
+    "shift_both": {
+     "f1": 0.8862275449101796,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 0,
+      "att": 2,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 6,
+      "att": 2,
+      "hit": 1,
+      "f1": 0.25,
+      "p": 0.5,
+      "r": 0.16666666666666666
+     },
+     "slide": {
+      "key": 5,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 0,
+      "att": 48,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 0,
+      "att": 48,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 0,
+     "flagged_wrong": 0,
+     "base_wrong_rate": 0.05405405405405406,
+     "precision": null,
+     "recall_of_wrong": 0.0
+    }
+   },
+   "av": {
+    "n_att": 333,
+    "n_key": 335,
+    "event_f1": 0.9309090909090909,
+    "tab_f1": 0.8862275449101796,
+    "string_acc": 0.9400630914826499,
+    "fret_acc": 0.9337539432176656,
+    "fret_within2": 0.9400630914826499,
+    "pitch_acc": 0.9905362776025236,
+    "str_given_pitch": 0.9426751592356688,
+    "n_right_pitch": 314,
+    "fret_err_hist": {
+     "-5": 3,
+     "-4": 1,
+     "0": 296,
+     "2": 2,
+     "3": 1,
+     "4": 11,
+     "5": 3
+    },
+    "string_err_hist": {
+     "-1": 4,
+     "0": 298,
+     "1": 14,
+     "3": 1
+    },
+    "shift_both": {
+     "f1": 0.8862275449101796,
+     "string_shift": 0,
+     "fret_shift": 0
+    },
+    "time_shift": null,
+    "technique": {
+     "h": {
+      "key": 0,
+      "att": 2,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "p": {
+      "key": 6,
+      "att": 2,
+      "hit": 1,
+      "f1": 0.25,
+      "p": 0.5,
+      "r": 0.16666666666666666
+     },
+     "slide": {
+      "key": 5,
+      "att": 0,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:thump": {
+      "key": 0,
+      "att": 48,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     },
+     "event:any-percussive": {
+      "key": 0,
+      "att": 48,
+      "hit": 0,
+      "f1": 0.0,
+      "p": 0.0,
+      "r": 0.0
+     }
+    },
+    "doubt": {
+     "flagged": 5,
+     "flagged_wrong": 2,
+     "base_wrong_rate": 0.05405405405405406,
+     "precision": 0.4,
+     "recall_of_wrong": 0.1111111111111111
+    }
+   }
+  }
+ },
+ "variant_h2_rise": {
+  "full|B": {
+   "n_att": 656,
+   "n_key": 636,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.6934984520123839,
+   "string_acc": 0.7545008183306056,
+   "fret_acc": 0.7397708674304418,
+   "fret_within2": 0.7446808510638298,
+   "pitch_acc": 0.9312602291325696,
+   "str_given_pitch": 0.7873462214411248,
+   "n_right_pitch": 569,
+   "fret_err_hist": {
+    "-9": 7,
+    "-8": 1,
+    "-7": 10,
+    "-5": 74,
+    "-4": 56,
+    "-3": 8,
+    "-2": 3,
+    "0": 452
+   },
+   "string_err_hist": {
+    "-4": 5,
+    "-3": 1,
+    "-2": 15,
+    "-1": 116,
+    "0": 461,
+    "1": 10,
+    "2": 3
+   },
+   "shift_both": {
+    "f1": 0.6934984520123839,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "full|F": {
+   "n_att": 656,
+   "n_key": 636,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.8436532507739939,
+   "string_acc": 0.8954248366013072,
+   "fret_acc": 0.9003267973856209,
+   "fret_within2": 0.9052287581699346,
+   "pitch_acc": 0.9754901960784313,
+   "str_given_pitch": 0.9128978224455612,
+   "n_right_pitch": 597,
+   "fret_err_hist": {
+    "-9": 7,
+    "-8": 1,
+    "-5": 17,
+    "-4": 22,
+    "-2": 3,
+    "0": 551,
+    "4": 6,
+    "5": 5
+   },
+   "string_err_hist": {
+    "-2": 9,
+    "-1": 36,
+    "0": 548,
+    "1": 17,
+    "2": 2
+   },
+   "shift_both": {
+    "f1": 0.8436532507739939,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "full|F_stringfix": {
+   "n_att": 656,
+   "n_key": 636,
+   "event_f1": 0.9628055260361318,
+   "tab_f1": 0.8653250773993808,
+   "string_acc": 0.9150326797385621,
+   "fret_acc": 0.9199346405228758,
+   "fret_within2": 0.9248366013071896,
+   "pitch_acc": 0.9852941176470589,
+   "str_given_pitch": 0.9270315091210614,
+   "n_right_pitch": 603,
+   "fret_err_hist": {
+    "-9": 6,
+    "-8": 1,
+    "-5": 12,
+    "-4": 23,
+    "-2": 3,
+    "0": 563,
+    "4": 2,
+    "5": 2
+   },
+   "string_err_hist": {
+    "-2": 6,
+    "-1": 34,
+    "0": 560,
+    "1": 10,
+    "2": 2
+   },
+   "shift_both": {
+    "f1": 0.8653250773993808,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "h": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "p": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "slide": {
+     "key": 2,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 74,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 57,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 131,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "ladder|V": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.9343065693430657,
+   "string_acc": 0.9846153846153847,
+   "fret_acc": 0.9846153846153847,
+   "fret_within2": 0.9846153846153847,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9846153846153847,
+   "n_right_pitch": 65,
+   "fret_err_hist": {
+    "0": 64,
+    "4": 1
+   },
+   "string_err_hist": {
+    "0": 64,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.9343065693430657,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 2,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "ladder|B": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.6715328467153285,
+   "string_acc": 0.7538461538461538,
+   "fret_acc": 0.7076923076923077,
+   "fret_within2": 0.7076923076923077,
+   "pitch_acc": 0.8769230769230769,
+   "str_given_pitch": 0.8070175438596491,
+   "n_right_pitch": 57,
+   "fret_err_hist": {
+    "-7": 2,
+    "-5": 10,
+    "-4": 5,
+    "-3": 2,
+    "0": 46
+   },
+   "string_err_hist": {
+    "-4": 2,
+    "-2": 1,
+    "-1": 11,
+    "0": 49,
+    "1": 2
+   },
+   "shift_both": {
+    "f1": 0.6715328467153285,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "ladder|F": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.8029197080291971,
+   "string_acc": 0.8615384615384616,
+   "fret_acc": 0.8461538461538461,
+   "fret_within2": 0.8461538461538461,
+   "pitch_acc": 0.9692307692307692,
+   "str_given_pitch": 0.873015873015873,
+   "n_right_pitch": 63,
+   "fret_err_hist": {
+    "-5": 4,
+    "-4": 3,
+    "0": 55,
+    "4": 3
+   },
+   "string_err_hist": {
+    "-2": 1,
+    "-1": 5,
+    "0": 56,
+    "1": 3
+   },
+   "shift_both": {
+    "f1": 0.8029197080291971,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "ladder|F_stringfix": {
+   "n_att": 71,
+   "n_key": 66,
+   "event_f1": 0.9714285714285713,
+   "tab_f1": 0.8175182481751825,
+   "string_acc": 0.8615384615384616,
+   "fret_acc": 0.8615384615384616,
+   "fret_within2": 0.8615384615384616,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.8615384615384616,
+   "n_right_pitch": 65,
+   "fret_err_hist": {
+    "-5": 3,
+    "-4": 5,
+    "0": 56,
+    "4": 1
+   },
+   "string_err_hist": {
+    "-1": 8,
+    "0": 56,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.8175182481751825,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 8,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 13,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w1|V": {
+   "n_att": 77,
+   "n_key": 76,
+   "event_f1": 0.9724770642201834,
+   "tab_f1": 0.9803921568627451,
+   "string_acc": 0.9868421052631579,
+   "fret_acc": 0.9868421052631579,
+   "fret_within2": 0.9868421052631579,
+   "pitch_acc": 0.9868421052631579,
+   "str_given_pitch": 1.0,
+   "n_right_pitch": 75,
+   "fret_err_hist": {
+    "-7": 1,
+    "0": 75
+   },
+   "string_err_hist": {
+    "0": 75,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.9803921568627451,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": {
+    "flagged": 1,
+    "flagged_wrong": 1,
+    "base_wrong_rate": 0.025974025974025976,
+    "precision": 1.0,
+    "recall_of_wrong": 0.5
+   }
+  },
+  "w1|B": {
+   "n_att": 77,
+   "n_key": 76,
+   "event_f1": 0.9724770642201834,
+   "tab_f1": 0.7973856209150327,
+   "string_acc": 0.8026315789473685,
+   "fret_acc": 0.8026315789473685,
+   "fret_within2": 0.8026315789473685,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.8026315789473685,
+   "n_right_pitch": 76,
+   "fret_err_hist": {
+    "-5": 6,
+    "-4": 9,
+    "0": 61
+   },
+   "string_err_hist": {
+    "-1": 15,
+    "0": 61
+   },
+   "shift_both": {
+    "f1": 0.7973856209150327,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w1|F": {
+   "n_att": 77,
+   "n_key": 76,
+   "event_f1": 0.9724770642201834,
+   "tab_f1": 0.9411764705882352,
+   "string_acc": 0.9473684210526315,
+   "fret_acc": 0.9473684210526315,
+   "fret_within2": 0.9473684210526315,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9473684210526315,
+   "n_right_pitch": 76,
+   "fret_err_hist": {
+    "-4": 4,
+    "0": 72
+   },
+   "string_err_hist": {
+    "-1": 4,
+    "0": 72
+   },
+   "shift_both": {
+    "f1": 0.9411764705882352,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w1|F_stringfix": {
+   "n_att": 77,
+   "n_key": 76,
+   "event_f1": 0.9724770642201834,
+   "tab_f1": 0.9281045751633986,
+   "string_acc": 0.9342105263157895,
+   "fret_acc": 0.9342105263157895,
+   "fret_within2": 0.9342105263157895,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9342105263157895,
+   "n_right_pitch": 76,
+   "fret_err_hist": {
+    "-4": 5,
+    "0": 71
+   },
+   "string_err_hist": {
+    "-1": 5,
+    "0": 71
+   },
+   "shift_both": {
+    "f1": 0.9281045751633986,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 3,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w2|V": {
+   "n_att": 73,
+   "n_key": 68,
+   "event_f1": 0.9803921568627451,
+   "tab_f1": 0.9361702127659575,
+   "string_acc": 0.9850746268656716,
+   "fret_acc": 0.9850746268656716,
+   "fret_within2": 0.9850746268656716,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9850746268656716,
+   "n_right_pitch": 67,
+   "fret_err_hist": {
+    "0": 66,
+    "4": 1
+   },
+   "string_err_hist": {
+    "0": 66,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.9361702127659575,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 12,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": {
+    "flagged": 1,
+    "flagged_wrong": 0,
+    "base_wrong_rate": 0.0821917808219178,
+    "precision": 0.0,
+    "recall_of_wrong": 0.0
+   }
+  },
+  "w2|B": {
+   "n_att": 73,
+   "n_key": 68,
+   "event_f1": 0.9803921568627451,
+   "tab_f1": 0.7234042553191489,
+   "string_acc": 0.8059701492537313,
+   "fret_acc": 0.7611940298507462,
+   "fret_within2": 0.7611940298507462,
+   "pitch_acc": 0.8955223880597015,
+   "str_given_pitch": 0.85,
+   "n_right_pitch": 60,
+   "fret_err_hist": {
+    "-7": 2,
+    "-5": 8,
+    "-4": 4,
+    "-3": 2,
+    "0": 51
+   },
+   "string_err_hist": {
+    "-4": 1,
+    "-2": 2,
+    "-1": 9,
+    "0": 54,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.7234042553191489,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 12,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w2|F": {
+   "n_att": 73,
+   "n_key": 68,
+   "event_f1": 0.9803921568627451,
+   "tab_f1": 0.8510638297872339,
+   "string_acc": 0.9104477611940298,
+   "fret_acc": 0.8955223880597015,
+   "fret_within2": 0.8955223880597015,
+   "pitch_acc": 0.9701492537313433,
+   "str_given_pitch": 0.9230769230769231,
+   "n_right_pitch": 65,
+   "fret_err_hist": {
+    "-5": 3,
+    "-4": 3,
+    "0": 60,
+    "4": 1
+   },
+   "string_err_hist": {
+    "-2": 1,
+    "-1": 4,
+    "0": 61,
+    "1": 1
+   },
+   "shift_both": {
+    "f1": 0.8510638297872339,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 12,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  },
+  "w2|F_stringfix": {
+   "n_att": 73,
+   "n_key": 68,
+   "event_f1": 0.9803921568627451,
+   "tab_f1": 0.8652482269503545,
+   "string_acc": 0.9104477611940298,
+   "fret_acc": 0.9104477611940298,
+   "fret_within2": 0.9104477611940298,
+   "pitch_acc": 1.0,
+   "str_given_pitch": 0.9104477611940298,
+   "n_right_pitch": 67,
+   "fret_err_hist": {
+    "-5": 2,
+    "-4": 4,
+    "0": 61
+   },
+   "string_err_hist": {
+    "-1": 6,
+    "0": 61
+   },
+   "shift_both": {
+    "f1": 0.8652482269503545,
+    "string_shift": 0,
+    "fret_shift": 0
+   },
+   "time_shift": null,
+   "technique": {
+    "p": {
+     "key": 1,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:string-slap": {
+     "key": 9,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:thump": {
+     "key": 12,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    },
+    "event:any-percussive": {
+     "key": 21,
+     "att": 0,
+     "hit": 0,
+     "f1": 0.0,
+     "p": 0.0,
+     "r": 0.0
+    }
+   },
+   "doubt": null
+  }
+ }
+}
