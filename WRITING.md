@@ -169,7 +169,7 @@ comparison beats twenty pictures.
 - No `style=` in a post's HTML: it wears the classes `src/styles/prose.css` keeps for posts. `fill` (full
   width), `framed`, `soft` (6 px corners), `square`, `centered`, `max-720` / `max-560` / `max-540`, `pixelated`,
   `embed` (a 16:9 frame), `flush` (a figure with no margin), `tile` (a block link), `small-print`, and the grids
-  `gallery` (260 px tiles), `gallery-280`, `gallery-200`, `gallery-150`.
+  `gallery` (260 px tiles), `gallery-280`, `gallery-200`, `gallery-150`, `gallery-110`.
 - Video and audio live in R2, not in git, at their normal URLs. Put the file in
   `public/media/<slug>/`, run `npm run media:push`, and commit the post with
   `src/data/media-manifest.json`. `docs/MEDIA.md` has the details.
