@@ -37,3 +37,10 @@ Geometry (L2) and hand landmarks are produced by the same scripts as on the dev 
 - Scored once with `scripts/score.py`; checked by two independent checkers per domain, as on the dev songs.
 - 2026-12-09 about 00:20 UTC, before any held-out song was scored: the scorer was corrected to the written definitions
   after the independent check (CHECKS.md). The methods did not change; all dev numbers were rescored.
+- 2026-12-09 about 01:00 UTC, held-out run, before any held-out score: the h2-rise vision agent reported at L2 that the
+  supplied grid's string lines sit one string too high; a check of the geometry QA frames confirmed it for the whole
+  video (fret lines correct; h2-footprints and h2-hurt not affected). The geometry agent also had to add an
+  optical-flow tracker for h2-hurt's handheld shots. F is reported twice on h2-rise: as delivered (primary, the frozen
+  run) and with the string coordinate moved by one string (secondary, "stringfix").
+  The L3 message to the h2-rise agent added one sentence confirming its own L2 finding ("its string lines sit one
+  string too high on this video; keep your own string numbering"); no other rung message differed.
