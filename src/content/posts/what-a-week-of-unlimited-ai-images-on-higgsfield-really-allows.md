@@ -35,7 +35,7 @@ My Higgsfield plan came with a week of unlimited images on ten AI image models. 
 
 The script ran in its own Chrome window, and that window was minimized. It would make about 20 pictures, then the Unlimited switch vanished for 30 to 60 minutes. I first wrote that down as a Higgsfield cooldown. Then I tested it. With nothing touching the tab there were no new jobs for 45 minutes. One screenshot, and the next job started 18 seconds later.
 
-Chrome stops drawing a minimized page, and this site doesn't bring the switch back until the page is drawn. Every "cooldown" had ended right when an agent looked at the tab. The fix was to tell the page it's visible and run its waiting animation frames on the script's own clock. It hasn't paused since.
+Chrome stops drawing a minimized page, and this site doesn't bring the switch back until the page is drawn. Every "cooldown" had ended right when an agent looked at the tab. The fix was to tell the page it's visible and run its waiting animation frames on the script's own clock. That ended the long pauses, but it still stalled once more for 21 minutes that afternoon. Now the script reloads the page itself after 8 minutes without a job, and Claude gets woken if it sits idle for 20.
 
 <ao-bars unit="pictures">
 <table><thead><tr><th>Hour (UTC)</th><th>Pictures made</th></tr></thead>
