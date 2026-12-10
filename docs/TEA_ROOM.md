@@ -66,3 +66,6 @@ Until the swap, today's `tea.spec.mjs`, `tea-hero.spec.mjs`, `tea.test.mjs` and 
 and `tea-today.test.mjs` holds today's files to their bytes. The new page's specs read one address from
 `tests/e2e/tea/base.mjs`, which the swap changes. The live notebook never fails a tea test; a picture is checked
 only if rendered; loops must be in R2 before their test can pass.
+
+The swap waits for Aaron's yes on every chapter's copy (`approved: true` in each `src/data/tea/<id>/copy.js`, all
+`false` today) and on every kept picture. No agent sets `approved`.
