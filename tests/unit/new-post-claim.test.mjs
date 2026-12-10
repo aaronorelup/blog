@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
+// No system or user git config (GIT_CONFIG_GLOBAL is set to an empty file below): a box's own settings (hooks, a
+// default branch, autocrlf) can't change the result.
 const ENV = { ...process.env, GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'test',
   GIT_COMMITTER_EMAIL: 'test@example.com', GIT_CONFIG_NOSYSTEM: '1', NEW_POST_NO_CLAIM: '' };
 const git = (cwd, ...args) => {
@@ -34,6 +36,8 @@ test('two sessions drafting at once get two ids, claimed on main; offline it say
   if (spawnSync('git', ['--version']).status !== 0) return t.skip('no git');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'new-post-claim-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  ENV.GIT_CONFIG_GLOBAL = path.join(root, 'gitconfig');
+  fs.writeFileSync(ENV.GIT_CONFIG_GLOBAL, '');
   const origin = path.join(root, 'origin.git');
   const seed = path.join(root, 'seed');
   git(root, 'init', '-q', '--bare', origin);

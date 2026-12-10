@@ -73,8 +73,13 @@ export function claimNextId(root, localIds, day) {
       try { known = idsAt(root, 'refs/remotes/origin/main'); } catch { /* never fetched */ }
       return unclaimed(`could not fetch origin/main (${why(e)}), so the id is from this checkout and the last fetch`, known);
     }
-    const base = git(root, ['rev-parse', 'refs/remotes/origin/main']);
-    const ids = idsAt(root, base);
+    let base, ids;
+    try {
+      base = git(root, ['rev-parse', 'refs/remotes/origin/main']);
+      ids = idsAt(root, base);
+    } catch (e) {
+      return unclaimed(`could not read origin/main's ids (${why(e)})`);
+    }
     const id = idOf(Math.max(top(localIds), top(ids)) + 1);
     if (i === 0) lines.push(`Fetched origin/main (${base.slice(0, 8)}).`);
     const was = claimsAt(root, base);
@@ -93,7 +98,8 @@ export function claimNextId(root, localIds, day) {
     } finally {
       fs.rmSync(index, { force: true });
     }
-    const changed = git(root, ['diff-tree', '-r', '--name-only', '--no-commit-id', base, commit]);
+    let changed = '';
+    try { changed = git(root, ['diff-tree', '-r', '--name-only', '--no-commit-id', base, commit]); } catch { /* not pushed */ }
     if (changed !== CLAIMS) return unclaimed(`the claim commit would change more than ${CLAIMS}`, ids);
     try {
       git(root, ['push', '--quiet', 'origin', `${commit}:refs/heads/main`]);
