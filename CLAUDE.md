@@ -19,6 +19,7 @@ anything. `ARCHITECTURE.md` is the map of the code.
 2. `git fetch origin && git rebase origin/main`. Other sessions push to `main` all day (the AO-073 fleet often).
    If the new commits touch only AO-073's paths, push without rebuilding; otherwise build again. On a
    `package-lock.json` conflict take `origin/main`'s and run `npm install` again. Never hand-merge a lockfile.
+   Commits that touch only `scripts/tools/claimed-ids.txt` are new-post's id claims: no rebuild for them either.
 3. `git push origin HEAD:main`. Rejected: repeat from 2. Never force-push.
 4. Within 10 minutes `curl -s https://aaronorelup.com/version.json` must show `"branch": "main"` and your commit or
    a newer one. If it shows another branch or an older commit, the deploy went wrong: say so, don't carry on.
@@ -50,13 +51,18 @@ anything. `ARCHITECTURE.md` is the map of the code.
 
 | Command | Does |
 |---|---|
-| `npm run new-post "Title"` | `src/content/posts/<slug>.md` with the next free `AO-###`. Never pick an id by hand |
+| `npm run new-post "Title"` | `src/content/posts/<slug>.md` with the next free `AO-###`, claimed at once with one commit to `main` that adds only the id to `scripts/tools/claimed-ids.txt`, so a session drafting at the same time gets another. It prints whether the claim was made; offline it is not, and it says so. Never pick an id by hand |
 | `npm run check [-- <paths>]` | every post and code rule at its full level, in about a second; `-- --strict` fails on warnings too |
 | `npm run build` | the deploy-level checks, then `astro build` (the contracts are checked at the end) |
 | `npm test`, `npm run e2e` | unit tests, and the contracts and budgets of the last build's `dist/`; the Playwright behaviour suite |
 | `npm run media:push`, `media:verify` | send new video and audio to R2; check the live site serves them |
 | `npm run never-publish:hash -- <list>` | rehash the private list into `src/data/never-publish.json` |
 | `npm run dev`, `npm run preview` | a local server; the built site. Started by an agent, Astro runs it in the background: `npx astro dev stop` (or `preview stop`) ends it |
+
+`npm run e2e` launches the browser builds its pinned Playwright names. A box that has other builds runs the desktop
+projects on its own Chromium with `E2E_CHROMIUM=<path to it>`. Cloud boxes have Chromium in `/opt/pw-browsers` and no
+WebKit, so there it is `E2E_CHROMIUM=/opt/pw-browsers/chromium npm run e2e -- --project=desktop [<specs>]`. The phone
+projects are WebKit: a cloud box can't run them, so say in your report that they were not run.
 
 `astro` is pinned to 7.4.1 with the `@astrojs/*` packages that match it. Every later release needs Node 22.23.4, and
 agent boxes run 22.22.0 until the agent kit's `bin/install/node.sh` reaches them: a bump past 7.4.1 waits for that,
