@@ -15,12 +15,12 @@ const REPO = fileURLToPath(new URL('../../', import.meta.url));
 test('a backslash in the title is kept, and the new post still parses', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'new-post-title-'));
   t.after(() => fs.rmSync(root, { recursive: true }));
-  for (const rel of ['scripts/tools/new-post.mjs', 'src/data/taxonomy.js']) {
+  for (const rel of ['scripts/tools/new-post.mjs', 'scripts/tools/claim-id.mjs', 'src/data/taxonomy.js']) {
     fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
     fs.copyFileSync(path.join(REPO, rel), path.join(root, rel));
   }
   fs.writeFileSync(path.join(root, 'package.json'), '{ "type": "module" }\n');
-  fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(root, 'node_modules'), 'dir');
+  fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(root, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   const posts = path.join(root, 'src/content/posts');
   fs.mkdirSync(posts, { recursive: true });
 

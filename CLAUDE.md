@@ -19,6 +19,7 @@ anything. `ARCHITECTURE.md` is the map of the code.
 2. `git fetch origin && git rebase origin/main`. Other sessions push to `main` all day (the AO-073 fleet often).
    If the new commits touch only AO-073's paths, push without rebuilding; otherwise build again. On a
    `package-lock.json` conflict take `origin/main`'s and run `npm install` again. Never hand-merge a lockfile.
+   Commits that touch only `scripts/tools/claimed-ids.txt` are new-post's id claims: no rebuild for them either.
 3. `git push origin HEAD:main`. Rejected: repeat from 2. Never force-push.
 4. Within 10 minutes `curl -s https://aaronorelup.com/version.json` must show `"branch": "main"` and your commit or
    a newer one. If it shows another branch or an older commit, the deploy went wrong: say so, don't carry on.
@@ -37,7 +38,8 @@ anything. `ARCHITECTURE.md` is the map of the code.
 - **Every post waits for Aaron's OK.** Keep `draft: true` until he approves it in his own words (a request that
   already says "publish it" counts). No agent or scheduled job gives the OK. His one standing OK (24 Nov 2026): the
   one post a daily X experiment makes goes live through the agent kit's `daily-x-experiment` skill, while that
-  skill's publish switch reads live. While it reads off, that post is not committed here at all, not even as a draft.
+  skill's publish switch reads live. While it reads off, that post is not committed here at all, not even as a draft,
+  and `npm run new-post` is not run for it either (it pushes its id claim to `main`; `NEW_POST_NO_CLAIM=1` skips that).
 - **No IP addresses.** Nothing in the Worker reads or keys on a visitor's IP. Never let an unlisted post appear
   in a list, a feed, a card or `/stats`.
 - **Keep every behaviour.** The post components (synced videos, players, sliders, calculators, timelines) and the
@@ -50,7 +52,7 @@ anything. `ARCHITECTURE.md` is the map of the code.
 
 | Command | Does |
 |---|---|
-| `npm run new-post "Title"` | `src/content/posts/<slug>.md` with the next free `AO-###`. Never pick an id by hand |
+| `npm run new-post "Title"` | `src/content/posts/<slug>.md` with the next free `AO-###`, claimed at once with one commit to `main` that adds only the id to `scripts/tools/claimed-ids.txt`, so a session drafting at the same time gets another. It prints whether the claim was made; offline it is not, and it says so. Never pick an id by hand |
 | `npm run check [-- <paths>]` | every post and code rule at its full level, in about a second; `-- --strict` fails on warnings too |
 | `npm run build` | the deploy-level checks, then `astro build` (the contracts are checked at the end) |
 | `npm test`, `npm run e2e` | unit tests, and the contracts and budgets of the last build's `dist/`; the Playwright behaviour suite |

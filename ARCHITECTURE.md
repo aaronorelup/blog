@@ -294,7 +294,7 @@ fails the build, or only warns in a live notebook.
 | `scripts/build/markdown.mjs` + `rehype-{post-images,heading-ids,post-text}.mjs` | the Markdown plugins (step 3 of "A build"); `markdown.mjs` knows the post components by `src/elements/`'s folders and hashes the plugins' code into the config, so Astro's content cache re-renders when they change |
 | `scripts/lore-thumbs.mjs` | the lore thumbnails. It stays at this path: the series repo's `lore.py publish` may run it by name, and W4 could not read that repo to rule it out |
 | `scripts/media/` | `files.mjs` (what is media, `STAYS_IN_GIT`), `push.mjs`, `verify.mjs`, `integration.mjs` (the guard) |
-| `scripts/tools/new-post.mjs` | `npm run new-post`: the next `AO-###`, the v2 frontmatter |
+| `scripts/tools/new-post.mjs` | `npm run new-post`: the next `AO-###`, the v2 frontmatter; `claim-id.mjs` claims the id on `main` first (`claimed-ids.txt`) |
 | `scripts/tools/never-publish-hash.mjs` | `npm run never-publish:hash`: the private list → `never-publish.json` |
 | `scripts/tools/budgets.mjs` | the page-weight budgets (section "Budgets") and the font check |
 | `scripts/tools/fonts.mjs` | `node scripts/tools/fonts.mjs` after a build: fetches Google's slices for the code points the pages show, rewrites `public/fonts/`, `fonts.css`, `fonts.json`; `misses(dist)` |
