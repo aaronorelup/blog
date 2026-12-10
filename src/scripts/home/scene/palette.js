@@ -38,6 +38,30 @@ const NIGHT = {
   shojiEmis: 0x8A5E28, shojiLitEmis: 0xA0703A,
 };
 
+// Christmas (data/season.js): the garden under snow. The sakura and the falling petals turn to snow, as do the lawn,
+// the hills and the roof; the shrubs go pine green; the day sky pales. Only these keys change, in both palettes:
+// setWinter swaps them in, or back, before the world is built and whenever the visitor's switch flips (scene.js).
+const WINTER = {
+  day: {
+    petal: 0xF7F9FC, grass: 0xF6F9FC, grassDark: 0xDCE4EE, leaf: 0x6E9A5C, leafDark: 0x4F7A48,
+    hillNear: 0xDCE5EF, hillMid: 0xE3EAF2, hillFar: 0xEAF0F6, hillBack: 0xC9D4E2,
+    roof: 0xEEF1F6, roofRidge: 0xC3CAD8, skyTop: 0x8DBDE6, skyLow: 0xE6F0F8,
+  },
+  night: {
+    petal: 0xC9D2EA, grass: 0x76819F, grassDark: 0x5F6A88, leaf: 0x2F4A35, leafDark: 0x223826,
+    hillNear: 0x3E4A68, hillMid: 0x45526F, hillFar: 0x4E5C7A, hillBack: 0x303A57,
+    roof: 0x6F7896, roofRidge: 0x4E5672, skyTop: 0x0B1030, skyLow: 0x2A3157,
+  },
+};
+const PLAIN = { day: {}, night: {} };
+for (const k of Object.keys(WINTER.day)) { PLAIN.day[k] = DAY[k]; PLAIN.night[k] = NIGHT[k]; }
+
+// The garden in snow (on) or in blossom; P follows at the next setPalette or paint.
+export function setWinter(on) {
+  Object.assign(DAY, on ? WINTER.day : PLAIN.day);
+  Object.assign(NIGHT, on ? WINTER.night : PLAIN.night);
+}
+
 // The day and night rigs used to be six lights cross-faded against each other,
 // all six resident and all six evaluated by every fragment shader even when
 // half of them sat at zero intensity. They are one rig now, lerped in place.

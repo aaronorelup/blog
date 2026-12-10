@@ -2,12 +2,18 @@
 // Every page's head: title and share tags, the build's commit (ao-build, which the overlay compares before mounting
 // a fetched page), the self-hosted body font preloaded, and the mode set before first paint so a night visitor
 // never sees a cream flash. Both layouts use it. A listed post, its notes, /about/ and the homepage also carry
-// schema.org data (lib/jsonld.js), one JSON-LD block no reader sees; a noindex page none.
+// schema.org data (lib/jsonld.js), one JSON-LD block no reader sees; a noindex page none. While the Christmas look
+// (data/season.js) can still come round, a second pre-paint script (lib/season.js) decides it for the visitor's own
+// day, and in season marks <html> and loads its stylesheet and switch; a build after the season puts it on no page.
 import FONTS from '../../data/fonts.json';
 import { COMMIT } from '../../lib/build.js';
 import { blogPosting, notesArticle, profilePage, scriptText, webSite } from '../../lib/jsonld.js';
 import { OG } from '../../data/limits.js';
 import { OWNER, SOCIAL } from '../../data/site.js';
+import { CHRISTMAS } from '../../data/season.js';
+import { seasonScript, seasonShips } from '../../lib/season.js';
+import seasonCss from '../../styles/season.css?url&no-inline';
+import seasonJs from '../../scripts/season.js?url&no-inline';
 
 interface Props {
   title: string;
@@ -85,4 +91,5 @@ const ogCard = !!shareImage && new URL(shareImage).pathname.startsWith('/og/');
     } catch (e) {}
   })();
 </script>
+{seasonShips(CHRISTMAS) && <script is:inline set:html={seasonScript(CHRISTMAS, seasonCss, seasonJs)}></script>}
 {data && <script is:inline type="application/ld+json" set:html={scriptText(data)} />}

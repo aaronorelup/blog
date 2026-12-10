@@ -43,6 +43,14 @@ curl -s https://aaronorelup.com/version.json
 If it shows another branch or an older commit, the deploy went wrong. After a change to the Worker or to media,
 `npm run media:verify` checks that every file in R2 is served whole and seekable.
 
+## The Christmas look
+
+`CHRISTMAS` in `src/data/season.js` is its one switch: `switch: 'auto'` shows it from `from` to `until` (both days,
+by each visitor's own calendar), `'on'` every day, `'off'` never. Push to `main` to change it. This season runs from
+9 December 2026 to 6 January 2027, and a build made after that puts it on no page. Visitors can put it away for
+themselves with the snowflake beside the day/night switch, remembered for the season (`id`). `?christmas=on` or
+`?christmas=off` on any address previews a page with or without it. Next year: a new `id`, `from` and `until`.
+
 ## The Now page
 
 `/now` ("Now + Setup") shows the newest file in `src/content/now/`. Every file stays readable at `/now/<date>/`,

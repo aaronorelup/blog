@@ -144,6 +144,12 @@ export function measure(dist) {
   row('  HTML', html, 12 * KB);
   row('  entry JS', js, 12 * KB);
 
+  // The Christmas look (src/lib/season.js): while a build ships it, every page in season also loads its stylesheet
+  // and switch, which its pre-paint script adds and so no row above sees. A seasonal decoration on top of the page,
+  // weighed apart with a budget of its own: out of season and after it, pages load none of it.
+  const season = /"c":"(\/_astro\/[^"]+\.css)","j":"(\/_astro\/[^"]+\.js)"/.exec(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
+  if (season) row('in season, CSS + JS', bytes(dist, new Set(season.slice(1))), 4 * KB, 'the Christmas look, on top of each page');
+
   // The AI landscape's newest page: what reaches first paint. Its document carries the whole text version and every
   // proof card's second depth on purpose (its SPEC 7.3 and 7.6), so 95 KB, not the 40 first guessed (93 measured after
   // review round 2: these four rows are hard, nothing over passes). The scene, its art and its draw calls are measured

@@ -338,6 +338,22 @@ the recording.
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
 its static rung mid-test.
 
+## The Christmas look (`season.spec.mjs`)
+
+Every page built with `chrome/Head` (all but `/ai-landscape/`, which has its own document), while the build ships the
+look (`src/lib/season.js` `seasonShips`: never with `src/data/season.js`'s switch `'off'`, and on `'auto'` not after
+the last day). The page's clock is pinned (`page.clock.setFixedTime`) to the season's first day or the day after its last; a build
+that ships none of it skips every row.
+
+| Behaviour | Listener or attribute | Spec |
+|---|---|---|
+| In season a page carries the look (`data-season`, the lights) and the snowflake follows the day/night switch, pressed, named, clear of it and of the nav | `Head`'s pre-paint script, `scripts/season.js` `mount()` | season-1 |
+| A press, or Enter, puts the look away and stores `off` for the season; a reload keeps it away, offered; a second press brings it back and stores `on` | `#season-toggle` click | season-2 |
+| `?christmas=off` and `?christmas=on` win over the stored choice and the date | the pre-paint script | season-3 |
+| On the homepage the snowflake snows the garden over and lets it blossom again (the scene's `grass` material); Space presses it, not the camera | window `ao-season` → `setWinter`, `paint`; `#season-toggle` keydown | season-4 (skipped on the flat page) |
+| On `/tea/` the snowflake sits beside the switch at the rail's foot, and under 1024 px in the window's corner, clear of the strip | `season.css` | season-5 |
+| Out of season nothing of it loads: no mark, no stylesheet, no script, no snowflake | the pre-paint script | season-6 |
+
 ## The leaves room (`leaves.spec.mjs`)
 
 `/leaves/` (`src/pages/leaves/index.astro`, `src/scripts/leaves/`): a cup of tea, one leaf per listed entry, that settles
