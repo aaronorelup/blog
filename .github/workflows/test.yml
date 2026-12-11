@@ -1,0 +1,29 @@
+# Every pull request and every push to main gets the landing checks on Linux, so no agent has to find a Linux
+# box before merging (CLAUDE.md, "Landing"). Free on a public repo. The e2e suite needs browsers and stays local.
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - scripts/tools/claimed-ids.txt
+  workflow_dispatch:
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
