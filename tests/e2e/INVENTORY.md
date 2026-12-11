@@ -402,7 +402,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | A project's own page ("Start the course", `data-no-fly`) leaves at once from the panel, with no flight | overlay-21 |
 | Ask works again in a ledger mounted afresh: its Turnstile widget goes into the box on screen | overlay-22 |
 | A view opened just after scrolling a post opens at its top: the post keeps its place only in its own history entry | overlay-23 |
-| No view brings a second copy of the site's rules: the homepage links site.css, so opening the ledger, projects, about, now and a post adopts no stylesheet | overlay-24 |
+| No view brings a second copy of the site's rules: the homepage links site.css and views.css, so opening the ledger, projects, about, now and a post adopts no stylesheet | overlay-24 |
 | A view in the panel has the colours it has on its own page, by day and by night, and its focused search box looks the same | overlay-25 |
 | While the panel is up the day/night switch sits in its header, clear of the card's corner and the nav, and still switches; it goes back on close | overlay-26 |
 | On a phone the panel's footer is two short lines (under a tenth of the window), every link kept: exactly the feed, the tea room and every elsewhere | overlay-27 (phone) |

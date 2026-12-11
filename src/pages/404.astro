@@ -4,6 +4,7 @@
 // chess clock, a few hundred bytes of SVG: the left side's minute hand has reached twelve and its flag has dropped;
 // the right side has three minutes left and its hand is lifting its own flag (analog clocks run out at 6:00).
 import PanelPage from '../layouts/PanelPage.astro';
+import '../styles/views.css';   // this view's own rules, after PanelPage's site.css
 
 // A point on a dial: clockwise degrees from twelve.
 const at = (cx: number, cy: number, deg: number, r: number) => {

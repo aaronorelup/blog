@@ -1,0 +1,44 @@
+/* The small parts the panel views share with a post page, so they are in site.css: a topic's glyph, the eyebrow label,
+   a post card (Start here, a post's Read next), a chip (the ledger's filters, a post's topic) and mark.hl, the passage
+   a search result or a citation lands on in a post (scripts/post/highlight.js). Moved here from ledger.css and
+   search.css in their order, so a post page needs no views.css. */
+
+/* A line drawing (chrome/Glyph.astro): a topic's glyph where a post has no icon. */
+.glyph { display: block; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.eyebrow {
+  margin: 0 0 var(--space-3); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--pc-gold);
+}
+
+/* A post card (PostCard.astro), in Start here and a post's Read next: icon, title, stamp, no box; the link's ::after
+   covers the card. Its list sets --card-icon and --card-glyph. */
+.post-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.post-card-icon {
+  flex: none; width: var(--card-icon); height: var(--card-icon); border-radius: var(--radius-m); background: var(--pc-tile);
+  color: var(--pc-gold); display: flex; align-items: center; justify-content: center;
+}
+.post-card-icon .glyph { width: var(--card-glyph); height: var(--card-glyph); }
+.post-card-link {
+  font-family: var(--font-display); font-size: 15px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--pc-strong); text-decoration: none; text-wrap: pretty; transition: color 180ms ease;
+}
+.post-card-link::after { content: ''; position: absolute; inset: -8px; border-radius: var(--radius-m); }
+.post-card:hover .post-card-link { color: var(--pc-head); }
+.post-card .stamp { margin: 2px 0 0; font-size: 10.5px; }
+
+/* A chip: a topic or a project as a link (a post's topic, the ledger's filters, where .chip-n is its count). */
+.chip {
+  display: inline-flex; align-items: baseline; gap: 6px; margin: 0 var(--space-2) var(--space-2) 0; padding: 5px 12px;
+  border: 1px solid var(--pc-line2); border-radius: var(--radius-pill); vertical-align: top;
+  font-size: 13px; line-height: 1.4; color: var(--pc-body); text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.chip:hover { border-color: var(--pc-accent); color: var(--pc-strong); }
+.chip[aria-current] { border-color: var(--pc-head); background: var(--pc-hover); color: var(--pc-head); }
+.chip-n { font-family: var(--font-mono); font-size: 11px; color: var(--pc-gold); }
+
+/* The passage a search result or a citation lands on in a post; a result's own marked words look the same. */
+mark.hl {
+  background: var(--pc-tile); color: inherit; border-radius: 2px; box-shadow: inset 0 -2px 0 var(--pc-gold);
+}
