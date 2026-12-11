@@ -7,7 +7,7 @@ search, Ask and read-aloud. Every push to `main` deploys; other branches fail th
 ```bash
 npm install
 npm run dev                      # local server (video and audio come from the live site)
-npm run new-post "Title"         # a new post with the next AO-### id
+npm run new-post "Title"         # a new post with the next AO-### id, claimed on main
 npm run check                    # the post and code checker
 npm run build                    # deploy-level checks, then the build into dist/
 npm test                         # unit tests

@@ -1,11 +1,14 @@
 // npm run new-post "Title of the post": creates src/content/posts/<slug>.md with the next free AO-### id, today's
-// date and the v2 frontmatter to fill in (WRITING.md). The preview stub stays commented out until it's written, so
+// date and the v2 frontmatter to fill in (WRITING.md). The id is claimed on origin/main first (claim-id.mjs), so a
+// session drafting at the same time can't take it too. The preview stub stays commented out until it's written, so
 // a placeholder can never ship as a hover card.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { PROJECT_KEYS, TOPIC_KEYS } from '../../src/data/taxonomy.js';
+import { CLAIMS, claimNextId, claimedIn } from './claim-id.mjs';
 
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const POSTS = fileURLToPath(new URL('../../src/content/posts/', import.meta.url));
 const title = process.argv.slice(2).join(' ').trim();
 if (!title) {
@@ -23,15 +26,18 @@ if (fs.existsSync(file)) {
   console.error(`Already exists: ${file}`);
   process.exit(1);
 }
-const last = Math.max(0, ...fs.readdirSync(POSTS).filter((f) => f.endsWith('.md'))
-  .map((f) => Number(/^AO-(\d+)$/.exec(matter.read(POSTS + f).data.id ?? '')?.[1] ?? 0)));
-const id = `AO-${String(last + 1).padStart(3, '0')}`;
+const today = new Date().toISOString().slice(0, 10);
+const local = [...fs.readdirSync(POSTS).filter((f) => f.endsWith('.md')).map((f) => matter.read(POSTS + f).data.id),
+  ...claimedIn(fs.existsSync(ROOT + CLAIMS) ? fs.readFileSync(ROOT + CLAIMS, 'utf8') : '')];
+// What the claim did: on stdout when the id is claimed, on stderr when it isn't (a warning).
+const { id, claimed, lines } = claimNextId(ROOT, local, today);
+for (const line of lines) (claimed ? console.log : console.error)(line);
 
 fs.writeFileSync(file, `---
 id: "${id}"
 title: "${title.replace(/[\\"]/g, '\\$&')}"
 summary: "What the post is about, in as few words as possible. No result here: the card gives it. 240 characters at most."
-date: ${new Date().toISOString().slice(0, 10)}
+date: ${today}
 topic: ""          # required, one of: ${TOPIC_KEYS.join(', ')}
 project: []        # optional, any of: ${PROJECT_KEYS.join(', ')}
 draft: true        # until Aaron says it's good, in his own words

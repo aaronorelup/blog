@@ -9,7 +9,8 @@ the code; `WRITING.md` is how a post is written.
   (frozen 2026-08-02) and once took the live site back two months. Any branch but `main` fails its build on purpose.
 - Before landing: `npm run check && npm run build && npm test`, plus the e2e specs you touched. Other sessions push
   to `main` all day: rebase, and on a `package-lock.json` conflict take `origin/main`'s and `npm install` again.
-  Never force-push.
+  New commits that touch only AO-073's paths or `scripts/tools/claimed-ids.txt` (new-post's id claims) need no
+  rebuild. Never force-push.
 - After a push, `curl -s https://aaronorelup.com/version.json` must show `"branch": "main"` and your commit (or newer)
   within 10 minutes; after a Worker or media change, also `npm run media:verify`. A live break of yours: push its
   `git revert` at once.
@@ -25,7 +26,8 @@ the code; `WRITING.md` is how a post is written.
 - **Every post waits for Aaron's OK** in his own words (a request that already says "publish it" counts). No agent or
   scheduled job gives it. His one standing OK (24 Nov 2026): the one post a daily X experiment makes goes live
   through the agent kit's `daily-x-experiment` skill while its publish switch reads live; while off, that post is
-  not committed here at all.
+  not committed here at all, and `npm run new-post` is not run for it (it pushes an id claim to `main`;
+  `NEW_POST_NO_CLAIM=1` skips that).
 - **No IP addresses** anywhere in the Worker. No unlisted post in any list, feed, card or `/stats`.
 - **Keep every behaviour.** The post components and the homepage overlay are the point of the site (`tests/e2e/`).
 - **Other repos write** `public/courses/**`, `src/data/courses/*.json`, `src/data/lore/*.json`: never edit by hand.
@@ -33,10 +35,14 @@ the code; `WRITING.md` is how a post is written.
 
 ## Commands
 
-`npm run new-post "Title"` (never pick an `AO-###` by hand), `npm run check [-- <paths>] [-- --strict]`,
+`npm run new-post "Title"` (never pick an `AO-###` by hand; it claims the id at once with a one-line commit to
+`main` in `scripts/tools/claimed-ids.txt`, and says so when offline it could not), `npm run check [-- <paths>] [-- --strict]`,
 `npm run build`, `npm test` (also checks the last build's `dist/`), `npm run e2e`, `npm run media:push` /
 `media:verify`, `npm run never-publish:hash -- <list>`. An agent's `npm run dev` / `preview` runs in the background:
 `npx astro dev stop` ends it.
+
+`npm run e2e` on a box without Playwright's own browsers: `E2E_CHROMIUM=<chromium path>`; cloud boxes have
+`/opt/pw-browsers/chromium` and no WebKit, so run `-- --project=desktop` there and say the phone projects were not run.
 
 `astro` stays pinned at 7.4.1: later releases need Node 22.23.4 and agent boxes run 22.22.0.
 

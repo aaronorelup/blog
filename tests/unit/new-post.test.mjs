@@ -13,16 +13,17 @@ import matter from 'gray-matter';
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 const today = () => new Date().toISOString().slice(0, 10);
 
-// A folder shaped like the repo: the script, the one file it imports, this repo's packages and made-up posts.
+// A folder shaped like the repo: the script, the files it imports, this repo's packages and made-up posts. It is no
+// git checkout, so new-post claims nothing (that is new-post-claim.test.mjs) and says so on stderr only.
 function sandbox(t, ids = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'new-post-'));
   t.after(() => fs.rmSync(root, { recursive: true }));
-  for (const rel of ['scripts/tools/new-post.mjs', 'src/data/taxonomy.js']) {
+  for (const rel of ['scripts/tools/new-post.mjs', 'scripts/tools/claim-id.mjs', 'src/data/taxonomy.js']) {
     fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
     fs.copyFileSync(path.join(REPO, rel), path.join(root, rel));
   }
   fs.writeFileSync(path.join(root, 'package.json'), '{ "type": "module" }\n');
-  fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(root, 'node_modules'), 'dir');
+  fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(root, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   const posts = path.join(root, 'src/content/posts');
   fs.mkdirSync(posts, { recursive: true });
   for (const [name, frontmatter] of Object.entries(ids)) fs.writeFileSync(path.join(posts, name), `---\n${frontmatter}\n---\n\nText.\n`);
