@@ -278,6 +278,7 @@ test.describe('without the meaning half', () => {
 test.describe('Ask RAG Goobie', () => {
   test('search-8 Ask loads Turnstile only once opened, asks once at a time, and links its sources', async ({ page, context }) => {
     const seen = await watch(page, context);
+    await unlistAbout(page);
     // The first question is held until the test lets it go, so its pending state and a second Enter during it are
     // seen however slow the box is. A fixed delay (it was 700 ms) let the answer come back first on a loaded box,
     // and that second Enter then rightly asked again.
@@ -534,10 +535,18 @@ const HELD = `(() => {
     : real(u, o));
 })();`;
 const step = (page, n) => page.evaluate((k) => window.__askStep(k ?? undefined), n ?? null);
+// The how-it-works post (ABOUT_POST) as before it was listed: its card taken out of previews.json. It is listed since
+// AO-076 went out (7 Dec 2026); search-8, -17 and -22 check what Ask shows before that, and -22 then lists it again.
+const unlistAbout = (page) => page.route('**/ledger/previews.json', async (route) => {
+  const json = await (await route.fetch()).json();
+  delete json.posts[ABOUT_POST];
+  await route.fulfill({ json });
+});
 
 test.describe('Ask RAG Goobie at work', () => {
   test('search-17 the steps show in order, with titles from previews.json, then the answer and its summary', async ({ page, context, request }) => {
     await watch(page, context);
+    await unlistAbout(page);
     await page.addInitScript(HELD);
     const { posts } = await (await request.get('/ledger/previews.json')).json();
     const events = SHAPES['ask-200'].sse;
@@ -728,6 +737,7 @@ test.describe('Ask RAG Goobie at work', () => {
 
   test('search-22 the Ask button shows the how-it-works post\'s card once that post is listed, and none before', async ({ page, context, isMobile }) => {
     await watch(page, context);
+    await unlistAbout(page);
     const button = page.locator('[data-mode="ask"]');
     const card = page.locator('.lp-card');
     await page.goto('/ledger/');
