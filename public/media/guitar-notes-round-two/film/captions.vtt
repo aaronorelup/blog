@@ -1,0 +1,480 @@
+WEBVTT
+
+1
+00:00:05.300 --> 00:00:08.040
+Last round, on three new songs,
+
+2
+00:00:08.040 --> 00:00:13.027
+the method picked in advance scored
+ninety-three point one out of a hundred.
+
+3
+00:00:13.531 --> 00:00:18.553
+Averaging the guitar models' output
+scored ninety-three point four.
+
+4
+00:00:18.653 --> 00:00:20.470
+Aaron asked for more:
+
+5
+00:00:20.975 --> 00:00:26.008
+"Let's see if we can't get it up to a
+ninety-five or a ninety-eight on average."
+
+6
+00:00:26.108 --> 00:00:30.352
+"I want to make sure that we don't
+have any missing notes at all."
+
+7
+00:00:32.700 --> 00:00:36.949
+The job is unchanged:
+in a video of solo fingerstyle guitar,
+
+8
+00:00:36.949 --> 00:00:41.449
+capo and tuning given,
+find every note played.
+
+9
+00:00:46.200 --> 00:00:49.585
+This round worked on
+last round's six songs.
+
+10
+00:00:53.700 --> 00:00:58.675
+A note counts if its pitch is right and
+it starts within fifty milliseconds.
+
+11
+00:00:58.901 --> 00:01:03.957
+Every miss and every made-up
+note lowers the score.
+
+12
+00:01:05.020 --> 00:01:09.450
+Each setting was fitted on five songs,
+scored on the sixth.
+
+13
+00:01:09.676 --> 00:01:15.394
+A new method had to beat the
+averaged output by half a point.
+
+14
+00:01:17.120 --> 00:01:21.550
+None did, so by the rule the
+averaged output is the pick.
+
+15
+00:01:23.230 --> 00:01:27.729
+Three new songs were set aside,
+with answer keys from the arrangers' tabs.
+
+16
+00:01:28.037 --> 00:01:31.653
+Every method was saved before
+any score on them existed.
+
+17
+00:01:38.133 --> 00:01:41.750
+First, Aaron's idea of cleaning the audio.
+
+18
+00:01:45.433 --> 00:01:49.410
+The recording, then its slaps alone,
+like a drum track,
+
+19
+00:01:49.427 --> 00:01:52.938
+then the ringing that a
+second filter pushes down.
+
+20
+00:01:52.988 --> 00:01:57.588
+[The recording: Steal My Girl]
+
+21
+00:01:58.488 --> 00:02:03.088
+[The slaps alone, taken out of the
+recording]
+
+22
+00:02:03.988 --> 00:02:08.588
+[The ringing alone, taken out of the
+recording]
+
+23
+00:02:10.083 --> 00:02:14.838
+On their own, some guitar models gained,
+at best eight tenths of a point.
+
+24
+00:02:14.936 --> 00:02:17.067
+Transkun lost two.
+
+25
+00:02:17.068 --> 00:02:22.287
+Inside last round's vote, where three
+of five note finders must agree,
+
+26
+00:02:22.385 --> 00:02:26.652
+no switch gained more than
+a seventh of a point.
+
+27
+00:02:27.393 --> 00:02:31.312
+Blue found, gold missed, orange made up.
+
+28
+00:02:31.619 --> 00:02:35.538
+The key,
+then the vote with cleaned inputs.
+
+29
+00:02:35.918 --> 00:02:40.518
+[The answer key's notes, played on a
+synthesized guitar]
+
+30
+00:02:41.418 --> 00:02:46.018
+[The vote with cleaned inputs, played on a
+synthesized guitar]
+
+31
+00:02:50.773 --> 00:02:54.727
+Over six songs it found fifteen
+notes hidden under slaps
+
+32
+00:02:54.895 --> 00:02:57.931
+but let eleven more slap ghosts through.
+
+33
+00:02:58.436 --> 00:03:01.054
+Overall: level with the vote.
+
+34
+00:03:05.233 --> 00:03:07.782
+Then "every note, then fewer":
+
+35
+00:03:12.433 --> 00:03:17.240
+start from every note the guitar could
+play, and let the recording thin them out.
+
+36
+00:03:19.543 --> 00:03:25.505
+Aaron saw two flaws:
+one step made almost every choice,
+
+37
+00:03:25.731 --> 00:03:27.743
+and no note had a length.
+
+38
+00:03:27.993 --> 00:03:31.064
+Now no step decides more than a tenth,
+
+39
+00:03:31.081 --> 00:03:34.658
+and each note ends where
+it fits the recording.
+
+40
+00:03:37.123 --> 00:03:41.587
+Blue found, gold missed, orange made up.
+
+41
+00:03:41.813 --> 00:03:45.288
+The recording, the key,
+then what it keeps.
+
+42
+00:03:45.793 --> 00:03:50.393
+[The recording: Steal My Girl]
+
+43
+00:03:51.293 --> 00:03:55.893
+[The answer key's notes, played on a
+synthesized guitar]
+
+44
+00:03:56.793 --> 00:04:01.393
+[Every note, then fewer: the notes it
+keeps, played on a synthesized guitar]
+
+45
+00:04:03.793 --> 00:04:07.387
+It now ranks right notes
+above wrong ones better.
+
+46
+00:04:07.613 --> 00:04:10.893
+Alone it still picks no better.
+
+47
+00:04:11.305 --> 00:04:14.278
+As a helper it barely changed the vote.
+
+48
+00:04:14.578 --> 00:04:18.768
+With the tools, it found none
+of the notes every tool missed.
+
+49
+00:04:22.767 --> 00:04:27.278
+Third, a judge that keeps or
+drops each candidate note,
+
+50
+00:04:29.867 --> 00:04:33.797
+from what every tool and
+cleaned view says about it.
+
+51
+00:04:35.427 --> 00:04:38.510
+It matched the vote, no better.
+
+52
+00:04:40.047 --> 00:04:45.614
+Even with no made-up note at all,
+its list would stop near ninety-six.
+
+53
+00:04:45.840 --> 00:04:49.539
+Ninety-eight needs missing notes back.
+
+54
+00:04:51.297 --> 00:04:56.609
+Keeping nearly every real note costs about
+seven wrong notes for each one saved.
+
+55
+00:04:58.027 --> 00:05:02.474
+With the key standing in for a person,
+checking the most doubtful fifth first,
+
+56
+00:05:02.474 --> 00:05:06.485
+in its order or the vote's,
+gains nearly three points.
+
+57
+00:05:06.793 --> 00:05:09.841
+A random fifth gains half a point.
+
+58
+00:05:14.600 --> 00:05:20.388
+Fourth, Aaron's idea of telling
+Opus the pitfalls in advance:
+
+59
+00:05:22.600 --> 00:05:25.549
+a twelve-point checklist,
+the judge's number
+
+60
+00:05:25.549 --> 00:05:29.479
+for each doubtful note, and pictures.
+
+61
+00:05:31.210 --> 00:05:35.830
+For each doubtful spot it gave a reason,
+and options for a person.
+
+62
+00:05:35.830 --> 00:05:38.181
+Here the judge dropped a B3.
+
+63
+00:05:38.233 --> 00:05:42.721
+All three of Opus's runs kept it,
+and it was played.
+
+64
+00:05:44.710 --> 00:05:48.489
+Blue found, gold missed, orange made up.
+
+65
+00:05:48.715 --> 00:05:53.335
+The recording, the key, then Opus's list.
+
+66
+00:05:53.385 --> 00:05:57.985
+[The recording: Imagine]
+
+67
+00:05:58.885 --> 00:06:03.485
+[The answer key's notes, played on a
+synthesized guitar]
+
+68
+00:06:04.385 --> 00:06:08.985
+[Opus's notes, played
+on a synthesized guitar]
+
+69
+00:06:10.790 --> 00:06:15.556
+On the development songs it added four
+tenths of a point, the best of the round.
+
+70
+00:06:15.968 --> 00:06:19.260
+On the new songs that edge did not carry.
+
+71
+00:06:19.260 --> 00:06:22.018
+And a run without the
+checklist did as well.
+
+72
+00:06:26.000 --> 00:06:27.632
+Then three new songs.
+
+73
+00:06:27.730 --> 00:06:30.232
+Two of their players were
+in the development songs.
+
+74
+00:06:32.800 --> 00:06:35.202
+AcousticTrench was new.
+
+75
+00:06:35.252 --> 00:06:39.252
+[The recording: Rise]
+
+76
+00:06:40.152 --> 00:06:44.152
+[The recording: Hurt]
+
+77
+00:06:45.900 --> 00:06:48.902
+The averaged output, picked in advance,
+
+78
+00:06:48.919 --> 00:06:52.257
+scored ninety-five point
+two out of a hundred.
+
+79
+00:06:52.669 --> 00:06:57.705
+The four new candidates landed at
+ninety-four point seven or eight.
+
+80
+00:06:57.705 --> 00:07:03.156
+Hurt, the new player's song:
+ninety-four point three.
+
+81
+00:07:04.660 --> 00:07:09.600
+But the pick is last round's own method,
+and these songs are easier:
+
+82
+00:07:10.012 --> 00:07:14.941
+on the development songs it
+scored ninety-one point seven.
+
+83
+00:07:16.740 --> 00:07:22.335
+Its lead over last round's vote,
+half a point, is within the noise.
+
+84
+00:07:22.335 --> 00:07:24.698
+With the key standing in for a person,
+
+85
+00:07:24.796 --> 00:07:29.969
+checking the judge's most doubtful
+tenth reaches ninety-six point six.
+
+86
+00:07:34.067 --> 00:07:37.370
+Last, a first probe of worse audio.
+
+87
+00:07:40.167 --> 00:07:43.691
+The same five seconds of Imagine,
+six ways:
+
+88
+00:07:43.789 --> 00:07:47.209
+the original, then five worse copies.
+
+89
+00:07:47.601 --> 00:07:52.601
+[The recording: Imagine]
+
+90
+00:07:53.501 --> 00:07:58.501
+[Imagine as an MP3 at 64 kbps]
+
+91
+00:07:59.401 --> 00:08:04.401
+[Imagine through a phone call]
+
+92
+00:08:05.301 --> 00:08:10.301
+[Imagine in a small room]
+
+93
+00:08:11.201 --> 00:08:16.201
+[Imagine with background noise]
+
+94
+00:08:17.101 --> 00:08:22.101
+[Imagine as a phone
+video: room, noise, MP3]
+
+95
+00:08:23.597 --> 00:08:29.466
+On the three new songs, a phone call
+cost the pick most, about four points.
+
+96
+00:08:29.878 --> 00:08:32.722
+Most of the loss was missed notes.
+
+97
+00:08:32.722 --> 00:08:35.387
+A probe for later, not a target.
+
+98
+00:08:40.300 --> 00:08:42.994
+For the app: run the averaged output,
+
+99
+00:08:42.994 --> 00:08:45.519
+then show the judge's most
+doubtful notes first,
+
+100
+00:08:45.617 --> 00:08:47.835
+each with its options,
+for a person to fix.
+
+101
+00:08:48.685 --> 00:08:54.365
+Opus stays out for now: on the new songs
+its list scored no higher.
+
+102
+00:08:56.920 --> 00:08:59.068
+The recordings are by Gareth Evans,
+
+103
+00:08:59.068 --> 00:09:03.300
+Evan Handyside,
+Pete Lumb and AcousticTrench.
+
+104
+00:09:03.607 --> 00:09:08.365
+Claude agents made this film
+for aaronorelup.com.

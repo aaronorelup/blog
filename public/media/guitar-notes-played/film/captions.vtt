@@ -1,0 +1,939 @@
+WEBVTT
+
+1
+00:00:05.300 --> 00:00:09.509
+"Can we do a diffusion
+method like AO-087?"
+
+2
+00:00:09.735 --> 00:00:11.912
+That was Aaron's question.
+
+3
+00:00:12.012 --> 00:00:17.097
+In AO-087,
+an earlier post of AI experiments,
+
+4
+00:00:17.097 --> 00:00:21.335
+a music model's sound opens
+as every note at once
+
+5
+00:00:21.335 --> 00:00:24.894
+and thins out as it makes up its mind.
+
+6
+00:00:27.240 --> 00:00:30.671
+The job: one step of a web app
+
+7
+00:00:30.769 --> 00:00:35.234
+that turns a video of solo
+fingerstyle guitar into tab,
+
+8
+00:00:35.460 --> 00:00:38.380
+which names the string
+and fret of each note.
+
+9
+00:00:39.163 --> 00:00:40.958
+Which notes were played?
+
+10
+00:00:41.058 --> 00:00:46.625
+The capo is given:
+a clamp that raises every string's pitch.
+
+11
+00:00:46.933 --> 00:00:50.573
+So is the tuning:
+the notes the open strings are set to.
+
+12
+00:00:50.671 --> 00:00:56.215
+Wanted: each note's pitch,
+and its onset, the moment it starts.
+
+13
+00:00:57.820 --> 00:01:00.601
+Claude agents read it two ways.
+
+14
+00:01:00.699 --> 00:01:03.068
+Literally: a diffusion model,
+
+15
+00:01:03.068 --> 00:01:08.055
+which starts from noise and cleans it up,
+step by step, into notes.
+
+16
+00:01:08.155 --> 00:01:12.294
+By its intent: start from every note
+the guitar could play,
+
+17
+00:01:12.462 --> 00:01:15.510
+and let the recording thin them out.
+
+18
+00:01:15.575 --> 00:01:18.077
+Neither beat the plain note finders.
+
+19
+00:01:18.303 --> 00:01:22.002
+Letting several of them vote helped,
+a little.
+
+20
+00:01:24.600 --> 00:01:27.752
+Six recordings of solo fingerstyle guitar.
+
+21
+00:01:32.710 --> 00:01:37.105
+Every method was built and
+adjusted on these three.
+
+22
+00:01:37.125 --> 00:01:39.625
+[The recording: Imagine]
+
+23
+00:01:40.325 --> 00:01:42.825
+[The recording: A soft
+collision of breath]
+
+24
+00:01:43.375 --> 00:01:44.937
+These three were held back
+
+25
+00:01:45.105 --> 00:01:48.792
+until every method and setting
+was written down and locked.
+
+26
+00:01:48.812 --> 00:01:51.312
+[The recording: Closer]
+
+27
+00:01:52.012 --> 00:01:54.512
+[The recording: Wake Me
+Up When September Ends]
+
+28
+00:01:55.212 --> 00:01:57.712
+[The recording: Three Little Boats]
+
+29
+00:01:58.262 --> 00:02:01.542
+Four of them use a capo
+or an unusual tuning.
+
+30
+00:02:01.849 --> 00:02:04.131
+Every method is told both.
+
+31
+00:02:05.630 --> 00:02:09.206
+Each has an answer key:
+the arrangement's own tab,
+
+32
+00:02:09.206 --> 00:02:11.789
+timed note by note to the recording.
+
+33
+00:02:11.888 --> 00:02:15.690
+Every note list here is played
+on a synthesized guitar.
+
+34
+00:02:15.858 --> 00:02:19.174
+Steal My Girl again, then its key.
+
+35
+00:02:19.194 --> 00:02:23.794
+[The recording: Steal My Girl]
+
+36
+00:02:24.594 --> 00:02:29.194
+[The answer key's notes, played back]
+
+37
+00:02:29.744 --> 00:02:34.150
+And one tool: guitar-fl,
+
+38
+00:02:34.249 --> 00:02:37.773
+the best note finder on
+this song in the last post.
+
+39
+00:02:37.999 --> 00:02:43.056
+Blue it found, gold it missed,
+orange it made up.
+
+40
+00:02:43.076 --> 00:02:47.676
+[guitar-fl's notes, played back]
+
+41
+00:02:48.226 --> 00:02:52.748
+A note counts when its pitch is right
+and it starts within fifty milliseconds.
+
+42
+00:02:52.974 --> 00:02:56.789
+All seventeen found; four made up.
+
+43
+00:02:58.490 --> 00:03:01.584
+The score drops for every
+miss and every made-up note.
+
+44
+00:03:01.752 --> 00:03:07.564
+On the whole song, guitar-fl scores
+ninety-two out of a hundred.
+
+45
+00:03:10.267 --> 00:03:16.508
+Those four sit on slaps: the thumb on
+the strings, or the wrist on the body.
+
+46
+00:03:17.140 --> 00:03:19.432
+The model hears a new note there.
+
+47
+00:03:19.552 --> 00:03:22.821
+Guitar-fl and its sibling guitar-gaps
+
+48
+00:03:22.872 --> 00:03:28.242
+come from Xavier Riley and colleagues
+at Queen Mary University of London.
+
+49
+00:03:28.242 --> 00:03:33.972
+Beside them online sits a third version,
+a checkpoint the last post never tried.
+
+50
+00:03:33.989 --> 00:03:38.687
+It makes up none here:
+the key, then that checkpoint.
+
+51
+00:03:38.707 --> 00:03:43.307
+[The answer key's notes, played back]
+
+52
+00:03:44.107 --> 00:03:48.707
+[The untried checkpoint's
+notes, played back]
+
+53
+00:03:50.857 --> 00:03:55.356
+On the whole song it finds as many notes
+and makes up fewer than half as many.
+
+54
+00:03:55.582 --> 00:03:58.762
+Ninety-five point four,
+up from ninety-two.
+
+55
+00:03:59.782 --> 00:04:04.049
+On Imagine it is level with guitar-fl,
+
+56
+00:04:04.217 --> 00:04:09.088
+and nearly all its made-up
+notes sit on slaps.
+
+57
+00:04:09.500 --> 00:04:13.790
+Blue found, gold missed, orange made up.
+
+58
+00:04:14.202 --> 00:04:19.372
+The recording, the key,
+then the untried checkpoint.
+
+59
+00:04:19.392 --> 00:04:23.792
+[The recording: Imagine]
+
+60
+00:04:24.592 --> 00:04:28.992
+[The answer key's notes, played back]
+
+61
+00:04:29.792 --> 00:04:34.192
+[The untried checkpoint's
+notes, played back]
+
+62
+00:04:37.392 --> 00:04:41.404
+On the nylon song,
+more than a third of guitar-gaps' misses
+
+63
+00:04:41.421 --> 00:04:43.597
+were heard by no guitar model.
+
+64
+00:04:43.597 --> 00:04:46.964
+And over half its made-up
+notes sit an octave,
+
+65
+00:04:46.964 --> 00:04:50.952
+or an octave and a fifth,
+from a note still ringing.
+
+66
+00:04:54.400 --> 00:04:57.820
+Taken literally,
+that means a diffusion model,
+
+67
+00:04:58.046 --> 00:05:01.802
+and for guitar only
+Noise2Fret has been released.
+
+68
+00:05:02.214 --> 00:05:08.071
+It ran in five to twenty-seven
+seconds a song on a plain processor.
+
+69
+00:05:09.020 --> 00:05:12.776
+Run for twenty steps,
+its picture looks like the question:
+
+70
+00:05:13.281 --> 00:05:19.394
+the top row opens as a wall
+of every note and thins out.
+
+71
+00:05:19.594 --> 00:05:22.375
+But that wall is just the starting noise.
+
+72
+00:05:22.473 --> 00:05:27.483
+The bottom row is what the model believes:
+a few notes, from the first step.
+
+73
+00:05:27.791 --> 00:05:32.847
+The thinning is noise fading,
+not the model making up its mind.
+
+74
+00:05:34.910 --> 00:05:39.026
+Its best setting, on Steal My Girl.
+
+75
+00:05:39.531 --> 00:05:43.531
+Blue found, gold missed, orange made up.
+
+76
+00:05:43.838 --> 00:05:48.440
+The recording, the key, then Noise2Fret.
+
+77
+00:05:48.540 --> 00:05:53.040
+[The recording: Steal My Girl]
+
+78
+00:05:53.940 --> 00:05:58.790
+[The answer key's notes, played back]
+
+79
+00:05:59.340 --> 00:06:04.190
+[Noise2Fret's notes, played back]
+
+80
+00:06:04.490 --> 00:06:07.573
+Seven of nineteen found.
+
+81
+00:06:10.520 --> 00:06:13.260
+On whole songs it scored sixty,
+
+82
+00:06:13.260 --> 00:06:16.122
+thirty-eight and thirty-nine
+out of a hundred,
+
+83
+00:06:16.139 --> 00:06:20.430
+against eighty to ninety-five
+for the guitar models.
+
+84
+00:06:21.630 --> 00:06:24.161
+Two piano diffusion models were next,
+
+85
+00:06:24.161 --> 00:06:26.710
+but Claude's permission
+system blocked the job
+
+86
+00:06:26.727 --> 00:06:29.310
+that would download and run their code.
+
+87
+00:06:32.167 --> 00:06:37.241
+By its intent, the question asks for
+something that starts wide and settles,
+
+88
+00:06:37.241 --> 00:06:39.755
+that can be watched and stopped to fix.
+
+89
+00:06:40.387 --> 00:06:42.447
+The agents built one.
+
+90
+00:06:42.447 --> 00:06:47.004
+Wherever a note finder or the sound
+itself says a note could start,
+
+91
+00:06:47.230 --> 00:06:51.126
+every pitch the guitar
+can play is switched on:
+
+92
+00:06:51.433 --> 00:06:57.511
+on thirty seconds of Steal My Girl,
+over five thousand candidates.
+
+93
+00:06:57.797 --> 00:07:02.726
+Each gets a volume, fitted so that
+together they sound like the recording.
+
+94
+00:07:02.952 --> 00:07:09.007
+What the recording does not support
+fades out; a missing note can come back.
+
+95
+00:07:10.097 --> 00:07:12.808
+In the first round,
+almost everything goes.
+
+96
+00:07:18.632 --> 00:07:20.589
+The faintest are removed.
+
+97
+00:07:20.687 --> 00:07:22.795
+About two hundred are left.
+
+98
+00:07:22.893 --> 00:07:26.196
+A few come back and go again,
+and it settles:
+
+99
+00:07:26.213 --> 00:07:30.074
+a hundred and four strong
+enough to count as notes.
+
+100
+00:07:30.257 --> 00:07:33.345
+Heard, each candidate
+sounds at its volume,
+
+101
+00:07:33.345 --> 00:07:37.136
+and each row is levelled
+to the same loudness.
+
+102
+00:07:37.304 --> 00:07:40.979
+Blue found, gold missed, orange made up.
+
+103
+00:07:40.996 --> 00:07:44.307
+The key, the start, then the end.
+
+104
+00:07:44.357 --> 00:07:48.857
+[The answer key's notes, played back]
+
+105
+00:07:49.757 --> 00:07:54.257
+[Every candidate at once, played back]
+
+106
+00:07:55.157 --> 00:07:59.657
+[The last round's notes, played back]
+
+107
+00:08:00.257 --> 00:08:05.476
+It ends with fifteen of
+nineteen found and two made up.
+
+108
+00:08:06.757 --> 00:08:10.769
+On whole songs it scored eighty-five,
+sixty-five and seventy-four.
+
+109
+00:08:10.867 --> 00:08:12.905
+Every guitar model did better.
+
+110
+00:08:13.997 --> 00:08:19.030
+Used to clean up other tools' notes,
+it changed the score by less than a point.
+
+111
+00:08:22.833 --> 00:08:24.836
+Five note finders:
+
+112
+00:08:30.633 --> 00:08:35.771
+the three guitar models; Transkun,
+which was trained on piano;
+
+113
+00:08:35.823 --> 00:08:40.923
+and Spotify's Basic Pitch,
+limited to the guitar's range.
+
+114
+00:08:40.923 --> 00:08:44.673
+The vote keeps a note when at
+least three of the five have it,
+
+115
+00:08:44.673 --> 00:08:48.138
+at the same pitch,
+within fifty milliseconds.
+
+116
+00:08:48.138 --> 00:08:53.246
+Of the untried checkpoint's four slap
+notes here, only one is in three lists.
+
+117
+00:08:53.246 --> 00:08:57.746
+The vote drops the other three,
+and finds the note the checkpoint missed.
+
+118
+00:08:58.053 --> 00:09:01.571
+Blue found, gold missed, orange made up:
+
+119
+00:09:01.571 --> 00:09:04.878
+the key, the checkpoint, then the vote.
+
+120
+00:09:04.928 --> 00:09:09.328
+[The answer key's notes, played back]
+
+121
+00:09:10.228 --> 00:09:14.628
+[The untried checkpoint's
+notes, played back]
+
+122
+00:09:15.528 --> 00:09:19.928
+[The vote's notes, played back]
+
+123
+00:09:21.573 --> 00:09:23.268
+On the songs it was built on,
+
+124
+00:09:23.268 --> 00:09:29.404
+the vote beat the best single tool by
+one point two, nearly all on Imagine.
+
+125
+00:09:29.712 --> 00:09:33.688
+On the nylon song it was a
+little worse than guitar-gaps.
+
+126
+00:09:33.688 --> 00:09:36.968
+There, the averaged output did better.
+
+127
+00:09:37.473 --> 00:09:42.135
+Each guitar model rates how likely a
+note starts at every pitch and moment;
+
+128
+00:09:42.361 --> 00:09:45.275
+averaging the three before
+choosing notes scored
+
+129
+00:09:45.275 --> 00:09:48.618
+eighty-four point seven,
+against eighty-three.
+
+130
+00:09:48.618 --> 00:09:52.414
+A question mark is a note
+the tab has but the key's
+
+131
+00:09:52.414 --> 00:09:56.252
+own check could not hear:
+your ear is the judge.
+
+132
+00:09:56.420 --> 00:10:01.733
+The recording, the key, guitar-gaps,
+then the averaged output.
+
+133
+00:10:01.783 --> 00:10:06.383
+[The recording: A soft
+collision of breath]
+
+134
+00:10:07.283 --> 00:10:11.883
+[The answer key's notes, played back]
+
+135
+00:10:12.783 --> 00:10:17.383
+[guitar-gaps' notes, played back]
+
+136
+00:10:18.283 --> 00:10:22.883
+[The averaged output's notes, played back]
+
+137
+00:10:23.633 --> 00:10:28.573
+Fifteen of eighteen found;
+guitar-gaps found thirteen.
+
+138
+00:10:30.213 --> 00:10:35.414
+Picking the vote or one of four tools
+for each bar, with the answer in hand,
+
+139
+00:10:35.414 --> 00:10:37.742
+gains two points more:
+
+140
+00:10:37.910 --> 00:10:41.653
+the limit for any pick
+of one list per bar.
+
+141
+00:10:41.653 --> 00:10:44.660
+Keeping every right note the
+three guitar models had,
+
+142
+00:10:44.660 --> 00:10:48.416
+and no wrong one, would reach ninety-six.
+
+143
+00:10:48.723 --> 00:10:52.259
+The room to improve is in single notes.
+
+144
+00:10:54.900 --> 00:10:57.948
+Can Claude Opus pick without the answer?
+
+145
+00:11:03.700 --> 00:11:07.317
+It got each song's eight
+most disputed stretches:
+
+146
+00:11:07.543 --> 00:11:11.880
+six lists under letters,
+drawn over the sound.
+
+147
+00:11:12.020 --> 00:11:16.635
+One version also showed what
+each list leaves unexplained.
+
+148
+00:11:17.320 --> 00:11:21.627
+With a table of disputed notes,
+it picked a list per stretch,
+
+149
+00:11:21.627 --> 00:11:26.208
+then removed or added notes,
+with a reason.
+
+150
+00:11:28.310 --> 00:11:30.940
+Here it picked the averaged output.
+
+151
+00:11:31.108 --> 00:11:34.185
+Blue found, gold missed, orange made up:
+
+152
+00:11:34.185 --> 00:11:37.460
+the key, the vote, then its pick.
+
+153
+00:11:37.510 --> 00:11:41.860
+[The answer key's notes, played back]
+
+154
+00:11:42.410 --> 00:11:46.760
+[The vote's notes, played back]
+
+155
+00:11:47.310 --> 00:11:51.660
+[Opus's pick, with its edits, played back]
+
+156
+00:11:53.960 --> 00:11:58.215
+On the steel songs it did
+worse than the vote, or level;
+
+157
+00:11:58.627 --> 00:12:02.840
+on the nylon song,
+up to five point eight better.
+
+158
+00:12:02.840 --> 00:12:07.258
+Two runs of one setup ended
+four point one apart;
+
+159
+00:12:07.670 --> 00:12:10.358
+each took one to three minutes.
+
+160
+00:12:10.665 --> 00:12:13.890
+In the app, the person picks.
+
+161
+00:12:15.467 --> 00:12:17.702
+A guitar cannot play everything:
+
+162
+00:12:22.571 --> 00:12:26.629
+nothing outside its range,
+no more notes at once than strings,
+
+163
+00:12:26.727 --> 00:12:29.147
+nothing out of the hand's reach.
+
+164
+00:12:29.147 --> 00:12:31.545
+Those filters never removed a real note.
+
+165
+00:12:31.713 --> 00:12:37.060
+Of the notes a vote of three tools
+made up, they removed none.
+
+166
+00:12:37.847 --> 00:12:41.487
+Those made-up notes are all
+notes a guitar can play.
+
+167
+00:12:42.119 --> 00:12:48.360
+Most are octaves of ringing notes,
+or notes the slaps knock loose.
+
+168
+00:12:49.257 --> 00:12:54.964
+Here the thumb slaps the strings while
+a D, played a moment before, still rings.
+
+169
+00:12:55.468 --> 00:12:58.273
+All five tools report a new D.
+
+170
+00:12:58.499 --> 00:13:00.815
+Blue found, orange made up.
+
+171
+00:13:01.227 --> 00:13:05.247
+The recording, the key, the vote.
+
+172
+00:13:05.297 --> 00:13:10.247
+[The recording: Steal My Girl]
+
+173
+00:13:10.797 --> 00:13:15.747
+[The answer key's notes, played back]
+
+174
+00:13:16.297 --> 00:13:21.247
+[The vote's notes, played back]
+
+175
+00:13:23.297 --> 00:13:26.670
+Most often the hit wakes
+a string still sounding,
+
+176
+00:13:26.687 --> 00:13:29.306
+and three to five tools report it.
+
+177
+00:13:29.613 --> 00:13:34.739
+No test the agents tried told these
+from played notes on both steel songs.
+
+178
+00:13:38.467 --> 00:13:40.691
+Then the rules were frozen:
+
+179
+00:13:46.967 --> 00:13:49.707
+every method, setting and code file,
+
+180
+00:13:49.707 --> 00:13:54.253
+saved in one file before any
+score existed on the new songs.
+
+181
+00:13:57.967 --> 00:14:00.864
+Each method ran once on each song.
+
+182
+00:14:04.317 --> 00:14:09.118
+The vote, picked in advance,
+scored ninety-three point one.
+
+183
+00:14:09.344 --> 00:14:12.578
+The best single tool,
+the untried checkpoint,
+
+184
+00:14:12.595 --> 00:14:15.592
+scored ninety-two point nine.
+
+185
+00:14:15.592 --> 00:14:20.440
+Averaging the guitar models' output
+scored ninety-three point four,
+
+186
+00:14:20.457 --> 00:14:23.725
+ahead of the untried
+checkpoint on every song.
+
+187
+00:14:24.358 --> 00:14:30.285
+But the vote was chosen in advance,
+so the average is not called the winner.
+
+188
+00:14:31.267 --> 00:14:33.821
+The vote's gain is on Closer,
+
+189
+00:14:33.821 --> 00:14:37.183
+the steel song,
+where the tools disagree most.
+
+190
+00:14:37.490 --> 00:14:42.564
+In these three bars the untried
+checkpoint misses six of eighteen notes;
+
+191
+00:14:42.564 --> 00:14:44.543
+the vote finds sixteen.
+
+192
+00:14:44.711 --> 00:14:48.847
+No notes are shown: the key's tab is sold.
+
+193
+00:14:48.897 --> 00:14:53.497
+[The recording: Closer]
+
+194
+00:14:54.647 --> 00:14:58.374
+On the nylon songs it changed
+nothing on September,
+
+195
+00:14:58.374 --> 00:15:01.577
+and lost half a point
+on Three Little Boats.
+
+196
+00:15:01.577 --> 00:15:05.647
+Picking the best of the five tools
+for each bar, with the answer,
+
+197
+00:15:05.664 --> 00:15:10.000
+reached ninety-three point three,
+no better than averaging.
+
+198
+00:15:10.412 --> 00:15:14.598
+Yet almost every real note
+had been found by some tool.
+
+199
+00:15:17.133 --> 00:15:20.349
+For the app:
+run the five tools and take the vote,
+
+200
+00:15:20.349 --> 00:15:22.921
+or average the guitar models' output.
+
+201
+00:15:23.228 --> 00:15:28.668
+On the new songs, both beat every
+single tool on average, by a little.
+
+202
+00:15:28.768 --> 00:15:33.261
+Then show the notes the vote dropped,
+and those only one or two tools heard,
+
+203
+00:15:33.261 --> 00:15:37.331
+so the person can fix single notes.
+
+204
+00:15:37.431 --> 00:15:41.396
+Diffusion, taken either way,
+did not help with this job.
+
+205
+00:15:43.500 --> 00:15:48.348
+The recordings are by Gareth Evans,
+Evan Handyside and Pete Lumb.
+
+206
+00:15:48.574 --> 00:15:53.502
+This film was made by
+Claude agents for aaronorelup.com.

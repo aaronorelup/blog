@@ -1,6 +1,7 @@
 // The post page (src/components/post/, src/scripts/views/post.js, src/scripts/post/): the short version, the
 // contents list, folded details and deep links, Read next, older and newer, the byline, the share card, the RSS
-// categories, a wide picture holding its place, and Reload and Back keeping the reader's place. INVENTORY rows post-*.
+// categories, a wide picture holding its place, Reload and Back keeping the reader's place, and the Copy button on code
+// blocks. INVENTORY rows post-*.
 import fs from 'node:fs';
 import matter from 'gray-matter';
 import sharp from 'sharp';
@@ -121,14 +122,16 @@ test('post-4 ?hl= opens the folded details holding the term and marks it; a #tar
   await expect.poll(() => page.evaluate(() => document.querySelector('.pc-prose details').open)).toBe(true);
 });
 
-test('post-5 the header: icon (or the topic glyph), id, date, minutes, topic and project filters; the byline on Claude\'s pages only', async ({ page, request }, info) => {
+test('post-5 the header: icon (or the topic glyph), id, date, minutes, topic and project filters; the byline on Claude\'s pages only; who made it, on the post only', async ({ page, request }, info) => {
   desktopOnly(info);
   const claude = postUrls.find((u) => front(slugOf(u)).voice === 'claude');
   const aaron = postUrls.find((u) => !front(slugOf(u)).voice && targets.pages[`${u}notes/`]);
+  const credited = postUrls.find((u) => front(slugOf(u)).credits?.owner && front(slugOf(u)).credits.worker);
   await page.goto('/404');
-  const heads = await read(page, request, [claude, aaron, `${aaron}notes/`], (html) => {
+  const heads = await read(page, request, [claude, aaron, `${aaron}notes/`, credited], (html) => {
     const h = new DOMParser().parseFromString(html, 'text/html').querySelector('.post-head');
-    return { by: h.querySelector('.post-by')?.textContent ?? null, icon: h.querySelector('img.post-icon')?.getAttribute('srcset'),
+    return { by: h.querySelector('.post-by')?.textContent ?? null,
+      credits: h.querySelector('.post-credits')?.textContent.replace(/\s+/g, ' ').trim() ?? null, icon: h.querySelector('img.post-icon')?.getAttribute('srcset'),
       line: h.querySelector('.post-line').textContent.replace(/\s+/g, ' ').trim(),
       chips: [...h.querySelectorAll('.chip')].map((a) => a.getAttribute('href')) };
   });
@@ -139,6 +142,10 @@ test('post-5 the header: icon (or the topic glyph), id, date, minutes, topic and
   expect(heads[aaron].icon).toBe(`/media/icons/${id}-96.webp 96w, /media/icons/${id}.webp 256w`);
   expect(heads[aaron].line).toMatch(new RegExp(`^${id} · \\w{3} \\d\\d, \\d{4} · \\d+ min$`));
   expect(heads[aaron].chips[0]).toBe(`/ledger/?topic=${topic}`);
+  // Who made it (src/schemas/credits.js): the owner first, then the worker, and never on a notes page.
+  const { owner, worker } = front(slugOf(credited)).credits;
+  expect(heads[credited].credits.startsWith(`Owner: ${owner} · Worker: ${worker}`)).toBe(true);
+  expect(heads[`${aaron}notes/`].credits).toBeNull();
 });
 
 test('post-6 an unlisted post: noindex, no share card, no short version, its topic glyph for an icon, no unlisted post in Read next', async ({ page, request }) => {
@@ -237,4 +244,22 @@ test('post-11 the notes page: the post view without its short version, Listen, R
   await expect(page.locator('#short, .rel, .post-nav, .notes-link')).toHaveCount(0);
   await expect(page.locator('.post-back')).toHaveAttribute('href', url.replace(/notes\/$/, ''));
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(0);
+});
+
+test('post-12 a code block gets a Copy button beside it that puts the code on the clipboard; the code\'s text is unchanged', async ({ page, request, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only in Playwright');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  let url;
+  for (const u of postUrls) if ((await (await request.get(u)).text()).includes('<pre class="astro-code')) { url = u; break; }
+  expect(url, 'a post with a fenced code block').toBeTruthy();
+  await page.goto(url);
+  await page.evaluate(() => document.querySelectorAll('[data-post-article] details').forEach((d) => { d.open = true; }));
+  const block = page.locator('[data-post-article] .code-block').first();
+  await expect(block.locator('.code-copy')).toHaveText('Copy');
+  await expect(page.locator('[data-post-article] pre .code-copy, ao-ask .code-copy')).toHaveCount(0);
+  const code = (await block.locator('pre').evaluate((pre) => pre.textContent)).replace(/\s+$/, '');
+  await block.locator('.code-copy').click();
+  await expect(block.locator('.code-copy')).toHaveText('Copied');
+  // A Windows clipboard hands the text back with CRLF line ends.
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')).toBe(code);
 });

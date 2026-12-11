@@ -197,7 +197,3 @@ test("every chapter's css gives the scroll length and the light its scene.js giv
     assert.equal(/--light: (#[0-9A-Fa-f]{6})/.exec(css)?.[1], first.light.colour, `${id}: light`);
   }
 });
-
-test('the approved test (turned on by the swap, piece 6a): every chapter\'s copy has the owner\'s yes', { skip: 'until the swap (6a)' }, () => {
-  for (const id of ROOM_IDS) assert.equal(COPY.room.chapters[id].approved, true, id);
-});

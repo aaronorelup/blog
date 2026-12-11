@@ -1,0 +1,460 @@
+{
+ "id": "NOTES round 2 frozen rules (draft)",
+ "session": "NOTES",
+ "written_utc": "2026-12-08T16:40:35Z",
+ "status": "DRAFT by unit X; the directing session commits it to origin/main after X-K and scan.sh, before the first run on any held-out song",
+ "rule": "Committed before any held-out list exists. Every list below is made once on each held-out song (X/frozen/run_heldout.sh; P6 by X/frozen/run_p6_heldout.md), all lists first, then each scored once; nothing is re-run after a score is seen.",
+ "scorer": "gtr-eval 0.12.1 notes (onset F1 at 50 ms and 50 cents, offsets ignored); heard-only recall = key notes with conf != 'tab'; error kinds by shared/bin/kinds.py; score of record through shared/bin/score.sh",
+ "inputs": "the song's mono and stereo WAV; tuning, capo and string type from the held-out record (docs/guitar-tab-research/notes/heldout/<slug>.md) into <work>/setup.json, never from a key",
+ "tools": {
+  "fl": "riley_post.py --checkpoint fl --threads 2, package default thresholds (onset 0.3, offset 0.3, frame 0.1)",
+  "gaps": "riley_post.py --checkpoint gaps, defaults",
+  "gaps-paper": "riley_post.py --checkpoint gaps-paper, defaults",
+  "transkun": "Transkun 2.0.1, transkun <song>.wav out.mid --device cpu; mid2notes.py",
+  "bp": "Basic Pitch 0.4.0 tflite, --minimum-frequency = lowest sounding open string (with capo) minus a quarter tone, --maximum-frequency = string 1 + capo + fret 20; mid2notes.py",
+  "note": "round 1's five tool commands, unchanged (e7/bin/run_tools.sh); Basic Pitch's range from the setup: lowest sounding open string minus a quarter tone floored to 0.1 Hz, string 1 + capo + fret 20 rounded to 0.1 Hz (reproduces round 1's held-out values)",
+  "weights_sha256": {
+   "guitar-fl.pth": "50d93dba89bdd3401849bc735614478e83d9f46d21fa3f71d8aca5acc0a52028",
+   "guitar-gaps.pth": "65483e7c0e340a90415b15b520687587698c8c728f5fa470a205f13ee45c6513",
+   "guitar-gaps-paper-version-12200_iterations.pth": "94a7c936ec9fde83686d29007dc256274384e832739cadece39e92cee3b69a7e"
+  }
+ },
+ "views": {
+  "code": {
+   "notes/runs/round2/X/frozen/code/C/bin/views.py": "7601c11f774ca4dd51237d1150893aa325e4e85701f08b08d03ba3eff973ce9e",
+   "notes/runs/round2/X/frozen/code/C/bin/views_demucs.py": "44d90e40126ee6f9317f1cc76973dfadbe3d2e51db95a497d06c8f9742676a12",
+   "notes/runs/round2/X/frozen/code/C/bin/post_tool.py": "8902f5939eb8bc2844472865a2351c0853fe52d52d9974940c7ba23f27d390f8",
+   "notes/runs/round2/X/frozen/code/C/bin/run_view.sh": "c2c14a742d6ae537f1bba5acbbf940e461dadad17056a485b85eac7096d9f4d2",
+   "notes/runs/round2/X/frozen/code/C/bin/verify_view.py": "f9ca78412ad19851369607d075e2dbe48679b9342921ac64975da657300a235a"
+  },
+  "recipes_example_boats": {
+   "notes/runs/round2/X/frozen/views/boats.V0s.recipe.json": "dee37aed551ca420e3fab44814b788984c4208cf0354ccdd88db15f8950b4d98",
+   "notes/runs/round2/X/frozen/views/boats.V1.recipe.json": "72643d6c0dfb245a9879ee1574f97177fe8ac3728652b103752cc2610b575643",
+   "notes/runs/round2/X/frozen/views/boats.V2.recipe.json": "f7ea805f9248ba35e50d32aea77e98d9fb7d8c10516e10c6294f877a1f87e834",
+   "notes/runs/round2/X/frozen/views/boats.V3.recipe.json": "5e70224c50c4b980d8eec800d141070f2abdbd2d8a45897c3815922ac12f225a",
+   "notes/runs/round2/X/frozen/views/boats.V4.recipe.json": "c5be5050625796457bfbbec3bc2ab0a156cb18452032257b56770f2f0663468f",
+   "notes/runs/round2/X/frozen/views/boats.V5.recipe.json": "ff589565291ef99cdcd475696d8af9a7e1e34b347f406c71e481dfe55fd51872"
+  },
+  "held_out_views": "V0s V1 V2 V3 V4 (V5 Demucs is not used by any frozen method)",
+  "demucs_v5": {
+   "weights": {
+    "/home/user/gtr/cache/hf/hub/models--adefossez--HTDemucs-6s/snapshots/3c5ee475be622df764938de97e4281a7b07ffa58/5c90dfd2.safetensors": "d2a1745f0744721f6b8ca5bf469b67c651ea5ed1b52998cab033b2158609d411"
+   },
+   "weights_source": "Hugging Face hub adefossez/HTDemucs-6s @ 3c5ee475be622df764938de97e4281a7b07ffa58, run offline",
+   "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "demucs": "4.1.0",
+    "torch": "2.15.0+cpu",
+    "soundfile": "0.14.0"
+   },
+   "demucs_command": "/home/user/gtv/tools/venv-torch/bin/python -m demucs.separate -n htdemucs_6s --shifts 0 --float32 -d cpu -j 1 -o /home/user/notes/runs/round2/C/views/boats/demucs_boats_t42wb5w2 /home/user/gtv/songs/boats/boats.wav",
+   "params": {
+    "model": "htdemucs_6s",
+    "shifts": 0,
+    "overlap": 0.25,
+    "split": true,
+    "device": "cpu",
+    "jobs": 1,
+    "threads": 2,
+    "output": "float32 stems; view = recording - drums stem"
+   },
+   "recipe_sha256": "ff589565291ef99cdcd475696d8af9a7e1e34b347f406c71e481dfe55fd51872",
+   "note": "V5 is an option lane C built; no frozen method uses it"
+  },
+  "pairs_run": "gaps-paper and gaps on V0s V1 V2 V3 V4; Basic Pitch on V1-V4; fl on V3"
+ },
+ "pick": {
+  "pick": "P1",
+  "eligible": [],
+  "why": "no pipeline is eligible, so the pick is P1, fusion+filters (rule 3)",
+  "fallback": "P1",
+  "fallback_rule": "if a stage of the pick cannot run on a held-out song: P5 for P6, P1 for anything else (rule 5); the post says which ran",
+  "rule_own_loso": 0.917416,
+  "rule_text": {
+   "source": "docs/guitar-tab-research/notes/round2/BUILD.md",
+   "build_md_sha256": "f92d5dba543467f9457547c8ec8eb549544b494446af8a0fd7adb9b3fea7964f",
+   "section": "The pick for the held-out songs",
+   "text": "**The rule** (fixed now, applied by X once all lists are in, before any held-out song is touched):\n1. A pipeline is **eligible** if its six-song mean beats P1 (fusion+filters) by 0.005 or more, and on no song is it\n   lower than both P0 and P1 by more than 0.005 (P1 itself is 0.018 under P0 on capo and P0 is 0.021 under P1 on\n   tuning; the floor is \"not worse than both round-1 combinations\"). A pipeline that adds a stage to another (P6 on\n   P5) must also pass its own lane's gate over its base (lane O: +0.005, larger than the range of the three repeats,\n   no song below by 0.005).\n2. **The pick** is the eligible pipeline with the highest six-song mean. Two within 0.002 of each other: the one with\n   fewer stages (no Opus before Opus; fewer lanes before more).\n3. **If none is eligible, the pick is P1, fusion+filters:** it has the higher six-song mean of the two round-1\n   combinations (0.9174 against 0.9165), it was the better one on round 1's held-out songs, and it needs three tools,\n   not five.\n4. X also reports **the rule's own LOSO number**: for each song, the rule applied to the other five songs' numbers and\n   the chosen pipeline's score on that song. It is the honest development estimate of the whole selection; the\n   winner's own six-song mean is optimistic. (critic: for P5 and P6 it is still a little optimistic, since the other\n   songs' numbers come from J models trained with the song; say so beside it.)\n5. critic: **the fallback is named with the pick.** If a stage of the pick cannot run on a held-out song (Opus limits\n   or a crash), the frozen fallback is P5 for P6 and P1 for anything else, written in `frozen-rules-2.json` now, and\n   the post says which ran.",
+   "lead_decision_9": {
+    "section": "The lead's decisions on the critic's open items (2026-12-08 07:05 UTC)",
+    "text": "9. **B1, yes.** Eligibility (rule 1 of the pick) also needs the pipeline to beat P1 on at least four of the six songs."
+   },
+   "applied_by": "X/bin/pick.py"
+  },
+  "a9": "second-order nesting (the lead's decision 7): for P5 and P6 the other songs' numbers come from J models trained with the scored song's labels (and P6's bands and M runs on them), so the rule's own LOSO number is a little optimistic wherever P5 or P6 could be chosen; the held-out songs are the clean test",
+  "pick_json_sha256": "30056810c53cb37bd398ba7b92203e4c25866cc1bd36c042dc73a6ceee2ac7f7",
+  "pick_py_sha256": "d88f500aeae8095c48943e62e2d15c646c236695eedda81c5e749840e27c958b"
+ },
+ "methods": {
+  "P0": {
+   "name": "vote5+filters",
+   "code": "round 1 (frozen-rules.json files_sha256)",
+   "list": "r1methods: vote5+filters"
+  },
+  "P1": {
+   "name": "fusion+filters (the pick)",
+   "code": "round 1",
+   "list": "r1methods: fusion+filters"
+  },
+  "P2": {
+   "name": "C2: vote5+filters on chosen inputs",
+   "inputs": {
+    "gaps-paper": "V0+V2+V1+V3",
+    "fl": "V0+V3",
+    "gaps": "V4",
+    "transkun": "V0",
+    "bp": "V3"
+   },
+   "dev24_guard": "pass",
+   "loso_json_sha256": "2ac5a3a7ac755d67970cb164b64dbe9b0a6d828fdc83694832e0118a79ec465f"
+  },
+  "P3": {
+   "name": "C3: fusion+filters on view means",
+   "inputs": {
+    "gaps-paper": "V0+V2+V1+V3",
+    "fl": "V0+V3",
+    "gaps": "V4"
+   },
+   "dev24_guard": "FAIL",
+   "flag": "reported, not frozen as a candidate (design C); run on the held-out songs as a report row",
+   "loso_json_sha256": "76d5aa87d9a967cdc1681d569ddddbd9bfd8d0b316b3cbb9313ca5d0ceddc2bc"
+  },
+  "P4": {
+   "name": "haze v2 refiner",
+   "choice": "U2rp/lam0.3-td0.5-g1-b0.5-ta0.2@-1:0.3",
+   "recipe": [
+    "shared: facts/<S>.json, hits/<S>.csv, confident/<S>.csv (S0), ref/<S>/methods/vote5+filters.csv (round 1's frozen methods), cands v1 <S>/cands.csv (S0's cands.py: five tools + lo05 on the original audio); C/out/<S>/ringmodel.npz is read by learn2.py for pooled-<S>.npz only (not used by P4's pooledo templates)",
+    "python learn2.py <S>   -> H/templates/pooledo-<S>.npz (key-free)",
+    "python anneal2.py <S> --arm U2rp --cands union-r --cdir <dir holding <S>/cands.csv v1> --resid --tm pooledo --protect-starts --grid 0.3:0.5:1:0.5:0.2   -> out/U2rp/<S>/lam0.3-td0.5-g1-b0.5-ta0.2/steps.npz (key-free; prior H/prior/prior.json, fitted on GuitarSet dev24)",
+    "python emit2.py out/U2rp/<S>/lam0.3-td0.5-g1-b0.5-ta0.2 -1:0.3 notes.csv   (key-free: every vote5+filters note, plus any other candidate standing at final weight >= 0.3)"
+   ],
+   "prior_sha256": "a7d59d8dd2572e67355eb875511faaef56932c7d62fb029fbf93eba1d344a5ca",
+   "loso_json_sha256": "c2d6d9333e0843b8231d8b0fa4b48b290322d18bc88d3cffdc044093b5dcd059",
+   "model_files": {
+    "files": {
+     "fs-nylon.npz": {
+      "path": "notes/runs/e4/templates/fs-nylon.npz",
+      "sha256": "8d3b34ee76d7ce52b89990d5dd09c923d133e8d0394aec8fa1e41662e8258800",
+      "frozen_copy": "notes/runs/round2/X/frozen/e4/templates/fs-nylon.npz",
+      "frozen_copy_sha256": "8d3b34ee76d7ce52b89990d5dd09c923d133e8d0394aec8fa1e41662e8258800",
+      "equal": true
+     },
+     "fs-steel.npz": {
+      "path": "notes/runs/e4/templates/fs-steel.npz",
+      "sha256": "3559e8f36abf83dcb58df5690d969f2991a1cad7ddc88f37162ba60f1199d6ee",
+      "frozen_copy": "notes/runs/round2/X/frozen/e4/templates/fs-steel.npz",
+      "frozen_copy_sha256": "3559e8f36abf83dcb58df5690d969f2991a1cad7ddc88f37162ba60f1199d6ee",
+      "equal": true
+     }
+    },
+    "read_by": "H/bin/learn2.py, the 'learn' stage of P4 and U1: common.fs_template_path(S) = E4/templates/fs-<string type>.npz, Templates(...) as the start of the per-pitch fit",
+    "note": "the frozen code reads the source path; X/frozen/e4/templates/ holds byte-identical copies"
+   }
+  },
+  "P5": {
+   "name": "J-for-O",
+   "arm": "J1r",
+   "option": [
+    0.25,
+    0.65
+   ],
+   "model_sha256": "be9b39ad3037dd5c5325eebaef4dbbd0bdf00510c9dc08922031c51b1f90e30b",
+   "json_sha256": "63d242a49457f7330df63cba93a35537467ab2e7d2f3f0acf78379802239cd3f",
+   "decision": "anchored on the vote (n5 >= 3): keep a vote candidate when p >= a, add another when p >= b (None = never), 60 ms rule (a vote candidate beats a non-vote one), round 1's range and strings filters with strength p (J/bin/jh.py decide)",
+   "sklearn": "1.9.1"
+  },
+  "P6": {
+   "name": "J-for-O + Opus M x3",
+   "rule": "0.2-0.6",
+   "keep_threshold": 0.5,
+   "repeats": 3,
+   "combine": "mean p of the repeats, keep at 0.5 (decision 2; critic B4)",
+   "fallback": "P5",
+   "procedure": "notes/runs/round2/X/frozen/run_p6_heldout.md",
+   "procedure_sha256": "0b55562a6219c2eb1befb65aee68478d0ce5ec34bf4377f57323bec9a18c1375",
+   "loso_json_sha256": "feba4da3fc26bf9ebcd82af8b03d1c729867cbdc775a69c93536f966043b3a4e"
+  },
+  "U1": {
+   "name": "haze alone (report)",
+   "choice": "H5/lam0.3-td0.5-g1-b0.5-ta0.2@0.05",
+   "model_files": "the same learn stage as P4: methods.P4.model_files"
+  },
+  "J1": {
+   "name": "J1, round 1's evidence (report)",
+   "option": [
+    0.3,
+    0.6
+   ],
+   "model_sha256": "ac063a0fecfc45631b68a2125e1910e3dcdb3be9a8fa4f3646c6a84d54d3e295"
+  },
+  "J_R": {
+   "name": "J-R recall-first (report)",
+   "threshold": 0.06,
+   "mode": "free",
+   "model": "J-for-O.joblib",
+   "json_sha256": "32ee43bcb77af930aa70c593d0944804dded7414d6aec015ef5f31638fd114f7"
+  },
+  "round1_rows": [
+   "fl+filters",
+   "gaps+filters",
+   "gaps-paper+filters",
+   "transkun+filters",
+   "bp+filters",
+   "vote3+filters",
+   "gate+filters"
+  ]
+ },
+ "o_harness": {
+  "agent_definition_sha256": "813c401478fd9309d99217b2ee8376ceffa040066a102293515ad12307875646",
+  "agents_json_sha256": "1aa44500039f67708a4800eed9abb603fa8a2f16f752bd41fe4eb2fcd7903912",
+  "run_command": "round 1's run_attempt.sh command plus only --max-budget-usd 6 (the lead's decision 5), in O/bin/run_o.sh",
+  "audit": "O/bin/audit_o.py v3 (marker o-audit-fix)",
+  "audit_sha256": "01d2517ea15cafd6cd7e6a0898f5ef63551143dd6f18d8f0bdf6c55f1f2f7b89",
+  "markers": {
+   "o_audit_fix": {
+    "marker": "o-audit-fix",
+    "sha256": "f8c10c25c657de062aa4bd5126ec36d31f3bca8db5b727d4df0347d77c7e2711",
+    "checked": true,
+    "checked_sha256": "287be2fac57392d9f9c9ea9a435bf9fb7573e2fde63eae33429e73450c7cf9d8"
+   },
+   "o_strace_ruling": {
+    "marker": "o-strace-ruling",
+    "sha256": "dd729341217fb95d0b897f30a888d756699e65be98c5012590bccee0cb757887",
+    "checked": false,
+    "checked_sha256": null
+   },
+   "o_harness": {
+    "marker": "o-harness",
+    "sha256": "a68d30fe70c0a12a93b66c9e24d982c4d862b63070c883990d817e86b92f60cb",
+    "checked": true,
+    "checked_sha256": "c8cd245bf141d91c3b3ab066f487740099a4b764b94c2a3dd175f2763d6de69c"
+   }
+  },
+  "heldout_brief": {
+   "path": "notes/runs/round2/X/frozen/O/brief/heldout.json",
+   "sha256": "d52ddcbb461426f17a8a26b04d8a641f7e287aa4fff957a4c7bd2d5b05ca7fa8",
+   "built": "O/bin/brief_numbers.py brief() from the six development songs (X/frozen/bin/o_heldout_inputs.py)"
+  },
+  "letters": {
+   "rule": "olib.letters: random.Random('O2 letters <slug> 2026-12-08').sample(POOLS, 6)",
+   "file": "notes/runs/round2/X/frozen/O/letters_heldout.json",
+   "sha256": "d15ed82fd2b31ebf47947a6e42f17aeda32620f505aa81497007c09c62988e78",
+   "note": "key side, never staged"
+  }
+ },
+ "bootstrap": {
+  "path": "notes/runs/round2/X/frozen/bin/bootstrap.py",
+  "sha256": "50e870ff1690362780d1dc506666a1527ae9d36c45c9790977d67963374fd706",
+  "block_s": 10,
+  "draws": 2000,
+  "seed": 20261208,
+  "reported": "the pick minus P1 and minus P0, per song and on the mean"
+ },
+ "heldout_procedure": {
+  "run_heldout_sh": {
+   "path": "notes/runs/round2/X/frozen/run_heldout.sh",
+   "sha256": "c3b3c31da20c2286c49b64228474dbe02eebd9ded035ef810c3a26abac3ce7ff"
+  },
+  "xheld_py": {
+   "path": "notes/runs/round2/X/frozen/bin/xheld.py",
+   "sha256": "1b20212e1f8e7ea96f792e615a92b3cc0650ec23cee0decdf657f118e88c5e3b"
+  },
+  "run_once": [
+   "the five tools on the original audio and on V0s V1 V2 V3 V4 as listed",
+   "the pick (P1)",
+   "P0 to P6 (P6: M three times, each repeat scored, and the majority of three)",
+   "round 1's fl, gaps, gaps-paper, Transkun, Basic Pitch (+filters), vote3+filters, gate+filters",
+   "reports: U1, J1, J-R",
+   "bootstrap intervals: the pick minus P1 and minus P0",
+   "ORACLE rows: the candidates' recall and ceiling F1; review curves and coverage"
+  ],
+  "test": "boats (development) into scratch three times (the last on the final code, gtr-run r2042-r2056): 19 lists byte-identical; P0, P1, the round-1 rows, P2, P3, P4, U1, cands v1, cands v2, J.csv equal the frozen fit-on-six files; X/repro/boats/"
+ },
+ "lane_r": {
+  "status": "frozen (marker r-recipes v1, checked)",
+  "marker": {
+   "marker": "r-recipes",
+   "sha256": "350c44285a7fda20fb85610e6f32573ca28c4befed888bf3b06c54205780f209",
+   "checked": true,
+   "checked_sha256": "2c05c52a02f36e8ce9e06896d878fcc0b2a0121ac41dd89d30b225dd7cc86361"
+  },
+  "files": {
+   "notes/runs/round2/R/recipes.json": "4b6327d723308fb40d94c9addf45a093981ee32d02f6e1599e34997ff213df5a",
+   "notes/runs/round2/R/bin/degrade.py": "1150f8b6a3c8573fd751d883897747883488e0e79a2898c38521bf3710a2a559",
+   "notes/runs/round2/R/bin/run_r.sh": "123e869d88b3825059d297816afdba9e0bb071a3840a65c6c380c33d50ad447d"
+  },
+  "files_now_equal": true,
+  "copies": {
+   "notes/runs/round2/X/frozen/R/recipes.json": "4b6327d723308fb40d94c9addf45a093981ee32d02f6e1599e34997ff213df5a",
+   "notes/runs/round2/X/frozen/R/bin/degrade.py": "1150f8b6a3c8573fd751d883897747883488e0e79a2898c38521bf3710a2a559",
+   "notes/runs/round2/X/frozen/R/bin/run_r.sh": "123e869d88b3825059d297816afdba9e0bb071a3840a65c6c380c33d50ad447d"
+  },
+  "rule": "BUILD.md 'Lane R: worse recordings': the recipes are not tuned on any result; seeds 20261208 + recipe number"
+ },
+ "heldout_songs": {
+  "slugs": [
+   "h2-rise",
+   "h2-footprints",
+   "h2-hurt"
+  ],
+  "keys_sha256": "not read by unit X: the directing session fills them from lane K's records",
+  "scoring_note": "h2-rise is scored on its primary key, plus a sensitivity row on its without-roll-doubts variant"
+ },
+ "development": {
+  "table": "notes/runs/round2/X/table.md",
+  "table_sha256": "3490f2c99a9cd1db264812fc9d02e7eedfb73de5421d1bfe11d5956e48464194",
+  "pipelines": "notes/runs/round2/X/pipelines.json",
+  "pipelines_sha256": "5c01f14a60f55d6a83172fff18272bb3b6cac9f5ba74d6f7af8f3882d5ac5b98",
+  "means": {
+   "P1": 0.917416,
+   "P0": 0.91651,
+   "P2": 0.916696,
+   "P3": 0.915747,
+   "P4": 0.916526,
+   "P5": 0.916582,
+   "P6": 0.920511
+  }
+ },
+ "files_sha256": {
+  "notes/runs/round2/X/frozen/C/P2.loso.json": "2ac5a3a7ac755d67970cb164b64dbe9b0a6d828fdc83694832e0118a79ec465f",
+  "notes/runs/round2/X/frozen/C/P3.loso.json": "76d5aa87d9a967cdc1681d569ddddbd9bfd8d0b316b3cbb9313ca5d0ceddc2bc",
+  "notes/runs/round2/X/frozen/C/dev24_guard.json": "f595caf373d390bf2be19eced6357d455c1c7e77a4bea1c38f66bcd33e802a65",
+  "notes/runs/round2/X/frozen/C/options.json": "f276e895713905bafb05bcf5e5781c04df5d9d018c17fdd404b39c92571c6d92",
+  "notes/runs/round2/X/frozen/H/P4.loso.json": "c2d6d9333e0843b8231d8b0fa4b48b290322d18bc88d3cffdc044093b5dcd059",
+  "notes/runs/round2/X/frozen/H/U1.loso.json": "3e2e8811fde96322f8bcf1d786e9e299ab447099cff32a5c21ee8ce6c6718272",
+  "notes/runs/round2/X/frozen/H/prior.json": "a7d59d8dd2572e67355eb875511faaef56932c7d62fb029fbf93eba1d344a5ca",
+  "notes/runs/round2/X/frozen/J/J-R.json": "32ee43bcb77af930aa70c593d0944804dded7414d6aec015ef5f31638fd114f7",
+  "notes/runs/round2/X/frozen/J/J-for-O.joblib": "be9b39ad3037dd5c5325eebaef4dbbd0bdf00510c9dc08922031c51b1f90e30b",
+  "notes/runs/round2/X/frozen/J/J-for-O.json": "63d242a49457f7330df63cba93a35537467ab2e7d2f3f0acf78379802239cd3f",
+  "notes/runs/round2/X/frozen/J/J-for-O.loso.json": "f78d92bee63824055c68b092df894ad99b6489d9a5c04d946dad11e7a6388d73",
+  "notes/runs/round2/X/frozen/J/J1.frozen.joblib": "ac063a0fecfc45631b68a2125e1910e3dcdb3be9a8fa4f3646c6a84d54d3e295",
+  "notes/runs/round2/X/frozen/J/J1.frozen.json": "ba9cc7df7d4584755c26a919e67d6a81f43d796c32bb34fd25068ea16998347c",
+  "notes/runs/round2/X/frozen/J/J1r.frozen.json": "b32f758f7e65e381037a8054f43ea9506c37a4cb6233558bd8fb7e6ff6b0b9ac",
+  "notes/runs/round2/X/frozen/J/band.json": "e1e43bbbafa2c21663fd004141c0e4e0c6e3d072be7f75021e52d32264cb0131",
+  "notes/runs/round2/X/frozen/O/P6.loso.json": "feba4da3fc26bf9ebcd82af8b03d1c729867cbdc775a69c93536f966043b3a4e",
+  "notes/runs/round2/X/frozen/O/brief/heldout.json": "d52ddcbb461426f17a8a26b04d8a641f7e287aa4fff957a4c7bd2d5b05ca7fa8",
+  "notes/runs/round2/X/frozen/O/letters_heldout.json": "d15ed82fd2b31ebf47947a6e42f17aeda32620f505aa81497007c09c62988e78",
+  "notes/runs/round2/X/frozen/O/o-audit-fix.marker.json": "f8c10c25c657de062aa4bd5126ec36d31f3bca8db5b727d4df0347d77c7e2711",
+  "notes/runs/round2/X/frozen/O/o-strace-ruling.marker.json": "dd729341217fb95d0b897f30a888d756699e65be98c5012590bccee0cb757887",
+  "notes/runs/round2/X/frozen/R/bin/degrade.py": "1150f8b6a3c8573fd751d883897747883488e0e79a2898c38521bf3710a2a559",
+  "notes/runs/round2/X/frozen/R/bin/run_r.sh": "123e869d88b3825059d297816afdba9e0bb071a3840a65c6c380c33d50ad447d",
+  "notes/runs/round2/X/frozen/R/recipes.json": "4b6327d723308fb40d94c9addf45a093981ee32d02f6e1599e34997ff213df5a",
+  "notes/runs/round2/X/frozen/bin/bootstrap.py": "50e870ff1690362780d1dc506666a1527ae9d36c45c9790977d67963374fd706",
+  "notes/runs/round2/X/frozen/bin/o_heldout_inputs.py": "1db71654fae5b4575e205fa259330497f390680264ffb458e588c85b3763c0f1",
+  "notes/runs/round2/X/frozen/bin/pick.py": "d88f500aeae8095c48943e62e2d15c646c236695eedda81c5e749840e27c958b",
+  "notes/runs/round2/X/frozen/bin/xheld.py": "1b20212e1f8e7ea96f792e615a92b3cc0650ec23cee0decdf657f118e88c5e3b",
+  "notes/runs/round2/X/frozen/code/C/bin/cclib.py": "0fdedffe4b0b7d6b2a6e7f6c41dc4adc9af4f12189f3f78a25d0a88a6bbc9675",
+  "notes/runs/round2/X/frozen/code/C/bin/dev24.py": "3711dc4ec9b747342cb9b5fecd0a2470010a77ac180d38f1f8aaeac7506ba603",
+  "notes/runs/round2/X/frozen/code/C/bin/methods.py": "5984f1a7564a1edd6af7e5d7928a34ec4e744eb3439c4be93e6e5bed909d666f",
+  "notes/runs/round2/X/frozen/code/C/bin/post_tool.py": "8902f5939eb8bc2844472865a2351c0853fe52d52d9974940c7ba23f27d390f8",
+  "notes/runs/round2/X/frozen/code/C/bin/run_demucs.sh": "aa5d151a94ca2d0827e05ce84372b1240346fd8e7afa728c4d661f013cc3b6eb",
+  "notes/runs/round2/X/frozen/code/C/bin/run_view.sh": "c2c14a742d6ae537f1bba5acbbf940e461dadad17056a485b85eac7096d9f4d2",
+  "notes/runs/round2/X/frozen/code/C/bin/verify_view.py": "f9ca78412ad19851369607d075e2dbe48679b9342921ac64975da657300a235a",
+  "notes/runs/round2/X/frozen/code/C/bin/views.py": "7601c11f774ca4dd51237d1150893aa325e4e85701f08b08d03ba3eff973ce9e",
+  "notes/runs/round2/X/frozen/code/C/bin/views_demucs.py": "44d90e40126ee6f9317f1cc76973dfadbe3d2e51db95a497d06c8f9742676a12",
+  "notes/runs/round2/X/frozen/code/H/bin/anneal.py": "e2b878df667cf8693121ce65da3391bb1bdbb610d34da06bda281960974d6e97",
+  "notes/runs/round2/X/frozen/code/H/bin/anneal2.py": "7d3b413dee1cae4c8d5fcba287d6342f17013712a6f91ae4f47ef50dbeaad858",
+  "notes/runs/round2/X/frozen/code/H/bin/calib.py": "0e8129c2fc9a7abaf3822503628458eaab66277ea09dbb3bfbf09119d890c80b",
+  "notes/runs/round2/X/frozen/code/H/bin/common.py": "45439aab40fc1b7d8268bb280bbfb070deaa53656329085ec82a2b034ffc386c",
+  "notes/runs/round2/X/frozen/code/H/bin/emit.py": "a356c44baab6210276be340bf041870af408200fbbadece1d0bcab8e42774261",
+  "notes/runs/round2/X/frozen/code/H/bin/emit2.py": "7441f3241e857449cba0589ab0acf166125efb6174670a3b116ea04bb7a3c530",
+  "notes/runs/round2/X/frozen/code/H/bin/evidence.py": "32628db8dc207e08837a37dd099c68b96e603b6d138e613b3a00c189f1494e1d",
+  "notes/runs/round2/X/frozen/code/H/bin/evidence2.py": "679b94fa86366f3c858a1886d2f25a68391297fd1528b0d11fe73a5f36834731",
+  "notes/runs/round2/X/frozen/code/H/bin/fgain.py": "156d99e6ad428665eaadabe739c90410ddd66f6c6ddacc6842a32b2caf2841f8",
+  "notes/runs/round2/X/frozen/code/H/bin/film.py": "cad597e6138891b88cf20a5a3792cfb639f229f6a412ad04dd9f0fe14b329814",
+  "notes/runs/round2/X/frozen/code/H/bin/film2.py": "3d72e84ffeea73eff30dbd003dd70d2abbd54475564d174cb64c4ca09bc75b77",
+  "notes/runs/round2/X/frozen/code/H/bin/haze.py": "78aae89e1aa8f8d7aedde04deef88f22195405cc97cde482d1e81d3f791bb10f",
+  "notes/runs/round2/X/frozen/code/H/bin/learn.py": "d4388f15781819153a7119130fe81a2e845e0bdc60aac69c055eada0b13d9e87",
+  "notes/runs/round2/X/frozen/code/H/bin/learn2.py": "d5ac753eadd591e52cae542f118b27188204830f38574f0829a1a9bd7c5a33aa",
+  "notes/runs/round2/X/frozen/code/H/bin/mk_pooledf.py": "fd6dbad1294ec931165fb8121d2d393b25cd4121a01d4d4e845e9900969c0544",
+  "notes/runs/round2/X/frozen/code/H/bin/model.py": "e229e5861d4dea2f7232e716dac52727076f6595b271c7eaefc77bd2f1a065a9",
+  "notes/runs/round2/X/frozen/code/H/bin/prep_hb2.py": "1a2c4bcaae5837165bc9b4f4f782b9cd6631d8fc8ef69e089895df921c1525c0",
+  "notes/runs/round2/X/frozen/code/H/bin/prior.py": "c857f69f818393de37377d550ff0a49278f607f978e3f7935ee5c7b9fab059c6",
+  "notes/runs/round2/X/frozen/code/H/bin/report.py": "ae837d70fd8d54c2af4cd3f44c61736e4fca72066088c05189a82ce61440f354",
+  "notes/runs/round2/X/frozen/code/H/bin/report2.py": "f928d152c0ce474dbee7065c8110c2729269db80ead0a765683b9d34f2365c50",
+  "notes/runs/round2/X/frozen/code/H/bin/score2.py": "a3d4f2915e791617cf92ba2084b1dc8d0cc5df8f625d86c02a58b34f58370752",
+  "notes/runs/round2/X/frozen/code/H/bin/score_h.py": "a3653ec5ac2ce03688c2355bd1a1c69a1846627ac8a6bfc11b727a8e2803ec33",
+  "notes/runs/round2/X/frozen/code/H/bin/segloso.py": "5a1a6b148d9be8474f188b7ad9c31942b46ecd8c5689634fb29f95d3687cdc7e",
+  "notes/runs/round2/X/frozen/code/H/bin/tables.py": "b03c350c1ed82d32e02b4f4364b6c6124c6a430f0e523df1111ed85a4496c5a5",
+  "notes/runs/round2/X/frozen/code/J/bin/arms.py": "3e6630795eb693776b6157db60197ff930210deda9379fbb75a8ca4a62c83de9",
+  "notes/runs/round2/X/frozen/code/J/bin/armsc.py": "16b8c238f09efcc8f48af5aec5f4b3df961a3e7a9542720481da336a4acf63f2",
+  "notes/runs/round2/X/frozen/code/J/bin/cands2.py": "c797206fe75d2a1573aea9d17a9402e34f7c3689b0be6de9415272cf723436d3",
+  "notes/runs/round2/X/frozen/code/J/bin/cands2_recall.py": "39ab65d6a34e0ac21e7f558039cda91417af0e65860fcabe6cbd0ff7b352ea16",
+  "notes/runs/round2/X/frozen/code/J/bin/d24.py": "8b2ced5446b12357cab2810510bd8b650a04b3ed234fb9080f531e44439645d6",
+  "notes/runs/round2/X/frozen/code/J/bin/feats.py": "cde40e76966a16e7c821199bd620064d5b24a0a9369f1d16045fbc47a1a8d56d",
+  "notes/runs/round2/X/frozen/code/J/bin/infocheck.py": "09cd40834c4b3327daaa79ec4aec7d171b92b67e9b3cf5c53eec1f776dbb5369",
+  "notes/runs/round2/X/frozen/code/J/bin/jc.py": "5e7ae96e24a97317007d8efb000693499ee9d3ed9f15295a903e110a91b18d91",
+  "notes/runs/round2/X/frozen/code/J/bin/jc_film.py": "740240c7e4b9fde12fba66447f15fc7922aa428f9a50d7d77a43ea0e4391c37b",
+  "notes/runs/round2/X/frozen/code/J/bin/jc_tables.py": "0411e615de2dc006e37b942880937337436935ae8d12b923bec787f99cba62c9",
+  "notes/runs/round2/X/frozen/code/J/bin/jforo.py": "a2c122452ec1e8ff5f463b7d804f1bb0772a13563768e75c02c0a8dda3c8d152",
+  "notes/runs/round2/X/frozen/code/J/bin/jh.py": "5e987ae4514e4ebd24b0f175863e6d0367e6e3eee567a43bb04dc3d1c56ce4f8",
+  "notes/runs/round2/X/frozen/code/J/bin/jlib.py": "5d6d8bb26df2c6ec51656dd453e6a27cf78a64986f588cba7b9d9adce85625e9",
+  "notes/runs/round2/X/frozen/code/J/bin/rescore.py": "4ca48a2f17ecc1fd21cb6f095b5a83efb41812159f43af58e3f37b1dee064882",
+  "notes/runs/round2/X/frozen/code/J/bin/snap.py": "3c3b824e57d50fcb7fce219a47f1646503f655068df5fe0f5364e36fa839e37f",
+  "notes/runs/round2/X/frozen/code/O/bin/TASK.digits.json": "94e9b5dfc4c9ded02741e01e17a3db920bc0f8c5179d2dac327081030e257edb",
+  "notes/runs/round2/X/frozen/code/O/bin/TASK.template.md": "35ea954802547d6ff5e850cef24987487bb01020fef33c0a0a6cb55da69550f9",
+  "notes/runs/round2/X/frozen/code/O/bin/audit_o.py": "01d2517ea15cafd6cd7e6a0898f5ef63551143dd6f18d8f0bdf6c55f1f2f7b89",
+  "notes/runs/round2/X/frozen/code/O/bin/audit_o.py.fix1": "4ca30ebbccf61d48c311b51710c6de23beb08decc0576016568f10f10ff4d1a9",
+  "notes/runs/round2/X/frozen/code/O/bin/audit_o.py.fix2": "ef04a139080659578dfde5278aef04a4327a9f9b5c1914015bd82ce390e3e676",
+  "notes/runs/round2/X/frozen/code/O/bin/audit_o.py.okpassed": "d9dbd79628d07d86603acb936ae7663e1c45bf6f7bc6493e753ace02c5dfd592",
+  "notes/runs/round2/X/frozen/code/O/bin/brief_numbers.py": "166310841fb073d40de48b2de0fd056a14b5cd8569426875e1c7fb7fcdb83c4e",
+  "notes/runs/round2/X/frozen/code/O/bin/build_o.py": "97a116e1147aff278d7336f21a21e18df42b8a2b0b7247c5039c43932529cb6d",
+  "notes/runs/round2/X/frozen/code/O/bin/dryrun_o.py": "b0853fd7c6193c9e38586d6db143d36d8e766883db6239c88f4375a344dfb986",
+  "notes/runs/round2/X/frozen/code/O/bin/film_o.py": "3821d60a1631fe5315d41e2cbc9b93c19322f7667f6b350f6fe918d3d685c66f",
+  "notes/runs/round2/X/frozen/code/O/bin/guard-watch-o.py": "060c0e111ac6ec83f0b6d5fdd7b24bb154809db2785c475bfffcfb47e054c988",
+  "notes/runs/round2/X/frozen/code/O/bin/leakscan_o.py": "c937a5f3c19fa68faa603d8a3ffbb44a670625857d002f51e35ea7a685f89e03",
+  "notes/runs/round2/X/frozen/code/O/bin/loso_o.py": "96b7d74b0703da2208fc4e244f50d2bab603fbaccb798042b8fc7d1dc645626d",
+  "notes/runs/round2/X/frozen/code/O/bin/olib.py": "f8fd572a24f9311578a79493b2f8f10109b8c060b60a8d3d71e4fe0319995b43",
+  "notes/runs/round2/X/frozen/code/O/bin/r1/audit_e3.py": "01d4e8db36f04c708158fc7b8e6bc05c7e20a044080060c0dad9e720a063f161",
+  "notes/runs/round2/X/frozen/code/O/bin/r1/guard-watch-e3.py": "060c0e111ac6ec83f0b6d5fdd7b24bb154809db2785c475bfffcfb47e054c988",
+  "notes/runs/round2/X/frozen/code/O/bin/r1/leakscan_e3.py": "e2ba0bceb9f4eb678b420439827569a3bd7d6952046700a957dbf73be091354a",
+  "notes/runs/round2/X/frozen/code/O/bin/r1/run_attempt.sh": "a8095fba5995387ecffac064d43178dfef2c722c06d498900630d1239039e67f",
+  "notes/runs/round2/X/frozen/code/O/bin/r1/stage_e3.sh": "a788adbbeec379e93c1a32f2a96290ef13e13a4f2cfbde1aba022a74ce13e0ee",
+  "notes/runs/round2/X/frozen/code/O/bin/r1_edit_classes.json": "fda58692c93ba6d828ddc3d35eacd4bf22026da36686c883e7708421a4f0d899",
+  "notes/runs/round2/X/frozen/code/O/bin/results_o.py": "b3f4bd5892c74b224410b52e28d0c4ce7384cb5fdae843571d9b8bc6aa488e4d",
+  "notes/runs/round2/X/frozen/code/O/bin/run_build.sh": "4ac60b6e91281c0ddb122396bed64a430e49022b8d9647114519737f17882091",
+  "notes/runs/round2/X/frozen/code/O/bin/run_o.sh": "fb10faa068d83c5af74f73ce273e97aae1fa891c511e7b6bacebcc1f82932e1b",
+  "notes/runs/round2/X/frozen/code/O/bin/score_o.py": "af98e8f74c0ca11c99829afcda42271466b7ba66a7e875092d701080a692af5c",
+  "notes/runs/round2/X/frozen/code/O/bin/stage_o.sh": "36fb29f2730fabb10eab6139152ddf7e692f8e52e7d570ad0b3097189d64041c",
+  "notes/runs/round2/X/frozen/code/O/tools/_lib.py": "e0b20ef28f8697f0435acfcc81bbae2271f3bd49dea7390bb051fdf2e73a6388",
+  "notes/runs/round2/X/frozen/code/O/tools/env.py": "5da31a3e9fb39f7f083673da280fbe747b0dcf4f6fa512b08e4bf1134505c419",
+  "notes/runs/round2/X/frozen/code/O/tools/examples.py": "2aa2460ab5f83184fa606821777454624a7a62d1c68e25a7f705e92a74846fb7",
+  "notes/runs/round2/X/frozen/code/O/tools/fit.py": "038e3f51c97b98df93fbfd0bbfd5ef91f4d5cf518cb57bc4200c4f31b5cd8340",
+  "notes/runs/round2/X/frozen/code/O/tools/ghost.py": "adb1447c69b8455c2c2d81fda314bcb806b88b6f8b30295cd1c1aa24e2bddeb5",
+  "notes/runs/round2/X/frozen/code/O/tools/hit.py": "93570e1435d6da60dec0ea752cf912c61d2e3b52cdb85d52a6f88de3af400ee9",
+  "notes/runs/round2/X/frozen/code/O/tools/ring.py": "0597c6dc91cd0425a15ec99d05b9d5cb2806a6e691758ff9a9111ff826ab62b9",
+  "notes/runs/round2/X/frozen/code/r1/e7/bin/methods.py": "2bd069132d23545dbe88e20e8732c439c8555032dcbbdae27f13b4361d1c753c",
+  "notes/runs/round2/X/frozen/code/r1/e7/bin/run_tools.sh": "65079957bfa7932af1ae589cf880007e8278c061aaca064af0f6510d5bec49c5",
+  "notes/runs/round2/X/frozen/code/r1/lib/e1lib.py": "be6dd9a41585530b340f18ecabafdf89614044214a87cb428526c8b6a80a4cf5",
+  "notes/runs/round2/X/frozen/code/r1/lib/filters.py": "62076d2e736ff44197058acce449bfcd210c4e2354bc71648215e83aa0934f1e",
+  "notes/runs/round2/X/frozen/code/r1/lib/fuse_decode.py": "5248df4becc8e27cecc3ca78ec39efc1d5a61b3b15ac9a87f5ee8ec1cc6d52e2",
+  "notes/runs/round2/X/frozen/code/r1/lib/mid2notes.py": "592a7c7ba40144f320625d5c7ca961a12d010cff78dde4bd781af0f4d63a008e",
+  "notes/runs/round2/X/frozen/code/r1/lib/riley_post.py": "75f6528da8e6bbdfed0a69966bd8666c857a36d2c0e40d406f14fd64dd839b53",
+  "notes/runs/round2/X/frozen/code/shared/bin/candrecall.py": "428a2b11a4ccf72676a2d9a905ff404dcf8a72c3476ff826aa9fe5994c57a2b8",
+  "notes/runs/round2/X/frozen/code/shared/bin/cands.py": "e274c1055d0db0155cab02364ecfe670ed123a1373ee0874033f0201b7c600a6",
+  "notes/runs/round2/X/frozen/code/shared/bin/confident.py": "b52beee21907babe8ac0f14e3d84925061bb232191df7af4a1892328c407034e",
+  "notes/runs/round2/X/frozen/code/shared/bin/facts.py": "09ab22627004d403aa5ea42c1643462e30278fa86a8c53eef9a407cf2e8f4997",
+  "notes/runs/round2/X/frozen/code/shared/bin/hits.py": "499b860ea6821c4b06c9f92db56a9349f41649fc1c6cb42618649d97edc835a9",
+  "notes/runs/round2/X/frozen/code/shared/bin/kinds.py": "754603aa4aaea4152d5c1914adbfedc7f3b330da5f29b9a80b297292dcdc048e",
+  "notes/runs/round2/X/frozen/code/shared/bin/loso.py": "2bd33128f9069616d9476997c6fb8ea9da2d09917c4234f83aec806e2cdae9a7",
+  "notes/runs/round2/X/frozen/code/shared/bin/marker.py": "e794b5ba360df8d46da86779feaf845b4742d032b5cd4cb846de4d5b495f4d4f",
+  "notes/runs/round2/X/frozen/code/shared/bin/r2lib.py": "4c13c63a4875637c62297b1a423540122f68ad6aa2f72bee2e772651bf5e94b5",
+  "notes/runs/round2/X/frozen/code/shared/bin/ring.py": "dcb2411b7757b620621d2be931864712415d565354ebb07f1f11a64b51570e6a",
+  "notes/runs/round2/X/frozen/code/shared/bin/score.py": "61726ca18fc466c502e2d17b6c85c8aa29847284b9995ecdbeea1f785fea04e0",
+  "notes/runs/round2/X/frozen/code/shared/bin/score.sh": "d9261bdfd1a614c13ced2c5f5d7bb7315e41b284814e7f60b61ba403900009fb",
+  "notes/runs/round2/X/frozen/code/shared/bin/score_ref.sh": "777e07fdbbc29fdc036be7e51212e7a9c6e4614ee2a2ef82d1ade09173021a97",
+  "notes/runs/round2/X/frozen/code/shared/bin/table.py": "9610a7ba6f8fe3de3ff9c60c7cd1c024aaf080551abbbe74913086d5c63f76b0",
+  "notes/runs/round2/X/frozen/e4/templates/fs-nylon.npz": "8d3b34ee76d7ce52b89990d5dd09c923d133e8d0394aec8fa1e41662e8258800",
+  "notes/runs/round2/X/frozen/e4/templates/fs-steel.npz": "3559e8f36abf83dcb58df5690d969f2991a1cad7ddc88f37162ba60f1199d6ee",
+  "notes/runs/round2/X/frozen/pick.json": "30056810c53cb37bd398ba7b92203e4c25866cc1bd36c042dc73a6ceee2ac7f7",
+  "notes/runs/round2/X/frozen/run_heldout.sh": "c3b3c31da20c2286c49b64228474dbe02eebd9ded035ef810c3a26abac3ce7ff",
+  "notes/runs/round2/X/frozen/run_p6_heldout.md": "0b55562a6219c2eb1befb65aee68478d0ce5ec34bf4377f57323bec9a18c1375",
+  "notes/runs/round2/X/frozen/views/boats.V0s.recipe.json": "dee37aed551ca420e3fab44814b788984c4208cf0354ccdd88db15f8950b4d98",
+  "notes/runs/round2/X/frozen/views/boats.V1.recipe.json": "72643d6c0dfb245a9879ee1574f97177fe8ac3728652b103752cc2610b575643",
+  "notes/runs/round2/X/frozen/views/boats.V2.recipe.json": "f7ea805f9248ba35e50d32aea77e98d9fb7d8c10516e10c6294f877a1f87e834",
+  "notes/runs/round2/X/frozen/views/boats.V3.recipe.json": "5e70224c50c4b980d8eec800d141070f2abdbd2d8a45897c3815922ac12f225a",
+  "notes/runs/round2/X/frozen/views/boats.V4.recipe.json": "c5be5050625796457bfbbec3bc2ab0a156cb18452032257b56770f2f0663468f",
+  "notes/runs/round2/X/frozen/views/boats.V5.recipe.json": "ff589565291ef99cdcd475696d8af9a7e1e34b347f406c71e481dfe55fd51872"
+ }
+}

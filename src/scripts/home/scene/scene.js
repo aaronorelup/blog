@@ -10,7 +10,7 @@ import { mixNow, onMix } from '../theme.js';
 import { bindInput, buildCurves, place, progress, unbindInput } from './camera.js';
 import { disableStage, enableStage, measureCards } from './cards.js';
 import { bindOutbound, exitStep } from './exit.js';
-import { paint, setPalette } from './palette.js';
+import { paint, setPalette, setWinter } from './palette.js';
 import { applyTier, pickTier, sampleQuality } from './quality.js';
 import { fadeRail } from './rail.js';
 import { createView, fit } from './renderer.js';
@@ -33,6 +33,8 @@ export function mount() {
   pickTier(s, query);
   createView(s);
   s.mix = mixNow();                       // the time of day the world is built in
+  const snowy = () => document.documentElement.dataset.season === 'christmas';
+  setWinter(snowy());                     // and the season (data/season.js)
   setPalette(s.mix);
   buildWorld(s);
   buildCurves(s);
@@ -56,6 +58,9 @@ export function mount() {
   bindOutbound(s);
   resize(s);
   s.offMix = onMix((m) => paint(s, m));
+  // The visitor's Christmas switch (scripts/season.js): the garden snows over, or blossoms again, at once.
+  s.onSeason = () => { setWinter(snowy()); paint(s, s.mix); };
+  addEventListener('ao-season', s.onSeason);
   s.loop = (ts) => frame(s, ts);
   s.raf = requestAnimationFrame(s.loop);
   s.offPanel = onPanel((state) => panelState(s, state));
@@ -131,6 +136,7 @@ function bail(s, why) {
   s.canvas.removeEventListener('webglcontextlost', s.onLost);
   s.staging?.off();
   s.offMix();
+  removeEventListener('ao-season', s.onSeason);
   s.offPanel();
   disableStage(s);
   s.renderer.dispose();

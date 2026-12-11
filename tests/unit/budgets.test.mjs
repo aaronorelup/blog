@@ -1,7 +1,7 @@
 // scripts/tools/budgets.mjs over a made-up dist/: every row is measured, the heaviest post is named, the ledger's
 // rows are counted, an element's chunk and inlined CSS are weighed (and left out of the post's chrome), so is what
 // Listen loads, a live notebook is never measured, and an over-budget row is reported as over. Then the dist/ the
-// last npm run build wrote: no budget more than 20% over (P step 2 builds first).
+// last npm run build wrote: no budget more than 20% over, no hard row over at all (P step 2 builds first).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,7 +30,11 @@ function seed() {
   // Read-aloud's chunk, which Listen loads: its own bytes, not the up-front dep it shares.
   put('_astro/reader.js', "import './dep.js';\nCSS.highlights.set(`ao-read`,new Highlight);\n");
   const head = '<link rel="stylesheet" href="/_astro/site.css"><script type="module" src="/_astro/entry.js"></script>';
-  put('index.html', page('<main>home</main>', head));
+  // The Christmas look's two files, which only its pre-paint script names (lib/season.js).
+  put('_astro/season.css', ':root{--x:1}\n');
+  put('_astro/season.js', 'console.log(2);\n');
+  const season = '<script>(function(){var c={"f":1,"u":2,"i":"s","c":"/_astro/season.css","j":"/_astro/season.js"}})()</script>';
+  put('index.html', page('<main>home</main>', head + season));
   put('ledger/index.html', page(`<ol>${'<li class="row"><a data-ledger-entry>row</a></li>'.repeat(3)}</ol>`, head));
   put('ledger/light/index.html', page('<article><style data-ao>ao-big{display:block}\nao-x{display:grid}</style>' +
     '<nav>chrome</nav><div class="pc-prose"><ao-x>a</ao-x><ao-big>b</ao-big></div></article>', head));
@@ -61,6 +65,8 @@ test('budgets measure every row, skip the live notebook and flag what is over', 
     assert.equal(by['an element, JS + CSS'].where, 'ao-big, the nearest its budget');
     assert.ok(by['an element, JS + CSS'].bytes > 6 * 1024, 'its chunk and its CSS');
     assert.equal(by['read-aloud on, JS'].bytes, zlib.gzipSync(fs.readFileSync(path.join(dist, '_astro/reader.js'))).length);
+    const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(dist, f))).length;
+    assert.equal(by['in season, CSS + JS'].bytes, gz('_astro/season.css') + gz('_astro/season.js'), 'the look weighed on its own');
     const text = format(rows);
     assert.match(text, /post page minus its prose.*% over.*\(heavy\)/);
     assert.ok(failing(rows).some((r) => r.where === 'heavy'), 'the heavy post fails at 20% over');
@@ -70,7 +76,13 @@ test('budgets measure every row, skip the live notebook and flag what is over', 
   }
 });
 
-test('the built site is within 20% of every budget', () => {
+test('a hard row fails as soon as it is over, any other at 20% over', () => {
+  const rows = [{ name: 'soft', bytes: 119, budget: 100 }, { name: 'soft over', bytes: 121, budget: 100 },
+    { name: 'hard at', bytes: 100, budget: 100, hard: true }, { name: 'hard over', bytes: 101, budget: 100, hard: true }];
+  assert.deepEqual(failing(rows).map((r) => r.name), ['soft over', 'hard over']);
+});
+
+test('the built site is within 20% of every budget, and inside the AI landscape\'s hard ones', () => {
   const rows = measure(fileURLToPath(new URL('../../dist', import.meta.url)));
   assert.deepEqual(failing(rows).map((r) => r.name.trim()), [], format(failing(rows)));
 });

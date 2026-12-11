@@ -2,15 +2,19 @@
 id: "AO-076"
 title: "How my blog's AI Ask box reads every post before answering"
 summary: "RAG Goobie, the AI Ask box on my ledger of posts, now reads all of them in full before answering. How each step works, how the rebuild was tested, what a question costs, and how to build your own."
-date: 2026-11-02
+date: 2026-12-07
 topic: "site"
 project: []
-draft: true
+draft: false
+credits:
+  owner: "Aaron"
+  worker: "Opus 5.5 fleet"
+  orchestrator: "Opus 5.5"
 preview:
   verdict: "Whole blog beat snippets"
   takeaway: "RAG Goobie now reads every post on my ledger in full for each question. A cache keeps that near $0.002, and answers got 80% of the key facts, up from 63%."
   points:
-    - "In 2 of 80 test answers RAG Goobie spoke as me. A tune-up meant to fix that didn't pass its tests."
+    - "In 9 of 80 test answers RAG Goobie credited Claude's work to me or spoke as me. A fix didn't pass its tests."
     - "A question that misses the cache costs up to $0.085. A $2 daily cap makes the worst case an outage, not a bill."
     - "On 30 harder unseen questions, the new version scored 5.4 points under the main test, 0.4 past the 5 allowed."
   image: "/media/previews/how-rag-goobie-works.webp"
@@ -42,8 +46,8 @@ answer from what turned up. A token is the unit these models count text in, a wo
 - **The new version passed the main test and missed one bar on a blind test by 0.4 points.** Another Claude agent
   wrote those 30 questions. They were harder for the old version too, so after an independent check the new
   version shipped.
-- **There are still slips.** In 2 of 80 test answers, RAG Goobie spoke as me. A tune-up meant to fix that didn't
-  pass its tests, so it isn't live.
+- **There are still slips.** In 9 of 80 test answers, RAG Goobie credited Claude's work to me or spoke as me. A
+  tune-up meant to fix that didn't pass its tests, so it isn't live.
 
 <ao-compare cols="2" aspect="1170/1090">
 <figure><img src="/media/how-rag-goobie-works/working-phone.webp" alt="RAG Goobie on a phone, working on the question Is renting a cloud GPU worth it?: ticked steps for reading the catalog of 71 posts, picking 7, searching 5 ways and reading all 71 posts in full, then Writing, with the first words of the answer" loading="lazy"><figcaption><b>While RAG Goobie works.</b> <span class="ao-meta">A real answer recorded during testing, when the blog had 71 posts, replayed through the live page, which counted 72 by then.</span></figcaption></figure>
@@ -326,7 +330,8 @@ hand too.
 
 - **The new version cleared the bars on the main test.** 79.5% against a bar of 78, a score of 7.53 out of 10
   against 7.2, every tricky question handled. On who did what, the judge's count was one short of its bar, but
-  read by hand only 2 answers slipped, within the limit of 3.
+  read by hand only 2 answers slipped, within the limit of 3. A stricter blind reading of every answer, done
+  later for the tune-up, found 9 slips in the 80 test answers.
 - **One prompt order failed.** With the catalog (a line about every post) after the posts, a second run credited
   Claude's work to me or spoke as me 5 times, so a one-line summary of the blog shipped in its place.
 - **The blind test was harder for everyone.** RAG Goobie got 74.1% of the facts on the 30, 5.4 points below the
@@ -405,7 +410,7 @@ so, at least 7 of its "wrong" flags on the shipped run were facts that are in th
 three times, got 81.2%, 83.7% and 80.9% of the facts.
 
 In the table, "voice" is how many of the 50 answers the judge passed on who did what, then the real slips found
-by hand. "Cited" counts the 44 answerable questions whose answer cited the section that holds it. Every new layout
+by hand at the time. The stricter reading later found more. "Cited" counts the 44 answerable questions whose answer cited the section that holds it. Every new layout
 handled all 6 not-covered and trick questions, the old Ask 4.
 
 | layout | facts | voice | cited |
