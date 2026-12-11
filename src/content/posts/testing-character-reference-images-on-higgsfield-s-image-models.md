@@ -14,19 +14,19 @@ preview:
   verdict: "One reference per character"
   takeaway: "With only one of two men given a reference, GPT Image 2.6 put his look on the other man 4 times out of 4. A reference for each fixed it 6 of 6."
   points:
-    - "A reference made from a whole picture put its lighthouse in the same corner of 12 of 12 beach scenes. None: 5 of 12."
+    - "A reference made from a whole picture put its lighthouse far off on the right in 12 of 12 beach scenes. None: 5 of 12."
     - "In unrelated scenes that whole picture mostly stayed out. Its beach came back in 1 of 6."
     - "Nano Banana Pro kept both men right with only one reference, 2 times out of 2."
   image: "/media/previews/testing-character-reference-images-on-higgsfield-s-image-models.webp"
   alt: "A blond young man in a white robe with a lantern and a book walks beside a tall blond staff fighter in a dark sleeveless top and red sash, in grey ruins at dusk"
 ---
 
-Higgsfield lets you save a character as an "Element", a reference picture you tag in a prompt with an @ name. During my [week of unlimited images](/ledger/what-a-week-of-unlimited-ai-images-on-higgsfield-really-allows/) I tested what an Element brings into a picture besides the character, and had a Claude agent count the results blind. **Two characters in one picture each need their own Element, and an Element made from a whole picture copies that picture's layout when the new scene is close to it.** With only one man referenced, both [GPT Image 2.6](/ledger/ten-ai-image-models-tested-on-the-same-26-prompts/) models gave his look to the other man in all 4 pictures. Ichigo's whole-picture Element put its lighthouse in the same corner of all 12 beach spreads, against 5 of 12 with no Element.
+Higgsfield lets you save a character as an "Element", a reference picture you tag in a prompt with an @ name. During my [week of unlimited images](/ledger/what-a-week-of-unlimited-ai-images-on-higgsfield-really-allows/) I tested what an Element brings into a picture besides the character, and had a Claude agent count the results blind. **In my tests two characters in one picture each needed their own Element, and an Element made from a whole picture copied that picture's layout when the new scene was close to it.** With only one man referenced, both [GPT Image 2.6](/ledger/ten-ai-image-models-tested-on-the-same-26-prompts/) models gave his look to the other man in all 4 pictures. Ichigo's whole-picture Element put its lighthouse far off on the right in all 12 beach pictures, against a lighthouse anywhere in 5 of 12 with no Element.
 
 - **One Element, two men: swapped 4 of 4 on GPT Image 2.6.** I wrote a new character in words beside [Yusef](/ledger/characters-in-inscryption/)'s Element. Both GPT Image 2.6 models put Yusef's face, robe and sword on the new man and handed Yusef's lantern to a bearded stranger. Nano Banana Pro kept Yusef right both times.
 - **An Element each: right 6 of 6.** The same words plus a test Element for the new man. All three models kept the two apart.
 - **A whole picture as the Element, in new scenes: its beach came back once in 6.** Ichigo's Element is a whole storybook picture with a boat, a snail and a lighthouse. In a market street, a garden swing and a bedroom, one market street came out with the beach at the end of it. With no reference, none did.
-- **A whole picture as the Element, back on the beach: its lighthouse 12 of 12.** In storybook pages close to the source picture, the Element put a lighthouse in every spread, in the same far corner. With no Element 5 of 12 had one, anywhere in the frame.
+- **A whole picture as the Element, back on the beach: its lighthouse 12 of 12.** In storybook pages close to the source picture, the Element put a lighthouse far off on the right every time, where its source picture has one. With no Element 5 of 12 had one, anywhere in the frame.
 
 ## Two characters, one Element
 
@@ -52,11 +52,11 @@ The new character is a tall blond staff fighter I'm still designing. I described
 
 **Nano Banana Pro got it right with no help.** Yusef kept his look and his lantern in both tries. The new man came out blond and tall as written, in an outfit it made up.
 
-**An Element for each man fixed it on all three models.** Each one came out as his reference, with his own prop, in all 6 pictures. One Nano Banana Pro try drew the fighter's top a lighter grey than his reference.
+**An Element for each man fixed it on all three models.** Each one came out as his reference, with his own prop, in all 6 pictures. One Nano Banana Pro try drew the fighter's top a lighter grey than his reference. This is one pair of look-alike blond men and one prompt, so it's what this test showed, not a rule I've proven for every pair.
 
 ## A whole picture as the Element
 
-Ichigo's Element is a whole picture, not a character sheet. It's my favourite of her from earlier in the week: Ichigo in a yellow rowboat on the sand, a big snail on the right and a lighthouse in the corner. To test the opposite case I also made an Element from a crop of just her, which still shows a strip of sea and some flowers behind her.
+Ichigo's Element is a whole picture, not a character sheet. It's a picture from earlier in the week: Ichigo in a yellow rowboat on the sand, a big snail on the right and a lighthouse in the corner. To test the opposite case I also made an Element from a crop of just her, which still shows a strip of sea and some flowers behind her.
 
 <ao-compare cols="2" aspect="16/10">
 <figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/reference.webp" alt="Ichigo, a pink-haired girl with red polka dots in her hair, sulking in a yellow rowboat on a beach, a big snail on the right and a lighthouse in the corner, in watercolor"><figcaption><b>The whole picture</b><span class="ao-meta">Her Element for the storybook</span></figcaption></figure>
@@ -114,8 +114,8 @@ Earlier in the week I used the whole-picture Element for a 12-spread storybook o
 </div>
 <div data-row="The snail far out at sea">
 <figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-whole-ref-flare.webp" alt="The snail splashes down far out at sea while Ichigo looks away, whole-picture Element, Flare: a lighthouse far off on the right"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-whole-ref-sunburst.webp" alt="The snail splashes down far out at sea while Ichigo looks away, whole-picture Element, Sunburst: a lighthouse far off on the right" loading="lazy"></figure>
-<figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-crop-ref-flare.webp" alt="The snail splashes down far out at sea while Ichigo looks away, crop Element, Flare: no lighthouse"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-crop-ref-sunburst.webp" alt="The snail splashes down far out at sea while Ichigo looks away, crop Element, Sunburst: a lighthouse in the middle distance" loading="lazy"></figure>
-<figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-no-ref-flare.webp" alt="The snail splashes down far out at sea while Ichigo looks away, no Element, Flare: no lighthouse"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-no-ref-sunburst.webp" alt="The snail splashes down far out at sea while Ichigo looks away, no Element, Sunburst: a lighthouse in the middle distance" loading="lazy"></figure>
+<figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-crop-ref-flare.webp" alt="The snail splashes down far out at sea while Ichigo looks away, crop Element, Flare: no lighthouse"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-crop-ref-sunburst.webp" alt="The snail splashes down far out at sea while Ichigo looks away, crop Element, Sunburst: a lighthouse far off in the centre" loading="lazy"></figure>
+<figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-no-ref-flare.webp" alt="The snail splashes down far out at sea while Ichigo looks away, no Element, Flare: no lighthouse"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p09-no-ref-sunburst.webp" alt="The snail splashes down far out at sea while Ichigo looks away, no Element, Sunburst: a lighthouse far off in the centre" loading="lazy"></figure>
 </div>
 <div data-row="Sunset with the animals">
 <figure><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p11-whole-ref-flare.webp" alt="Animals crowd around Ichigo's rowboat at sunset, whole-picture Element, Flare: a lighthouse far off on the right"><img src="/media/testing-character-reference-images-on-higgsfield-s-image-models/t03-p11-whole-ref-sunburst.webp" alt="Animals crowd around Ichigo's rowboat at sunset, whole-picture Element, Sunburst: a lighthouse far off on the right" loading="lazy"></figure>
@@ -130,9 +130,9 @@ Earlier in the week I used the whole-picture Element for a 12-spread storybook o
 <figcaption><b>Six storybook pages, three ways</b><span class="ao-meta">The left column is the storybook's own first try of each page. Switch models with the buttons.</span></figcaption>
 </ao-matrix>
 
-**The whole picture put its lighthouse in every spread.** All 12 had one, each far off on the right like the tower in its source picture. With no Element 5 of 12 had a lighthouse, only 2 of them on the right. With the crop it was 6 of 12, again only 2 on the right. So a seaside storybook gets a lighthouse about half the time on its own, and the whole-picture Element made it every time, in one spot.
+**The whole picture put its lighthouse in every picture.** All 12 had one, each far off on the right like the tower in its source picture. With no Element 5 of 12 had a lighthouse, only 2 of them clearly on the right. With the crop it was 6 of 12, again only 2 on the right. So a seaside storybook gets a lighthouse about half the time on its own, and the whole-picture Element made it every time, in one spot.
 
-**The snail followed the picture too.** Every prompt asked for the snail but none said where to put it. It sat on the right, where it is in the source picture, in 12 of 12 spreads with the whole picture, 10 of 12 with the crop and 6 of 12 with no Element.
+**The snail followed the picture too.** Every prompt asked for the snail but none said which side of the picture it goes on. It sat on the right, where it is in the source picture, in 12 of 12 with the whole picture, 10 of 12 with the crop and 6 of 12 with no Element.
 
 <details><summary>How the pictures were counted</summary>
 
