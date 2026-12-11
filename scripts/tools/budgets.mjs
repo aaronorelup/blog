@@ -103,7 +103,7 @@ export function measure(dist) {
     .map((e) => e.name);
   const pages = [];
   const upFront = new Set();
-  const worst = posts.map((slug) => {
+  const byWeight = posts.map((slug) => {
     const tree = parse(path.join(dist, 'ledger', slug, 'index.html'));
     pages.push(structuredClone(tree));
     const { css, js, scripts } = assets(dist, tree);
@@ -112,8 +112,12 @@ export function measure(dist) {
     const html = gz(toHtml(without(tree, (el) => (el.properties.className ?? []).some((c) => PROSE.includes(c))
       || (el.tagName === 'style' && el.properties.dataAo !== undefined))));
     return { slug, html, css, js, total: html + css + js };
-  }).sort((a, b) => b.total - a.total)[0];
-  row('post page minus its prose', worst.total, 20 * KB, worst.slug);
+  }).sort((a, b) => b.total - a.total);
+  const worst = byWeight[0];
+  // The median post beside the heaviest: when they are close, the weight is what every post page carries (the shared
+  // stylesheet and scripts), not that one post.
+  const median = byWeight[Math.floor(byWeight.length / 2)].total;
+  row('post page minus its prose', worst.total, 20 * KB, `${worst.slug}; the median post ${(median / KB).toFixed(1)} KB`);
   row('  chrome HTML', worst.html, 4 * KB);
   row('  CSS', worst.css, 15 * KB);
   row('  JS up front', worst.js, 8 * KB);

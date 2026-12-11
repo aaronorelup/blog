@@ -59,7 +59,7 @@ test('budgets measure every row, skip the live notebook and flag what is over', 
       assert.ok(by[name], `row ${name}`);
       assert.ok(Number.isInteger(by[name].bytes) && by[name].bytes > 0, `${name} has a size`);
     }
-    assert.equal(by['post page minus its prose'].where, 'heavy');
+    assert.match(by['post page minus its prose'].where, /^heavy; the median post \d+\.\d KB$/);
     assert.equal(by['/ledger/ per row'].where, '3 rows');
     assert.ok(by['JS up front'].bytes > 0);
     assert.equal(by['an element, JS + CSS'].where, 'ao-big, the nearest its budget');
@@ -68,8 +68,8 @@ test('budgets measure every row, skip the live notebook and flag what is over', 
     const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(dist, f))).length;
     assert.equal(by['in season, CSS + JS'].bytes, gz('_astro/season.css') + gz('_astro/season.js'), 'the look weighed on its own');
     const text = format(rows);
-    assert.match(text, /post page minus its prose.*% over.*\(heavy\)/);
-    assert.ok(failing(rows).some((r) => r.where === 'heavy'), 'the heavy post fails at 20% over');
+    assert.match(text, /post page minus its prose.*% over.*\(heavy; the median post/);
+    assert.ok(failing(rows).some((r) => r.where.startsWith('heavy;')), 'the heavy post fails at 20% over');
     assert.doesNotMatch(text, /teardown-lab/);
   } finally {
     fs.rmSync(dist, { recursive: true, force: true });
