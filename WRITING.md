@@ -109,6 +109,8 @@ person.
 
 ## Before it goes out
 
-Every post waits for Aaron's OK in his own words; keep `draft: true` and show him. His one standing OK is the daily X
-experiment post (root `CLAUDE.md`). When he says go: `draft: false`, build, push `main`, check `/version.json`, then
+Every post waits for Aaron's OK in his own words; keep `draft: true` and show him. A request to post or publish it,
+in any words ("post it", "once you are done posting the blog", "put it on the site"), is that OK: publish once it
+passes the checks. Only a request to write or draft waits. His one standing OK is the daily X experiment post (root
+`CLAUDE.md`). When he says go: `draft: false`, build, push `main`, check `/version.json`, then
 open the live post and its card.

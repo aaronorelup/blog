@@ -23,11 +23,11 @@ the code; `WRITING.md` is how a post is written.
 - **The repo is public, branches too.** No key, token, private link or never-publish name in any file. The checker
   holds only hashes (`src/data/never-publish.json`); the plain list is the agent kit's
   `skills/blog-post/never-publish.txt`. Keys come from `python3 ~/.claude/bin/getkey.py NAME` inside a script.
-- **Every post waits for Aaron's OK** in his own words (a request that already says "publish it" counts). No agent or
-  scheduled job gives it. His one standing OK (24 Nov 2026): the one post a daily X experiment makes goes live
-  through the agent kit's `daily-x-experiment` skill while its publish switch reads live; while off, that post is
-  not committed here at all, and `npm run new-post` is not run for it (it pushes an id claim to `main`;
-  `NEW_POST_NO_CLAIM=1` skips that).
+- **Every post waits for Aaron's OK** in his own words (a request to post or publish it, in any words, counts; a
+  request to write or draft does not). No agent or scheduled job gives it. His one standing OK (24 Nov 2026): the one
+  post a daily X experiment makes goes live through the agent kit's `daily-x-experiment` skill while its publish
+  switch reads live; while off, that post is not committed here at all, and `npm run new-post` is not run for it (it
+  pushes an id claim to `main`; `NEW_POST_NO_CLAIM=1` skips that).
 - **No IP addresses** anywhere in the Worker. No unlisted post in any list, feed, card or `/stats`.
 - **Keep every behaviour.** The post components and the homepage overlay are the point of the site (`tests/e2e/`).
 - **Other repos write** `public/courses/**`, `src/data/courses/*.json`, `src/data/lore/*.json`: never edit by hand.
