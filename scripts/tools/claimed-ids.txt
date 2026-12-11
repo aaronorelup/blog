@@ -1,0 +1,1 @@
+# Post ids taken by npm run new-post (scripts/tools/claim-id.mjs): id, then the day. Never edit by hand.

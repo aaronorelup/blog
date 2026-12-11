@@ -20,9 +20,10 @@ export default function frontmatter(repo, report) {
     if (e.yamlError) report(e.file, e.yamlError.mark.line + 1, `this isn't valid YAML: ${e.yamlError.reason}`, 'deploy');
   }
 
-  // A post's icon, its header and Ask Goobie find it by its id. new-post takes the next free one, but it can't see a
-  // draft on another branch, so two sessions can take the same id (AO-078 and AO-079, November 2026). Drafts count:
-  // new-post counts them too. Whichever landed second takes a new id from npm run new-post.
+  // A post's icon, its header and Ask Goobie find it by its id. new-post takes the next free one and claims it on main
+  // (scripts/tools/claim-id.mjs), but a post made offline, or before the claim, can still share one (AO-078 and AO-079,
+  // November 2026; AO-110, December). Drafts count: new-post counts them too. Whichever landed second takes a new id
+  // from npm run new-post.
   const byId = new Map();
   for (const p of repo.posts.filter((p) => !p.yamlError && p.data.id)) byId.set(p.data.id, [...(byId.get(p.data.id) ?? []), p]);
   for (const [id, same] of byId) {
