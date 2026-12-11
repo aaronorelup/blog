@@ -58,6 +58,11 @@ anything. `ARCHITECTURE.md` is the map of the code.
 | `npm run never-publish:hash -- <list>` | rehash the private list into `src/data/never-publish.json` |
 | `npm run dev`, `npm run preview` | a local server; the built site. Started by an agent, Astro runs it in the background: `npx astro dev stop` (or `preview stop`) ends it |
 
+`npm run e2e` launches the browser builds its pinned Playwright names. A box that has other builds runs the desktop
+projects on its own Chromium with `E2E_CHROMIUM=<path to it>`. Cloud boxes have Chromium in `/opt/pw-browsers` and no
+WebKit, so there it is `E2E_CHROMIUM=/opt/pw-browsers/chromium npm run e2e -- --project=desktop [<specs>]`. The phone
+projects are WebKit: a cloud box can't run them, so say in your report that they were not run.
+
 `astro` is pinned to 7.4.1 with the `@astrojs/*` packages that match it. Every later release needs Node 22.23.4, and
 agent boxes run 22.22.0 until the agent kit's `bin/install/node.sh` reaches them: a bump past 7.4.1 waits for that,
 or every other agent's `npm run build` breaks.

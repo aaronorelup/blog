@@ -16,9 +16,13 @@ if (!process.env.TEST_WORKER_INDEX) {
 
 const base = process.env.E2E_BASE;
 const TIMING = /@timing/;
+// E2E_CHROMIUM runs the desktop projects on that Chromium instead of the build this Playwright pins, which a box
+// may not have (cloud boxes: /opt/pw-browsers/chromium, CLAUDE.md). The specs that launch a Chromium of their own
+// (home-7, landscape-6) inherit it. The phone projects are WebKit and have no such switch.
+const CHROMIUM = process.env.E2E_CHROMIUM ? { executablePath: process.env.E2E_CHROMIUM } : {};
 // Chromium's fake microphone, granted without a prompt, for Ask by voice (voice.spec.mjs); no other spec records.
 const DESKTOP = { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 },
-  launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } };
+  launchOptions: { ...CHROMIUM, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } };
 const PHONE = { ...devices['iPhone 13'] };
 // Worktrees share a box, so each serves its own dist on a port taken from its path, never another's server.
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
