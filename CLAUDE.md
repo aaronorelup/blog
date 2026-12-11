@@ -1,81 +1,53 @@
 # aaronorelup.com
 
-Astro static site. Every push to `main` is built by Cloudflare Workers Builds and deployed to aaronorelup.com.
-This file is what a session that only has the repo (a cloud session, a fresh clone) needs before it touches
-anything. `ARCHITECTURE.md` is the map of the code.
+Astro static site. Every push to `main` is built by Cloudflare Workers Builds and deployed. `ARCHITECTURE.md` maps
+the code; `WRITING.md` is how a post is written.
 
-## Base: `origin/main`, and nothing else
+## Base and landing
 
-- Start every change with `git fetch origin && git checkout -B <your-branch> origin/main`. `master` is a dead
-  branch frozen at 2026-08-02. On 2026-10-08 a session that started from it pushed, it was deployed, and the live
-  site went back two months. `git log -1 origin/main` should be recent and `src/content/posts/` should hold dozens
-  of posts. If not, stop: you are on the wrong base.
-- Only `main` deploys. A build of any other branch fails on purpose (`astro.config.mjs`).
-
-## Landing
-
-1. `npm run check && npm run build && npm test`, and the e2e specs your change touches
-   (`npm run e2e -- <specs>` against `npm run preview`).
-2. `git fetch origin && git rebase origin/main`. Other sessions push to `main` all day (the AO-073 fleet often).
-   If the new commits touch only AO-073's paths, push without rebuilding; otherwise build again. On a
-   `package-lock.json` conflict take `origin/main`'s and run `npm install` again. Never hand-merge a lockfile.
-   Commits that touch only `scripts/tools/claimed-ids.txt` are new-post's id claims: no rebuild for them either.
-3. `git push origin HEAD:main`. Rejected: repeat from 2. Never force-push.
-4. Within 10 minutes `curl -s https://aaronorelup.com/version.json` must show `"branch": "main"` and your commit or
-   a newer one. If it shows another branch or an older commit, the deploy went wrong: say so, don't carry on.
-   After a change to the Worker or to media, also `npm run media:verify`.
-5. A live check that fails because of your change: push `git revert` of it at once, then report.
+- Branch from `origin/main` only (`git fetch origin && git checkout -B <branch> origin/main`). `master` is dead
+  (frozen 2026-08-02) and once took the live site back two months. Any branch but `main` fails its build on purpose.
+- Before landing: `npm run check && npm run build && npm test`, plus the e2e specs you touched. Other sessions push
+  to `main` all day: rebase, and on a `package-lock.json` conflict take `origin/main`'s and `npm install` again.
+  New commits that touch only AO-073's paths or `scripts/tools/claimed-ids.txt` (new-post's id claims) need no
+  rebuild. Never force-push.
+- After a push, `curl -s https://aaronorelup.com/version.json` must show `"branch": "main"` and your commit (or newer)
+  within 10 minutes; after a Worker or media change, also `npm run media:verify`. A live break of yours: push its
+  `git revert` at once.
 
 ## Hard rules
 
-- **AO-073 is not yours.** `src/content/posts/teardown-lab.md`, `public/media/teardown-lab/` and
-  `public/labs/teardown/` are a live notebook other sessions write. Never edit, migrate, rewrite or record them.
-  Every rule asks `isLive()` / `isLivePath()` (`src/data/exempt.js`) and at most warns about them.
-- **The repo is public.** Never commit a key, a token, a private link or a never-publish name. The checker matches
-  those names against hashes in `src/data/never-publish.json`; the plain list is in Aaron's private agent kit
-  (`skills/blog-post/never-publish.txt`). Keys come from `python3 ~/.claude/bin/getkey.py NAME` inside a script and
-  are never printed.
-- **Every post waits for Aaron's OK.** Keep `draft: true` until he approves it in his own words (a request that
-  already says "publish it" counts). No agent or scheduled job gives the OK. His one standing OK (24 Nov 2026): the
-  one post a daily X experiment makes goes live through the agent kit's `daily-x-experiment` skill, while that
-  skill's publish switch reads live. While it reads off, that post is not committed here at all, not even as a draft,
-  and `npm run new-post` is not run for it either (it pushes its id claim to `main`; `NEW_POST_NO_CLAIM=1` skips that).
-- **No IP addresses.** Nothing in the Worker reads or keys on a visitor's IP. Never let an unlisted post appear
-  in a list, a feed, a card or `/stats`.
-- **Keep every behaviour.** The post components (synced videos, players, sliders, calculators, timelines) and the
-  homepage overlay are the point of the site. A refactor keeps all of them, checked by `tests/e2e/`.
-- **Other repos write some paths:** `public/courses/**`, `src/data/courses/*.json`, `src/data/lore/*.json`. Never
-  edit them by hand or move them.
+- **AO-073 is not yours.** `src/content/posts/teardown-lab.md`, `public/media/teardown-lab/`, `public/labs/teardown/`
+  are a live notebook other sessions write. Never edit them; every check asks `isLive()` / `isLivePath()`
+  (`src/data/exempt.js`) and at most warns.
+- **The repo is public, branches too.** No key, token, private link or never-publish name in any file. The checker
+  holds only hashes (`src/data/never-publish.json`); the plain list is the agent kit's
+  `skills/blog-post/never-publish.txt`. Keys come from `python3 ~/.claude/bin/getkey.py NAME` inside a script.
+- **Every post waits for Aaron's OK** in his own words (a request that already says "publish it" counts). No agent or
+  scheduled job gives it. His one standing OK (24 Nov 2026): the one post a daily X experiment makes goes live
+  through the agent kit's `daily-x-experiment` skill while its publish switch reads live; while off, that post is
+  not committed here at all, and `npm run new-post` is not run for it (it pushes an id claim to `main`;
+  `NEW_POST_NO_CLAIM=1` skips that).
+- **No IP addresses** anywhere in the Worker. No unlisted post in any list, feed, card or `/stats`.
+- **Keep every behaviour.** The post components and the homepage overlay are the point of the site (`tests/e2e/`).
+- **Other repos write** `public/courses/**`, `src/data/courses/*.json`, `src/data/lore/*.json`: never edit by hand.
 - Video and audio live in R2, not git (`docs/MEDIA.md`).
 
 ## Commands
 
-| Command | Does |
-|---|---|
-| `npm run new-post "Title"` | `src/content/posts/<slug>.md` with the next free `AO-###`, claimed at once with one commit to `main` that adds only the id to `scripts/tools/claimed-ids.txt`, so a session drafting at the same time gets another. It prints whether the claim was made; offline it is not, and it says so. Never pick an id by hand |
-| `npm run check [-- <paths>]` | every post and code rule at its full level, in about a second; `-- --strict` fails on warnings too |
-| `npm run build` | the deploy-level checks, then `astro build` (the contracts are checked at the end) |
-| `npm test`, `npm run e2e` | unit tests, and the contracts and budgets of the last build's `dist/`; the Playwright behaviour suite |
-| `npm run media:push`, `media:verify` | send new video and audio to R2; check the live site serves them |
-| `npm run never-publish:hash -- <list>` | rehash the private list into `src/data/never-publish.json` |
-| `npm run dev`, `npm run preview` | a local server; the built site. Started by an agent, Astro runs it in the background: `npx astro dev stop` (or `preview stop`) ends it |
+`npm run new-post "Title"` (never pick an `AO-###` by hand; it claims the id at once with a one-line commit to
+`main` in `scripts/tools/claimed-ids.txt`, and says so when offline it could not), `npm run check [-- <paths>] [-- --strict]`,
+`npm run build`, `npm test` (also checks the last build's `dist/`), `npm run e2e`, `npm run media:push` /
+`media:verify`, `npm run never-publish:hash -- <list>`. An agent's `npm run dev` / `preview` runs in the background:
+`npx astro dev stop` ends it.
 
-`npm run e2e` launches the browser builds its pinned Playwright names. A box that has other builds runs the desktop
-projects on its own Chromium with `E2E_CHROMIUM=<path to it>`. Cloud boxes have Chromium in `/opt/pw-browsers` and no
-WebKit, so there it is `E2E_CHROMIUM=/opt/pw-browsers/chromium npm run e2e -- --project=desktop [<specs>]`. The phone
-projects are WebKit: a cloud box can't run them, so say in your report that they were not run.
+`npm run e2e` on a box without Playwright's own browsers: `E2E_CHROMIUM=<chromium path>`; cloud boxes have
+`/opt/pw-browsers/chromium` and no WebKit, so run `-- --project=desktop` there and say the phone projects were not run.
 
-`astro` is pinned to 7.4.1 with the `@astrojs/*` packages that match it. Every later release needs Node 22.23.4, and
-agent boxes run 22.22.0 until the agent kit's `bin/install/node.sh` reaches them: a bump past 7.4.1 waits for that,
-or every other agent's `npm run build` breaks.
+`astro` stays pinned at 7.4.1: later releases need Node 22.23.4 and agent boxes run 22.22.0.
 
 ## Docs
 
-| File | Read it before |
-|---|---|
-| `WRITING.md`, `PREVIEWS.md` | writing or editing any post or its hover card |
-| `src/content/CLAUDE.md` | touching anything under `src/content/` |
-| `ARCHITECTURE.md` | changing code: the tree, the request and build flow, the checks, the contracts, recipes |
-| `docs/MEDIA.md` | adding a video or a song, or touching `worker/media/serve.js` |
-| `docs/WORKER.md`, `worker/CLAUDE.md` | touching `worker/` or `wrangler.jsonc`: routes, crons, bindings, secrets, tables, flags |
-| `README.md` | the short version for people |
+`WRITING.md`, `PREVIEWS.md` (posts and their hover card), `docs/COMPONENTS.md` (the `<ao-*>` tags),
+`docs/MEDIA.md`, `docs/WORKER.md` (routes, crons, bindings, secrets, flags), `docs/ASK.md` (RAG Goobie),
+`docs/TEA_ROOM.md`, `docs/TEA_HERO.md`.
