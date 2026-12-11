@@ -21,10 +21,12 @@ at `/ledger/<slug>/`; `public/_redirects` keeps the old `/posts/<slug>/` paths w
 ## The Christmas look
 
 `CHRISTMAS` in `src/data/season.js` is its one switch: `switch: 'auto'` shows it from `from` to `until` (both days,
-by each visitor's own calendar), `'on'` every day, `'off'` never. Push to `main` to change it. This season runs from
-9 December 2026 to 6 January 2027, and a build made after that puts it on no page. Visitors can put it away for
-themselves with the snowflake beside the day/night switch, remembered for the season (`id`). `?christmas=on` or
-`?christmas=off` on any address previews a page with or without it. Next year: a new `id`, `from` and `until`.
+by each visitor's own calendar), `'on'` every day, `'off'` never, and `'preview'` only to an address with
+`?christmas=on`. Push to `main` to change it. It is the homepage's 3D garden in winter (snow falling and lying, a
+small thing to find at each stop) and a little snow on the cards' edges, nothing else. This season runs from
+11 December 2026 to 6 January 2027, and a build made after that puts it on no page. `?christmas=on` or
+`?christmas=off` on any address previews the site with or without it for the rest of the tab. Next year: a new `from`
+and `until`.
 
 ## The Now page
 

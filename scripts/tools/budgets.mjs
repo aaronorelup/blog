@@ -148,11 +148,14 @@ export function measure(dist) {
   row('  HTML', html, 12 * KB);
   row('  entry JS', js, 12 * KB);
 
-  // The Christmas look (src/lib/season.js): while a build ships it, every page in season also loads its stylesheet
-  // and switch, which its pre-paint script adds and so no row above sees. A seasonal decoration on top of the page,
+  // The Christmas look (src/lib/season.js): while a build ships it, every page in season also loads its stylesheet (the
+  // snow on the cards), which its pre-paint script adds and so no row above sees. A seasonal touch on top of the page,
   // weighed apart with a budget of its own: out of season and after it, pages load none of it.
-  const season = /"c":"(\/_astro\/[^"]+\.css)","j":"(\/_astro\/[^"]+\.js)"/.exec(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
-  if (season) row('in season, CSS + JS', bytes(dist, new Set(season.slice(1))), 4 * KB, 'the Christmas look, on top of each page');
+  const season = /"c":"(\/_astro\/[^"]+\.css)"/.exec(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
+  if (season) row('in season, CSS', bytes(dist, new Set(season.slice(1))), 3 * KB, 'the Christmas look, on top of each page');
+  // and the homepage's winter (scene/xmas/winter.js): a chunk of its own, fetched beside the scene's, only in season
+  const winter = season ? fs.readdirSync(path.join(dist, '_astro')).filter(f => /^winter\.[\w-]+\.js$/.test(f)) : [];
+  if (winter.length) row('  homepage winter, JS', bytes(dist, new Set(winter.map(f => `/_astro/${f}`))), 16 * KB, 'the garden in snow, after the scene');
 
   // The AI landscape's newest page: what reaches first paint. Its document carries the whole text version and every
   // proof card's second depth on purpose (its SPEC 7.3 and 7.6), so 95 KB, not the 40 first guessed (93 measured after

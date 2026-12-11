@@ -6,7 +6,6 @@ import { closePanel } from '../overlay/panel.js';
 import { routeOf } from '../overlay/routes.js';
 import { cardState } from './cards.js';
 import { syncRail } from './rail.js';
-import { updatePetals } from './world/petals.js';
 
 // a link out of the site (or to a page outside the panel) flies out through the gate first
 export function bindOutbound(s) {
@@ -73,7 +72,7 @@ export function exitStep(s, ts) {
   s.flash.style.opacity = Math.max(0, Math.min(1, (p - 0.62) / 0.34)).toFixed(3);
 
   if (!document.hidden) {
-    if (!s.reduced && s.petalCount > 0) updatePetals(s, ts / 1000);
+    if (!s.reduced && s.petalCount > 0) s.fx.update(s, ts / 1000);
     s.renderer.render(s.scene, s.camera);
   }
   if (p >= 1) endExit(s);

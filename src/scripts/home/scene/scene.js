@@ -2,7 +2,8 @@
 // mount() builds the world at the page's time of day, stages the page (cards.js, camera.js) and runs the frame loop,
 // which draws only when something moved or petals fall; it returns the state (the e2e hook). It follows the theme
 // (palette.js) and the overlay (panelState: no input while the panel is up, no drawing while it covers the window).
-// bail(why) gives the page back flat. Backtick loads the staging tool, ?stats and ?diag the diagnostics (dev/).
+// bail(why) gives the page back flat. In season (data/season.js) home/index.js passes the winter (scene/xmas/): its
+// colours, its parts and its snow, built in with the rest of the world. Backtick loads the staging tool, ?stats and ?diag the diagnostics (dev/).
 import { flat } from '../flat.js';
 import { lazy } from '../../lazy.js';
 import { onPanel } from '../overlay/panel.js';
@@ -10,14 +11,13 @@ import { mixNow, onMix } from '../theme.js';
 import { bindInput, buildCurves, place, progress, unbindInput } from './camera.js';
 import { disableStage, enableStage, measureCards } from './cards.js';
 import { bindOutbound, exitStep } from './exit.js';
-import { paint, setPalette, setWinter } from './palette.js';
+import { addColours, paint, setPalette } from './palette.js';
 import { applyTier, pickTier, sampleQuality } from './quality.js';
 import { fadeRail } from './rail.js';
 import { createView, fit } from './renderer.js';
 import { buildWorld } from './world/index.js';
-import { updatePetals } from './world/petals.js';
 
-export function mount() {
+export function mount(winter) {
   const sections = [...document.querySelectorAll('section[data-wp]')];
   const s = {
     canvas: document.getElementById('home-scene-canvas'),
@@ -28,15 +28,15 @@ export function mount() {
     cards: sections.filter(el => el.dataset.wp !== '1').map(el => ({ el, wp: +el.dataset.wp })),
     reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
     motion: 'idle', stopIdx: 0, nudge: 0, alive: true,
+    winter: !!winter,                     // in season (the e2e reads it)
   };
   const query = new URLSearchParams(location.search);
   pickTier(s, query);
   createView(s);
   s.mix = mixNow();                       // the time of day the world is built in
-  const snowy = () => document.documentElement.dataset.season === 'christmas';
-  setWinter(snowy());                     // and the season (data/season.js)
+  if (winter) addColours(winter.colours.day, winter.colours.night);   // the season's own (scene/xmas/)
   setPalette(s.mix);
-  buildWorld(s);
+  buildWorld(s, winter);
   buildCurves(s);
   applyTier(s);
   if (query.has('stats') || query.has('diag')) {
@@ -58,9 +58,6 @@ export function mount() {
   bindOutbound(s);
   resize(s);
   s.offMix = onMix((m) => paint(s, m));
-  // The visitor's Christmas switch (scripts/season.js): the garden snows over, or blossoms again, at once.
-  s.onSeason = () => { setWinter(snowy()); paint(s, s.mix); };
-  addEventListener('ao-season', s.onSeason);
   s.loop = (ts) => frame(s, ts);
   s.raf = requestAnimationFrame(s.loop);
   s.offPanel = onPanel((state) => panelState(s, state));
@@ -104,7 +101,7 @@ function frame(s, ts) {
   if (s.staging) {
     s.staging.step(dt);
     if (!document.hidden) {
-      if (s.petalCount > 0) updatePetals(s, ts / 1000);
+      if (s.petalCount > 0) s.fx.update(s, ts / 1000);
       s.renderer.render(s.scene, s.camera);
     }
     return;
@@ -118,7 +115,7 @@ function frame(s, ts) {
   if (!moved && !petalsLive) return;
   s.lastProgress = at;
   place(s, at);
-  if (petalsLive) updatePetals(s, ts / 1000);
+  if (petalsLive) s.fx.update(s, ts / 1000);
   s.renderer.render(s.scene, s.camera);
   if (sampleQuality(s, ts)) { bail(s, 'below 22fps even as a static frame'); return; }
   s.readout?.(at);
@@ -136,7 +133,6 @@ function bail(s, why) {
   s.canvas.removeEventListener('webglcontextlost', s.onLost);
   s.staging?.off();
   s.offMix();
-  removeEventListener('ao-season', s.onSeason);
   s.offPanel();
   disableStage(s);
   s.renderer.dispose();

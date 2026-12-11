@@ -46,3 +46,7 @@ export function updatePetals(s, time) {
   }
   mesh.instanceMatrix.needsUpdate = true;
 }
+
+// The falling things, as the scene drives them: build once, set(s, f) by the quality tier (it keeps s.petalCount),
+// update(s, seconds) each drawn frame. A season's winter (scene/xmas/) may bring its own in place of these.
+export const PETALS = { build: buildPetals, set: setPetals, update: updatePetals };

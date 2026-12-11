@@ -7,7 +7,6 @@ import { cardState, disableStage, measureCards } from './cards.js';
 import { unbindInput } from './camera.js';
 import { fit } from './renderer.js';
 import { syncLamps } from './world/lamps.js';
-import { setPetals } from './world/petals.js';
 
 export const QUALITY = [
   // 'static' keeps the tea house on screen but stops animating it: the page
@@ -35,7 +34,7 @@ export function applyTier(s) {
   s.quality = q.name;
   s.dpr = q.dpr;
   fit(s);
-  setPetals(s, q.petals);
+  s.fx.set(s, q.petals);
   s.lampBudget = q.lamps;
   s.lampsOn = undefined;      // force syncLamps to re-evaluate the budget
   syncLamps(s);

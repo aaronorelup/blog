@@ -1,7 +1,8 @@
 // What every part of the world is made with: the materials (one per palette key, registered in reg so the time of
 // day can repaint them, palette.js), the ink outline shell, part() (a mesh and its outline) and merge() (many props
 // of one material as one mesh). The look is flat and illustrated: an outline is a back-faced shell pushed along the
-// normal in world units, so the line weight stays even on walls and small props alike.
+// normal in world units, so the line weight stays even on walls and small props alike. L(key) and B(key) make a lit or
+// a flat material of a palette key, registered for repaint (a season's winter makes its own with them, scene/xmas/).
 import {
   BackSide, BufferGeometry, Color, DoubleSide, Euler, Float32BufferAttribute, Group, Matrix4, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, Quaternion, ShaderMaterial, Vector3,
@@ -97,5 +98,5 @@ export function makeKit() {
     return grp;
   };
 
-  return { M, reg, ink, part, merge };
+  return { M, reg, ink, part, merge, L, B };
 }

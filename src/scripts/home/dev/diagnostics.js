@@ -5,7 +5,6 @@
 // scene can fix that, so the renderer string comes first. The report also goes to the console and window.__diagText.
 import { WAYPOINTS } from '../scene/camera.js';
 import { QUALITY, applyTier } from '../scene/quality.js';
-import { updatePetals } from '../scene/world/petals.js';
 
 export function start(s, query) {
   const el = document.createElement('div');
@@ -102,7 +101,7 @@ function spin(s, ms) {
       s.camera.position.copy(s._p);
       s.camera.lookAt(s._q);
       s.camera.updateProjectionMatrix();
-      if (s.petalCount > 0) updatePetals(s, now / 1000);
+      if (s.petalCount > 0) s.fx.update(s, now / 1000);
       s.renderer.render(s.scene, s.camera);
       if (now - t0 > 250) gaps.push(now - last);   // ignore the warm-up frames
       last = now;

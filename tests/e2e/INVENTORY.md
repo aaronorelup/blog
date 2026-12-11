@@ -343,16 +343,14 @@ its static rung mid-test.
 Every page built with `chrome/Head` (all but `/ai-landscape/`, which has its own document), while the build ships the
 look (`src/lib/season.js` `seasonShips`: never with `src/data/season.js`'s switch `'off'`, and on `'auto'` not after
 the last day). The page's clock is pinned (`page.clock.setFixedTime`) to the season's first day or the day after its last; a build
-that ships none of it skips every row.
+that ships none of it skips every row. On the switch `'preview'` the in-season rows ask with `?christmas=on`.
 
 | Behaviour | Listener or attribute | Spec |
 |---|---|---|
-| In season a page carries the look (`data-season`, the lights) and the snowflake follows the day/night switch, pressed, named, clear of it and of the nav | `Head`'s pre-paint script, `scripts/season.js` `mount()` | season-1 |
-| A press, or Enter, puts the look away and stores `off` for the season; a reload keeps it away, offered; a second press brings it back and stores `on` | `#season-toggle` click | season-2 |
-| `?christmas=off` and `?christmas=on` win over the stored choice and the date | the pre-paint script | season-3 |
-| On the homepage the snowflake snows the garden over and lets it blossom again (the scene's `grass` material); Space presses it, not the camera | window `ao-season` → `setWinter`, `paint`; `#season-toggle` keydown | season-4 (skipped on the flat page) |
-| On `/tea/` the snowflake sits beside the switch at the rail's foot, and under 1024 px in the window's corner, clear of the strip | `season.css` | season-5 |
-| Out of season nothing of it loads: no mark, no stylesheet, no script, no snowflake | the pre-paint script | season-6 |
+| In season a page is marked (`data-season`) and links the card snow (`styles/season.css`), nothing on it runs an animation, no error | `Head`'s pre-paint script | season-1 |
+| `?christmas=on` shows the look on any day and `?christmas=off` puts it away, each for the rest of the tab, over the date | the pre-paint script, `sessionStorage` | season-2 |
+| The homepage builds its garden with the winter (`__homeScene.winter`), and with `?christmas=off` the garden as ever | `scripts/home/index.js` → `mount(winter)` | season-3 (skipped on the flat page) |
+| Out of season, or on `'preview'` without `?christmas=on`, nothing of it loads: no mark, no stylesheet, no winter chunk | the pre-paint script | season-4 (skipped on `'on'`) |
 
 ## The leaves room (`leaves.spec.mjs`)
 

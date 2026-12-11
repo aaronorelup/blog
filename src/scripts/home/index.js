@@ -25,9 +25,12 @@ function webgl() {
 
 requestAnimationFrame(() => requestAnimationFrame(() => {
   if (!webgl()) { flat('no webgl'); return; }
-  lazy(() => import('./scene/scene.js')).then(({ mount }) => {
+  // In season (data/season.js set data-season) the winter comes as a chunk of its own, beside the scene's; if it
+  // fails to load the garden is simply in blossom.
+  const winter = root.dataset.season === 'christmas' ? import('./scene/xmas/winter.js').catch(() => null) : null;
+  Promise.all([lazy(() => import('./scene/scene.js')), winter]).then(([{ mount }, w]) => {
     // the e2e hook, and handy from the console when tuning waypoints; a scene that throws on start (a renderer
     // WebGL refused after all) gives the flat page at once, not a staged first frame left pending
-    try { window.__homeScene = mount(); } catch (e) { flat(`the scene failed to start: ${e?.message || e}`); }
+    try { window.__homeScene = mount(w?.default); } catch (e) { flat(`the scene failed to start: ${e?.message || e}`); }
   }, () => isLeaving() || flat('the scene failed to load'));   // a page on its way out (the leaves door) stays staged
 }));
