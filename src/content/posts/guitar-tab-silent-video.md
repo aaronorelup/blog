@@ -1,5 +1,5 @@
 ---
-id: "AO-114"
+id: "AO-117"
 title: "What the video adds when an AI writes a guitar tab"
 summary: "Claude agents watched guitar videos with the sound off, then got one more clue at each step up to the audio's notes. Does watching help pick each note's string?"
 date: 2026-12-09
