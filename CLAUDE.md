@@ -41,8 +41,10 @@ the code; `WRITING.md` is how a post is written.
 `media:verify`, `npm run never-publish:hash -- <list>`. An agent's `npm run dev` / `preview` runs in the background:
 `npx astro dev stop` ends it.
 
-`npm run e2e` on a box without Playwright's own browsers: `E2E_CHROMIUM=<chromium path>`; cloud boxes have
-`/opt/pw-browsers/chromium` and no WebKit, so run `-- --project=desktop` there and say the phone projects were not run.
+`npm run e2e` on a box without Playwright's pinned Chromium runs the desktop projects on one the box has (cloud
+boxes: `/opt/pw-browsers`; Windows: an older Playwright build or Google Chrome) and says which; `E2E_CHROMIUM=<path>`
+picks another (`tests/e2e/browser.mjs`). There is no stand-in for WebKit: without it run `-- --project=desktop` and
+say the phone projects were not run.
 
 `astro` stays pinned at 7.4.1: later releases need Node 22.23.4 and agent boxes run 22.22.0.
 

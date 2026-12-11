@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
+import { thisBox } from './browser.mjs';
 
 if (!process.env.TEST_WORKER_INDEX) {
   execFileSync(process.execPath, [fileURLToPath(new URL('../../scripts/tools/element-usage.mjs', import.meta.url))],
@@ -16,9 +17,20 @@ if (!process.env.TEST_WORKER_INDEX) {
 
 const base = process.env.E2E_BASE;
 const TIMING = /@timing/;
-// E2E_CHROMIUM runs the desktop projects on that Chromium instead of the build this Playwright pins, which a box
-// may not have (cloud boxes: /opt/pw-browsers/chromium, CLAUDE.md). The specs that launch a Chromium of their own
-// (home-7, landscape-6) inherit it. The phone projects are WebKit and have no such switch.
+// The desktop projects run on Playwright's pinned Chromium when the box has it, else on a Chromium the box does have
+// (tests/e2e/browser.mjs: E2E_CHROMIUM first, then /opt/pw-browsers on cloud boxes, then Google Chrome on Windows
+// or macOS), said once on stderr. The pick goes into E2E_CHROMIUM, so the workers and the specs that launch a
+// Chromium of their own (home-7, landscape-6) get the same one. The phone projects are WebKit: no stand-in.
+const box = thisBox();
+if (box.chromium && !process.env.E2E_CHROMIUM) process.env.E2E_CHROMIUM = box.chromium.executablePath;
+const say = !process.env.TEST_WORKER_INDEX && !process.env.E2E_BROWSER_SAID;   // the runner loads this file twice
+process.env.E2E_BROWSER_SAID = '1';
+if (say && box.chromium && box.chromium.why !== 'E2E_CHROMIUM') {
+  console.error(`e2e: ${box.chromium.why}; the desktop projects run on ${box.chromium.executablePath} (set E2E_CHROMIUM to pick another)`);
+}
+if (say && box.webkit === false) {
+  console.error("e2e: Playwright's WebKit is not on this box, so the phone projects cannot start: run `npm run e2e -- --project=desktop` and say the phone projects were not run, or `npx playwright install webkit`");
+}
 const CHROMIUM = process.env.E2E_CHROMIUM ? { executablePath: process.env.E2E_CHROMIUM } : {};
 // Chromium's fake microphone, granted without a prompt, for Ask by voice (voice.spec.mjs); no other spec records.
 const DESKTOP = { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 },

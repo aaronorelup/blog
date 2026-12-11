@@ -8,6 +8,7 @@
 // NEW_POST_NO_CLAIM=1, the id comes from what this checkout knows and new-post says it is not claimed. CLAIMS holds
 // ids and days only, never a title or a slug: the repo is public.
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -92,7 +93,10 @@ export function claimNextId(root, localIds, day) {
       git(root, ['read-tree', base], { env });
       git(root, ['update-index', '--add', '--cacheinfo', `100644,${blob},${CLAIMS}`], { env });
       const tree = git(root, ['write-tree'], { env });
-      commit = git(root, ['commit-tree', tree, '-p', base, '-m', `Claim ${id} for a new post (npm run new-post)`]);
+      // The nonce makes every claim commit unique. Without it two sessions with one git identity that claim the same id
+      // in the same second build byte-identical commits, and the second push "succeeds" as a no-op: both get the id
+      // (seen in CI on 11 Dec 2026, the concurrency test of tests/unit/new-post-claim.test.mjs).
+      commit = git(root, ['commit-tree', tree, '-p', base, '-m', `Claim ${id} for a new post (npm run new-post)`, '-m', `claim ${randomUUID()}`]);
     } catch (e) {
       return unclaimed(`could not make the claim commit (${why(e)})`, ids);
     } finally {

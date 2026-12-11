@@ -15,7 +15,10 @@ const REPO = fileURLToPath(new URL('../../', import.meta.url));
 // No system or user git config (GIT_CONFIG_GLOBAL is set to an empty file below): a box's own settings (hooks, a
 // default branch, autocrlf) can't change the result.
 const ENV = { ...process.env, GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'test',
-  GIT_COMMITTER_EMAIL: 'test@example.com', GIT_CONFIG_NOSYSTEM: '1', NEW_POST_NO_CLAIM: '' };
+  GIT_COMMITTER_EMAIL: 'test@example.com', GIT_CONFIG_NOSYSTEM: '1', NEW_POST_NO_CLAIM: '',
+  // One identity and one clock for both sessions, as two sessions on one box in the same second: their claim commits
+  // must still differ, or the second push is a no-op that "succeeds" and both take the same id (CI, 11 Dec 2026).
+  GIT_AUTHOR_DATE: '2026-12-11T00:00:00Z', GIT_COMMITTER_DATE: '2026-12-11T00:00:00Z' };
 const git = (cwd, ...args) => {
   const r = spawnSync('git', args, { cwd, env: ENV, encoding: 'utf8' });
   assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`);
