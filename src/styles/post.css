@@ -1,6 +1,6 @@
 /* The post page (components/post/): on /ledger/<slug>/, its notes page and in the homepage overlay. The header, the
    short version, the making-of link, the contents list (above the text, or a sticky column beside it from 1180 px),
-   Read next (its cards are ledger.css's .post-card) and older/newer. The text itself is prose.css. Each part carries
+   Read next (its cards are parts.css's .post-card) and older/newer. The text itself is prose.css. Each part carries
    its own width, so a copy of the article's insides lays out the same. */
 
 .post { width: 100%; max-width: 720px; padding-bottom: var(--space-8); }

@@ -1,33 +1,10 @@
 /* The ledger (components/ledger/), on /ledger/ and in the homepage overlay: Start here, the chips, the months and
    their rows, and the feed. Colours are the --pc-* tokens only, so the overlay's day/night tween carries them. Search
-   results and Goobie's related posts reuse the rows (search.css adds their parts). */
+   results and Goobie's related posts reuse the rows (search.css adds their parts). Part of views.css; the glyph, the
+   eyebrow, the post card and the chip, which a post page shows too, are parts.css. */
 
 .ledger { padding-bottom: var(--space-8); }
 .ledger .view-intro { margin-bottom: var(--space-5); }
-
-/* A line drawing (chrome/Glyph.astro): a topic's glyph where a post has no icon. */
-.glyph { display: block; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-
-.eyebrow {
-  margin: 0 0 var(--space-3); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--pc-gold);
-}
-
-/* A post card (PostCard.astro), in Start here and a post's Read next: icon, title, stamp, no box; the link's ::after
-   covers the card. Its list sets --card-icon and --card-glyph. */
-.post-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
-.post-card-icon {
-  flex: none; width: var(--card-icon); height: var(--card-icon); border-radius: var(--radius-m); background: var(--pc-tile);
-  color: var(--pc-gold); display: flex; align-items: center; justify-content: center;
-}
-.post-card-icon .glyph { width: var(--card-glyph); height: var(--card-glyph); }
-.post-card-link {
-  font-family: var(--font-display); font-size: 15px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em;
-  color: var(--pc-strong); text-decoration: none; text-wrap: pretty; transition: color 180ms ease;
-}
-.post-card-link::after { content: ''; position: absolute; inset: -8px; border-radius: var(--radius-m); }
-.post-card:hover .post-card-link { color: var(--pc-head); }
-.post-card .stamp { margin: 2px 0 0; font-size: 10.5px; }
 
 /* Start here: five cards. A row you can scroll on a phone. */
 .start { margin: 0 0 var(--space-7); }
@@ -38,22 +15,14 @@
 }
 .start-cards .post-card-link { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-/* The chips: a row of topics, a row of projects, each under its label with its count. The lit one is aria-current.
+/* The chips: a row of topics, a row of projects, each under its label with its count (each chip is parts.css's, the
+   lit one aria-current).
    The chips flow as inline boxes so a row that wraps balances its lines and never leaves one chip alone on the last. */
 .chips { display: flex; flex-direction: column; gap: var(--space-3); margin: 0 0 var(--space-6); }
 .chip-label {
   margin: 0 0 var(--space-2); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pc-quiet);
 }
 .chip-list { margin-bottom: calc(-1 * var(--space-2)); text-wrap: balance; }
-.chip {
-  display: inline-flex; align-items: baseline; gap: 6px; margin: 0 var(--space-2) var(--space-2) 0; padding: 5px 12px;
-  border: 1px solid var(--pc-line2); border-radius: var(--radius-pill); vertical-align: top;
-  font-size: 13px; line-height: 1.4; color: var(--pc-body); text-decoration: none;
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-}
-.chip:hover { border-color: var(--pc-accent); color: var(--pc-strong); }
-.chip[aria-current] { border-color: var(--pc-head); background: var(--pc-hover); color: var(--pc-head); }
-.chip-n { font-family: var(--font-mono); font-size: 11px; color: var(--pc-gold); }
 
 /* A month: its name as an eyebrow over a hairline, then its rows. */
 .month {

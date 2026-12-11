@@ -1,0 +1,11 @@
+/* The panel views' own rules, after site.css: the ledger and its search box, projects, About and Now (and the 404
+   page), research. Imported by the pages that show them (pages/ledger, projects, about, 404, now/index, now/[date],
+   research/index, research/[slug]; not by their components, which the tea room reuses) and by layouts/Home, whose
+   overlay shows them all, so opening one there adopts no stylesheet. A post or notes page never links it: what it
+   shares with these views is parts.css, in site.css. tests/unit/views-css.test.mjs fails a built page that has an
+   element a rule here styles but doesn't link this sheet. */
+@import './ledger.css';
+@import './search.css';
+@import './projects.css';
+@import './about.css';
+@import './research.css';

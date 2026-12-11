@@ -1,6 +1,7 @@
 ---
 // /now/<date>/: one snapshot of the Now page, kept at its date for good once a newer one takes over /now.
 import PanelPage from '../../layouts/PanelPage.astro';
+import '../../styles/views.css';   // this view's own rules, after PanelPage's site.css
 import NowView from '../../components/now/NowView.astro';
 import { nowSnapshots } from '../../lib/content.js';
 import { shortDate } from '../../lib/dates.js';

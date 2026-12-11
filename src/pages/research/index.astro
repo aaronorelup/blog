@@ -2,6 +2,7 @@
 // The research shelf: agent-era research documents, sequential RE-### ids.
 // Same list chrome as the ledger; different root, different id prefix.
 import PanelPage from '../../layouts/PanelPage.astro';
+import '../../styles/views.css';   // this view's own rules, after PanelPage's site.css
 import { research, slugOf } from '../../lib/content.js';
 import { ledgerOrder } from '../../lib/posts.js';
 import { shortDate } from '../../lib/dates.js';

@@ -2,6 +2,7 @@
 // /now: the newest dated snapshot of src/content/now/, with History listing every one (each at /now/<date>/).
 // A NAV view, so the homepage overlay opens it too. To update it, add a new dated file (README.md, "The Now page").
 import PanelPage from '../../layouts/PanelPage.astro';
+import '../../styles/views.css';   // this view's own rules, after PanelPage's site.css
 import NowView from '../../components/now/NowView.astro';
 import { nowSnapshots } from '../../lib/content.js';
 import { PAGES } from '../../data/pages.js';

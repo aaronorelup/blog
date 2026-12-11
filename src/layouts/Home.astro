@@ -1,9 +1,11 @@
 ---
 // Shell for the homepage only: the scene owns its own chrome. It links site.css, as every panel page does
-// (PanelPage.astro), so the overlay's views find every rule they need already here, and then its own home.css.
+// (PanelPage.astro), and views.css, as every view but a post's does, so the overlay's views find every rule they need
+// already here; then its own home.css.
 // The head script marks a page the scene will stage (data-stage-pending: WebGL, no reduced motion, no ?tier=static),
 // which home.css lays out staged from the first frame; the scene or flat.js takes it off, or the fail-safe after 10 s.
 import '../styles/site.css';
+import '../styles/views.css';
 import '../styles/home.css';
 import AgentNote from '../components/chrome/AgentNote.astro';
 import Head from '../components/chrome/Head.astro';
