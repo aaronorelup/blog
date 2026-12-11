@@ -14,7 +14,7 @@
 // 6 January is Twelfth Night, the end of the twelve days of Christmas, when the decorations come down.
 export const CHRISTMAS = {
   id: 'christmas-2026',
-  switch: 'auto',
+  switch: 'off',
   from: '2026-12-09',
   until: '2027-01-06',
 };
