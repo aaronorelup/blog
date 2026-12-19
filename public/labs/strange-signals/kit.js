@@ -4,7 +4,7 @@ window.installKit=()=>{
  let saved=new Set(load('saved',[]).filter(i=>terms[i])),category='All',current=0,storage=true;
  const keep=(k,data)=>{try{localStorage.setItem(prefix+k,JSON.stringify(data))}catch{storage=false}};
  let director;
- add('kit','Style builder',9,'Direct <i>the difference.</i>','What survives a change of genre? The joke often starts with a perfectly ordinary format, one rule treated with absolute seriousness, and a surprising place to spend the animation budget. Here are ten recurring choices and thirteen ways to specialize them.',
+ add('kit','Style builder',9,'Direct <i>the difference.</i>','What survives a change of genre? The joke often starts with a perfectly ordinary format, one rule treated with absolute seriousness, and a surprising place to spend the animation budget. Here are ten recurring choices and twelve ways to specialize them.',
  `<div class="flow kitjump"><a class="tiny" href="#director">Build a prompt ↓</a><a class="tiny" href="#checks">Four playable studies ↓</a><a class="tiny" href="#moveslab">24 comparisons ↓</a><a class="tiny" href="#prompt">Your prompt ↓</a></div>
  ${window.studioSaying()}<div id="director"></div><div id="checks" hidden></div>
  <div id="moveslab"><div class="mono lime">The fundamentals / 24 pairs</div><h3>See what <i>changes.</i></h3><p class="kitdesc">These are tools for individual shots. The style builder above chooses the world. Pin a technique to add its instructions to your prompt.</p></div>

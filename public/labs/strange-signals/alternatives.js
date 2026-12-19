@@ -21,14 +21,6 @@ window.lookAlternatives={
  'Raise the brightness over several frames until the image disappears. It suggests a transition or ending, giving the audience warning.',
  'Move and resize every phrase with the music. The lettering becomes a second dancer competing with the hands.'
  ],
- veah:[
- 'Use unnatural colored light and deep shadows from the first frame. The room announces the threat ahead of the actor.',
- 'Let pupils, brows and mouth shapes carry the emotional shift. The spectator can read intention before the body moves.',
- 'Dress the character for an invented world. An unusual body then belongs to the costume instead of violating a familiar dress code.',
- 'Vary body shapes, eye lines and pose offsets. The room starts to look like several individuals making decisions.',
- 'Distribute every hue across the whole sequence. There is no single color left to spend when the beat drops.',
- 'Show another part of the same space to clarify cause and effect. The new shot repairs continuity rather than breaking the material of the film.'
- ],
  school:[
  'Build anticipation around guests, punch lines and spectacular reveals. A lesson relies on trust in a gentle host.',
  'Give every dancer a separate move. The viewer watches skill instead of copying a step with the group.',

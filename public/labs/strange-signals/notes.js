@@ -2,7 +2,7 @@ window.installNotes=()=>{
  const read=[
  ['2016','Before the faces','TuFSJUI7qCo','An acoustic fingerstyle Muse cover sits among the earliest uploads. The first surviving entry is dated September 2016. Start with the hands and the pulse.'],
  ['2018','The virtual host','PXm39yq1Qtg','A VTuber self-introduction makes a character the vehicle for a performance. The creator dates the turn toward CG to this boom.'],
- ['2020','The breakout','iSsct7423J4','VEAH turns a teacher into a dance pattern. The Kakeru album collects it alongside the bird call, original songs and dance tracks.'],
+ ['2020','The Sunday spiral','-hwBfmYZRO8','A song about the end of the weekend plays over a game interface. A very ordinary dread gets a progress meter.'],
  ['2021–22','The borrowed format','gRxAfgOu7lI','A corporate briefing, morning television, a press conference and a tournament each come with rules the audience already knows.'],
  ['2022–23','Experiment with the image','BM6w0vcQedE','A flight through shifting scenery uses a planned 3D path. In other work the same creator tries a drawn-looking race and a fantasy serial.'],
  ['2024–26','Games, voices, stages','JkGyMUwzxQE','A virtual singer shares the screen with floating words and graphic pulses. Across these years, inventory, scoring, combat and even save files enter the stories.']];

@@ -8,15 +8,14 @@ const refsFor=code=>code.split(' ').map(pair=>{let [,k,m]=pair.match(/^([a-z]+)(
 const detailFrames={
  ball:['ball0 move5','move6 move7 move8','ball0 move3','move4 move6','move3 ball2','ball1 ball2','move5 move6 move9','move0 move1 move4 move5'],
  don:['don0 don1','don1 don7','don4 don11','don4 don9','don4 don8 don11','don0 don1 don6','don2 don5 don9','don6 don7 don8','don0 don1'],
- veah:['veah1 veah0','veah0 veah1','veah0 veah3','veah3 veah2','veah3 veah2','veah4 veah5'],
- school:['school0 school2','school0 school3','school1 school2','school0 school4','school0 school1 school3'],
+ school:['school0 school2','school0 school3','school1 school2','school0 school4','school7 school9 school3'],
  points:['points0 points2','points2 points0','points0 points1','points1 points3','points2 points3'],
  ride:['ride1 ride2','ride0 ride3','ride1 ride0','ride2 ride3','ride3 ride4'],
  giant:['giant1 giant2','giant1 giant3','giant0 giant2','giant0 giant2 giant3'],
  hr:['hr1 hr0','hr0 hr2','hr1','hr2 hr3','hr0 hr2 hr3'],
  pal:['pal0 pal2','pal2 pal0','pal1 pal3','pal0 pal1 pal2','pal2 pal3'],
- dream:['dream0 dream3','dream0 dream1','dream1 dream2','dream3 dream1'],
- last:['last0 last1','last1','last2 last3','last0 last2','last3 last4'],
+ dream:['dream0 dream3','dream0 dream7','dream1 dream2','dream3 dream10'],
+ last:['last0 last1','last1','last2 last3','last0 last2 last5','last3 last4'],
  bird:['bird0 bird2','bird1 bird2','bird0 bird1'],
  teto:['teto0 teto1','teto0 teto3','teto1 teto2','teto0 teto1 teto3']
 };
@@ -34,7 +33,7 @@ return [yes.length?yes.join(', ')+'.':'',no.length?'Leave out '+no.join(', ')+'.
 };
 const exact=(k)=>core.concat(looks[k][5]).map(p=>p[0]).join(', ')+'.';
 function render(){
-box.innerHTML=`<div class="label">01 / Pick one visual reference</div><div class="lookrail">${ids.map((k,i)=>`<a class="lookthumb" href="#look-${k}" aria-current="${k===key}"><img loading="lazy" src="${still(k,k==='don'?2:k==='veah'?0:k==='bird'?1:k==='teto'?2:1)}" alt=""><span>${looks[k][0]}</span></a>`).join('')}</div>
+box.innerHTML=`<div class="label">01 / Pick one visual reference</div><div class="lookrail">${ids.map((k,i)=>`<a class="lookthumb" href="#look-${k}" aria-current="${k===key}"><img loading="lazy" src="${still(k,k==='don'?2:k==='bird'?1:k==='teto'?2:1)}" alt=""><span>${looks[k][0]}</span></a>`).join('')}</div>
 <div class="lookhead"><div><span class="mono lime">${movies[key][1]} · ${movies[key][3]}</span><h3>${film()[1]}</h3><p>${film()[2]}</p></div><div class="lookproof"><div class="evidence">${refsFor(film()[4])}</div><p class="small">${film()[3]}</p></div></div>
 <div class="flex flow buildtitle"><span class="label">02 / Direct the details</span><div class="flow">${lean[key]?'<button id="trimLook" class="tiny">Tailor to film</button>':''}<button id="clearLook" class="tiny">Clear</button><button id="resetLook" class="tiny">Reset this film</button></div></div>
 <div class="directorgrid"><div><div class="looktabs"><button data-bank="0">Recurring <b>10</b></button><button data-bank="1">This film <b>${extras().length}</b></button></div><div id="directlist"></div></div><div id="directcard"></div></div>

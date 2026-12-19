@@ -1,13 +1,13 @@
 window.tour=()=>{
  const tracks={
- 'Half an hour':[['desk','Verify the team and tools',3],['film-veah','Find the story behind the stare',3],['film-ball','Listen for a turnover',3],['sound','Play the ear test',3],['contrast','Decide where to spend a pass',5],['don','Strip the stage down to white',3],['line-1','Hear the double meaning',2],['lab','Direct the plaza',4],['kit','Compare visual directions',2],['checks','Four umbrella games',2]],
+ 'Half an hour':[['desk','Verify the team and tools',3],['film-school-letter','Read the letter the host let through',3],['film-ball-call','Follow the announcer',3],['sound','Play the ear test',3],['contrast','Decide where to spend a pass',5],['don','Strip the stage down to white',3],['line-1','Hear the double meaning',2],['lab','Direct the plaza',4],['kit','Compare visual directions',2],['checks','Four umbrella games',2]],
  'The full hour':chapters.filter(([id])=>id!=='archive'&&id!=='sources').map(([id,t,n])=>[id,t,n])
  };
  const key='signal-route-v3';let state=null;try{state=JSON.parse(sessionStorage.getItem(key))}catch{}
  const bar=document.createElement('div');bar.className='guidebar';bar.hidden=true;$('#jump').after(bar);
  function clear(){try{sessionStorage.removeItem(key)}catch{}state=null;bar.hidden=true;document.body.classList.remove('routing')}
  function step(n,move=true){
- const route=tracks[state.name];if(n>=route.length){clear();show('End of the tour','<h3>Reference desk</h3><p class="sub">The style builder keeps your choices in this browser. Return to your prompt or open the film archive.</p><div class="flow"><a class="btn hot" href="#prompt">Your prompt ↑</a><a class="btn" href="#archive">Browse 110 films</a></div>');return}
+ const route=tracks[state.name];if(n>=route.length){clear();show('End of the tour','<h3>Reference desk</h3><p class="sub">The style builder keeps your choices in this browser. Return to your prompt or open the film archive.</p><div class="flow"><a class="btn hot" href="#prompt">Your prompt ↑</a><a class="btn" href="#archive">Browse the archive</a></div>');return}
  state.index=n;try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
  const [id,t,d]=route[n];bar.innerHTML=`<button class="tiny" id="prevstop" aria-label="Previous stop" ${n?'':'disabled'}>←</button><div><span class="mono lime">${pad(n+1)} / ${pad(route.length)} · ${d} min</span><strong>${t}</strong></div><button class="btn hot" id="nextstop">${n+1===route.length?'Finish':'Next →'}</button><button class="tiny" id="exitroute" aria-label="Exit guided tour">×</button>`;bar.hidden=false;document.body.classList.add('routing');
  $('#exitroute').onclick=clear;$('#prevstop').onclick=()=>step(n-1);$('#nextstop').onclick=()=>step(n+1);
