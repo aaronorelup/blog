@@ -78,6 +78,10 @@ async function fromR2(request, env, key) {
 
   const headers = new Headers({ ETag: object.httpEtag, 'Cache-Control': CACHE, 'Accept-Ranges': 'bytes', 'X-Media-Source': 'r2' });
   object.writeHttpMetadata(headers);
+  // The animation lives in a sandboxed frame. Only this public texture may be sampled by its WebGL canvas.
+  if (key === 'labs/strange-signals/stills/bookkeeping-5d0daf62f146b76e.webp') {
+    headers.set('Access-Control-Allow-Origin', '*');
+  }
   if (GUIDE_DOWNLOADS.has(key)) {
     const [type, filename] = GUIDE_DOWNLOADS.get(key);
     headers.set('Content-Type', type);

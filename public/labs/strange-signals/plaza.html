@@ -1018,7 +1018,9 @@ plate.onload=()=>{
  begin()
  }catch(e){recorded()}
 }
-plate.src='stills/bookkeeping-5d0daf62f146b76e.webp'
+plate.crossOrigin='anonymous'
+plate.onerror=recorded
+plate.src='stills/bookkeeping-5d0daf62f146b76e.webp?v=2'
 
 if ((location.hash==='#guide'||location.protocol==='about:')&&window.parent!==window) {
   document.documentElement.classList.add('in-guide')

@@ -16,6 +16,19 @@ const assets = (sizes) => ({
 });
 const get = (path, headers = {}) => new Request(`https://aaronorelup.com${path}`, { headers });
 
+test('only the bookkeeping WebGL scene texture permits anonymous cross-origin reads', async () => {
+  const storage = { async get() {
+    return { body: new Response(FILE).body, size: FILE.length, httpEtag: '"v1"', writeHttpMetadata() {} };
+  } };
+  const base = '/labs/strange-signals/stills/';
+  const texture = 'bookkeeping-5d0daf62f146b76e.webp';
+  for (const path of [base + texture, base + 'trial-a.webp', '/media/' + texture]) {
+    const response = await serve(get(path, { Origin: 'null' }), { MEDIA: storage });
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), path === base + texture ? '*' : null);
+    assert.equal(response.headers.get('Access-Control-Allow-Credentials'), null);
+  }
+});
+
 test('legacy Barbapapa URLs download current filenames even on partial responses', async () => {
   const storage = {
     async get(_key, options) {
