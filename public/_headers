@@ -75,3 +75,6 @@
   Link: </llms.txt>; rel="alternate"; type="text/plain"
 /ledger/
   Link: </llms.txt>; rel="alternate"; type="text/plain"
+
+/labs/strange-signals/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

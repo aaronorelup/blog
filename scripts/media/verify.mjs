@@ -22,7 +22,7 @@ const check = async (url) => {
     etag: res.headers.get('etag'),
     source: res.headers.get('x-media-source'),
   };
-  const want = { status: 206, range: `bytes 0-0/${bytes}`, type: typeOf(url), etag: `"${etag}"`, source: 'r2' };
+  const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2' };
   const wrong = Object.keys(want).filter((k) => got[k] !== want[k]);
   if (wrong.length) failures.push(`${url}: ${wrong.map((k) => `${k} ${got[k]} (want ${want[k]})`).join(', ')}`);
 };
