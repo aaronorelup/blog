@@ -26,6 +26,14 @@ ao-game > .ao-game-stage > iframe {
   height: 100%;
   border: 0;
 }
+/* On phones the Slipper Cup moves the controls below the 16:9 court. */
+ao-game#slipper-cup { container-type: inline-size; }
+@container (max-width: 642px) {
+  ao-game#slipper-cup > .ao-game-stage:has(iframe) {
+    aspect-ratio: auto;
+    height: calc(56.25cqw + 43px);
+  }
+}
 ao-game > .ao-game-bar {
   display: flex;
   flex-wrap: wrap;

@@ -52,3 +52,7 @@ I think a lot of my job as a vibe coder is going to be knowing enough to ask for
 The [prompt builder](/labs/strange-signals/#prompts) lets me choose which parts of a reference to keep or leave out. I gave three teams of AI agents different amounts of direction and kept the artist's name and videos out of all three prompts. You can [play the three games](/labs/strange-signals/#experiments) and see what the words got me.
 
 I asked for "a stiff mask face" and got an actual mask in the first game, which is why I like the third prompt's details about the hairline, the heavy cheeks and how still the eyes should be.
+
+The guy on the gym PA in Game B says "We open at nine" and "Slippers are to be put on in midair" in exactly the same tone. JavaScript makes his Japanese vowels by sending a buzz through filters that do the job of his mouth. It builds the music note by note at 128 beats a minute, giving you one chance to kick every eight beats.
+
+<ao-game id="slipper-cup" src="/labs/strange-signals/slipper-cup.html" poster="/labs/strange-signals/stills/slipper-cup-50e4038895f7.webp" label="The Airborne Slipper Cup" note="Miss the first one on purpose. Tap or press Space when the next ring turns gold. Listen for the uneven thuds to turn into a steady bounce."><a href="/labs/strange-signals/slipper-cup.html">Play The Airborne Slipper Cup</a></ao-game>
