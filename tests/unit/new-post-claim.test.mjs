@@ -45,10 +45,13 @@ test('two sessions drafting at once get two ids, claimed on main; offline it say
   const seed = path.join(root, 'seed');
   git(root, 'init', '-q', '--bare', origin);
   git(root, 'init', '-q', seed);
-  for (const rel of ['scripts/tools/new-post.mjs', 'scripts/tools/claim-id.mjs', 'scripts/tools/claimed-ids.txt', 'src/data/taxonomy.js']) {
+  for (const rel of ['scripts/tools/new-post.mjs', 'scripts/tools/claim-id.mjs', 'src/data/taxonomy.js']) {
     fs.mkdirSync(path.dirname(path.join(seed, rel)), { recursive: true });
     fs.copyFileSync(path.join(REPO, rel), path.join(seed, rel));
   }
+  // Keep the seed independent of the live ledger. Its highest post is AO-007.
+  const priorClaim = 'AO-006 2026-12-10';
+  fs.writeFileSync(path.join(seed, 'scripts/tools/claimed-ids.txt'), priorClaim + '\n');
   fs.writeFileSync(path.join(seed, 'package.json'), '{ "type": "module" }\n');
   fs.writeFileSync(path.join(seed, '.gitignore'), 'node_modules\n');
   fs.mkdirSync(path.join(seed, 'src/content/posts'), { recursive: true });
@@ -73,6 +76,7 @@ test('two sessions drafting at once get two ids, claimed on main; offline it say
   // main gained only the claims, one commit each; the clones' branches and files are as they were, plus the post.
   git(a, 'fetch', '-q', 'origin');
   const claims = git(a, 'show', 'origin/main:scripts/tools/claimed-ids.txt');
+  assert.equal(claims.split('\n')[0], priorClaim);
   assert.match(claims, /^AO-008 \d{4}-\d{2}-\d{2}$/m);
   assert.match(claims, /^AO-009 \d{4}-\d{2}-\d{2}$/m);
   assert.doesNotMatch(claims, /draft/i);

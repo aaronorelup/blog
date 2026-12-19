@@ -80,7 +80,7 @@ let extras=0;function shelf(){
  const s=$('#q').value.trim().toLowerCase(),sort=$('#sort').selectedIndex;
  let rows=catalog.filter(([k,title,d,jp])=>[title,jp,k,...(Object.values(movies).find(m=>m[0]===k)||[])].join(' ').toLowerCase().includes(s));
  if(sort===1)rows.reverse();if(sort>=2)rows.sort((a,b)=>(a[2]-b[2])*(sort===2?1:-1));
- $('#shelf').innerHTML='<div class="cit">'+rows.length+' matches</div>'+rows.slice(0,8+extras).map(([k,title,d,jp])=>`<button class="row" ${clickplay(k,0,0)}><span class="mono">▶ &nbsp; ${clock(d)}</span><strong>${esc(title)}${jp&&jp!==title?'<small lang="ja" class="jptitle">'+esc(jp)+'</small>':''}</strong></button>`).join('')+(rows.length>8+extras?'<button class="btn sub" id="more">Show more ↓</button>':'');
+ $('#shelf').innerHTML='<div class="cit">'+rows.length+(rows.length===1?' match':' matches')+'</div>'+rows.slice(0,8+extras).map(([k,title,d,jp])=>`<button class="row" ${clickplay(k,0,0)}><span class="mono">▶ &nbsp; ${clock(d)}</span><strong>${esc(title)}${jp&&jp!==title?'<small lang="ja" class="jptitle">'+esc(jp)+'</small>':''}</strong></button>`).join('')+(rows.length>8+extras?'<button class="btn sub" id="more">Show more ↓</button>':'');
  if($('#more'))$('#more').onclick=()=>{extras+=16;shelf()}
 }
 $('#sort').onchange=$('#q').oninput=()=>{extras=0;shelf()};shelf();
