@@ -1,14 +1,14 @@
 {
   "overview": {
     "Meet Ajotto": "In A Hundred Subscribers and a Name to Pick [94], a bodybuilder with a fish for a head holds the word Barbapapa between his hands. He’s still taking suggestions. The fish is Ajotto, and @ajotto is where you’ll find Japanese musician and animator Barbapapa. On a November 2025 livestream the artist explained that one person makes the channel’s music and pictures. Kakeru is another name on the records. Mercy on One Guitar [107] is a Muse cover.",
-    "Can you hear who has the ball?": "Try Jai Ball [31] with your eyes shut. Producer r-906 points out the rough, distorted thump of Red’s bass drum. When Blue takes possession, the dance music changes hands too. Open your eyes and try to work out what a banana is worth on the scoreboard. The score is harder to follow than the ball.",
+    "Can you hear who has the ball?": "Try Jai Ball [31] with your eyes shut. Producer r-906 points out the rough, distorted thump of Red’s bass drum. When Blue takes possession, the dance music changes hands too. Open your eyes and try to work out what a banana is worth on the scoreboard. The fruit gives you clues, but the board breaks and nobody announces who won.",
     "From the carpet to the dance floor": "In 2016 the channel offered a horoscope on a carpet. In 2017 stacks of yellow lights did the dancing. By 2018 three birds at a visitor’s feet could muster a whole company in Turtle Dove EDM [81]. The initials stand for electronic dance music. School adventures, mock newscasts and elaborate games followed. In 2023 even the fire in Hasuro [23] gets a perfect reflection in a flooded garden. In 2026 a pencil drawing carries Every Time I See Text, This Game Starts and I Can’t Read [4].",
     "Inside the working files": "Barbapapa describes picturing a story, writing the music, then making the images. On the livestream you can see a line that changes a note’s pitch in the music program Ableton Live, and a wall opening that moves with a door in Blender, a 3D animation program. The artist recalls switching from FL Studio to Live and names AviUtl for editing. The artist also mentions Unreal Engine, though we can’t assign it to a particular dance. For Leave It to AI [29], Barbapapa showed how boxes and a moving camera established the route before image generation.",
     "Why people come back for the chorus": "A hotel jingle gets a dance remix. Two gods rap. A drawing lesson comes with a tune. Listener Hide remembers a childhood playground and the exhilarating return of the beat after a bleak verse in Super Exciting Park [65]. Concertgoer Sarasara Makura recalls a whole room helping a teacher look for a pen during Out of Ink [45]. Producer r-906 credits that song with inspiring a tune of his own, Nōnai Disco.",
     "Where the effort goes": "Watch the run and the dance in Jai Ball [31]. Straight orange lines lend stiff little steps an outrageous speed. When a player starts to dance, watch how carefully he shifts his weight. In A Snack for the Times [35], the singer’s hips set off a ripple through his shoulders and wrist. His face keeps the dignity of a man delivering a serious ballad. If he winked, half the joke would vanish. Barbapapa says the performer in Big Sister’s Prison Break [71] got a swimsuit because making corrections was exhausting. Meanwhile three chickens turn in a tidy ring against a picture of a sound wave. My favorite bit of thrift is in Cosmic Outer Ear Mining Co. [37]. You can inspect the rollers on the factory floor. A black oval on a cartoon ear will do for the entrance.",
     "Who was the friend?": "King of the Mascots [76] leaves five challengers on a ridge. With BOSS [64] freezes a meeting in space on a cliffhanger. Nyori, a schoolboy training as an assassin, actually gets his wish to protect a friend in Nyori-kun 3 · Unkemen [40]. Then Nyori-kun 4 · The Digital Division [22] leaves him bending over a little stranger. I wonder if Nyori is the friend whose pact restrains a ruler in Or Aim to Be the Highest Human Rights Moralist [36].",
     "How much say do you get?": "In I Went to the Dentist [3] you can raise a hand if it hurts. There’s even a display to grade your timing. I read that as a small nightmare about asking for help and getting a score. That reading only takes us so far. In Virtual Gorori, Party Animal [86] a bear dances out of the studio and the show goes on.",
-    "Whose politics are we hearing?": "A children’s presenter reads an eight-year-old’s signature twice [42]. Both times he insults the leader he’s there to celebrate. A conqueror’s promise to preserve human freedom comes down to a dispute over three reward points [36]. These speakers are characters. Their certainty makes the contradictions funnier and tells us little about how Barbapapa votes. For a view the artist puts in writing, look below the death-game recruitment video [46]. How can you tell a decent employer from one that exploits you? Having to make that choice, Barbapapa suggests, is the real survival game.",
+    "Whose politics are we hearing?": "A children’s presenter reads an eight-year-old’s signature twice [42]. Both times he repeats an insult to the leader he’s there to celebrate. We can’t tell whether he notices. A conqueror’s promise to preserve human freedom comes down to a dispute over three reward points [36]. These speakers are characters. Their certainty makes the contradictions funnier and tells us little about how Barbapapa votes. For a view the artist puts in writing, look below the death-game recruitment video [46]. How can you tell a decent employer from one that exploits you? Having to make that choice, Barbapapa suggests, is the real survival game.",
     "Borrow one thing": "For a chase, give each runner a different drum sound and let the lead change by ear. For a quiet scene, repeat a view through a curtain and close it the second time. Pick one rule for the brief and invent your own cast."
   },
   "routes": {
@@ -56,7 +56,7 @@
     }
   },
   "key": {
-    "films": "i → [English title, YouTube id, public archive No., public guide URL, original upload URL]. i is the stable internal research ID. It skips 57. Bracketed citations in overview use [i]. Use the third value when citing a public No.",
+    "films": "i → [English title, YouTube id, public archive number]. i is the research ID. It skips 57. Bracketed citations in overview use [i]. Give a public number from the third value.",
     "findings": "[id, topic, title, support, challenge, summary, objection, insight]. Support is a list of [i,t]. Challenge is one [i,t]. t is seconds or null for no verified cue.",
     "guide": "https://aaronorelup.com/labs/strange-signals/#video-{id}",
     "watch": "https://www.youtube.com/watch?v={id}",
@@ -64,781 +64,565 @@
     "lookup": "Use i in films. Substitute the second value for {id} and the cue in seconds for {t}. A null time uses watch. Example for i=7, public No. 102, The Missing Controller — https://aaronorelup.com/labs/strange-signals/#video-qQt-dj109Ss",
     "depth": "Read findings.json for the full argument, films/{i padded to 3 digits}.json for sources and frames. Check evidence, music.basis and attribution. Readings are interpretations.",
     "fan": "Follow connection.to and compare the two moments. Check whether a recurring face has a confirmed name or a fan nickname.",
-    "creative": "Choose the effect you want. Read visual.spend and devices[].alternative alongside a counterexample. Try two versions in your own medium, changing one choice. See which one earns the intended reaction."
+    "creative": "Choose the effect you want. Read visual.spend and devices[].alternative alongside a counterexample. Try two versions in your own medium, changing one choice. See which one earns the intended reaction.",
+    "library": "Open index.html for the interactive guide. The JSON in articles/ covers about, watch, stories, music and art. vocabulary.json explains terms and the differences between alternatives. experiments.json compares three creative briefs. Use i and t to match the source film and exact second.",
+    "public": "https://aaronorelup.com/labs/strange-signals/films.json"
   },
   "films": {
     "0": [
       "Death-Crazed Hard Mode",
       "4CdZlSBywFA",
-      109,
-      "https://aaronorelup.com/labs/strange-signals/#video-4CdZlSBywFA",
-      "https://www.youtube.com/watch?v=4CdZlSBywFA"
+      109
     ],
     "1": [
       "Motion in the Mind’s Eye",
       "JkGyMUwzxQE",
-      108,
-      "https://aaronorelup.com/labs/strange-signals/#video-JkGyMUwzxQE",
-      "https://www.youtube.com/watch?v=JkGyMUwzxQE"
+      108
     ],
     "2": [
       "A Clip from an Anime You’ve Never Seen",
       "UP9tp6BNxoQ",
-      107,
-      "https://aaronorelup.com/labs/strange-signals/#video-UP9tp6BNxoQ",
-      "https://www.youtube.com/watch?v=UP9tp6BNxoQ"
+      107
     ],
     "3": [
       "I Went to the Dentist",
       "vBxUjQSMjLg",
-      106,
-      "https://aaronorelup.com/labs/strange-signals/#video-vBxUjQSMjLg",
-      "https://www.youtube.com/watch?v=vBxUjQSMjLg"
+      106
     ],
     "4": [
       "Every Time I See Text, This Game Starts and I Can’t Read",
       "ZazJZORBMBA",
-      105,
-      "https://aaronorelup.com/labs/strange-signals/#video-ZazJZORBMBA",
-      "https://www.youtube.com/watch?v=ZazJZORBMBA"
+      105
     ],
     "5": [
       "Exactly How It Feels Just Before You Wake Up",
       "mGC0Eh7jjsM",
-      104,
-      "https://aaronorelup.com/labs/strange-signals/#video-mGC0Eh7jjsM",
-      "https://www.youtube.com/watch?v=mGC0Eh7jjsM"
+      104
     ],
     "6": [
       "Colorless and Transparent",
       "2dZrkvhfboA",
-      103,
-      "https://aaronorelup.com/labs/strange-signals/#video-2dZrkvhfboA",
-      "https://www.youtube.com/watch?v=2dZrkvhfboA"
+      103
     ],
     "7": [
       "The Missing Controller",
       "qQt-dj109Ss",
-      102,
-      "https://aaronorelup.com/labs/strange-signals/#video-qQt-dj109Ss",
-      "https://www.youtube.com/watch?v=qQt-dj109Ss"
+      102
     ],
     "8": [
       "Please Hit the Crystals",
       "Lkjh3-pXaeU",
-      101,
-      "https://aaronorelup.com/labs/strange-signals/#video-Lkjh3-pXaeU",
-      "https://www.youtube.com/watch?v=Lkjh3-pXaeU"
+      101
     ],
     "9": [
       "Things I Discovered in Grade School That Aren’t Online Yet",
       "yZ2OUHn8aSA",
-      100,
-      "https://aaronorelup.com/labs/strange-signals/#video-yZ2OUHn8aSA",
-      "https://www.youtube.com/watch?v=yZ2OUHn8aSA"
+      100
     ],
     "10": [
       "I’m Glad It Wasn’t 173 (Not Scary)",
       "hiDJJL5AaBQ",
-      99,
-      "https://aaronorelup.com/labs/strange-signals/#video-hiDJJL5AaBQ",
-      "https://www.youtube.com/watch?v=hiDJJL5AaBQ"
+      99
     ],
     "11": [
       "Say “Isn’t Hetchiresu a Little Unsatisfying?”",
       "aVieyFY5hVw",
-      98,
-      "https://aaronorelup.com/labs/strange-signals/#video-aVieyFY5hVw",
-      "https://www.youtube.com/watch?v=aVieyFY5hVw"
+      98
     ],
     "12": [
       "Out Came a Minus Death Poem",
       "L4VIAXrGZoQ",
-      97,
-      "https://aaronorelup.com/labs/strange-signals/#video-L4VIAXrGZoQ",
-      "https://www.youtube.com/watch?v=L4VIAXrGZoQ"
+      97
     ],
     "13": [
       "Hozake · Oh, Give Me a Break",
       "Stqqxvl5e-A",
-      96,
-      "https://aaronorelup.com/labs/strange-signals/#video-Stqqxvl5e-A",
-      "https://www.youtube.com/watch?v=Stqqxvl5e-A"
+      96
     ],
     "14": [
       "The Scene’s Zoo",
       "_oQ4wb0NbcQ",
-      95,
-      "https://aaronorelup.com/labs/strange-signals/#video-_oQ4wb0NbcQ",
-      "https://www.youtube.com/watch?v=_oQ4wb0NbcQ"
+      95
     ],
     "15": [
       "Here and There with Kasane Teto",
       "-_8wznY2NoA",
-      94,
-      "https://aaronorelup.com/labs/strange-signals/#video--_8wznY2NoA",
-      "https://www.youtube.com/watch?v=-_8wznY2NoA"
+      94
     ],
     "16": [
       "Speedrunning My Own Game to the Worst Ending",
       "0Gtmjn83VQ0",
-      93,
-      "https://aaronorelup.com/labs/strange-signals/#video-0Gtmjn83VQ0",
-      "https://www.youtube.com/watch?v=0Gtmjn83VQ0"
+      93
     ],
     "17": [
       "This Is XS",
       "-4nb3Qux5nA",
-      92,
-      "https://aaronorelup.com/labs/strange-signals/#video--4nb3Qux5nA",
-      "https://www.youtube.com/watch?v=-4nb3Qux5nA"
+      92
     ],
     "18": [
       "A Trash Fight in a Stereogram",
       "V19ztP7Zu7M",
-      91,
-      "https://aaronorelup.com/labs/strange-signals/#video-V19ztP7Zu7M",
-      "https://www.youtube.com/watch?v=V19ztP7Zu7M"
+      91
     ],
     "19": [
       "An Original Sutra, Sung Solo",
       "JcwkgD5zEeQ",
-      90,
-      "https://aaronorelup.com/labs/strange-signals/#video-JcwkgD5zEeQ",
-      "https://www.youtube.com/watch?v=JcwkgD5zEeQ"
+      90
     ],
     "20": [
       "Road Rage on the News Thirty Years Ago",
       "F1Dfyc4vtVY",
-      89,
-      "https://aaronorelup.com/labs/strange-signals/#video-F1Dfyc4vtVY",
-      "https://www.youtube.com/watch?v=F1Dfyc4vtVY"
+      89
     ],
     "21": [
       "The Dragon in My Heart",
       "Fc6r6itsMWw",
-      88,
-      "https://aaronorelup.com/labs/strange-signals/#video-Fc6r6itsMWw",
-      "https://www.youtube.com/watch?v=Fc6r6itsMWw"
+      88
     ],
     "22": [
       "Nyori-kun 4 · The Digital Division",
       "4BH9f2skiLM",
-      87,
-      "https://aaronorelup.com/labs/strange-signals/#video-4BH9f2skiLM",
-      "https://www.youtube.com/watch?v=4BH9f2skiLM"
+      87
     ],
     "23": [
       "Hasuro",
       "paTEldcNq48",
-      86,
-      "https://aaronorelup.com/labs/strange-signals/#video-paTEldcNq48",
-      "https://www.youtube.com/watch?v=paTEldcNq48"
+      86
     ],
     "24": [
       "Rookie VTuber vs. the Sealed Box",
       "CFtkLxV6UMs",
-      85,
-      "https://aaronorelup.com/labs/strange-signals/#video-CFtkLxV6UMs",
-      "https://www.youtube.com/watch?v=CFtkLxV6UMs"
+      85
     ],
     "25": [
       "Motor Synthecycle Racing Battle",
       "jSVK5mhTV1s",
-      84,
-      "https://aaronorelup.com/labs/strange-signals/#video-jSVK5mhTV1s",
-      "https://www.youtube.com/watch?v=jSVK5mhTV1s"
+      84
     ],
     "26": [
       "The Cetus Kindergarten Pageant",
       "1IURx9KYTLs",
-      83,
-      "https://aaronorelup.com/labs/strange-signals/#video-1IURx9KYTLs",
-      "https://www.youtube.com/watch?v=1IURx9KYTLs"
+      83
     ],
     "27": [
       "The Creators Make Their Move",
       "8C3LrMzZOAA",
-      82,
-      "https://aaronorelup.com/labs/strange-signals/#video-8C3LrMzZOAA",
-      "https://www.youtube.com/watch?v=8C3LrMzZOAA"
+      82
     ],
     "28": [
       "Palfrom",
       "7qTl8QryoHY",
-      81,
-      "https://aaronorelup.com/labs/strange-signals/#video-7qTl8QryoHY",
-      "https://www.youtube.com/watch?v=7qTl8QryoHY"
+      81
     ],
     "29": [
       "Leave It to AI",
       "BM6w0vcQedE",
-      80,
-      "https://aaronorelup.com/labs/strange-signals/#video-BM6w0vcQedE",
-      "https://www.youtube.com/watch?v=BM6w0vcQedE"
+      80
     ],
     "30": [
       "The Wrong Celebrity Comes Back to School",
       "YfLhxVFOV2s",
-      79,
-      "https://aaronorelup.com/labs/strange-signals/#video-YfLhxVFOV2s",
-      "https://www.youtube.com/watch?v=YfLhxVFOV2s"
+      79
     ],
     "31": [
       "Jai Ball",
       "m8ErgDgVpZw",
-      78,
-      "https://aaronorelup.com/labs/strange-signals/#video-m8ErgDgVpZw",
-      "https://www.youtube.com/watch?v=m8ErgDgVpZw"
+      78
     ],
     "32": [
       "Everyday Life with Becky",
       "vbZ0WnT66cU",
-      77,
-      "https://aaronorelup.com/labs/strange-signals/#video-vbZ0WnT66cU",
-      "https://www.youtube.com/watch?v=vbZ0WnT66cU"
+      77
     ],
     "33": [
       "Scrapped",
       "mhp6GVWEaFI",
-      76,
-      "https://aaronorelup.com/labs/strange-signals/#video-mhp6GVWEaFI",
-      "https://www.youtube.com/watch?v=mhp6GVWEaFI"
+      76
     ],
     "34": [
       "Azteca-chan’s Internet Sacrifice",
       "IafvFpb4H1I",
-      75,
-      "https://aaronorelup.com/labs/strange-signals/#video-IafvFpb4H1I",
-      "https://www.youtube.com/watch?v=IafvFpb4H1I"
+      75
     ],
     "35": [
       "Jidai no Sakana · A Snack for the Times",
       "viZv-Ua9hIQ",
-      74,
-      "https://aaronorelup.com/labs/strange-signals/#video-viZv-Ua9hIQ",
-      "https://www.youtube.com/watch?v=viZv-Ua9hIQ"
+      74
     ],
     "36": [
       "Or Aim to Be the Highest Human Rights Moralist",
       "GjVCYhpkJiA",
-      73,
-      "https://aaronorelup.com/labs/strange-signals/#video-GjVCYhpkJiA",
-      "https://www.youtube.com/watch?v=GjVCYhpkJiA"
+      73
     ],
     "37": [
       "Cosmic Outer Ear Mining Co.",
       "nMr_eYFcj7Y",
-      72,
-      "https://aaronorelup.com/labs/strange-signals/#video-nMr_eYFcj7Y",
-      "https://www.youtube.com/watch?v=nMr_eYFcj7Y"
+      72
     ],
     "38": [
       "Thy Body, Which Thou Lettest Me Enjoy",
       "_3Qsp3i08B4",
-      71,
-      "https://aaronorelup.com/labs/strange-signals/#video-_3Qsp3i08B4",
-      "https://www.youtube.com/watch?v=_3Qsp3i08B4"
+      71
     ],
     "39": [
       "It Broke",
       "tQJPn7ZrHQw",
-      70,
-      "https://aaronorelup.com/labs/strange-signals/#video-tQJPn7ZrHQw",
-      "https://www.youtube.com/watch?v=tQJPn7ZrHQw"
+      70
     ],
     "40": [
       "Nyori-kun 3 · Unkemen",
       "wmNQCfo8Q4k",
-      69,
-      "https://aaronorelup.com/labs/strange-signals/#video-wmNQCfo8Q4k",
-      "https://www.youtube.com/watch?v=wmNQCfo8Q4k"
+      69
     ],
     "41": [
       "Bo · A forest of doubles",
       "WkRJf_TIpgc",
-      68,
-      "https://aaronorelup.com/labs/strange-signals/#video-WkRJf_TIpgc",
-      "https://www.youtube.com/watch?v=WkRJf_TIpgc"
+      68
     ],
     "42": [
       "A Slightly Left-Leaning Educational Show",
       "PgKgEVUVLok",
-      67,
-      "https://aaronorelup.com/labs/strange-signals/#video-PgKgEVUVLok",
-      "https://www.youtube.com/watch?v=PgKgEVUVLok"
+      67
     ],
     "43": [
       "Contrary Blind Faith",
       "EvBmFnuG0-Y",
-      66,
-      "https://aaronorelup.com/labs/strange-signals/#video-EvBmFnuG0-Y",
-      "https://www.youtube.com/watch?v=EvBmFnuG0-Y"
+      66
     ],
     "44": [
       "Nyori-kun 2 · Time to Train",
       "N4nDLMdiXnw",
-      65,
-      "https://aaronorelup.com/labs/strange-signals/#video-N4nDLMdiXnw",
-      "https://www.youtube.com/watch?v=N4nDLMdiXnw"
+      65
     ],
     "45": [
       "Out of Ink",
       "dCmc5FvZh5s",
-      64,
-      "https://aaronorelup.com/labs/strange-signals/#video-dCmc5FvZh5s",
-      "https://www.youtube.com/watch?v=dCmc5FvZh5s"
+      64
     ],
     "46": [
       "Now Hiring at the Death Game Factory",
       "gRxAfgOu7lI",
-      63,
-      "https://aaronorelup.com/labs/strange-signals/#video-gRxAfgOu7lI",
-      "https://www.youtube.com/watch?v=gRxAfgOu7lI"
+      63
     ],
     "47": [
       "Full Chance!",
       "DMK0QjnDoGc",
-      62,
-      "https://aaronorelup.com/labs/strange-signals/#video-DMK0QjnDoGc",
-      "https://www.youtube.com/watch?v=DMK0QjnDoGc"
+      62
     ],
     "48": [
       "This Is How the World Ends",
       "gRiQDRZSM0U",
-      61,
-      "https://aaronorelup.com/labs/strange-signals/#video-gRiQDRZSM0U",
-      "https://www.youtube.com/watch?v=gRiQDRZSM0U"
+      61
     ],
     "49": [
       "Ideology",
       "WwrGOKc4twk",
-      60,
-      "https://aaronorelup.com/labs/strange-signals/#video-WwrGOKc4twk",
-      "https://www.youtube.com/watch?v=WwrGOKc4twk"
+      60
     ],
     "50": [
       "The Uncanny Dog Walk!!",
       "KuAoD2u6L6g",
-      59,
-      "https://aaronorelup.com/labs/strange-signals/#video-KuAoD2u6L6g",
-      "https://www.youtube.com/watch?v=KuAoD2u6L6g"
+      59
     ],
     "51": [
       "666",
       "3_ysMUCTscw",
-      58,
-      "https://aaronorelup.com/labs/strange-signals/#video-3_ysMUCTscw",
-      "https://www.youtube.com/watch?v=3_ysMUCTscw"
+      58
     ],
     "52": [
       "Nyori-kun · The Courtyard",
       "u2WPBHt7ePM",
-      57,
-      "https://aaronorelup.com/labs/strange-signals/#video-u2WPBHt7ePM",
-      "https://www.youtube.com/watch?v=u2WPBHt7ePM"
+      57
     ],
     "53": [
       "Caterpillar Idols",
       "iOEiLPw6u4k",
-      56,
-      "https://aaronorelup.com/labs/strange-signals/#video-iOEiLPw6u4k",
-      "https://www.youtube.com/watch?v=iOEiLPw6u4k"
+      56
     ],
     "54": [
       "Madame Dorio",
       "JrZIBUGZCxg",
-      55,
-      "https://aaronorelup.com/labs/strange-signals/#video-JrZIBUGZCxg",
-      "https://www.youtube.com/watch?v=JrZIBUGZCxg"
+      55
     ],
     "55": [
       "The Sand Animation (AEIOU)",
       "CN3qaq20ivY",
-      54,
-      "https://aaronorelup.com/labs/strange-signals/#video-CN3qaq20ivY",
-      "https://www.youtube.com/watch?v=CN3qaq20ivY"
+      54
     ],
     "56": [
       "The Book of Adventure 2",
       "XCqUBb51bWI",
-      53,
-      "https://aaronorelup.com/labs/strange-signals/#video-XCqUBb51bWI",
-      "https://www.youtube.com/watch?v=XCqUBb51bWI"
+      53
     ],
     "58": [
       "Rainbow Road for Flowing Noodles",
       "hjMWBRj7PiY",
-      52,
-      "https://aaronorelup.com/labs/strange-signals/#video-hjMWBRj7PiY",
-      "https://www.youtube.com/watch?v=hjMWBRj7PiY"
+      52
     ],
     "59": [
       "(Tsu)yu After Dark",
       "GJtiZcgFtz4",
-      51,
-      "https://aaronorelup.com/labs/strange-signals/#video-GJtiZcgFtz4",
-      "https://www.youtube.com/watch?v=GJtiZcgFtz4"
+      51
     ],
     "60": [
       "I Turned It Straight into EDM",
       "_0-qWg_S41g",
-      50,
-      "https://aaronorelup.com/labs/strange-signals/#video-_0-qWg_S41g",
-      "https://www.youtube.com/watch?v=_0-qWg_S41g"
+      50
     ],
     "61": [
       "Big Sister and the Mandelbrot Set",
       "i81cBw0jP64",
-      49,
-      "https://aaronorelup.com/labs/strange-signals/#video-i81cBw0jP64",
-      "https://www.youtube.com/watch?v=i81cBw0jP64"
+      49
     ],
     "62": [
       "A Sense of Irresponsibility",
       "-hwBfmYZRO8",
-      48,
-      "https://aaronorelup.com/labs/strange-signals/#video--hwBfmYZRO8",
-      "https://www.youtube.com/watch?v=-hwBfmYZRO8"
+      48
     ],
     "63": [
       "Radio Exercises in Electro Swing",
       "ZvsNuyXhvZ4",
-      47,
-      "https://aaronorelup.com/labs/strange-signals/#video-ZvsNuyXhvZ4",
-      "https://www.youtube.com/watch?v=ZvsNuyXhvZ4"
+      47
     ],
     "64": [
       "With BOSS",
       "h7FQr9wGXPU",
-      46,
-      "https://aaronorelup.com/labs/strange-signals/#video-h7FQr9wGXPU",
-      "https://www.youtube.com/watch?v=h7FQr9wGXPU"
+      46
     ],
     "65": [
       "Super Exciting Park",
       "-il5AZGBRJo",
-      45,
-      "https://aaronorelup.com/labs/strange-signals/#video--il5AZGBRJo",
-      "https://www.youtube.com/watch?v=-il5AZGBRJo"
+      45
     ],
     "66": [
       "I Remembered It and Made It EDM",
       "JQC_gYF6XJo",
-      44,
-      "https://aaronorelup.com/labs/strange-signals/#video-JQC_gYF6XJo",
-      "https://www.youtube.com/watch?v=JQC_gYF6XJo"
+      44
     ],
     "67": [
       "The Ant, the Grasshopper and the World We Live In",
       "c900tHLi7Y0",
-      43,
-      "https://aaronorelup.com/labs/strange-signals/#video-c900tHLi7Y0",
-      "https://www.youtube.com/watch?v=c900tHLi7Y0"
+      43
     ],
     "68": [
       "Robot Paruta Goes EDM",
       "axbHPUIqPZ8",
-      42,
-      "https://aaronorelup.com/labs/strange-signals/#video-axbHPUIqPZ8",
-      "https://www.youtube.com/watch?v=axbHPUIqPZ8"
+      42
     ],
     "69": [
       "I Turned Hiragana into EDM",
       "T87-VPUxLlk",
-      41,
-      "https://aaronorelup.com/labs/strange-signals/#video-T87-VPUxLlk",
-      "https://www.youtube.com/watch?v=T87-VPUxLlk"
+      41
     ],
     "70": [
       "Brain",
       "GOR6L48Mc4w",
-      40,
-      "https://aaronorelup.com/labs/strange-signals/#video-GOR6L48Mc4w",
-      "https://www.youtube.com/watch?v=GOR6L48Mc4w"
+      40
     ],
     "71": [
       "Big Sister’s Prison Break",
       "bDH8wkWImZ8",
-      39,
-      "https://aaronorelup.com/labs/strange-signals/#video-bDH8wkWImZ8",
-      "https://www.youtube.com/watch?v=bDH8wkWImZ8"
+      39
     ],
     "72": [
       "Yikes, with a Side of EDM",
       "FVVZr0pxI8Q",
-      38,
-      "https://aaronorelup.com/labs/strange-signals/#video-FVVZr0pxI8Q",
-      "https://www.youtube.com/watch?v=FVVZr0pxI8Q"
+      38
     ],
     "73": [
       "The Song I Use at the End",
       "6cpYOv6m6JQ",
-      37,
-      "https://aaronorelup.com/labs/strange-signals/#video-6cpYOv6m6JQ",
-      "https://www.youtube.com/watch?v=6cpYOv6m6JQ"
+      37
     ],
     "74": [
       "The 1,000-Subscriber Q&A and Pachinko Tournament",
       "7TDMBVM8gp0",
-      36,
-      "https://aaronorelup.com/labs/strange-signals/#video-7TDMBVM8gp0",
-      "https://www.youtube.com/watch?v=7TDMBVM8gp0"
+      36
     ],
     "75": [
       "An Interview That Sounds Foreign, Set to EDM",
       "2wmxCe7ljls",
-      35,
-      "https://aaronorelup.com/labs/strange-signals/#video-2wmxCe7ljls",
-      "https://www.youtube.com/watch?v=2wmxCe7ljls"
+      35
     ],
     "76": [
       "King of the Mascots",
       "cQoOUHaXj6g",
-      34,
-      "https://aaronorelup.com/labs/strange-signals/#video-cQoOUHaXj6g",
-      "https://www.youtube.com/watch?v=cQoOUHaXj6g"
+      34
     ],
     "77": [
       "Drizzle",
       "YbP--CrAMJQ",
-      33,
-      "https://aaronorelup.com/labs/strange-signals/#video-YbP--CrAMJQ",
-      "https://www.youtube.com/watch?v=YbP--CrAMJQ"
+      33
     ],
     "78": [
       "Tokyo Tech Lays Waste to Osaka",
       "6gtRNI6wuLI",
-      32,
-      "https://aaronorelup.com/labs/strange-signals/#video-6gtRNI6wuLI",
-      "https://www.youtube.com/watch?v=6gtRNI6wuLI"
+      32
     ],
     "79": [
       "A Party Animal’s New Year",
       "FArTRxTS3Q8",
-      31,
-      "https://aaronorelup.com/labs/strange-signals/#video-FArTRxTS3Q8",
-      "https://www.youtube.com/watch?v=FArTRxTS3Q8"
+      31
     ],
     "80": [
       "A Gibbon That Sounds Like an Old Guy",
       "jT93us2qIV8",
-      30,
-      "https://aaronorelup.com/labs/strange-signals/#video-jT93us2qIV8",
-      "https://www.youtube.com/watch?v=jT93us2qIV8"
+      30
     ],
     "81": [
       "Turtle Dove EDM",
       "JQVKkjA0law",
-      29,
-      "https://aaronorelup.com/labs/strange-signals/#video-JQVKkjA0law",
-      "https://www.youtube.com/watch?v=JQVKkjA0law"
+      29
     ],
     "82": [
       "Dragon Quest Mind Games",
       "9cxV6SHSPDg",
-      28,
-      "https://aaronorelup.com/labs/strange-signals/#video-9cxV6SHSPDg",
-      "https://www.youtube.com/watch?v=9cxV6SHSPDg"
+      28
     ],
     "83": [
       "The Autumn Sweet Potato Roast",
       "UgYzDDTyJo8",
-      27,
-      "https://aaronorelup.com/labs/strange-signals/#video-UgYzDDTyJo8",
-      "https://www.youtube.com/watch?v=UgYzDDTyJo8"
+      27
     ],
     "84": [
       "Big Sister Gets a Body",
       "7EMqN7iiOns",
-      26,
-      "https://aaronorelup.com/labs/strange-signals/#video-7EMqN7iiOns",
-      "https://www.youtube.com/watch?v=7EMqN7iiOns"
+      26
     ],
     "85": [
       "The Game They’re Playing in Heaven",
       "p_cWHBgn4Oo",
-      25,
-      "https://aaronorelup.com/labs/strange-signals/#video-p_cWHBgn4Oo",
-      "https://www.youtube.com/watch?v=p_cWHBgn4Oo"
+      25
     ],
     "86": [
       "Virtual Gorori, Party Animal",
       "OSx6mrYQARo",
-      24,
-      "https://aaronorelup.com/labs/strange-signals/#video-OSx6mrYQARo",
-      "https://www.youtube.com/watch?v=OSx6mrYQARo"
+      24
     ],
     "87": [
       "I Bought a Cheap AI Shoulder Massager",
       "u2bDNxqsfzM",
-      23,
-      "https://aaronorelup.com/labs/strange-signals/#video-u2bDNxqsfzM",
-      "https://www.youtube.com/watch?v=u2bDNxqsfzM"
+      23
     ],
     "88": [
       "Red Light, Green Light to a Tropical Beat",
       "ZDVWmF9evOQ",
-      22,
-      "https://aaronorelup.com/labs/strange-signals/#video-ZDVWmF9evOQ",
-      "https://www.youtube.com/watch?v=ZDVWmF9evOQ"
+      22
     ],
     "89": [
       "A Virtual YouTuber’s Stupidly Cool Daily Routine",
       "roLBFM9Ar98",
-      21,
-      "https://aaronorelup.com/labs/strange-signals/#video-roLBFM9Ar98",
-      "https://www.youtube.com/watch?v=roLBFM9Ar98"
+      21
     ],
     "90": [
       "A Virtual YouTuber’s Anime Opening",
       "sHqihhPsU5Y",
-      20,
-      "https://aaronorelup.com/labs/strange-signals/#video-sHqihhPsU5Y",
-      "https://www.youtube.com/watch?v=sHqihhPsU5Y"
+      20
     ],
     "91": [
       "A Song to Cheer You Up, or Almost",
       "WufrI6t5yE8",
-      19,
-      "https://aaronorelup.com/labs/strange-signals/#video-WufrI6t5yE8",
-      "https://www.youtube.com/watch?v=WufrI6t5yE8"
+      19
     ],
     "92": [
       "A Pretty Girl Tries Pooping",
       "cfd2PSPOt1k",
-      18,
-      "https://aaronorelup.com/labs/strange-signals/#video-cfd2PSPOt1k",
-      "https://www.youtube.com/watch?v=cfd2PSPOt1k"
+      18
     ],
     "93": [
       "A Drawing Song for NamoNamo",
       "-XWkR_qrSBo",
-      17,
-      "https://aaronorelup.com/labs/strange-signals/#video--XWkR_qrSBo",
-      "https://www.youtube.com/watch?v=-XWkR_qrSBo"
+      17
     ],
     "94": [
       "A Hundred Subscribers and a Name to Pick",
       "R4eRcDdJ8aQ",
-      16,
-      "https://aaronorelup.com/labs/strange-signals/#video-R4eRcDdJ8aQ",
-      "https://www.youtube.com/watch?v=R4eRcDdJ8aQ"
+      16
     ],
     "95": [
       "Fish Rock",
       "oIYw5G6MK3A",
-      15,
-      "https://aaronorelup.com/labs/strange-signals/#video-oIYw5G6MK3A",
-      "https://www.youtube.com/watch?v=oIYw5G6MK3A"
+      15
     ],
     "96": [
       "Ajotto’s First Post, Again",
       "PXm39yq1Qtg",
-      14,
-      "https://aaronorelup.com/labs/strange-signals/#video-PXm39yq1Qtg",
-      "https://www.youtube.com/watch?v=PXm39yq1Qtg"
+      14
     ],
     "97": [
       "The Jagariko Job Interview",
       "8FEntVWFKf8",
-      13,
-      "https://aaronorelup.com/labs/strange-signals/#video-8FEntVWFKf8",
-      "https://www.youtube.com/watch?v=8FEntVWFKf8"
+      13
     ],
     "98": [
       "A Rookie VTuber Catches a Virus",
       "v0C-VEOX1SM",
-      12,
-      "https://aaronorelup.com/labs/strange-signals/#video-v0C-VEOX1SM",
-      "https://www.youtube.com/watch?v=v0C-VEOX1SM"
+      12
     ],
     "99": [
       "Together with a Rookie VTuber",
       "IJEV7I-kcPU",
-      11,
-      "https://aaronorelup.com/labs/strange-signals/#video-IJEV7I-kcPU",
-      "https://www.youtube.com/watch?v=IJEV7I-kcPU"
+      11
     ],
     "100": [
       "Playing the Singing Big Sister",
       "hnEJfjh2IEU",
-      10,
-      "https://aaronorelup.com/labs/strange-signals/#video-hnEJfjh2IEU",
-      "https://www.youtube.com/watch?v=hnEJfjh2IEU"
+      10
     ],
     "101": [
       "Hotel New Awaji Goes EDM",
       "-LaNk-mw6lI",
-      9,
-      "https://aaronorelup.com/labs/strange-signals/#video--LaNk-mw6lI",
-      "https://www.youtube.com/watch?v=-LaNk-mw6lI"
+      9
     ],
     "102": [
       "First Upload. The High School Dance Track",
       "zAKMr3SdHoY",
-      8,
-      "https://aaronorelup.com/labs/strange-signals/#video-zAKMr3SdHoY",
-      "https://www.youtube.com/watch?v=zAKMr3SdHoY"
+      8
     ],
     "103": [
       "First Upload. I Tried Making EDM",
       "LOXpUTMNZm4",
-      7,
-      "https://aaronorelup.com/labs/strange-signals/#video-LOXpUTMNZm4",
-      "https://www.youtube.com/watch?v=LOXpUTMNZm4"
+      7
     ],
     "104": [
       "When Toshiba Drops Sazae-san",
       "A4ktGNvBGgI",
-      6,
-      "https://aaronorelup.com/labs/strange-signals/#video-A4ktGNvBGgI",
-      "https://www.youtube.com/watch?v=A4ktGNvBGgI"
+      6
     ],
     "105": [
       "I’m New to Composing. This One’s Called Poop.",
       "JjMrpddVQPU",
-      5,
-      "https://aaronorelup.com/labs/strange-signals/#video-JjMrpddVQPU",
-      "https://www.youtube.com/watch?v=JjMrpddVQPU"
+      5
     ],
     "106": [
       "Dirty Work for Acoustic Guitar",
       "gw2mncjUqcM",
-      4,
-      "https://aaronorelup.com/labs/strange-signals/#video-gw2mncjUqcM",
-      "https://www.youtube.com/watch?v=gw2mncjUqcM"
+      4
     ],
     "107": [
       "Mercy on One Guitar",
       "TuFSJUI7qCo",
-      3,
-      "https://aaronorelup.com/labs/strange-signals/#video-TuFSJUI7qCo",
-      "https://www.youtube.com/watch?v=TuFSJUI7qCo"
+      3
     ],
     "108": [
       "Moai",
       "i0e26bjBIZo",
-      2,
-      "https://aaronorelup.com/labs/strange-signals/#video-i0e26bjBIZo",
-      "https://www.youtube.com/watch?v=i0e26bjBIZo"
+      2
     ],
     "109": [
       "My First Upload",
       "0p0N4-_j5i0",
-      1,
-      "https://aaronorelup.com/labs/strange-signals/#video-0p0N4-_j5i0",
-      "https://www.youtube.com/watch?v=0p0N4-_j5i0"
+      1
     ]
   },
   "viewingOrders": {
-    "Follow the ball by ear": [
+    "How Jai Ball and other games let you play by ear": [
       31,
       25,
       0,
       3
     ],
-    "Where did that tune come from?": [
+    "How bird calls and TV jingles become dance music": [
       81,
       80,
       101,
@@ -847,7 +631,7 @@
       58,
       66
     ],
-    "The playground follows you home": [
+    "How a familiar park turns into a recurring nightmare": [
       65,
       60,
       59,
@@ -857,7 +641,7 @@
       54,
       5
     ],
-    "What can a fish do with two hands?": [
+    "Ajotto the fish man, from choosing the channel name to becoming dinner": [
       96,
       94,
       89,
@@ -868,7 +652,7 @@
       85,
       76
     ],
-    "When the words start dancing": [
+    "How Kasane Teto’s curls and Japanese lettering turn into choreography": [
       15,
       11,
       1,
@@ -878,7 +662,7 @@
       69,
       4
     ],
-    "Two boys walk into the credits": [
+    "Nyori and Debisu’s friendship, in order from the schoolyard to the fourth episode": [
       52,
       50,
       44,
@@ -887,7 +671,7 @@
       36,
       22
     ],
-    "Please sing along with the chickens": [
+    "Big Sister’s children’s shows, from a choir of heads to a drawing lesson": [
       99,
       100,
       93,
@@ -896,7 +680,7 @@
       61,
       86
     ],
-    "A very local television station": [
+    "From a living room parade to a fake Friday night music show": [
       109,
       79,
       78,
@@ -906,7 +690,7 @@
       35,
       26
     ],
-    "Save here at your own risk": [
+    "Games where losing your progress becomes the point": [
       74,
       13,
       70,
@@ -916,7 +700,7 @@
       7,
       38
     ],
-    "The very helpful authorities": [
+    "How job recruiters, teachers and newsreaders make cruelty sound reasonable": [
       97,
       98,
       46,
@@ -929,7 +713,7 @@
       9,
       8
     ],
-    "Shows that owe us another episode": [
+    "Opening credits and cliffhangers for TV series that never existed": [
       95,
       91,
       90,
@@ -938,7 +722,7 @@
       12,
       2
     ],
-    "How big is the DJ?": [
+    "From a doll’s headphones to a city-sized turntable in the dance videos": [
       77,
       68,
       51,
@@ -949,7 +733,7 @@
       48,
       17
     ],
-    "Keep one thing in sight": [
+    "How one repeating shape helps you follow a changing scene": [
       108,
       55,
       49,
@@ -960,7 +744,7 @@
       10,
       18
     ],
-    "A concert in one corner of the room": [
+    "What to watch in Barbapapa’s early guitar performances": [
       107,
       106,
       105,
@@ -974,7 +758,7 @@
     [
       "late-wrist",
       "Movement",
-      "The wrist arrives last",
+      "Why a stiff sprint and a fluid dance both get a laugh",
       [
         [
           31,
@@ -996,7 +780,7 @@
     [
       "triangle-roof",
       "Scenery",
-      "How many triangles make a roof?",
+      "How the singer’s cheap-looking triangles grow into a concert dome",
       [
         [
           35,
@@ -1018,7 +802,7 @@
     [
       "who-has-the-ball",
       "Possession",
-      "Who’s playing now?",
+      "How the music tells you which team has the ball in Jai Ball",
       [
         [
           31,
@@ -1040,7 +824,7 @@
     [
       "five-coos",
       "Calls",
-      "Can you sing like a dove?",
+      "How the rhythm of a dove’s call becomes a tune",
       [
         [
           81,
@@ -1062,7 +846,7 @@
     [
       "teto-curls",
       "Character",
-      "A pigtail made of crocodiles",
+      "Recognizing Kasane Teto by the shape of her red curls",
       [
         [
           11,
@@ -1084,7 +868,7 @@
     [
       "three-hens",
       "Character",
-      "The hens give her away",
+      "How three hens connect Big Sister’s two TV debuts",
       [
         [
           100,
@@ -1106,7 +890,7 @@
     [
       "hungry-screen",
       "Perspective",
-      "Did it bite the picture too?",
+      "Why a bite breaks the dialogue box in The Missing Controller",
       [
         [
           7,
@@ -1128,7 +912,7 @@
     [
       "uneven-bow",
       "Crowds",
-      "Who missed the bow?",
+      "How one child’s late bow draws your eye through a crowd",
       [
         [
           26,
@@ -1150,7 +934,7 @@
     [
       "party-mail",
       "Power",
-      "Who signs the fan mail?",
+      "How a child gets a TV host to insult the leader twice",
       [
         [
           42,
@@ -1165,14 +949,14 @@
         67,
         202
       ],
-      "A fan transcript catches a delicious breach of etiquette on a mock Communist children’s show. The host reads an eight-year-old’s pen name twice, each time calling the leader an idiot. At a press conference in another film, a conqueror’s plan for human rights stalls over three reward points. I love the bathos here, the sudden drop from affairs of state to customer service.",
+      "A fan transcript catches a delicious breach of etiquette on a mock Communist children’s show. The host reads an eight-year-old’s pen name twice, each time calling the leader an idiot. Whether he notices is left open. At a press conference in another film, a conqueror’s plan for human rights stalls over three reward points. I love the bathos here, the sudden drop from affairs of state to customer service.",
       "The botched transfer could be a dig at subcontracting, and neither joke tells us where Barbapapa stands politically.",
       "In a comic, give a palace guard a list of banned nicknames for the king. Have him read it aloud at every checkpoint as the royal carriage passes."
     ],
     [
       "pick-a-button",
       "Play",
-      "Did you pick a color?",
+      "Why a remote control makes a fixed ending feel like your decision",
       [
         [
           20,
@@ -1194,7 +978,7 @@
     [
       "friend-at-the-crossing",
       "Continuity",
-      "Who won a promise from the ruler?",
+      "A fan theory about Nyori and the ruler’s promise to preserve freedom",
       [
         [
           36,
@@ -1216,7 +1000,7 @@
     [
       "keeping-pace",
       "Continuity",
-      "Watch the big hand",
+      "Why Nyori’s changing stride matters to his friendship with Debisu",
       [
         [
           52,
@@ -1238,7 +1022,7 @@
     [
       "toy-dividends",
       "Language",
-      "What does a toy earn?",
+      "How a song about sharing toys turns into a lesson in capital and profit",
       [
         [
           42,
@@ -1260,7 +1044,7 @@
     [
       "after-you",
       "Language",
-      "Can you get past “after you”?",
+      "How Japanese letters form a corridor in a video game",
       [
         [
           69,
@@ -1282,7 +1066,7 @@
     [
       "sick-days",
       "Tenderness",
-      "Does a computer feel the cold?",
+      "How a song about a broken computer starts to sound like a farewell",
       [
         [
           39,
@@ -1304,7 +1088,7 @@
     [
       "floor-show",
       "Reuse",
-      "The cupboard gets a second stunt",
+      "Why reusing a room makes you expect the floor to fall apart",
       [
         [
           89,
@@ -1323,5 +1107,51 @@
       "The massager’s own chart gives it tremendous power and almost no technique, quite enough warning even on a first visit.",
       "In a stage farce, rig a kitchen cupboard to fall off the wall on cue. In the next act, let a guest quietly rescue the good china as soon as the cook reaches for the mixer."
     ]
-  ]
+  ],
+  "reading": {
+    "about": [
+      "identity",
+      "career",
+      "studio",
+      "collaborations",
+      "fans"
+    ],
+    "watch": [
+      "jaiball",
+      "letter",
+      "controller",
+      "shrimp",
+      "synthecycle",
+      "points"
+    ],
+    "stories": [
+      "stories",
+      "nyori",
+      "hens",
+      "ajotto",
+      "teto",
+      "worlds",
+      "politics"
+    ],
+    "art": [
+      "bodies",
+      "dance",
+      "light",
+      "household",
+      "photographs",
+      "television",
+      "games",
+      "editing"
+    ],
+    "music": [
+      "jaiball",
+      "letter",
+      "shrimp",
+      "race",
+      "jokes",
+      "teto",
+      "birds",
+      "paruta"
+    ]
+  }
 }

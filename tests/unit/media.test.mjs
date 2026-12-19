@@ -16,7 +16,7 @@ const assets = (sizes) => ({
 });
 const get = (path, headers = {}) => new Request(`https://aaronorelup.com${path}`, { headers });
 
-test('only the two Strange Signals downloads override inline R2 metadata, including partial responses', async () => {
+test('legacy Barbapapa URLs download current filenames even on partial responses', async () => {
   const storage = {
     async get(_key, options) {
       const slice = options?.range?.get('Range') === 'bytes=0-0';
@@ -31,12 +31,15 @@ test('only the two Strange Signals downloads override inline R2 metadata, includ
     },
   };
   const prefix = '/labs/strange-signals/downloads/';
-  for (const [file, type] of [['strange-signals.html', 'application/octet-stream'], ['strange-signals-library.zip', 'application/zip']]) {
+  for (const [file, type, name] of [
+    ['strange-signals.html', 'application/octet-stream', 'Barbapapa.html'],
+    ['strange-signals-library.zip', 'application/zip', 'Barbapapa-library.zip'],
+  ]) {
     for (const small of [false, true]) {
       const result = await serve(get(prefix + file, small ? { Range: 'bytes=0-0' } : {}), { MEDIA: storage });
       assert.equal(result.status, small ? 206 : 200);
       assert.equal(result.headers.get('Content-Type'), type);
-      assert.equal(result.headers.get('Content-Disposition'), `attachment; filename="${file}"`);
+      assert.equal(result.headers.get('Content-Disposition'), `attachment; filename="${name}"`);
       assert.equal(result.headers.get('X-Content-Type-Options'), 'nosniff');
       assert.equal(result.headers.get('Content-Range'), small ? 'bytes 0-0/4' : null);
       assert.equal(await result.text(), small ? 'a' : 'abcd');

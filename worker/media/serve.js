@@ -18,8 +18,8 @@ const isMedia = (pathname) => MEDIA.test(pathname);
 
 // These two editions must download even if the object metadata suggests inline HTML.
 const GUIDE_DOWNLOADS = new Map([
-  ['labs/strange-signals/downloads/strange-signals.html', 'application/octet-stream'],
-  ['labs/strange-signals/downloads/strange-signals-library.zip', 'application/zip'],
+  ['labs/strange-signals/downloads/strange-signals.html', ['application/octet-stream', 'Barbapapa.html']],
+  ['labs/strange-signals/downloads/strange-signals-library.zip', ['application/zip', 'Barbapapa-library.zip']],
 ]);
 
 // The asset's length in bytes, or 0 when the list can't be read just now (the file then goes out whole).
@@ -79,8 +79,9 @@ async function fromR2(request, env, key) {
   const headers = new Headers({ ETag: object.httpEtag, 'Cache-Control': CACHE, 'Accept-Ranges': 'bytes', 'X-Media-Source': 'r2' });
   object.writeHttpMetadata(headers);
   if (GUIDE_DOWNLOADS.has(key)) {
-    headers.set('Content-Type', GUIDE_DOWNLOADS.get(key));
-    headers.set('Content-Disposition', `attachment; filename="${key.split('/').pop()}"`);
+    const [type, filename] = GUIDE_DOWNLOADS.get(key);
+    headers.set('Content-Type', type);
+    headers.set('Content-Disposition', `attachment; filename="${filename}"`);
     headers.set('X-Content-Type-Options', 'nosniff');
   }
   if (key.startsWith('read/')) headers.set('Cache-Control', IMMUTABLE);

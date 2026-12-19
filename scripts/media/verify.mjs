@@ -11,8 +11,8 @@ const manifest = readManifest();
 const paths = Object.keys(manifest);
 const failures = [];
 const guideDownloads = new Map([
-  ['/labs/strange-signals/downloads/strange-signals.html', 'application/octet-stream'],
-  ['/labs/strange-signals/downloads/strange-signals-library.zip', 'application/zip'],
+  ['/labs/strange-signals/downloads/strange-signals.html', ['application/octet-stream', 'Barbapapa.html']],
+  ['/labs/strange-signals/downloads/strange-signals-library.zip', ['application/zip', 'Barbapapa-library.zip']],
 ]);
 for (const path of guideDownloads.keys()) {
   if (!manifest[path]) failures.push(`${path}: missing from the media manifest`);
@@ -30,9 +30,11 @@ const check = async (url) => {
     source: res.headers.get('x-media-source'),
   };
   const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2' };
+  if (/^\/labs\/strange-signals\/stills\/case-media-[0-9a-f]{16}\.json$/.test(url)) want.type = 'application/json';
   if (guideDownloads.has(url)) {
-    want.type = guideDownloads.get(url);
-    want.disposition = `attachment; filename="${url.split('/').pop()}"`;
+    const [type, filename] = guideDownloads.get(url);
+    want.type = type;
+    want.disposition = `attachment; filename="${filename}"`;
     want.sniff = 'nosniff';
     got.disposition = res.headers.get('content-disposition');
     got.sniff = res.headers.get('x-content-type-options');

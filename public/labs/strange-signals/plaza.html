@@ -1,1 +1,1038 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Courtesy Bureau • Strange Signals</title><style>html{color-scheme:dark;background:#101316;color:#f4f1e7;font:16px Arial}body{margin:auto;max-width:1140px}a{display:inline-block;color:#dcff64;padding:14px}</style></head><body><div id="study"></div><a href="./#lab" target="_blank" rel="noopener">Explore the guide ↗</a><script src="lab.js"></script><script>window.initLab(document.getElementById("study"))</script></body></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https://aaronorelup.com; media-src 'self' https://aaronorelup.com">
+<title>The bookkeeping award</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 Arial,Helvetica,sans-serif;--ink:#1d2724;--paper:#f5f3eb;--green:#205544;--line:#bac0b6;color:var(--ink);background:var(--paper)}
+body{margin:0}
+main{max-width:1040px;width:min(100%,max(620px,calc(160vh - 300px)));margin:auto;padding:clamp(12px,2.4vw,28px)}
+header{display:flex;align-items:center;gap:4%;margin:0 0 1em}
+h1{font:normal clamp(26px,3.65vw,41px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.037em;margin:0;flex-shrink:0}
+p{margin:0}
+header p{font-size:clamp(14px,1.5vw,17px);max-width:62ch}
+figure{margin:0;position:relative;background:#17201e;color:white}
+[hidden]{display:none!important}#stage{aspect-ratio:8/5;overflow:hidden}video{display:block;width:100%;height:300%;cursor:pointer;object-fit:fill}canvas{display:block;width:100%;height:auto;cursor:pointer;aspect-ratio:8/5}
+#loading{position:absolute;inset:42% 0 auto;text-align:center;padding:10px}
+nav{display:flex;align-items:center;padding:0 .5em;gap:.2em}
+button,input{color:inherit;font:inherit;cursor:pointer;margin:0;border:0;background:none}
+button{padding:.68em .83em;display:flex;align-items:center;justify-content:center;gap:.5em;font-size:14px;font-weight:600;line-height:1.2}
+button:hover{background:#0001}
+nav button:hover{background:#ffffff17}
+button:focus-visible,input:focus-visible{outline:3px solid #d1833f;outline-offset:-3px}
+#play{min-width:5.7em;justify-content:start}
+#play.playing .start,#play:not(.playing) .stop{display:none}
+input{appearance:none;-webkit-appearance:none;height:30px;flex:1;min-width:25px;background:linear-gradient(to right,#f6f5ed var(--pct,0%),#606662 0) center/100% 3px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#f6f5ed}
+input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#f6f5ed}
+#time{font:13px monospace;text-align:right;min-width:4.6em;padding-right:.6em}
+section{display:flex;gap:18px;align-items:center;margin:16px 0}
+#takes{display:flex;border:1px solid var(--green);border-radius:3px;overflow:hidden;flex:1;color:var(--green)}
+#takes button{flex:auto}
+#takes button+button{border-left:1px solid var(--green)}
+[aria-pressed=true],[aria-pressed=true]:hover{background:var(--green);color:white}
+section p{font-size:14px;width:30%}
+footer{border-top:1px solid var(--line);padding-top:13px;font:17px/1.46 Georgia,serif}
+footer p{margin-top:.6em} @media(max-width:830px){
+header,section{display:block}header p{margin-top:7px}
+section p{width:auto;margin-bottom:9px}section{margin:13px 0}
+button{font-size:13px;padding:.73em .55em}
+}
+@media(max-width:500px){
+figure{margin-inline:-12px}
+header{margin-bottom:12px}
+#takes button{flex:1;font-size:12px;padding:.7em .23em}
+footer{font-size:16px}
+}
+@media(min-width:671px) and (max-height:820px){
+main{padding:10px 16px;width:min(100%,max(646px,calc(160vh - 281px)))}
+header,section{display:flex;gap:15px;margin:0 0 9px}
+header h1{font-size:clamp(22px,3.8vh,32px)}
+header p,section p{font-size:14px;margin:0}
+section p{width:26%}section{margin:10px 0}
+button{font-size:13px;padding:.65em .5em}
+}
+@media(max-width:380px){nav{padding:0 .2em}#time{font-size:12px}nav button{padding:.85em .38em}}
+.in-guide main{width:100%;max-width:890px;padding:12px}
+.in-guide footer p{display:none}
+.in-guide #moment{border-bottom:1px solid currentColor;font-weight:700;color:#205544;padding:9px 0;display:inline-flex;margin-top:4px}
+.in-guide header,.in-guide section{gap:17px}
+.in-guide section p{width:32%}
+@media(max-width:830px){.in-guide header,.in-guide section{display:block}.in-guide section p{width:auto}}
+
+/* Compact view inside the essay. The surrounding text introduces the scene. */
+#compare:target{padding:0;width:100%;background:#f5f3eb;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+#compare:target header,#compare:target footer,#compare:target section p{display:none}
+#compare:target figure{width:min(100%,calc((100dvh - 105px) * 1.6));margin:0 auto}
+#compare:target section{display:block;margin:3px auto;width:min(100%,calc((100dvh - 105px) * 1.6))}
+#compare:target section button{padding:4px;min-height:43px;font-size:clamp(11px,2.5vw,14px)}
+#compare:target nav{padding:0 3px}
+#compare:target nav button{min-width:auto;padding:8px 4px;min-height:38px}
+@media(max-width:300px){#compare:target section button{font-size:10px;padding:2px}}
+</style>
+<main id="compare">
+<header><h1>The bookkeeping award</h1><p>In this original animation, a local TV crew in rural Japan films a 58-year-old farm union treasurer accepting a prize for careful bookkeeping. All he has to do is jog to the cross and bow.</p></header>
+<figure>
+<div id="stage"><canvas id="film" width="1152" height="720" aria-label="A solemn man in a grey suit jogs to a taped cross, dances and bows in an empty meeting hall."></canvas><video id="recording" muted playsinline preload="auto" hidden aria-label="Three synchronized takes of the award ceremony"></video></div>
+<p id="loading">Preparing the film…</p>
+<nav aria-label="Playback"><button id="play" disabled><svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path class="start" d="M1 0L13 7 1 14Z"/><path class="stop" d="M1 0H5V14H1ZM8 0H12V14H8Z"/></svg><span>Play</span></button><button id="again" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7A6 6 0 1 1 3 12M1 2V7H6"/></svg>Replay</button>
+<input aria-label="Position in the film" id="scrub" type="range" min="0" max="13" step=".01" value="0" disabled><span id="time">0.0 s</span></nav>
+</figure>
+<section><p>Switch takes at any point to compare the same moment.</p>
+<div id="takes" role="group" aria-label="Movement"><button data-take="0" aria-pressed="false" disabled>Stiff throughout</button><button data-take="1" aria-pressed="false" disabled>Expressive throughout</button><button data-take="2" aria-pressed="true" disabled>Stiff jog, then fluid</button></div></section>
+<footer>Watch his hips when he reaches the cross. His shoulders turn the other way and his wrists follow last. Pause at 6.2 seconds and switch between the two takes that start stiffly. Keep an eye on the shoe that stays on the floor.<p>The idea comes from two films by Japanese musician and animator Barbapapa (バーバパパ, @ajotto). In his animated sports musical <i>Jai Ball</i>, long streaks of light surround a runner taking a tiny step. In <i>Jidai no Sakana</i> (roughly “A Snack for the Times”), a TV singer leans almost sideways while the caption stays level. Here the treasurer keeps a perfectly straight face.</p></footer>
+</main>
+<script>
+const {M,T,S,RX,RY,RZ,mesh,draw,actorStart,render,initRenderer,box,ball,plane}=(()=>{
+const S=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1], T=(x=0,y=0,z=0)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];
+function M(...a){return a.length?a.reduce((x,y)=>{let r=[];for(let i=0;i<16;i+=4)for(let j=0;j<4;j++)r.push(x[j]*y[i]+x[4+j]*y[i+1]+x[8+j]*y[i+2]+x[12+j]*y[i+3]);return r}):S(1)}
+function rot(i,a){let m=S(1),j=(i+1)%3;m[5*i]=m[5*j]=Math.cos(a);m[4*i+j]=Math.sin(a);m[4*j+i]=-Math.sin(a);return m}
+const RX=a=>rot(1,a),RY=a=>rot(2,a),RZ=a=>rot(0,a)
+const box={},ball={},plane={};let g,geo,shadow,post,canvas,vao,texCache=new WeakMap(),queue=[],actor=Infinity,pose,sd,C,D,N,F,W,H
+function reduceGrid(ix){
+ let low=[]
+ for(let i=0;i<ix.length;){
+ let start=ix[i],pitch=ix[i+2]-start
+ if(pitch<3)return ix
+ let loop=ix[i+6*(pitch-1)+1]===start,cols=loop?pitch:pitch-1,rows=0
+ while(i<ix.length&&ix[i]===start+rows*pitch){i+=cols*6;rows++}
+ let u=Math.min(cols,Math.max(loop?4:2,Math.round(cols*.42))),v=Math.min(rows,Math.max(2,Math.round(rows*.44)))
+ if(cols>64&&rows>64){u=36;v=39}
+ if(cols<=4&&rows>7&&start%4!==0)continue
+ for(let y=0;y<v;y++){
+ let a=start+pitch*Math.round(y*rows/v),b=start+pitch*Math.round((y+1)*rows/v)
+ for(let x=0;x<u;x++){
+ let c=Math.round(x*cols/u),d=Math.round((x+1)*cols/u)%pitch
+ low.push(a+c,a+d,b+c,a+d,b+d,b+c)
+ }}
+ }
+ return low
+}
+function mesh(p,n,ix,uv,c,w){
+ if(!ix)ix=Array.from({length:p.length/3},(_,i)=>i)
+ if(!n){n=new Float32Array(p.length);for(let i=0;i<ix.length;i+=3){let a=3*ix[i],b=3*ix[i+1],d=3*ix[i+2];
+ for(let j=0;j<3;j++){let k=(j+1)%3,l=(j+2)%3,v=(p[b+k]-p[a+k])*(p[d+l]-p[a+l])-(p[b+l]-p[a+l])*(p[d+k]-p[a+k]);n[a+j]+=v;n[b+j]+=v;n[d+j]+=v}}}
+ let v=g.createVertexArray();g.bindVertexArray(v)
+ ;[p,n,uv,c,w].forEach((a,i)=>{if(!a)return;g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array(a),35044);g.enableVertexAttribArray(i);g.vertexAttribPointer(i,[3,3,2,3,1][i],5126,false,0,0)})
+ let full=g.createBuffer();g.bindBuffer(34963,full);g.bufferData(34963,new Uint32Array(ix),35044);g.bindVertexArray(null)
+ let low=c?reduceGrid(ix):ix,small=g.createBuffer()
+ g.bindVertexArray(v);g.bindBuffer(34963,small);g.bufferData(34963,new Uint32Array(low),35044);g.bindVertexArray(null)
+ return {v,len:ix.length,small,full,short:low.length}
+}
+function texture(w,h,depth=false){
+ let t=g.createTexture();g.bindTexture(3553,t);g.texImage2D(3553,0,depth?33190:32856,w,h,0,depth?6402:6408,depth?5125:5121,null);
+ for(let p of [10240,10241])g.texParameteri(3553,p,depth?9728:9729)
+ for(let p of [10242,10243])g.texParameteri(3553,p,33071)
+ return t
+}
+function program(v,f){
+ let p=g.createProgram()
+ for(let type of [35633,35632]){let s=g.createShader(type);g.shaderSource(s,'#version 300 es\nprecision highp float;\n'+(type===35633?v:f));g.compileShader(s);if(!g.getShaderParameter(s,35713))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s)}
+ g.linkProgram(p);if(!g.getProgramParameter(p,35714))throw Error(g.getProgramInfoLog(p))
+ let loc={};return {use:()=>g.useProgram(p),u:(name,...a)=>{let l=loc[name]??=g.getUniformLocation(p,name);if(a.length===16)g.uniformMatrix4fv(l,false,a);else g['uniform'+a.length+'f'](l,...a)},tex:(name,k,t)=>{g.activeTexture(33984+k);g.bindTexture(3553,t);g.uniform1i(g.getUniformLocation(p,name),k)}}
+}
+function initRenderer(el){
+ canvas=el;g=el.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
+ if(!g)throw Error("WebGL 2 required")
+ let info=g.getExtension('WEBGL_debug_renderer_info')
+ render.software=!!info&&/swiftshader|llvmpipe|software/i.test(g.getParameter(info.UNMASKED_RENDERER_WEBGL))
+ g.vertexAttrib3f(3,1,1,1)
+ let p=[],n=[],uv=[],ix=[];
+ for(let j=0;j<6;j++){let m=j<4?RY(j*1.57079633):RX((j*2-9)*1.57079633);for(let [x,y] of [[0,0],[1,0],[1,1],[0,1]]){p.push(...M(m,T(x-.5,y-.5,.5)).slice(12,15));n.push(...m.slice(8,11));uv.push(x,y)}ix.push(...[0,1,2,0,2,3].map(i=>i+j*4))}
+ Object.assign(box,mesh(p,n,ix,uv));Object.assign(plane,mesh(p.slice(0,12).map((a,i)=>i%3==2?0:a),n.slice(0,12),ix.slice(0,6),uv.slice(0,8)))
+ p=[];ix=[];uv=[]
+ for(let i=0;i<=16;i++)for(let j=0;j<=24;j++){let a=i*Math.PI/16,b=j*Math.PI/12;p.push(Math.sin(a)*Math.sin(b),Math.cos(a),Math.sin(a)*Math.cos(b));uv.push(j/24,1-i/16);let q=i*25+j;if(i*j)ix.push(q-26,q-1,q,q-26,q,q-25)}
+ Object.assign(ball,mesh(p,p,ix,uv))
+ const vert=`
+ layout(location=0)in vec3 pos;
+ layout(location=1)in vec3 norm;
+ layout(location=2)in vec2 uv;
+ layout(location=3)in vec3 col;
+ layout(location=4)in float weight;
+ uniform mat4 a,b,vp;
+ out vec3 P,N,C;out vec2 U;
+ void main(){
+ mat4 m=a+(b-a)*weight;
+ P=(m*vec4(pos,1.)).xyz;
+ N=normalize(transpose(inverse(mat3(m)))*norm);
+ C=col;U=uv;gl_Position=vp*vec4(P,1.);
+ }`
+ shadow=program(vert,'void main(){}')
+ const noise=`
+ float hash(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
+ `
+ geo=program(vert,`
+ in vec3 P,N,C;in vec2 U;
+ layout(location=0) out vec4 color;
+ layout(location=1) out vec4 normal;
+ uniform vec3 rgb,eye;uniform float quick;
+ uniform vec4 props;
+ uniform mat4 light;
+ uniform sampler2D image;
+ uniform highp sampler2DShadow depthS;
+ `+noise+`
+ void main(){
+ vec3 c=C*rgb;if(props.z>.5)c*=texture(image,U).rgb;
+ if(props.w>=1.){normal=vec4(0);color=vec4(c,1);return;}
+ vec3 n=normalize(N),v=normalize(eye-P);
+ if(dot(n,v)<0.)n=-n;
+ vec3 l=normalize(vec3(-.89,.84,.54));
+ vec3 q=(light*vec4(P+n*.0035,1)).xyz*.5+.5;
+ float sh=0.;
+ if(quick>.5)sh=1.;else for(int i=0;i<9;i++){
+ float a=2.4*float(i)+hash(gl_FragCoord.xy)*6.28;
+ sh+=texture(depthS,q+vec3(vec2(cos(a),sin(a))*.0027*sqrt(float(i)),-.0015))/9.;}
+
+ float key=max(0.,dot(n,l)*.88+.12);
+ vec3 rim=normalize(vec3(.75,.72,-.71));
+ vec3 window=normalize(vec3(-1.,.08,-.22));
+ float edge=pow(max(0.,1.-abs(dot(v,n))),3.);
+ vec3 illum=vec3(.182,.172,.163)
+ +vec3(.95,1.,.944)*key*(.11+.89*sh)
+ +vec3(.41,.53,.72)*max(0.,dot(n,window))
+ +vec3(.79,.88,.78)*max(0.,dot(n,rim))
+ +vec3(.202,.128,.091)*max(0.,-n.y);
+ float e=props.y;
+ float s=pow(max(dot(n,normalize(v+l)),0.),e)*sh*.76;
+ s+=.88*pow(max(dot(n,normalize(v+rim)),0.),e*.82);
+ s+=.69*pow(max(dot(n,normalize(v+window)),0.),e*.64);
+ s+=.25*pow(max(dot(n,normalize(v+vec3(0.,1.,0.))),0.),e);
+ vec3 spec=vec3(.94,1.,.98)*props.x*(s*.83+.44*edge);
+ float skin=smoothstep(.18,.23,c.r-c.b)*smoothstep(.22,.5,c.g);
+ illum+=skin*vec3(.19,.116,.085);
+ vec3 outC=c*sqrt(illum);
+ if(quick<.5){
+ float grain=hash(gl_FragCoord.xy)-.5;
+ if(props.x<.16){
+ float thread=sin(dot(P,vec3(2240.,127.,416.)))*sin(dot(P,vec3(-90.,2860.,244.)));
+ outC*=1.+grain*.115+thread*.044;
+ }
+ outC+=skin*grain*.024;
+ spec*=1.+grain*.38;
+ }
+ if(props.x>.52){
+ vec3 r=reflect(-v,n);
+ float bar=smoothstep(.29,.97,abs(r.x)+.47)*smoothstep(.65,.75,r.y);
+ spec*=.76;
+ spec+=vec3(.98,1.,.94)*(.38*bar*pow(max(0.,1.-abs(r.z-.19)),28.)+.09*max(0.,r.y));
+ }
+ outC+=spec;
+ color=vec4(mix(outC,c,props.w),1);normal=vec4(n*.5+.5,1);
+ }`)
+ post=program(`
+ out vec2 uv;
+ void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}`,`
+ in vec2 uv;
+ uniform highp sampler2D ztex;
+ uniform sampler2D scene,ntex;
+ uniform vec4 view,fl,fr;
+ uniform vec3 eye,pelvis;
+ uniform mat4 vp,rot;
+ uniform vec2 px;
+ uniform float tm;uniform vec4 tone;
+ out vec4 outColor;
+ `+noise+`
+ vec3 ray(vec2 t){return mat3(rot)*vec3((t-.5)*view.xy+view.zw,-1.);}
+ float depth(vec2 t){return .08/(1.-texture(ztex,t).r*.9992);}
+ float shadowFoot(vec2 p,vec4 f){
+ vec2 d=p-f.xy;
+ float h=max(f.z,0.);
+ float r=.061+h*.41;
+ return (.41*exp(-dot(d,d)/(r*r))+.10*exp(-dot(d,d)/(.026+h*.25)))*exp(-7.*h);
+ }
+ float foot(vec2 p,vec4 a,vec4 b){
+ vec2 v=b.xy-a.xy;
+ return shadowFoot(p,mix(a,b,clamp(dot(p-a.xy,v)/max(dot(v,v),.0001),0.,1.)));
+ }
+ uniform vec4 tl,tr;
+ void main(){
+ vec3 c=texture(scene,uv).rgb;
+ vec4 n0=texture(ntex,uv);
+ vec3 d=ray(uv);
+ float t=depth(uv);
+ float gr=hash(gl_FragCoord.xy+floor(tm*24.)*8.2);
+ if(n0.w>.75){
+ vec3 smoothC=texture(scene,uv+px*.62).rgb+texture(scene,uv-px*.62).rgb+texture(scene,uv+vec2(px.x,-px.y)*.62).rgb+texture(scene,uv+vec2(-px.x,px.y)*.62).rgb;
+ c=mix(c,smoothC*.25,.31);
+ vec3 n=normalize(n0.xyz*2.-1.);
+ vec3 w=t*d;
+ float occ=0.,angle=hash(gl_FragCoord.xy)*6.28;
+ vec2 unit=vec2(cos(angle),sin(angle));
+ float reach=.12/max(t,1.);
+ float endFlag=0.;
+ for(int i=0;i<16;i++){
+ float r=(float(i)+.6)/16.;
+ vec2 tap=uv+unit*r*r*reach/view.xy;
+ vec3 delta=ray(tap)*depth(tap)-w;
+ float d2=dot(delta,delta);
+ occ+=max(0.,(dot(delta,n)-.0006)*inversesqrt(.0000003+d2)-.07)/(1.+d2*115.);
+ unit=mat2(-.73737,.67549,-.67549,-.73737)*unit;
+ }
+ c*=max(.44,1.-occ*.112);
+ }else if(d.y<-.0001){
+ vec3 p=eye-d*(eye.y/d.y);
+ vec2 o=p.xz-pelvis.xz;
+ if(dot(o,o)<8.){
+ float f=foot(p.xz,fl,tl)+foot(p.xz,fr,tr);
+ vec2 r=o-vec2(.6,-.42);
+ f+=.064*exp(-dot(o,o)*1.9)+.094*exp(-dot(r,r)*1.68);
+ c*=max(vec3(.21),1.-f*vec3(.854,.98,1.));
+ vec3 mirror=eye+d*((pelvis.z-eye.z)/d.z);
+ mirror.y=-mirror.y;
+ vec4 pr=vp*vec4(mirror,1.);
+ vec2 probe=pr.xy/pr.w*.5+.5;
+ if(mirror.y>.0&&mirror.y<1.7){
+ float amount=.0;
+ vec3 ref=vec3(0);
+ for(int i=0;i<5;i++){
+ float a=float(i)*2.4+gr*6.28;
+ vec2 u=probe+vec2(cos(a),sin(a))*(.012+.06*mirror.y)*sqrt(float(i))/view.xy/max(1.,pr.w);
+ float alpha=texture(ntex,u).a;
+ amount+=alpha;
+ ref+=texture(scene,u).rgb*alpha;
+ }
+ c+=(ref-amount*c)*.038*exp(-2.7*mirror.y);
+ }
+ }
+ }
+ vec2 vig=(uv-.5);
+ c*=mix(tone.y,tone.x,n0.w)*(1.-tone.w*dot(vig,vig));
+ c+=(gr-.5)*tone.z;
+ outColor=vec4(c,1.);}
+ `)
+ sd=texture(768,768,true);g.texParameteri(3553,34892,34894)
+ for(let p of [10240,10241])g.texParameteri(3553,p,9729)
+ shadow.fb=g.createFramebuffer();g.bindFramebuffer(36160,shadow.fb);g.framebufferTexture2D(36160,36096,3553,sd,0);g.drawBuffers([0]);g.readBuffer(0)
+ F=g.createFramebuffer()
+}
+function rgb(color){if(typeof color==='string'){if(color.length===4)color=color.replace(/[^#]/g,x=>x+x);color=parseInt(color.replace('#',''),16)}
+return typeof color==='number'?[(color>>16&255)/255,(color>>8&255)/255,(color&255)/255]:color}
+function draw(obj,m,col='#fff',spec=.15,shin=24,img=null,emit=0,m2=m){queue.push([obj,m,rgb(col),spec,shin,img,emit,m2||m])}
+function actorStart(o){actor=queue.length;pose=o}
+function norm(a){let l=Math.hypot(...a)||1;return a.map(x=>x/l)}
+function cross([x,y,z],[a,b,c]){return [y*c-z*b,z*a-x*c,x*b-y*a]}
+function basis(direction){let z=norm(direction),x=norm(cross([0,1,0],z)),y=cross(z,x)
+ return [[...x,0,...y,0,...z,0,0,0,0,1],[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,0,0,0,1]]}
+function render(eye,target,fov,time=0,shiftX=0,shiftY=0){
+ let fast=render.software&&render.playing,close=fov<14
+ let scale=render.software?1:Math.max(1,Math.min(2,(render.playing&&canvas.clientWidth<740?1600:2560)/canvas.width))
+ let width=Math.round(scale*canvas.width),height=Math.round(scale*canvas.height)
+ if(width!==W||height!==H){
+ W=width;H=height;g.bindFramebuffer(36160,F)
+ for(let t of [C,N,D])if(t)g.deleteTexture(t);
+ C=texture(W,H);N=texture(W,H);D=texture(W,H,true)
+ for(let [i,t] of [[36064,C],[36065,N],[36096,D]])g.framebufferTexture2D(36160,i,3553,t,0)
+ g.drawBuffers([36064,36065])
+ }
+ let dir=eye.map((x,i)=>x-target[i]),[rot,inv]=basis(dir)
+ let d=Math.hypot(...dir),h=2*Math.tan(fov*Math.PI/360),w=W/H*h,sx=shiftX/d,sy=shiftY/d
+ let vp=M([2/w,0,0,0,0,2/h,0,0,2*sx/w,2*sy/h,-1.0008/.9992,-1,0,0,-.16/.9992,0],inv,T(...eye.map(x=>-x)))
+ let hip=pose?.pelvis?.slice(12,15)||[0,1,0]
+ let light=M(S(.81,.81,-.42),basis([-.89,.84,.54])[1],T(...hip.map(x=>-x)))
+ g.enable(2929);g.depthFunc(515)
+ for(let p of fast?[geo]:[shadow,geo]){
+ let is=p===shadow;g.bindFramebuffer(36160,is?p.fb:F);g.viewport(0,0,is?768:W,is?768:H);g.clear(256+(is?0:16384));p.use();p.u('vp',...(is?light:vp))
+ if(!is){p.u('quick',fast?1:0);p.u('eye',...eye);p.u('light',...light);p.tex('depthS',1,sd);p.tex('image',0,null)}
+ for(let i=is?actor:0;i<queue.length;i++){
+ let [obj,m,c,s,e,img,em,m2]=queue[i];p.u('a',...m);p.u('b',...m2)
+ if(!is){
+ p.u('rgb',...c);p.u('props',s,e,img?1:0,em)
+ if(img){
+ let t=texCache.get(img)
+ if(!t){
+ t=g.createTexture();g.bindTexture(3553,t);g.pixelStorei(37440,true);g.texImage2D(3553,0,6408,6408,5121,img);g.generateMipmap(3553)
+ for(let a of [10242,10243])g.texParameteri(3553,a,33071)
+ g.texParameteri(3553,10241,9987);texCache.set(img,t)}
+ p.tex('image',0,t)}
+ }
+ let reduce=fast&&(!close||obj.len<35000)
+ g.bindVertexArray(obj.v);g.bindBuffer(34963,reduce?obj.small:obj.full);g.drawElements(4,reduce?obj.short:obj.len,5125,0)
+ }}
+ g.bindFramebuffer(36160,null);g.viewport(0,0,canvas.width,canvas.height);g.disable(2929);g.bindVertexArray(null);post.use()
+ post.tex('scene',0,C);post.tex('ntex',1,N);post.tex('ztex',2,D)
+ post.u('tone',render.actorGain??1,render.roomGain??1,render.grain??.029,render.vignette??.24);post.u('view',w,h,sx,sy);post.u('vp',...vp);post.u('rot',...rot);post.u('eye',...eye);post.u('tm',time);post.u('px',1/canvas.width,1/canvas.height);post.u('pelvis',...hip)
+ for(let j of ['L','R'])for(let toe of [true,false]){
+ let pos=M(pose?.['foot'+j]||T(0,20,0),T(0,-.071,toe?.143:-.042)).slice(12,15)
+ post.u((toe?'t':'f')+j.toLowerCase(),pos[0],pos[2],pos[1],0)}
+ g.drawArrays(4,0,3)
+ actor=Infinity;pose=null;queue.length=0
+}
+return {M,T,S,RX,RY,RZ,mesh,draw,actorStart,render,initRenderer,box,ball,plane}
+})()
+;
+function motion(t,mode=2) {
+ const {sin,cos,sqrt,PI}=Math,rad=PI/180;
+ const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]),k=(a,f)=>a.map(x=>x*f),mul=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),
+ norm=a=>sqrt(mul(a,a)),unit=a=>k(a,1/norm(a)),cross=([x,y,z],[p,q,r])=>[y*r-z*q,z*p-x*r,x*q-y*p],
+ mat=([a,b,c],[d,e,f],[g,h,i],[x,y,z])=>new Float32Array([a,b,c,0,d,e,f,0,g,h,i,0,x,y,z,1]),
+ tr=(m,[x,y,z])=>[0,1,2].map(i=>m[i+12]+m[i]*x+m[i+4]*y+m[i+8]*z),
+ rot=(y,x,z)=>M(RY(rad*y),RX(rad*x),RZ(rad*z)),
+ mix=(a,b,p)=>a+(b-a)*p,blend=(a,b,p)=>a.map((x,i)=>mix(x,b[i],p)),
+ lim=p=>Math.min(1,Math.max(0,p)), q=(a,b,u=t)=>lim((u-a)/(b-a)),smooth=p=>p*p*(3-2*p),fade=(...a)=>smooth(q(...a));
+ function track(data,time=t){
+  let i=0,N=data.length-1;
+  while(i<N-1 && time>data[i+1][0]) i++;
+  let [a,b,c,d]=[data[Math.max(0,i-1)],data[i],data[i+1],data[Math.min(N,i+2)]];
+  let h=c[0]-b[0],u=q(b[0],c[0],time),u1=1-u;
+  return b.slice(1).map((v,j)=>{
+   j++;
+   let s=(c[j]-a[j])*h/(c[0]-a[0]),e=(d[j]-v)*h/(d[0]-b[0]);
+   if(a[j]===v||v===c[j])s=0;
+   if(c[j]===d[j]||v===c[j])e=0;
+   return mix(v,c[j],smooth(u))+u*u1*(u1*s-u*e)
+  })
+ }
+ let expressive=mode===1,dance=mode!==0;
+ const p=(t-.65)/.282;
+ function path(u){
+  let v=lim((u+.58)/8.1), r=.128;
+  v=(v<r?.5*v*v/r:v>1-r?1-r-.5*(1-v)**2/r:v-.5*r)/(1-r);
+  let turn=fade(4.65,7.04,u);
+  return [-2.25+2.25*v,0,-.80+.80*v,67*(1-turn)]
+ }
+ const pathAt=(u,s)=>{
+  let [x,,z,y]=path(u),l=s*mix(.072,.09,fade(3,6,u));
+  return [x+l*cos(y*rad),0,z-l*sin(y*rad),y+s*7,0];
+ };
+ function jogShoe(s){
+  let first=s===1?1:2,prev=pathAt(-1,s),a=first-1.53;
+  for(let n=first;n<=8;n+=2){
+   let end=pathAt(n>=7?8:n+.074,s);
+   if(p<=a)return prev;
+   if(p<n-.29){
+    let u=q(a,n-.29,p), arc=sin(PI*u);
+    let v=blend(prev,end,smooth(u*u*.37+u*.63));
+    v[1]+=arc*arc*(expressive?.167:.080);
+    v[4]+=arc*arc*(expressive?39:23)*(1.45-u)-6*arc*arc*fade(.58,.86,u);
+    v[0]+=.043*s*arc*arc*fade(4.8,5.4,p);v[0]-=.085*arc*arc*(1-u);v[2]-=.08*arc*arc*(1-u);
+    return v
+   }
+   prev=end;a=n+.35
+  }
+  return prev
+ }
+ function shoeBase(s){
+  if(t<3)return jogShoe(s);
+  let home=[.09*s,0,0,7*s,0];
+  if(s<0)return home;
+  if(t<3.82 ||t>8.29)return home;
+  if(t<4.27){
+   let u=q(3.82,4.27),b=blend(home,[.475,0,.032,39,0],smooth(u));
+   b[1]=.048*sin(PI*u)**2;b[4]=13*sin(PI*u)**2;return b
+  }
+  if(t<5.25)return [.475,0,.032,39,0];
+  if(t<6.84)return track([
+   [5.25,.475,0,.032,39,0],[5.44,.455,.018,.047,31,21],
+   [5.72,.263,.185,.091,25,45],[5.93,.345,.353,.226,34,37],
+   [6.20,.808,.682,.169,57,59],[6.37,.781,.601,.117,58,62],
+   [6.62,.488,.192,.065,47,43],[6.84,.425,0,.012,28,0]
+  ]);
+  if(t<7.63)return [.425,0,.012,28,0];
+  let u=q(7.63,8.29),b=blend([.425,0,.012,28,0],home,smooth(u));
+  b[1]=.039*sin(PI*u)**2;b[4]=16*sin(PI*u)**2;return b
+ }
+ function shoe(s){
+  let a=shoeBase(s);
+  if(t>=3&&!dance&&s===1){
+   let [x,h,z,y,r]=a;
+   return [.09+.42*(x-.09),.17*h,.32*z,7+.2*(y-7),.18*r];
+  }
+  return a
+ }
+ const B={};
+ let gait=fade(.21,.95,p)*(1-fade(6.78,7.96,p)),pump=sin((p-.12)*PI),swing=cos((p-.08)*PI),
+ [x,,z,yaw]=path(p), height=.947,hipY=yaw,hipX=0,hipZ=0,cy=yaw,cx=2,cz=0,hy=yaw*.89,hx=3,hz=0;
+ if(t<3.08){
+  let mag=expressive?.89:.37,go=fade(-.51,.96,p)*(1-fade(6.8,8,p));
+  height-=.044*go+.017*gait*cos((p-.07)*2*PI)*(expressive?1.44:.9)+.025*sin(PI*fade(-.63,.58,p));
+  hipY+=mag*12*gait*swing;hipZ=mag*4*pump*gait;
+  hipX=go*5;
+  cy-=mag*18*gait*cos((p-.19)*PI);cx+=go*(expressive?13:5)+6*sin(PI*fade(-.77,.5,p));
+  cz=mag*6*gait*swing;hy=path(p+.4)[3]*.89;hx+=go*3+gait*mag*2*pump;hz=cz*.24;
+  z-=.023*go;
+ }else if(t<9.19){
+  let d=track([
+   [3.35,0,.947,0, 0,0,0, 0,2,0, 0,3,0],
+   [3.65,-.028,.904,-.02, 17,10,-6, -6,3,4, 0,2,2],
+   [3.88,-.084,.848,-.058, -18,13,8, 13,24,-6, 6,11,-2],
+   [4.16,.062,.775,-.045, 18,-6,11, -22,6,15, -9,1,7],
+   [4.48,.283,.857,.023, 27,-9,3, -11,-21,24, -7,-8,9],
+   [4.72,.354,.858,.025, 1,2,-7, 31,-7,12, 11,-6,11],
+   [5.01,.215,.793,-.05, -25,18,-10, 16,29,-27, 14,13,-15],
+   [5.29,.051,.788,-.093, 2,12,-6, -34,23,-13, -13,12,-12],
+   [5.55,-.074,.836,-.026, 19,3,3, -26,-6,-15, -9,2,-7],
+   [5.89,-.09,.927,.016, -8,-2,8, 23,-15,3, 17,-3,-2],
+   [6.18,-.032,.928,-.018, -21,2,20, 8,5,55, 14,8,23],
+   [6.38,-.026,.896,-.026, -14,4,19, -8,7,59, 9,9,27],
+   [6.72,.089,.727,-.115, 13,21,4, -24,32,29, -13,18,19],
+   [6.94,.229,.661,-.134, 31,11,-11, 14,53,-7, -6,28,2],
+   [7.18,.285,.797,.001, -10,-11,-9, 31,6,-31, 14,3,-12],
+   [7.45,.136,.848,.061, -25,-12,1, -9,-36,-17, 2,-18,-15],
+   [7.76,-.034,.84,.001, 5,3,8, -36,-17,16, -16,-14,8],
+   [8.06,-.073,.908,-.055, 14,13,5, 7,18,9, -1,7,3],
+   [8.31,-.017,.889,-.04, -6,5,-3, 13,11,-7, 5,7,-2],
+   [8.6,.009,.947,.003, 1,0,0, -4,0,1, 0,2,1],
+   [8.89,0,.947,0, 0,0,0, 0,2,0, 0,3,0]
+  ]);
+  [x,height,z,hipY,hipX,hipZ,cy,cx,cz,hy,hx,hz]=d;
+  if(!dance){
+   x*=.445;height=mix(.947,height,.185);z*=.25;
+   hipY*=.12; hipZ*=.06;hipX*=.16;
+   cy*=.1;cx=mix(2,cx,.11);cz*=.11;
+   hy*=.21;hx=mix(3,hx,.16);hz*=.12
+  }
+ }
+ let bow=fade(9.23,9.83)*(1-fade(10.21,10.89));
+ let bowLead=expressive?fade(9.32,9.88)*(1-fade(10.29,11.03)):bow;
+ let bowStart=expressive?fade(9.09,9.76)*(1-fade(10.10,10.77)):bow;
+ let sweepBack=expressive?fade(9.35,9.88)*(1-fade(10.33,11.05)):bow;
+ hipX+=bowStart*23;cx+=bow*(expressive?34:30);hx+=bowLead*37;z-=.093*bowStart;height-=.009*bowStart;
+ if(expressive){
+  cy+=4*(bowStart-sweepBack);hy-=3.7*(bowStart-bowLead);hz+=4*(bowStart-bowLead);
+  height-=.015*(bowStart-sweepBack)**2;
+ }
+ hx+=10*fade(2.18,2.58)*(1-fade(2.72,3.155));
+ hy-=3*fade(2.43,2.74)*(1-fade(2.83,3.22));
+ hy-=5.3*fade(11.24,11.76)-3.2*fade(12.55,12.93);
+ hx+=1.9*fade(11.24,11.85)-2.5*fade(12.11,12.66);
+ hx+=.56*sin(t*2.9);hy+=1.2*sin(t*1.9);hz-=1;
+ cx+=.62*sin(t*3.8);
+ let pelvisR=rot(hipY,hipX,hipZ);
+ for(let s of [-1,1]){
+  let name=s>0?'L':'R',[fx,h,fz,y,a]=shoe(s),pitch=rad*a,L=pitch>0?.198:-.065;
+  let lift=.075*cos(pitch)+L*sin(pitch),shift=L*(1-cos(pitch))+.075*sin(pitch);
+  if(t>=5.25&&t<6.85&&dance)shift*=1-fade(5.45,5.8)*(1-fade(6.5,6.84));
+  let foot=[fx+shift*sin(y*rad),h+lift,fz+shift*cos(y*rad)];
+  B['foot'+name]=M(T(...foot),rot(y,a,0));
+  let [dx,dy,dz]=sub(foot,tr(pelvisR,[.085*s,0,0]));
+  let maxH=dy+sqrt(Math.max(.003,.8735**2-(dx-x)**2-(dz-z)**2));
+  let gap=maxH-height;
+  let buffer=mix(.043,.019,fade(2.54,2.89));
+  if(gap<buffer)height=Math.min(maxH,height)-.25*buffer*lim(1-Math.abs(gap)/buffer)**2
+ }
+ B.pelvis=M(T(x,height,z),pelvisR);
+ let mid=rot(mix(hipY,cy,.54),mix(hipX,cx,.51),mix(hipZ,cz,.57));
+ B.spine=M(T(...tr(B.pelvis,[0,.10,0])),mid);
+ B.chest=M(T(...tr(B.spine,[0,.19,0])),rot(cy,cx,cz));
+ B.head=M(T(...tr(B.chest,[0,.265,.025])),rot(hy,hx,hz));
+ function limb(a,b,guide){
+  let y=unit(sub(a,b)),x=unit(cross(y,guide));
+  return mat(x,y,cross(x,y),a)
+ }
+ for(let s of [-1,1]){
+  let n=s===1?'L':'R',hip=tr(B.pelvis,[s*.085,0,0]),ankle=tr(B['foot'+n],[0,0,0]),axis=unit(sub(ankle,hip)),
+  y=shoe(s)[3]*.72+hipY*.28+s*4,forward=[sin(y*rad),0,cos(y*rad)];
+  let airborne=dance&&s===1?fade(5.405,5.91)*(1-fade(6.47,6.805)):0;
+  let reach=airborne*fade(5.94,6.236)*(1-fade(6.29,6.62));
+  if(reach>0)ankle=blend(ankle,add(hip,k(axis,.865)),reach);
+  let d=norm(sub(ankle,hip)),u=(d*d+.44**2-.435**2)/(2*d),v=sqrt(Math.max(0,.44**2-u*u)),bend=unit(sub(forward,k(axis,mul(axis,forward))));
+  let knee=add(hip,add(k(axis,u),k(bend,v)));
+  B['thigh'+n]=limb(hip,knee,bend);B['shin'+n]=limb(knee,ankle,bend)
+  if(airborne>0){
+   let a=B['foot'+n],b=M(B['shin'+n],RX(rad*(24+reach*21)),RY(rad*(6+reach*5)));
+   let y=unit(blend(a.slice(4,7),b.slice(4,7),airborne)),z=blend(a.slice(8,11),b.slice(8,11),airborne),x=unit(cross(y,z));
+   B['foot'+n]=mat(x,y,cross(x,y),ankle)
+  }
+ }
+ const neutral=[7,-5,-18,9,0,0,0];
+ const left=[
+  [3.5,...neutral],
+  [3.96,34,-13,-21,13,-9,7,-4],
+  [4.26,48,34,-58,74,-42,-28,-10],
+  [4.55,116,17,-73,49,-24,-20,-18],
+  [4.87,169,-7,38,27,-29,-8,6],
+  [5.22,101,-2,70,31,25,5,-30],
+  [5.57,35,14,31,36,14,-8,5],
+  [5.84,14,61,-39,69,13,7,-27],
+  [6.18,71,1,-28,17,15,17,-3],
+  [6.48,100,-13,31,13,12,-30,4],
+  [6.79,81,22,51,12,-10,-12,-1],
+  [7.03,32,41,-21,43,21,31,24],
+  [7.34,138,13,-58,39,-25,6,-21],
+  [7.63,160,2,48,22,-22,-16,-24],
+  [7.93,77,-27,43,24,11,35,17],
+  [8.27,31,-2,-30,101,-21,13,-36],
+  [8.6,11,-7,-24,21,0,6,5],
+  [8.82,...neutral]
+ ];
+ const right=[
+  [3.45,...neutral],
+  [3.74,16,-23,-22,39,18,-5,-20],
+  [4.05,86,6,-57,68,22,-24,13],
+  [4.37,150,1,28,17,0,-18,-18],
+  [4.66,100,-17,68,27,-24,21,22],
+  [4.91,39,16,-12,48,-5,19,14],
+  [5.19,19,42,-46,83,8,-26,-36],
+  [5.45,103,24,-71,69,-3,17,-21],
+  [5.77,163,-3,23,22,-14,-13,12],
+  [6.13,130,-11,60,15,-8,-19,15],
+  [6.44,111,2,32,14,10,12,-8],
+  [6.82,27,4,20,13,-8,29,-17],
+  [7.04,24,51,-24,42,7,-11,-31],
+  [7.29,67,23,-49,52,23,12,-16],
+  [7.6,114,-9,44,19,4,19,17],
+  [7.86,54,-22,-3,53,-14,-24,-9],
+  [8.16,19,4,-32,108,-29,14,-33],
+  [8.49,11,-12,-17,27,5,-8,7],
+  [8.77,...neutral]
+ ];
+ for(let s of [-1,1]){
+  let n=s===1?'L':'R',angles=neutral,tilt=cz;
+  if(t<3.45){
+   let w=fade(-.65,.78,p)*(1-fade(7.19,8.9,p)),A=expressive?32:9,phase=(p-.16)*PI;
+   angles=blend(neutral,[expressive?24-6*s*sin(phase):11,-26+s*A*cos(phase),-10-s*5*sin(phase),expressive?83+19*s*cos(phase-.52):84,-7,expressive?17*s*cos(phase-1.1):0,expressive?17*s*sin(phase-.7):0],w)
+  }else if(t<9.16){
+   let f=s>0?left:right;
+   angles=track(f);
+   let b=track(f,t-.078),c=track(f,t-.152);
+   angles[3]=b[3];angles[4]=c[4];angles[5]=c[5];angles[6]=c[6];
+   tilt*=1-.54*fade(3.5,3.8)*(1-fade(8.7,9.0));
+   if(!dance){
+    let [r,x,y]=track(f);
+    angles=[7+.55*(r-7),-5+.28*(x+5),-18+.25*(y+18),9,0,0,0];
+   }
+  }
+  let [spread,lift,twist,bend,pronate,curl,wrist]=angles;
+  lift-=sweepBack*13;spread-=sweepBack*2;
+  if(expressive){
+   spread+=14*Math.abs(bowStart-sweepBack);
+   wrist+=20*(bowStart-sweepBack);
+  }
+  let shrug=fade(52,172,spread),sweep=sin(lift*rad);
+  let a=B['upperArm'+n]=M(T(...tr(B.chest,[s*(.19-.016*shrug),.17+.028*shrug,.034*sweep])),RY(cy*rad),RZ((s*spread+tilt)*rad),RX(-lift*rad),RY(s*twist*rad));
+  let b=B['forearm'+n]=M(a,T(0,-.30,0),RX(-bend*rad),RY(s*pronate*rad*.43));
+  B['hand'+n]=M(b,T(0,-.25,0),RY(s*pronate*rad*.57),RZ(s*curl*rad),RX(-wrist*rad))
+  let grip=8+(expressive?31:19)*fade(-.58,.96,p)*(1-fade(7.19,8.95,p));
+  if(dance&&t>3.47&&t<9.15){
+   let hand=track(s>0?left:right,t-.21);
+   grip+=18*fade(40,103,hand[3])-14*fade(64,145,hand[0])+4*sin(6*t+s)*fade(3.6,4.2)*(1-fade(8.4,8.8));
+  }
+  B['knuckle'+n]=M(B['hand'+n],T(0,-.081,0),RZ(-s*rad*grip));
+ }
+ return B
+}
+;
+function buildFigure(){
+const batches=[],pi=Math.PI,{sin,cos,exp,pow,sqrt,abs,max,min,floor}=Math
+let seed=9623
+function random(){return (seed=seed*16807%2147483647)/2147483647}
+const mix=(a,b,t)=>a+(b-a)*t, clamp=x=>min(1,max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)), G=(x,y=0)=>exp(-x*x-y*y).valueOf()
+const add=(p,q)=>p.map((x,i)=>x+q[i]),diff=(p,q)=>p.map((x,i)=>x-q[i]),mul=(p,t)=>p.map(x=>x*t),lerp=(p,q,t)=>p.map((x,i)=>mix(x,q[i],t)),unit=p=>mul(p,1/(Math.hypot(...p)||1)),cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X]
+const rgb=c=>typeof c=='number'?[c>>16,(c>>8)&255,c&255]:c
+let b
+function bone(name,s=.15,h=24,name2=null,shift=null,weight=null){
+ batches.push(b={name,s,h,name2,shift,weight,p:[],c:[],i:[],w:name2?[]:null})
+}
+function patch(n,m,c,f,loop=false){
+ let base=b.p.length/3,k=loop?n:n+1
+ for(let j=0;j<=m;j++)for(let i=0;i<k;i++){
+  let u=i/n,v=j/m,res=f(u,v),[x,y,z,color=c,w]=res
+  if(b.name=='head'){y=20+y*.935;x*=.983}
+  if(b.name=='chest'&&b.name2=='spine')y-=10*smooth((y-47)/167)+10*smooth((abs(x)-145)/55)*smooth((y-60)/98)
+  if(b.name=='chest'&&b.name2=='spine')x*=.95-.06*G((y+28)/130)
+  if(b.name=='spine')x*=.9+.05*smooth(-y/136)
+  if(b.name=='head'&&b.s==.77)z-=5*smooth(z/77)
+  b.p.push(x*.001,y*.001,z*.001)
+  let a=rgb(color);b.c.push(a[0]/255,a[1]/255,a[2]/255)
+  if(b.w)b.w.push(w??b.weight(x,y,z))
+  if(j<m&&i<n){let a=base+j*k+i,d=i==k-1?a+1-k:a+1;b.i.push(a,d,a+k,d,d+k,a+k)}
+ }
+}
+function spline(ps,t){
+ let n=ps.length-1,x=clamp(t)*n,i=min(n-1,floor(x)),u=x-i,a=ps[max(0,i-1)],b=ps[i],c=ps[i+1],d=ps[min(n,i+2)]
+ return b.map((v,j)=>mix(v,c[j],smooth(u))+.5*u*(1-u)*((1-u)*(c[j]-a[j])+u*(v-d[j])))
+}
+function oval(c,p,r,n=14,m=9,rot=0){
+ patch(n,m,c,(u,v)=>{let t=(v-.5)*pi,x=sin(2*pi*u)*cos(t)*r[0],y=sin(t)*r[1];return [p[0]+x*cos(rot)-y*sin(rot),p[1]+y*cos(rot)+x*sin(rot),p[2]+cos(2*pi*u)*cos(t)*r[2]]},true)
+}
+function tube(c,ps,r,n=6,m=(ps.length-1)*2){
+ let axis=null
+ patch(n,m,c,(u,v)=>{
+ let p=spline(ps,v),d=unit(diff(spline(ps,v+.0001),spline(ps,v-.0001)))
+ if(!axis)axis=abs(d[2])<.95?[0,0,1]:[1,0,0]
+ let a=unit(cross(d,axis)),h=axis=unit(cross(a,d)),t=2*pi*u
+ return add(p,mul(add(mul(a,sin(t)),mul(h,cos(t))),typeof r=='function'?r(v):r))
+ },true)
+}
+function lathe(c,ps,n=24,m=(ps.length-1)*2,fn=null){
+ patch(n,m,c,(u,v)=>{let [y,a,h,z=0,x=0]=spline(ps,v),t=u*pi*2
+ let p=[x+a*sin(t),y,z+h*cos(t)]
+ return fn?fn(p,t,v):p},true)
+}
+function cloth(c,ps,n=4,m=(ps.length-1)*2,rise=0){
+ patch(n,m,c,(u,v)=>{let [x,y,z,X,Y,Z]=spline(ps,v);return [mix(x,X,u),mix(y,Y,u),mix(z,Z,u)+sin(pi*u)*rise]})
+}
+bone('head',.17,28)
+const skin=[198,140,107],red=[176,99,78],hair=[51,45,43],dark=[63,35,27]
+const skull=[
+ [-46,0,0,47],[-40,25,34,39],[-32,37,54,24],[-22,49,61,18],[-11,55,67,10],[0,57,73,9],[13,60,78,5],[25,62,81,0],[42,68,87,-7],[59,71,90,-10],[73,71,92,-10],[85,69,94,-11],[99,68,99,-11],[114,70,99,-12],[132,71,97,-13],[149,70,92,-14],[165,65,85,-16],[182,55,71,-18],[194,39,53,-19],[201,23,32,-18],[204,1,1,-18]]
+function section(y){
+ let i=1;while(i<skull.length-1&&skull[i][0]<y)i++
+ return spline(skull,(i-1+clamp((y-skull[i-1][0])/(skull[i][0]-skull[i-1][0])))/(skull.length-1))
+}
+function face(x,y){
+ let s=x<0?-1:1,a=abs(x),h=y-x*.019,d=a-31,w=x-1.8*G((y-38)/23)
+ let eye=G(d/21,(h-76)/13),bag=G(d/19,(h-62-d*.11)/5)
+ let cheek=G((a-43)/20,(h-52)/15),hollow=G((a-50)/14,(h-20)/22)
+ let brow=G(d/24,(h-94+d*.12)/8)
+ let nose=G(w/10,(h-61)/34),tip=G(w/11,(h-42)/13),wing=G((abs(w)-13)/5.8,(h-34)/6)
+ let fold=G((a-22+.42*(h-20))/2.7,(h-18)/19)
+ let line=h-6+.004*x*x-.51*sin(x*.36)
+ let lip=G(x/22,line/4.3)
+ let furrow=G((a-4)/1.8,(h-101)/11),wr=0
+ for(let k=0;k<3;k++)wr+=G((h-114-k*8+2*sin(x*.1+k))/1.4,x/44)
+ let z=6.8*cheek-7*hollow+4.5*brow-6*eye+1.9*bag+12*nose+17*tip+12*wing+6*G(w/9,(h-49)/14)-2.7*fold+2*lip+4.3*G(x/17,(line+3)/2.7)+3*G(x/17,(line-3)/2.9)-2*G(x/2.2,(h-17)/7)+4*G(x/31,(h-14)/16)+3*G(x/20,(h+25)/10)-3*G(x/20,(h+6)/4)-furrow-wr*.65
+ let light=1-.21*eye-.09*bag-.10*hollow-.17*fold-.07*furrow-.06*wr-.17*G(w/16,(h-28)/4)-.06*G(x/43,(h+12)/22)
+ let blush=.3*tip+.26*cheek+.18*wing+.72*lip+.19*bag
+ return [z,mul(lerp(skin,red,blush),light)]
+}
+function front(x,y){
+ let [,a,h,b]=section(y),k=sqrt(max(0,1-(x/a)**2))
+ return b+h*pow(k,.75)+face(x,y)[0]*smooth(k*2)
+}
+let spots=Array.from({length:50},()=>[(random()<.5?-1:1)*(26+random()*35),16+random()*126,.6+random()*2.35])
+patch(140,133,skin,(u,v)=>{
+ let y=mix(-45,204,v),[,a,h,b]=section(y),t=(u-.5)*pi*2,t2=t*.52+.48*t**3/(pi*pi),x=a*sin(t2),k=cos(t2),[z,c]=face(x,y)
+ let l=.975+random()*.05
+ if(k>0)for(let [X,Y,r] of spots)if(abs(Y-y)<r*2)l-=.122*G((x-X)/r,(y-Y)/r)
+ return [x,y,b+(k>0?h*k**.75+z*smooth(2*k):h*k),mul(lerp(skin,c,smooth(2*k)),l)]
+},true)
+function trace(c,ps,r=.6,n=5,m=ps.length*2){
+ tube(c,ps.map(([x,y,z=0])=>[x,y,front(x,y)+z]),r,n,m)
+}
+for(let s of [-1,1]){
+ let x=31*s,y=76+x*.019
+ oval(red,[s*72,57,-4],[12,27,11],16,10,-.21*s)
+ oval(0x873e31,[s*79,58,2],[6,16,7],12,8,-.21*s)
+ tube(skin,[[64*s,71,6],[75*s,82,6],[84*s,71,5],[81*s,56,6],[74*s,38,5],[68*s,42,6]],2.7,7,18)
+ tube(skin,[[74*s,46,1],[81*s,54,-5],[83*s,70,-4],[80*s,78,3],[76*s,81,6]],2.6,7,15)
+ tube([186,125,97],[[79*s,50,8],[82*s,58,5],[83*s,68,3]],1.7)
+ tube(skin,[[68*s,51,9],[74*s,61,9],[73*s,70,9]],1.8)
+ let E=(u,v)=>{let q=2*u-1,X=x+q*14.7,Y=y+mix(-3.4,3.6+s*.45,v)*(1-q*q)+s*q*1.2;return [X,Y,front(X,Y)+1.5+2.3*(1-q*q)]}
+ patch(20,6,null,(u,v)=>{let [X,Y,Z]=E(u,v),d=Math.hypot(X-x+1,Y-y-.6)
+ return [X,Y,Z,mul(d<5.7?d<3?[25,19,18]:[58,41,31]:[208,178,150],1-.35*v)]})
+ oval(0xfff8dd,add(E(.41,.65),[0,0,.25]),[.88,.65,.5],7,5)
+ for(let k of [0,1]){
+ let P=Array.from({length:11},(_,i)=>E(i/10,k))
+ patch(18,4,null,(u,v)=>{let [X,Y,Z]=E(u,k);Y+=(k?6:-5)*v
+ return [X,Y,mix(Z,front(X,Y)-1,v)+1.3*sin(v*pi),lerp(k?[128,74,54]:[153,97,79],skin,v*.8)]})
+ tube(k?dark:red,P,k?.75:.48,5,18)
+ trace([159,107,84],P.map(([X,Y])=>[X,Y+(k?5:-8),0]),.42)
+ }
+ trace(hair,[[11*s,y+15],[21*s,y+17],[34*s,y+18],[43*s,y+16],[54*s,y+11]],u=>.15+1.53*sin(pi*u)**.6,7,14)
+ for(let j=0;j<22;j++){
+ let a=11+j*1.8,h=y+17-((a-29)/9)**2+random()*4-2
+ trace(mul(hair,.8+random()*1.6),[[a*s,h-1,.77],[(a+5)*s,h+random()*2,.89]],.42,4,2)
+ }
+ let X=2+9*s,Y=30+.4*s
+ oval(0x52291d,[X,Y,front(X,Y)+.7],[4,1.75,1.6],10,7,-.24*s)
+}
+let lips=Array.from({length:19},(_,j)=>{let x=(j-9)*2.56;return [x,6-.004*x*x+.51*sin(x*.36)+x*.019,.5]})
+trace([80,43,33],lips,u=>.5+.57*sin(pi*u),6,30)
+trace([203,129,103],lips.slice(4,14).map(([x,y])=>[x,y-3.1,.25]),u=>sin(u*pi)*.7)
+bone('head',.77,84)
+const wire=[116,108,94],bridge=[154,143,123]
+for(let s of [-1,1]){
+ let rim=Array.from({length:33},(_,i)=>{
+ let a=2*pi*i/32,u=Math.sin(a),v=Math.cos(a)
+ let k=q=>Math.sign(q)*abs(q)**.77
+ let x=(35+24*k(u)+1.2*v)*s,y=69+16*k(v)+x*.017+.84*u,z=104-abs(x)*.175+.11*(y-69)
+ return [x,y,z]
+ })
+ tube(wire,rim,.84,7,36)
+ oval(bridge,[s*60,78,95],[2.9,1.75,1.6],9,6)
+ tube(wire,[[59*s,78,95],[65*s,78,93],[66*s,78,83],[72*s,81,11],[74*s,80,-8]],1.16,7,13)
+ tube(0x332b26,[[71*s,80,23],[73*s,81,2],[74*s,80,-9],[75*s,66,-21]],1.6,6,10)
+ tube(bridge,[[11*s,73,102],[10*s,70,97],[12*s,66,92]],.8)
+ oval([152,123,93],[s*12,66,91],[1.7,5.5,2.4],8,7)
+}
+tube(bridge,[[-12,75,102],[-8,78,103],[1,79,104],[9,78,103],[12,75,102]],1.17,8,12)
+bone('head',.15,23,'lid',[0,0,0],(x,y)=>clamp(1-((abs(x)-31)/14.7)**2))
+for(let s of [-1,1]){
+ let x=31*s,y=76+x*.019
+ patch(20,9,skin,(u,v)=>{
+ let q=2*u-1,X=x+q*14.7,Y=y+3.5*(1-q*q)+s*q*1.2+v*6
+ let z=front(X,Y)+mix(2+2.6*(1-q*q),-1,v)+2.05*sin(v*pi)
+ return [X,Y,z,lerp(dark,[173,106,81],clamp(v*8)),max(0,1-q*q)*(1-v)]
+ })
+}
+bone('head',.22,44)
+function scalp(t,v,puff=0){
+ let k=cos(t),base=22+145*smooth((k+.245)/1.13)-12*G((k-.32)/.072)+sin(9*t)*3+sin(t)*4+5*k
+ let y=mix(base,204,v),[,a,h,z]=section(y)
+ let f=(2+4*sin(pi*v)+puff)*min(1,(1-v)*12)
+ return [(a+f)*sin(t),y+3*v*v+puff*v,z+(h+f)*(k>0?k**.75:k)]
+}
+patch(88,24,null,(u,v)=>{let t=u*pi*2;
+ let gray=G((cos(t)-.13)/.4,v/.57),bald=.73*smooth((v-.46)/.41)
+ return [...scalp(t,v),lerp(mul(hair,.77+random()*.57+1.55*gray),[169,121,92],bald)]},true)
+for(let j=0;j<136;j++){
+ let t=(random()-.5)*pi*2,gray=G((cos(t)-.21)/.4),bend=.2*sin(t)
+ tube(mul(hair,.65+random()**2*1.45+1.8*gray*random()),Array.from({length:9},(_,i)=>scalp(t+bend*i/8,.85*i/8,.69)),u=>.11+.56*sin(pi*u)**.7,3,11)
+}
+for(let j=0;j<136;j++){
+ let q=j/136,z=68-q*168+random()*5,tilt=11*random(),sweep=7*random()-5,r=1.4*random()**2
+ let ps=Array.from({length:15},(_,i)=>{
+ let u=i/14,t=pi*u,x=-74*cos(t),Z=z-tilt*u+sweep*sin(t),H=204+10*G((x-21)/38)-.0051*(Z+15)**2
+ let y=112+(H-112)*sin(t)**.575
+ return [x*(1-.24*G((z+109)/30)),y+r*2,Z*(.29+.71*sin(t)**.54)]
+ })
+ tube(mul(hair,.62+random()**3*1.71),ps,u=>(.42+r*.48)*(.16+.84*sin(pi*u)**.72),3,22)
+}
+const suit=[84,87,90],lapel=[93,96,100],pants=[75,78,82],shirt=[232,229,212],tie=[112,44,38],sole=[27,22,20],oxford=[43,32,26]
+bone('chest',.14,20,'head',[0,-.265,-.025],(x,y)=>smooth((y-211)/71))
+lathe([172,116,91],[[171,61,54,6],[192,57,55,7],[220,49,49,7],[247,43,48,8],[276,44,53,11],[303,48,54,8],[330,45,52,8]],36,23,([x,y,z],t)=>{
+ let g=G((abs(sin(t))-.46-(y-228)*.007)/.11)*smooth(cos(t)),q=G((y-239)/12,x/12)
+ return [x+2*g*sin(t),y,z+g*3+4*q,[177+5*g,118+6*g,92+6*g]]
+})
+bone('chest',.09,25,'spine',[0,.19,0],(x,y)=>smooth((57-y)/170))
+let trunk=[[-170,155,111,-5],[-129,155,112,-3],[-78,152,109,-3],[-2,161,111,-2],[88,180,120,-1],[140,207,113,-7],[171,205,99,-10],[196,181,80,-10],[214,99,70,-4],[225,56,59,2],[224,7,14,2]]
+lathe(suit,trunk,50,34,([x,y,z],t)=>{
+ let d=abs(sin(t)),h=sin(.08*y+3*sin(t*4))
+ let f=G((y+55)/68,(d-.62)/.28),g=G((y-112)/109,(d-.89)/.25)
+ return [x+(h*5+3*sin(t*12))*g,y,z+(h*4+sin(2*t+y*.156)*2)*f+g*(5*sin(22*t+y*.073)+5*h),mul(suit,.97+.03*random()+f*h*.11-g*(.18+.095*h))]
+})
+lathe(shirt,[[175,74,71,5],[201,71,68,6],[224,61,64,7],[228,54,57,8],[218,50,52,8]])
+cloth(shirt,[[-9,-66,112,8,-66,112],[-44,48,119,45,48,119],[-63,119,116,65,119,116],[-63,186,76,63,186,76],[-54,210,55,54,210,55]],10,17,6)
+for(let s of [-1,1]){
+ let outer=(c,rows,r)=>cloth(c,rows.map(([x,y,z,X,Y,Z])=>[s*x,y,z,s*X,Y,Z]),6,14,r)
+ outer(shirt,[[40,137,124,44,139,124],[8,194,100,77,180,83],[7,227,72,54,222,52]],5)
+ outer(lapel,[[-5,-81,117,-3,-81,117],[26,12,125,72,38,119],[54,98,128,136,133,89],[67,157,104,105,162,93]],5)
+ outer(lapel,[[63,142,112,117,163,84],[67,180,90,105,193,66],[55,218,42,69,219,34]],3)
+ tube([62,64,68],[[s*96,154,101],[s*113,161,86]],.8)
+}
+let silk=[[-4,-64,117,3,-62,117],[-24,16,125,26,16,126],[-9,123,124,27,123,124],[-11,175,104,15,175,105]]
+cloth(tie,silk,8,18,5)
+for(let j=1;j<=7;j++){
+ let v=j/8,ps=[]
+ for(let q of [0,.016]){
+ let [x,y,z,X,Y,Z]=spline(silk,v+q)
+ ps.push([x,y-4,z+1.7,X,Y+4,Z+1.7])}
+ cloth([193,151,117],ps,6,1,5)
+}
+lathe(tie,[[154,9,10,112,5],[174,18,14,108,2],[196,23,14,97,-1],[211,16,11,87,-2],[217,12,10,81,-2],[224,7,8,78,-2]])
+cloth([66,68,71],[[72,68,115,151,77,78],[73,85,112,151,94,74]],8,3,7)
+cloth(lapel,[[72,71,117,151,80,80],[73,85,115,151,94,76]],8,3,7)
+oval(0xd1ae63,[84,119,121],[6,6,2])
+oval(0x8e382e,[84,119,123],[3,3,1])
+for(let y of [-77,-154])oval(0x312e2b,[2,y,119],[10,10,4])
+bone('spine',.09,25,'pelvis',[0,.1,0],(x,y)=>smooth((63-y)/175))
+lathe(suit,[[-140,158,99,-2],[-137,178,134,-5],[-108,177,132,-5],[-80,173,127,-5],[-5,166,117,-5],[47,156,108,-6]],48,17,([x,y,z],t,v)=>{
+ let k=cos(t),l=G(sin(t)/.045)*smooth(k),a=sin(t*9+y*.022)
+ return [x,y+11*l,z-1.5*l+1.7*a,mul(suit,.97-.12*l+.022*a-.06*G((y+140)/9))]
+})
+for(let s of [-1,1]){
+ cloth([56,58,62],[[58*s,-83,125,149*s,-83,70],[57*s,-42,117,144*s,-42,63]],8,4,10)
+ cloth(lapel,[[58*s,-78,127,149*s,-78,72],[57*s,-42,119,144*s,-42,65]],8,4,10)
+}
+bone('pelvis')
+oval(pants,[0,21,0],[155,100,96])
+for(let s of [-1,1]){
+ let A=s>0?'L':'R'
+ bone('upperArm'+A,.11,19,'forearm'+A,[0,.30,0],(x,y)=>smooth((-y-226)/147))
+ lathe(suit,[[-549,41,42,-3],[-550,50,50,-3],[-543,53,54,-3],[-455,54,55,1],[-368,56,60,1],[-322,56,60,0],[-306,59,61,-3],[-278,58,63,-3],[-208,54,61,0],[-149,55,63,-1],[-131,56,66,-2]],28,32,([x,y,z],t,v)=>{
+ let h=sin(y*.16+3*sin(t*2)+sin(y*.125+1.25*t)),f=G((y+297)/72)*h,g=G((y+125)/113)*sin(t*7)*smooth((-131-y)/55)
+ return [x+sin(t)*(5*f+2*g),y,z+cos(t)*(7*f+3*g),mul(suit,.96+f*.11+.06*g-.14*G((y+84)/144,(sin(t)+s)/.44))]
+ })
+ let fit=([x,y,z],t,v)=>{
+ let a=sin(t)*s,h=sin(y*.115+2*sin(t*2+1.3)),g=sin(t*7+sin(y*.04))
+ let p=G((y+67)/51,(a+1)/.76),q=G((y+50)/98,cos(t)/.86),r=smooth((y+131)/27)*smooth((62-y)/34),d=(h*6*p+g*2-1.7*G((y-.23*x*s)/5))*r
+ return [x+sin(t)*d,y,z+cos(t)*d,mul(suit,.975+.105*h*p+.046*g*r-.125*p-.04*q-.07*G((y-.23*x*s)/5))]
+ }
+ bone('upperArm'+A,.11,19,'shoulder'+A,[0,0,0],(x,y)=>smooth((y+119)/119))
+ lathe(suit,[[-131,56,66,-2],[-87,55,68,-3],[-49,56,69,-5],[-24,55,68,-6],[0,52,66,-7]],28,16,fit)
+ bone('shoulder'+A,.11,19,'socket'+A,[0,0,0],(x,y)=>smooth(y/70))
+ lathe(suit,[[0,52,66,-7],[26,49,61,-8],[57,41,54,-8],[82,21,50,-8]],28,9,fit)
+ bone('upperArm'+A,.11,19,'forearm'+A,[0,.30,0],()=>1)
+ lathe(shirt,[[-561,2,3,0],[-562,25,30,0],[-563,38,40,0],[-561,44,43,0],[-530,44,44,0]])
+ for(let j=0;j<3;j++)oval(0x343235,[41*s,-530+14*j,-36],[7,7,7],8,6)
+ bone('hand'+A,.17,26)
+ lathe(skin,[[-106,9,24,-4],[-91,18,38,0],[-70,20,42,0],[-35,23,38,1],[-7,20,31,0],[19,23,34,0]])
+ bone('hand'+A,.17,26,'knuckle'+A,[0,.081,0],(x,y)=>smooth((-y-63)/39))
+ for(let j=0;j<4;j++){
+ let z=26-j*18,l=[74,83,77,61][j],y=-82+abs(j-1)*2
+ let pts=[[4*s,y,z],[4*s,y-l*.35,z+j*-1],[0,y-l*.59,z-j*1.4],[-12*s,y-l*.85,z-j*1.6],[-20*s,y-l,z-j*1.8]]
+ tube(mul(skin,1-j*.023),pts,v=>(10-j*.5)*(1-v*.26)*(.95+.08*cos(v*4*pi)),8,10)
+ oval(skin,pts[4],[7,7,7],8,6)
+ oval([212,160,132],add(pts[4],[2*s,-4,0]),[5,4,5],7,5,s)
+ tube([178,123,91],[[18*s,-54,z],[18*s,-70,z],[16*s,y-4,z]],1.1)
+ }
+ bone('hand'+A,.17,26)
+ tube(skin,[[-11*s,-35,22],[-23*s,-54,37],[-33*s,-82,40],[-36*s,-101,32]],v=>16-7*v,10,10)
+ oval(skin,[-36*s,-101,32],[9,10,9])
+ bone('thigh'+A,.09,18,'shin'+A,[0,.44,0],(x,y)=>smooth((-y-344)/189))
+ lathe(pants,[[-855,0,0,8],[-858,35,41,8],[-862,63,71,8],[-856,70,78,6],[-832,72,81,5],[-798,68,77,2],[-725,65,75,1],[-593,64,78,-4],[-489,65,74,2],[-436,66,69,4],[-407,69,71,6],[-284,70,78,6],[-175,76,86,2],[-72,79,92,-3],[22,73,92,-3],[61,51,74,-3]],34,53,([x,y,z],t,v)=>{
+ let f=G((y+433)/82)+1.1*G((y+813)/45)+.62*G((y+99)/73),h=f*sin(y*.109+sin(t*2)*2+sin(t)*3+sin(t*3+y*.04)*.63),crease=G(sin(t)/.102),r=sin(8*t+.16*sin(.041*y))*.49
+ return [x+sin(t)*(6*h+2*r),y-f*cos(t)*6,z+cos(t)*(6*h+2*r+6.5*crease),mul(pants,.96+.095*h+.055*r+.09*crease)]
+ })
+ bone('foot'+A,.09,33)
+ lathe(0x352f2c,[[-20,38,54,0],[14,38,50,0],[49,38,44,-4],[81,43,49,-4],[82,2,3,0]],18,8)
+ bone('foot'+A,.67,71)
+ lathe(sole,[[-75,48,134,70],[-73,53,137,70],[-61,54,138,70],[-58,49,135,70]],32,9,([x,y,z])=>[x,y+6*smooth((z-156)/60)+7*G((z-44)/28),z])
+ lathe(oxford,[[-61,51,134,70],[-54,52,136,70],[-35,50,132,70],[-22,48,121,61],[-12,43,99,42],[4,41,70,14],[27,42,57,3],[40,42,54,3]],32,19,([x,y,z],t)=>{
+ let f=G((z-111)/17)*cos(z*.42)*smooth((y+37)/14)
+ return [x*(.94+.13*sin(2*t)**2),y+2*f,z,mul(oxford,1+.13*f)]
+ })
+ for(let j=0;j<5;j++){
+ let y=-16+j*5,z=125-j*9
+ tube(sole,[[-23,y,z-7],[-3,y+3,z+6],[23,y+3,z-9]],1.7,5,6)
+ }
+}
+for(let o of batches){
+ o.geo=mesh(o.p,null,o.i,null,o.c,o.w)
+ if(o.shift)o.offset=T(...o.shift)
+}
+return (pose,time=0)=>{
+ pose={...pose}
+ let blink=0
+ for(let t of [2.96,8.955,11.56]){
+ let d=time-t
+ blink+=smooth((d+.079)/.065)*smooth((.116-d)/.113)
+ }
+ pose.lid=M(pose.head,T(0,-.00675*blink,.0016*blink))
+ for(let s of [-1,1]){
+ let A=s>0?'L':'R',a=pose['upperArm'+A],c=pose.chest
+ let up=smooth((1-(a[4]*c[4]+a[5]*c[5]+a[6]*c[6]))/1.35)
+ let socket=pose['socket'+A]=M(c,T(s*(.155+.009*up),.107+.072*up,-.009+.011*up),RZ(s*(1.005+.79*up)))
+ let get=i=>unit(add(a.slice(i,i+3),socket.slice(i,i+3))),y=get(4),x=unit(cross(y,get(8))),z=cross(x,y)
+ let p=lerp(a.slice(12,15),socket.slice(12,15),.51+.08*up)
+ pose['shoulder'+A]=[...x,0,...y,0,...z,0,...p,1]
+ }
+ for(let o of batches)draw(o.geo,pose[o.name],[1,1,1],o.s,o.h,null,0,o.name2&&pose[o.name2]?M(pose[o.name2],o.offset):undefined)}
+}
+;
+const find=id=>document.getElementById(id),film=find('film'),scrub=find('scrub'),play=find('play'),again=find('again'),modes=[...document.querySelectorAll('[data-take]')],duration=13,plate=new Image();
+let sec=0,take=2,playing=false,ready=false,last=0,drawFigure,portrait;
+const smooth=u=>u<=0?0:u>=1?1:u*u*(3-2*u)
+function show(t=sec,m=take){
+ if(!ready)return
+ const size=render.software?(playing?704:1152):1344;
+ if(film.width!==size){film.width=size;film.height=size*5/8}
+ const pose=motion(t,m),close=t>=10.79;
+ let k=smooth((t-.38)/2.5),x=-.995*(1-k),y=-.033-.08*k,h=2.87-.40*k-.042*smooth((t-4.75)/1.56)+.042*smooth((t-6.31)/1.84);
+ if(close){h=.538-(t-10.79)*.008;x=.035;y=.419}
+ draw(plane,M(T(0,1.15,-12),S(31.2,13.6,1)),'#ffffff',0,16,close?portrait:plate,1);
+ render.playing=playing;actorStart(pose);
+ drawFigure(pose,t);
+ render([0,1.15,4],[0,1.15,0],Math.atan(h/8)*360/Math.PI,t,x,y);
+ scrub.value=t;scrub.style.setProperty('--pct',(100*t/duration)+'%');
+ find('time').textContent=t.toFixed(1)+' s'
+}
+function tick(now){
+ if(!playing)return
+ sec=Math.min(duration,sec+Math.max(0,Math.min(0.12,(now-last)*.001)))
+ last=now;show();
+ if(sec>=duration)run(false);else req=requestAnimationFrame(tick)
+}
+let req;
+function begin(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show();return}
+ if(!('IntersectionObserver' in window)){run(true);return}
+
+ const observer=new IntersectionObserver(entries=>{
+ if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.25)){
+ observer.disconnect()
+ if(!playing&&sec===0)run(true)
+ }else if(!playing)show()
+ },{threshold:[0,.25]})
+ observer.observe(find('stage'))
+
+}
+function run(on){
+ cancelAnimationFrame(req);
+ playing=on;
+ play.lastElementChild.textContent=on?'Pause':'Play'
+ play.classList.toggle('playing',on);
+ if(on){
+ if(sec>=duration)sec=0
+ last=performance.now();req=requestAnimationFrame(tick)
+ }else if(render.software&&ready)show()
+}
+function toggle(){if(ready)run(!playing)}
+play.onclick=film.onclick=toggle
+again.onclick=()=>{sec=0;run(true)}
+for(let [i,el] of modes.entries())el.onclick=()=>{
+ take=i;modes.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ show()
+}
+let resume=false;
+scrub.onpointerdown=()=>{resume=playing;run(false)}
+scrub.oninput=()=>{sec=+scrub.value;show()}
+scrub.onchange=scrub.onpointerup=()=>{if(resume)run(true);resume=false}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='BUTTON'||e.target===scrub)return;
+ if(e.key===' '){e.preventDefault();toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();run(false);sec=Math.min(duration,Math.max(0,sec+(e.key==='ArrowLeft'?-1:1)/30));show()}
+})
+const recording=find('recording')
+function recorded(){
+ const status=()=>{
+   sec=recording.currentTime
+   scrub.value=sec
+   scrub.style.setProperty('--pct',100*sec/duration+'%')
+   find('time').textContent=sec.toFixed(1)+' s'
+ }
+ const update=()=>{
+   cancelAnimationFrame(req)
+   playing=!recording.paused&&!recording.ended
+   play.lastElementChild.textContent=playing?'Pause':'Play'
+   play.classList.toggle('playing',playing)
+   status()
+   if(playing)req=requestAnimationFrame(update)
+ }
+ const start=()=>{recording.play().catch(update);update()}
+ const stop=()=>{recording.pause();update()}
+ toggle=()=>recording.paused?start():stop()
+ run=on=>on?start():stop()
+ film.hidden=true;recording.hidden=false
+ recording.muted=true
+ play.onclick=recording.onclick=toggle
+ again.onclick=()=>{recording.currentTime=0;start()}
+ recording.onplay=recording.onpause=recording.onended=update
+ recording.onseeked=status
+ scrub.oninput=()=>{recording.currentTime=Number(scrub.value);status()}
+ show=(t=sec,m=take)=>{
+   recording.style.transform='translateY('+(-m*100/3)+'%)'
+   if(Math.abs(t-recording.currentTime)>.019&&recording.paused)recording.currentTime=t
+ }
+ recording.onloadeddata=()=>{
+   ready=true;show();find('loading').hidden=true
+   document.querySelectorAll('button,input').forEach(b=>b.disabled=false)
+   begin()
+ }
+ recording.onerror=()=>{find('loading').hidden=false;find('loading').textContent='This browser could not play the film.'}
+ recording.src='stills/bookkeeping-ed4a266deb4a62e6.mp4'
+}
+
+plate.onload=()=>{
+ try{
+ initRenderer(film);
+ if(render.software&&recording.canPlayType('video/mp4; codecs="avc1.4d4028"'))return recorded()
+ drawFigure=buildFigure();
+ portrait=document.createElement('canvas');portrait.width=plate.width;portrait.height=plate.height;
+ let ctx=portrait.getContext('2d');ctx.filter='blur('+plate.width*.0021+'px)';ctx.drawImage(plate,0,0);
+ ready=true;find('loading').hidden=true;
+ document.querySelectorAll('button,input').forEach(b=>b.disabled=false)
+ begin()
+ }catch(e){recorded()}
+}
+plate.src='stills/bookkeeping-5d0daf62f146b76e.webp'
+
+if ((location.hash==='#guide'||location.protocol==='about:')&&window.parent!==window) {
+  document.documentElement.classList.add('in-guide')
+  const label=document.querySelector('section p')
+  label.textContent='Switch takes at the same moment. '
+  const jump=document.createElement('button')
+  jump.type='button';jump.id='moment';jump.disabled=!ready
+  jump.textContent='Pause at 6.2 seconds'
+  jump.onclick=()=>{run(false);sec=6.2;scrub.value=sec;scrub.oninput()}
+  label.append(jump)
+  const root=document.querySelector('main')
+  const adjust=()=>parent.postMessage({bookkeepingHeight:Math.ceil(root.getBoundingClientRect().height)+2},'*')
+  new ResizeObserver(adjust).observe(root)
+  adjust()
+}
+</script>
+</html>
