@@ -1,7 +1,7 @@
 'use strict';
 const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...root.querySelectorAll(q)];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0'),clock=x=>pad(Math.floor(x/60))+':'+pad(Math.floor(x%60));
+const pad=n=>String(n).padStart(2,'0'),clock=x=>(x>=3600?Math.floor(x/3600)+':':'')+pad(Math.floor(x/60)%60)+':'+pad(Math.floor(x%60));
 const movies={
 don:['viZv-Ua9hIQ','Jidai no Sakana','どん隆義　時代の肴　金曜歌謡劇場　2005年　録画',2022,[4,14,26,32,50,58,70,80,90,108,140,148]],
 shape:['aVieyFY5hVw','Hetchiresu · Kasane Teto','ヘチレスじゃ物足りなくない？て言え',2025,[]],
@@ -37,12 +37,13 @@ function watch(k,t,d){
  const vid=movies[k]?.[0]||k,title=movies[k]?.[1]||catalog.find(v=>v[0]===k)?.[1]||'On YouTube';
  const url='https://www.youtube-nocookie.com/embed/'+vid+'?start='+t+(d?'&end='+(t+d):'')+'&autoplay=1&playsinline=1&rel=0';
  show(d?'Screening  •  '+clock(t)+' – '+clock(t+d):'Full film',`<h3>${esc(title)}</h3><span class="muted small" lang="ja">${esc(movies[k]?.[2]||'')}</span>
+ ${k==='stream'?window.streamNote?.(t)||'':''}
  ${location.protocol==='file:'?'<p>Open the original at the cue below, or visit <a href="https://aaronorelup.com/labs/strange-signals/" target="_blank" rel="noopener">the online guide</a> for embedded clips.</p>':`<iframe title="${esc(title)}" src="${url}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; camera 'none'; microphone 'none'" allowfullscreen></iframe>`}
  <div class="flex flow"><div>${ext(yt(k,t),'YouTube at '+clock(t))}</div>${d&&location.protocol!=='file:'?`<button class="tiny" ${clickplay(k,t,d)}>↻ Replay ${d}s</button><button class="tiny" ${clickplay(k,0,0)}>Full video</button>`:''}</div><p class="cit">Playback is served by YouTube. If the player can’t load, the timestamp link opens the same scene. Some videos contain rapid cuts and flashing patterns.</p>`,'movie')
 }
 const chapters=[],items=[];
 function add(id,title,time,name,intro,content){
- const n=pad(chapters.length+1);chapters.push([id,title,time]);items.push([id,title,name.replace(/<.*?>/g,'')+' '+intro]);
+ const n=({archive:'A',sources:'B'})[id]||pad(chapters.length+1);chapters.push([id,title,time]);items.push([id,title,name.replace(/<.*?>/g,'')+' '+intro]);
  $('#chapters').insertAdjacentHTML('beforeend',`<section class="chapter" id="${id}"><div class="wrap"><div class="heading"><div><div class="mono">${n} &nbsp; / &nbsp; ${title} &nbsp; · &nbsp; ${time} MIN</div><h2>${name}</h2></div><p>${intro}</p></div>${content}</div></section>`)
 }
 let announce;
@@ -84,14 +85,14 @@ let extras=0;function shelf(){
  if($('#more'))$('#more').onclick=()=>{extras+=16;shelf()}
 }
 $('#sort').onchange=$('#q').oninput=()=>{extras=0;shelf()};shelf();
-window.installNotes?.();
+window.installNotes?.();window.installFiles?.();
 $('#ribbon').innerHTML='<span>Guided tour &nbsp; / &nbsp; 30 or 60 min</span><span class="wave"></span><span>Tune the six images above</span><span>Clips contain flashes &nbsp; · &nbsp; Sound on request</span>';
 $('#jump').innerHTML=chapters.filter(([k])=>['desk','cinema','sound','contrast','lyrics','kit'].includes(k)).map(([k,t])=>'<a href="#'+k+'">'+({sound:'Sound',contrast:'Motion'}[k]||t)+'</a>').join('');
 function mark(){let active='';for(const [k] of chapters)if($('#'+k).getBoundingClientRect().top<Math.min(innerHeight/3,245))active=k;
  $$('#jump a').forEach(a=>a.classList.toggle('current',a.hash==='#'+active));$('#progress').style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}
 addEventListener('scroll',mark,{passive:true});mark();
-$('#indexer').onclick=()=>show('Program index',chapters.map(([k,t,d],i)=>`<a class="row" href="#${k}"><span class="mono">${pad(i+1)}</span><strong>${t}</strong><span class="muted">${d} min ↘</span></a>`).join('')+'<p class="cit">Use / to search and Esc to close. The film player stays closed until you request a clip.</p>');
+$('#indexer').onclick=()=>show('Program index',chapters.map(([k,t,d],i)=>`<a class="row" href="#${k}"><span class="mono">${({archive:'A',sources:'B'})[k]||pad(i+1)}</span><strong>${t}</strong><span class="muted">${d} min ↘</span></a>`).join('')+'<p class="cit">Use / to search and Esc to close. The film player stays closed until you request a clip.</p>');
 $('#searcher').onclick=()=>{show('Find a topic or term','<input type="search" class="field" id="seek" aria-label="Find a topic" placeholder="Search clips, terms, sections and songs"><div id="results"></div>');const q=$('#seek');q.oninput=()=>{$('#results').innerHTML=items.filter(it=>it.join(' ').toLowerCase().includes(q.value.toLowerCase())).map(([k,t])=>'<a class="row" href="#'+k+'"><strong>'+esc(t)+'</strong><span>↘</span></a>').join('')||'<p class="cit">No matches. The archive searches all upload titles.</p>'};q.oninput()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!pop.open&&!e.target.closest('input,select,textarea,[contenteditable]')){e.preventDefault();$('#searcher').click()}});
-function land(){const key=location.hash.slice(1);if(!key)return;const el=document.getElementById(key);if(el){el.scrollIntoView();return}window.goDeep?.(key)}
+function land(){const key=location.hash.slice(1);if(!key)return;const el=document.getElementById(key==='brief'?'prompt':key);if(el){el.scrollIntoView();return}window.goDeep?.(key)}
 window.tour?.();addEventListener('hashchange',land);if(location.hash)requestAnimationFrame(land);

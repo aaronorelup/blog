@@ -49,4 +49,4 @@ I think a lot of my job as a vibe coder is going to be knowing enough to ask for
 
 > Build a 30-minute explorable explanation of these references for someone making a game. Put the clip next to the claim. Give me the terms a working animator would use. Show me an example and something I might confuse it with. Let me change one thing at a time. Give me a way to save my choices as directions for the next prototype.
 
-The [glossary](/labs/strange-signals/#kit) has 24 of those comparisons. Pick a few and they're already in [the game brief](/labs/strange-signals/#brief).
+The [style builder](/labs/strange-signals/#kit) lets me choose which parts of a reference to keep or leave out. I also tried [four versions of one tiny umbrella game](/labs/strange-signals/#checks) to see what those words actually get me.
