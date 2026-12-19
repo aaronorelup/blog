@@ -19,6 +19,8 @@
       "/*.mp3", "/*.m4a", "/*.aac", "/*.wav", "/*.ogg", "/*.oga", "/*.opus", "/*.flac",
       "/*.m3u8", "/*.ts",
       "/labs/strange-signals/stills/*", "/media/previews/i-asked-for-a-lesson-before-i-asked-for-a-game.webp",
+      "/labs/strange-signals/downloads/strange-signals.html",
+      "/labs/strange-signals/downloads/strange-signals-library.zip",
       "/read/*",
       "/api/*"
     ]

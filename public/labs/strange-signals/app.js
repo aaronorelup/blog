@@ -1,3 +1,5 @@
+window.assetRoot=document.body.dataset?.base||'';
+if(document.body.dataset?.first&&!location.hash)history.replaceState(null,'','#video-'+document.body.dataset.first);
 'use strict';
 const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...root.querySelectorAll(q)];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +30,7 @@ stream:['4mxIg8tHfqg','The creator opens the project files','知らない誰か�
 const refs={channel:['@ajotto','https://www.youtube.com/@ajotto/videos'],live:['2025 livestream','https://www.youtube.com/watch?v=4mxIg8tHfqg&t=837s'],report:['Yutura’s account','https://yutura.net/news/archives/145969'],plug:['plug+ interview','https://plugplus.rittor-music.co.jp/learning/interview/r-906barbapapa/'],note:['Stability AI Japan Q&A','https://note.com/stabilityai/n/n19cb6a69f02f'],cg:['CGWORLD profile','https://academy.cgworld.jp/set/1919'],nodes:['Geometry Nodes class','https://academy.cgworld.jp/set/1919'],culture:['Signed statements','https://tatsuyakitani.com/news/2288/'],album:['Kakeru’s album','https://linkco.re/vxZX0gVz?lang=en'],game:['Teto MV description','https://www.youtube.com/watch?v=aVieyFY5hVw']};
 const ext=(url,title)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+' ↗</a>',cite=(...ks)=>'<span class="cit">'+ks.map(k=>ext(refs[k][1],refs[k][0])).join('')+'</span>';
 const yt=(k,t=0)=>'https://www.youtube.com/watch?v='+(movies[k]?.[0]||k)+'&t='+t+'s';
-const still=(k,n)=>window.plates?.[k+n]||'stills/'+k+n+'.webp';
+const still=(k,n)=>window.plates?.[k+n]||window.assetRoot+'stills/'+k+n+'.webp';
 const poster=k=>'https://i.ytimg.com/vi/'+movies[k][0]+'/maxresdefault.jpg';
 const durations=new Map(catalog.map(([id,,length])=>[id,length]));
 const clipLength=(k,t,d)=>Math.min(d,Math.max(1,(durations.get(movies[k]?.[0]||k)||Infinity)-t));
@@ -76,24 +78,39 @@ add('desk','The maker',5,'One person,<br><i>many voices.</i>','Barbapapa is the 
 <div class="track"><div><div class="mono">01 &nbsp; / &nbsp; Idea</div><h4>A picture in the head</h4><p>The spark might be a sound, a visual gag, a dream or a tool worth trying. The VTuber boom around 2018 helped draw a music hobbyist into CG.</p></div><div><div class="mono">02 &nbsp; / &nbsp; Track</div><h4>Write a clock</h4><p>The imagined situation can come first. In production the track usually comes before the animation. A common sequence is backing track, melody, lyrics.</p></div><div><div class="mono">03 &nbsp; / &nbsp; Performance</div><h4>Fit bodies to it</h4><p>Animate the moves and camera against the music. The creator describes planning separate shots when timing gets tricky. A full storyboard isn’t a prerequisite.</p></div><div><div class="mono">04 &nbsp; / &nbsp; Edit</div><h4>Leave a gap</h4><p>Cut away information that would slow the joke down. For the synth motorcycle race, the creator imagined enough story for about half an hour. The video lasts 3:43.</p></div></div>${cite('plug','note','cg')}
 <details><summary>Who else is on the credits? &nbsp; +</summary><div class="tri"><div><h4>Kakeru</h4><p>The release linked by the channel lists 15 tracks under Kakeru, including “pigeon song.” It’s a music release credit. Counting the two names as two workers would be misleading.</p>${cite('album')}</div><div><h4>Kasane Teto</h4><p>A credited virtual singing voice can sound like a new cast member. The 2026 “Motion” release names Teto on vocals. The writing, arrangement and video credits point back to Barbapapa.</p>${ext('https://w.atwiki.jp/hmiku/pages/80492.html','Track credits')}</div><div><h4>Tatsuya Kitani</h4><p>On the separate 2025 release “CULTURE,” Kitani is the recording artist and Barbapapa directs the video. The two publish individual statements. A solo channel and a collaboration can both be real.</p>${cite('culture')}</div></div></details>`);
 window.installFilms?.();window.installStudio?.();window.installMotionStudy?.();window.installDon?.();window.installWords?.();window.installKit?.();
-add('archive','Archive',4,'Tune in <i>again.</i>','109 selections from the Videos tab, just over six hours in all. We collected timed preview images for 106, and caption text for 34. Eleven have extended English readings in the film room. The index also lists work we haven’t been able to examine in full.',
-`<div class="pair"><label><span class="label">Find a film · Japanese or English</span><input type="search" id="q" class="field" placeholder="Try Teto, game, 教育 or EDM"></label><label><span class="label">Sort by</span><select class="field" id="sort"><option>Newest first</option><option>Oldest first</option><option>Shortest first</option><option>Longest first</option></select></label></div><div id="shelf"></div><div class="cit">Search both sets of YouTube titles. The Japanese title appears below the localized one when they differ. Selected English names in this guide are editorial translations. ${ext(refs.channel[1],'Browse the channel')}</div>`);
-let extras=0;function shelf(){
- const s=$('#q').value.trim().toLowerCase(),sort=$('#sort').selectedIndex;
- let rows=catalog.filter(([k,title,d,jp])=>[title,jp,k,...(Object.values(movies).find(m=>m[0]===k)||[])].join(' ').toLowerCase().includes(s));
- if(sort===1)rows.reverse();if(sort>=2)rows.sort((a,b)=>(a[2]-b[2])*(sort===2?1:-1));
- $('#shelf').innerHTML='<div class="cit">'+rows.length+(rows.length===1?' match':' matches')+'</div>'+rows.slice(0,8+extras).map(([k,title,d,jp])=>`<button class="row" ${clickplay(k,0,0)}><span class="mono">▶ &nbsp; ${clock(d)}</span><strong>${esc(title)}${jp&&jp!==title?'<small lang="ja" class="jptitle">'+esc(jp)+'</small>':''}</strong></button>`).join('')+(rows.length>8+extras?'<button class="btn sub" id="more">Show more ↓</button>':'');
- if($('#more'))$('#more').onclick=()=>{extras+=16;shelf()}
-}
-$('#sort').onchange=$('#q').oninput=()=>{extras=0;shelf()};shelf();
+window.installTuner();
 window.installNotes?.();window.installFiles?.();window.installCast?.();
+const archiveWrap=$('#archive > .wrap');
+if (archiveWrap && !$('#wall')) {
+  const wall=document.createElement('section');
+  wall.id='wall';
+  archiveWrap.appendChild(wall);
+  const jump=document.createElement('a');
+  jump.href='#wall';jump.className='tiny';jump.textContent='Compare frames on the wall ↓';
+  jump.style.cssText='display:inline-flex;margin-bottom:20px';
+  archiveWrap.insertBefore(jump,$('#tuner'));
+}
+window.installWall?.();
+window.installThreads?.();
+window.installVoices?.();
+window.installSynthesis?.();
+if ($('#findings') && !$('#counterpoint')) {
+  const study=document.createElement('div');study.id='counterpoint';
+  ($('#findings > .wrap')||$('#findings')).appendChild(study);
+}
+window.installCounterpoint?.();
+window.installFolio?.();
+const signalShortcuts=[['wall','Compare frames on the wall']];
+if ($('#synthesis')) signalShortcuts.unshift(['overview','Channel overview'],['routes','Viewing routes'],['counterpoint','Play the singing flask demo'],['collection','Saved ideas']);
+for(const [id,name] of signalShortcuts)if(!items.some(x=>x[0]===id))items.push([id,name,'Strange Signals']);
+const signalIndex=()=>signalShortcuts.filter(([id])=>!chapters.some(x=>x[0]===id)).map(([id,name])=>'<a class="row" href="#'+id+'"><span class="mono">↳</span><strong>'+esc(name)+'</strong><span>↘</span></a>').join('');
 $('#ribbon').innerHTML='<span>Guided tour &nbsp; / &nbsp; 30 or 60 min</span><span class="wave"></span><span>Tune the six images above</span><span>Clips contain flashes &nbsp; · &nbsp; Sound on request</span>';
 $('#jump').innerHTML=chapters.filter(([k])=>['desk','cinema','sound','contrast','lyrics','kit'].includes(k)).map(([k,t])=>'<a href="#'+k+'">'+({sound:'Sound',contrast:'Motion'}[k]||t)+'</a>').join('');
 function mark(){let active='';for(const [k] of chapters)if($('#'+k).getBoundingClientRect().top<Math.min(innerHeight/3,245))active=k;
  $$('#jump a').forEach(a=>a.classList.toggle('current',a.hash==='#'+active));$('#progress').style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}
 addEventListener('scroll',mark,{passive:true});mark();
-$('#indexer').onclick=()=>show('Program index',chapters.map(([k,t,d],i)=>`<a class="row" href="#${k}"><span class="mono">${({archive:'A',sources:'B'})[k]||pad(i+1)}</span><strong>${t}</strong><span class="muted">${d} min ↘</span></a>`).join('')+'<p class="cit">Use / to search and Esc to close. The film player stays closed until you request a clip.</p>');
+$('#indexer').onclick=()=>show('Program index',chapters.map(([k,t,d],i)=>`<a class="row" href="#${k}"><span class="mono">${({archive:'A',sources:'B'})[k]||pad(i+1)}</span><strong>${t}</strong><span class="muted">${d} min ↘</span></a>`).join('')+signalIndex()+'<p class="cit">Use / to search and Esc to close. The film player stays closed until you request a clip.</p>');
 $('#searcher').onclick=()=>{show('Find a topic or term','<input type="search" class="field" id="seek" aria-label="Find a topic" placeholder="Search clips, terms, sections and songs"><div id="results"></div>');const q=$('#seek');q.oninput=()=>{$('#results').innerHTML=items.filter(it=>it.join(' ').toLowerCase().includes(q.value.toLowerCase())).map(([k,t])=>'<a class="row" href="#'+k+'"><strong>'+esc(t)+'</strong><span>↘</span></a>').join('')||'<p class="cit">No matches. The archive searches all upload titles.</p>'};q.oninput()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!pop.open&&!e.target.closest('input,select,textarea,[contenteditable]')){e.preventDefault();$('#searcher').click()}});
-function land(){const key=location.hash.slice(1);if(!key)return;const el=document.getElementById(key==='brief'?'prompt':key);if(el){el.scrollIntoView();return}window.goDeep?.(key)}
+function land(){const key=location.hash.slice(1);if(!key)return;if(key==='counterpoint' && $('#synthesis'))return window.goDeep?.(key);const el=document.getElementById(key==='brief'?'prompt':key);if(el){el.scrollIntoView();return}window.goDeep?.(key)}
 window.tour?.();addEventListener('hashchange',land);if(location.hash)requestAnimationFrame(land);

@@ -1,6 +1,8 @@
 window.initDirector=(extrasSaved)=>{
-const {core,looks,use}=signalLanguage,box=$('#director'),ids=Object.keys(looks),memo='signals-director-v2';
+const {core,looks,use,projects,treatments}=signalLanguage,box=$('#director'),ids=Object.keys(looks),memo='signals-director-v2';
 let stored;try{stored=JSON.parse(localStorage.getItem(memo))}catch{}
+let medium=Object.keys(projects).includes(stored?.medium)?stored.medium:'open';
+let projectName=typeof stored?.projectName==='string'?stored.projectName.slice(0,96):'';
 let scope=stored?.scope||'both';let key=ids.includes(stored?.key)?stored.key:'ball',side=stored?.side===1?1:0,sel=0,states=stored?.states||{},verbose=stored?.verbose??false;
 const film=()=>looks[key], extras=()=>film()[5],rows=()=>side?extras():core, defaults=()=>[...core.map((_,i)=>use[key].includes(i)?1:0),...extras().map(()=>1)],all=()=>[...core,...extras()];
 const mode=()=>states[key]||(states[key]=defaults()),index=()=>sel+(side?core.length:0);
@@ -20,16 +22,37 @@ const detailFrames={
  teto:['teto0 teto1','teto0 teto3','teto1 teto2','teto0 teto1 teto3']
 };
 const lean={ball:[0,1,2,6,7,8],don:[0,1,4,5,7]};
-const save=()=>{try{localStorage.setItem(memo,JSON.stringify({key,side,states,verbose,scope}))}catch{}};
+const save=()=>{try{localStorage.setItem(memo,JSON.stringify({key,side,states,verbose,scope,medium,projectName}))}catch{}};
+const projectTitle=()=>medium==='other'&&projectName.trim()?projectName.trim():projects[medium][1];
+const adapt=(i,swap)=>{
+ const bank=treatments[projects[medium][3]],shared=i<core.length;
+ const version=bank?.[shared?'core':key]?.[shared?i:i-core.length]?.split('|')[+swap];
+ if(version)return version;
+ if(shared)return core[i][swap?5:3];
+ return swap?lookAlternatives[key][i-core.length]:extras()[i-core.length][2]
+};
 const getBrief=(long=verbose)=>{
 const yes=[],no=[],how=[];
 all().forEach((p,i)=>{const s=mode()[i];if(!s||(scope==='core'&&i>=core.length)||(scope==='film'&&i<core.length))return;
-if(s===1){yes.push(p[0]);if(long)how.push(p[i<core.length?3:2])}
-if(s===2){yes.push(p[1]);no.push(p[0]);if(long)how.push(i<core.length?p[5]:lookAlternatives[key][i-core.length])}
+if(s===1||s===2){
+ const swap=s===2,name=p[+swap];
+ yes.push(name);if(swap)no.push(p[0]);
+ if(long)how.push([name,adapt(i,swap)])
+}
 if(s===3)no.push(p[0])
 });
-if(scope==='both')(extrasSaved?.()||[]).forEach(p=>{yes.push(p[0]);if(long)how.push(p[7])});
-return [yes.length?yes.join(', ')+'.':'',no.length?'Leave out '+no.join(', ')+'.':'',long&&how.length?'Production notes\n'+how.map(x=>'• '+x).join('\n'):''].filter(Boolean).join('\n\n')
+if(scope==='both')(extrasSaved?.()||[]).forEach(p=>{
+ yes.push(p[0]);
+ if(long)how.push([p[0],signalLanguage.pinNotes?.[p[8]]?.[projects[medium][3]]||p[7]])
+});
+if(!yes.length&&!no.length)return '';
+const title=projectTitle(),target=title&&long;
+return [
+ title?title+(long?'\n'+projects[medium][2]:' · reference terms'):'',
+ !target&&yes.length?yes.join(', ')+'.':'',
+ no.length?'Leave out '+no.join(', ')+'.':'',
+ long&&how.length?(target?'':'Production notes\n')+how.map(([term,action])=>'• '+(target?term+' — ':'')+action).join('\n'):''
+].filter(Boolean).join('\n\n')
 };
 const exact=(k)=>core.concat(looks[k][5]).map(p=>p[0]).join(', ')+'.';
 function render(){
@@ -37,18 +60,31 @@ box.innerHTML=`<div class="label">01 / Pick one visual reference</div><div class
 <div class="lookhead"><div><span class="mono lime">${movies[key][1]} · ${movies[key][3]}</span><h3>${film()[1]}</h3><p>${film()[2]}</p></div><div class="lookproof"><div class="evidence">${refsFor(film()[4])}</div><p class="small">${film()[3]}</p></div></div>
 <div class="flex flow buildtitle"><span class="label">02 / Direct the details</span><div class="flow">${lean[key]?'<button id="trimLook" class="tiny">Tailor to film</button>':''}<button id="clearLook" class="tiny">Clear</button><button id="resetLook" class="tiny">Reset this film</button></div></div>
 <div class="directorgrid"><div><div class="looktabs"><button data-bank="0">Recurring <b>10</b></button><button data-bank="1">This film <b>${extras().length}</b></button></div><div id="directlist"></div></div><div id="directcard"></div></div>
-<div class="recipe" id="prompt"><div class="flex flow"><div class="label">03 / Your prompt <span id="wordcount"></span></div><div class="chips"><button class="chip" id="shortlook">Terms only</button><button class="chip" id="longlook">With directions</button></div></div><div class="flow scope" id="scopectrl"><span class="small">Include</span><button class="tiny" data-scope="both">Combined</button><button class="tiny" data-scope="core">Recurring only</button><button class="tiny" data-scope="film">This film only</button></div><div id="recipecontent" tabindex="0"></div><div class="flex flow"><p class="small">${key==='ball'||key==='don'?'The playable study uses all ten shared terms. Tailor to film keeps a tighter selection. Reset restores the study list.':'This preset starts with the recurring choices that fit this example.'} Your changes are saved separately for each film in this browser.</p><div class="flow"><button class="tiny" id="exportlook">Save text ↓</button><button class="btn hot" id="copylook">Copy prompt</button></div></div></div>
+<div class="recipe" id="prompt"><div class="flex flow"><div class="label">03 / Your prompt <span id="wordcount"></span></div><div class="chips"><button class="chip" id="shortlook">Terms only</button><button class="chip" id="longlook">With directions</button></div></div>
+<div class="flow scope" role="group" aria-label="Project medium"><span class="small">Project</span>${Object.entries(projects).map(([id,[label]])=>`<button class="tiny" data-medium="${id}" aria-pressed="${medium===id}">${label}</button>`).join('')}</div>
+<div id="otherproject" hidden><input id="projectname" type="text" class="field" placeholder="Name your project, e.g. a puppet show or a museum installation" aria-label="Your project or medium" maxlength="96" autocomplete="off"></div>
+<div class="small looknote" id="mediumhint"></div>
+<div class="flow scope" id="scopectrl"><span class="small">Include</span><button class="tiny" data-scope="both">Combined</button><button class="tiny" data-scope="core">Recurring only</button><button class="tiny" data-scope="film">This film only</button></div><div id="recipecontent" tabindex="0"></div><div class="flex flow"><p class="small">${key==='ball'||key==='don'?'The playable study uses all ten shared terms. Tailor to film keeps a tighter selection. Reset restores the study list.':'This preset starts with the recurring choices that fit this example.'} Your changes are saved separately for each film in this browser.</p><div class="flow"><button class="tiny" id="exportlook">Save text ↓</button><button class="btn hot" id="copylook">Copy prompt</button></div></div></div>
 <details><summary>How far can you generalize?</summary><p class="small">These are production directions from close viewing. “Deadpan” and “anticlimax” describe a reading. Other phrases combine ordinary craft terms with visible details. Neither the list nor its order comes from the artist. The two test presets deliberately include the entire shared list to stress-test it. “Tailor to film” pares back the shared list for these two films while keeping your swaps. The singer loses the stiff travel, the mismatched location and the abrupt ending. For sports, a clearly legible referee and a cut tied to possession may matter more than an uncanny face. The recruitment slides are a counterexample to the need for any dancing body at all.</p><div class="cit">${ext('https://www.cla.purdue.edu/academic/slc/l/japanese/documents/catj30/yuka_higashino.pdf','Japanese TV text and telop')} ${ext('https://www.audiokinetic.com/download/documents/Wwise_Fundamental_Approach_en.pdf','Vertical and horizontal game music')} ${ext('https://www.animationmentor.com/blog/anticipation-the-12-basic-principles-of-animation/','Anticipation in animation')} ${ext('https://docs.blender.org/manual/en/latest/render/cameras.html','Blender cameras')}</div></details>`;
  const strip=$('.lookrail'),active=$('.lookthumb[aria-current=true]');strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-18;
  $$('[data-bank]').forEach(b=>b.onclick=()=>{side=+b.dataset.bank;sel=0;update()});
  if($('#trimLook'))$('#trimLook').onclick=()=>{const current=mode();core.forEach((r,i)=>{if(!lean[key].includes(i)&&current[i]===1)current[i]=0});update();toast('Trimmed the shared list. Film details kept.')};
  $('#resetLook').onclick=()=>{states[key]=defaults();update()};$('#clearLook').onclick=()=>{states[key]=all().map(()=>0);update()};
  $$('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;apply()});
+ $('#projectname').value=projectName;
+ $('#projectname').oninput=e=>{projectName=e.target.value.slice(0,96);apply()};
+ $$('[data-medium]').forEach(b=>b.onclick=()=>{
+   medium=b.dataset.medium;apply();
+   if(medium==='other')$('#projectname').focus({preventScroll:true});
+ });
  $('#shortlook').onclick=()=>{verbose=false;apply()};$('#longlook').onclick=()=>{verbose=true;apply()};
  $('#exportlook').onclick=()=>{const url=URL.createObjectURL(new Blob([getBrief()],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download='art-direction.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
  $('#copylook').onclick=()=>copyText(getBrief());update()
 }
 function apply(){
+ $$('[data-medium]').forEach(b=>b.setAttribute('aria-pressed',medium===b.dataset.medium));
+ $('#otherproject').hidden=medium!=='other';
+ $('#mediumhint').textContent=medium==='open'?'Choose a project to adapt the same reference. Your choices carry over.':verbose?'Directions follow the project. The original terms stay beside them.':'Select “With directions” for a treatment in your chosen medium.';
  $$('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',scope===b.dataset.scope));const str=getBrief();$('#recipecontent').textContent=str||'Choose a direction or an exclusion above to start a prompt.';$('#copylook').disabled=!str;
  $('#wordcount').textContent=' / '+(str?str.split(/\s+/).length:0)+' words';$('#longlook').classList.toggle('on',verbose);$('#shortlook').classList.toggle('on',!verbose);$('#exportlook').disabled=!str;save()
 }

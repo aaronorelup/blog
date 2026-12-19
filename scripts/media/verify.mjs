@@ -10,6 +10,13 @@ const site = at > 0 ? process.argv[at + 1].replace(/\/+$/, '') : SITE;
 const manifest = readManifest();
 const paths = Object.keys(manifest);
 const failures = [];
+const guideDownloads = new Map([
+  ['/labs/strange-signals/downloads/strange-signals.html', 'application/octet-stream'],
+  ['/labs/strange-signals/downloads/strange-signals-library.zip', 'application/zip'],
+]);
+for (const path of guideDownloads.keys()) {
+  if (!manifest[path]) failures.push(`${path}: missing from the media manifest`);
+}
 
 const check = async (url) => {
   const { bytes, etag } = manifest[url];
@@ -23,6 +30,13 @@ const check = async (url) => {
     source: res.headers.get('x-media-source'),
   };
   const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2' };
+  if (guideDownloads.has(url)) {
+    want.type = guideDownloads.get(url);
+    want.disposition = `attachment; filename="${url.split('/').pop()}"`;
+    want.sniff = 'nosniff';
+    got.disposition = res.headers.get('content-disposition');
+    got.sniff = res.headers.get('x-content-type-options');
+  }
   const wrong = Object.keys(want).filter((k) => got[k] !== want[k]);
   if (wrong.length) failures.push(`${url}: ${wrong.map((k) => `${k} ${got[k]} (want ${want[k]})`).join(', ')}`);
 };

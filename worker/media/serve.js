@@ -16,6 +16,12 @@ const MEDIA = /\.(mp4|m4v|webm|mov|mp3|m4a|aac|wav|ogg|oga|opus|flac)$/i;
 const RECORDING = /^\/read\/[^/]+\/[^/]+\.json$/;
 const isMedia = (pathname) => MEDIA.test(pathname);
 
+// These two editions must download even if the object metadata suggests inline HTML.
+const GUIDE_DOWNLOADS = new Map([
+  ['labs/strange-signals/downloads/strange-signals.html', 'application/octet-stream'],
+  ['labs/strange-signals/downloads/strange-signals-library.zip', 'application/zip'],
+]);
+
 // The asset's length in bytes, or 0 when the list can't be read just now (the file then goes out whole).
 const sizeOf = (env, pathname) => buildJson(env, '/media-sizes.json').then((all) => all[pathname] || 0, () => 0);
 
@@ -72,6 +78,11 @@ async function fromR2(request, env, key) {
 
   const headers = new Headers({ ETag: object.httpEtag, 'Cache-Control': CACHE, 'Accept-Ranges': 'bytes', 'X-Media-Source': 'r2' });
   object.writeHttpMetadata(headers);
+  if (GUIDE_DOWNLOADS.has(key)) {
+    headers.set('Content-Type', GUIDE_DOWNLOADS.get(key));
+    headers.set('Content-Disposition', `attachment; filename="${key.split('/').pop()}"`);
+    headers.set('X-Content-Type-Options', 'nosniff');
+  }
   if (key.startsWith('read/')) headers.set('Cache-Control', IMMUTABLE);
   if (!object.body) {
     const notModified = request.headers.has('If-None-Match') || request.headers.has('If-Modified-Since');

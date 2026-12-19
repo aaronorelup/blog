@@ -16,6 +16,37 @@ const assets = (sizes) => ({
 });
 const get = (path, headers = {}) => new Request(`https://aaronorelup.com${path}`, { headers });
 
+test('only the two Strange Signals downloads override inline R2 metadata, including partial responses', async () => {
+  const storage = {
+    async get(_key, options) {
+      const slice = options?.range?.get('Range') === 'bytes=0-0';
+      return {
+        body: new Response(slice ? 'a' : 'abcd').body, size: 4, httpEtag: '"v1"',
+        range: slice ? { offset: 0, length: 1 } : undefined,
+        writeHttpMetadata(headers) {
+          headers.set('Content-Type', 'text/html');
+          headers.set('Content-Disposition', 'inline');
+        },
+      };
+    },
+  };
+  const prefix = '/labs/strange-signals/downloads/';
+  for (const [file, type] of [['strange-signals.html', 'application/octet-stream'], ['strange-signals-library.zip', 'application/zip']]) {
+    for (const small of [false, true]) {
+      const result = await serve(get(prefix + file, small ? { Range: 'bytes=0-0' } : {}), { MEDIA: storage });
+      assert.equal(result.status, small ? 206 : 200);
+      assert.equal(result.headers.get('Content-Type'), type);
+      assert.equal(result.headers.get('Content-Disposition'), `attachment; filename="${file}"`);
+      assert.equal(result.headers.get('X-Content-Type-Options'), 'nosniff');
+      assert.equal(result.headers.get('Content-Range'), small ? 'bytes 0-0/4' : null);
+      assert.equal(await result.text(), small ? 'a' : 'abcd');
+    }
+  }
+  const other = await serve(get('/media/another-post/strange-signals.html'), { MEDIA: storage });
+  assert.equal(other.headers.get('Content-Disposition'), 'inline');
+  assert.equal(other.headers.get('Content-Type'), 'text/html');
+});
+
 test('a range request gets the whole file when the sizes fetch fails', async () => {
   let asked = 0;
   const env = { MEDIA, ASSETS: assets(() => { asked++; return new Response('', { status: 500 }); }) };
