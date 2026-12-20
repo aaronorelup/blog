@@ -1,3 +1,64 @@
+(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();
+;// The player is sandboxed without same-origin access. Use a one-way signal
+// to ask the cassette to yield, and a dedicated channel to stop overlapping sound.
+window.aoPlayerHandshake=(()=>{
+  'use strict';
+  const active=()=>document.querySelector('iframe[data-tape-player], #experiments iframe');
+  let channel=null;
+  function player(host){
+    const ports=new MessageChannel(),port=ports.port1;
+    parent.postMessage('ao-stage-attached',host,[ports.port2]);
+    const players=new Set(),held=new Set();
+    const notify=()=>port.postMessage('audible');
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      const Wrapped=class extends AC {
+        constructor(...args){
+          super(...args);
+          players.add(this);
+          const update=()=>{
+            if(this.state==='running'){held.delete(this);notify()}
+            if(this.state==='closed'){players.delete(this);held.delete(this)}
+          };
+          this.addEventListener('statechange',update);
+          update();
+        }
+      };
+      window.AudioContext=Wrapped;
+      if(window.webkitAudioContext)window.webkitAudioContext=Wrapped;
+    }
+    document.addEventListener('playing',e=>{
+      if((e.target instanceof HTMLMediaElement)&&!e.target.muted&&e.target.volume>0)notify();
+    },true);
+    function stop(){
+      for(const ctx of players)if(ctx.state==='running'){held.add(ctx);ctx.suspend().catch(()=>{})}
+      for(const m of document.querySelectorAll('audio,video'))if(!m.muted&&!m.paused)m.pause();
+    }
+    function resume(e){
+      if(!e.isTrusted||e.key==='Tab'||e.key==='Escape'||e.metaKey||e.ctrlKey||e.altKey)return;
+      for(const ctx of held)if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      held.clear();
+    }
+    port.onmessage=e=>{if(e.data==='hold')stop()};
+    addEventListener('pointerdown',resume,true);
+    addEventListener('keydown',resume,true);
+    addEventListener('pagehide',stop);
+  }
+  addEventListener('message',e=>{
+    const frame=active();
+    if(!frame||e.origin!=='null'||e.source!==frame.contentWindow||e.data!=='ao-stage-attached'||e.ports.length!==1)return;
+    channel?.close();
+    const p=channel=e.ports[0];
+    p.onmessage=event=>{
+      if(frame.isConnected&&event.data==='audible')document.dispatchEvent(new Event('ao-tape-pause'));
+    };
+  });
+  document.addEventListener('ao-tape-play',()=>channel?.postMessage('hold'));
+  return ()=>'<script>('+String(player)+')('+JSON.stringify(location.origin)+')<\/script>';
+})();
+
+
+;
 /* An original one-bar score. All voices are synthesized here, including percussion. */
 (() => {
   'use strict';
@@ -271,6 +332,7 @@
       frame = requestAnimationFrame(animate);
     }
     async function play() {
+      document.dispatchEvent(new Event('ao-tape-pause'));
       silence();
       const ticket = serial;
       error = '';
@@ -358,6 +420,7 @@
       }
     };
     const hide = () => { if (document.hidden) stop(); };
+    document.addEventListener('ao-tape-play',stop);
     document.addEventListener('visibilitychange', hide);
     const watch = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && running) stop();
@@ -372,6 +435,7 @@
       watch.disconnect();
       pause.disconnect();
       silence();
+      document.removeEventListener('ao-tape-play',stop);
       document.removeEventListener('visibilitychange', hide);
       if (context && context.state !== 'closed') context.close().catch(() => {});
       root.remove();
@@ -2812,7 +2876,7 @@ window.installFundamentals=(host,api)=>{
         window.restoreExperiment(id, html).then(scene => {
           if (!frame.isConnected) return;
           hint.textContent = 'Scrolling the game out of view or leaving this tab ends your round.';
-        frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + policy + '">' +
+        frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + policy + '">' + window.aoPlayerHandshake() +
           scene.replace(/^\s*<!doctype\s+html\s*>/i, '');
           frame.focus({preventScroll:true});
         }).catch(() => {
@@ -3027,6 +3091,7 @@ window.installFundamentals=(host,api)=>{
     catch{modal('Select and copy',`<textarea readonly rows="12">${e(text)}</textarea>`);$('textarea',body).select();return false}
   }
   function play(i,t=0,seconds=15){
+    document.dispatchEvent(new Event("ao-tape-pause"));
     const f=by.get(+i);
     if(!f)return;
     t=Math.max(0,Math.min(f.duration-1,Math.floor(+t||0)));

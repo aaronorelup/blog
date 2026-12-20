@@ -26,14 +26,74 @@ body.expand header{position:absolute;top:max(6px,env(safe-area-inset-top));right
 </header>
 <main>
 <div role="status" id="message">Opening Night Ferry…</div>
-<iframe hidden title="Night Ferry" sandbox="allow-scripts allow-modals" allow="camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer"></iframe>
+<iframe hidden data-tape-player title="Night Ferry" sandbox="allow-scripts allow-modals" allow="camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer"></iframe>
 </main>
-<script>
+<script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
+<script>// The player is sandboxed without same-origin access. Use a one-way signal
+// to ask the cassette to yield, and a dedicated channel to stop overlapping sound.
+window.aoPlayerHandshake=(()=>{
+  'use strict';
+  const active=()=>document.querySelector('iframe[data-tape-player], #experiments iframe');
+  let channel=null;
+  function player(host){
+    const ports=new MessageChannel(),port=ports.port1;
+    parent.postMessage('ao-stage-attached',host,[ports.port2]);
+    const players=new Set(),held=new Set();
+    const notify=()=>port.postMessage('audible');
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      const Wrapped=class extends AC {
+        constructor(...args){
+          super(...args);
+          players.add(this);
+          const update=()=>{
+            if(this.state==='running'){held.delete(this);notify()}
+            if(this.state==='closed'){players.delete(this);held.delete(this)}
+          };
+          this.addEventListener('statechange',update);
+          update();
+        }
+      };
+      window.AudioContext=Wrapped;
+      if(window.webkitAudioContext)window.webkitAudioContext=Wrapped;
+    }
+    document.addEventListener('playing',e=>{
+      if((e.target instanceof HTMLMediaElement)&&!e.target.muted&&e.target.volume>0)notify();
+    },true);
+    function stop(){
+      for(const ctx of players)if(ctx.state==='running'){held.add(ctx);ctx.suspend().catch(()=>{})}
+      for(const m of document.querySelectorAll('audio,video'))if(!m.muted&&!m.paused)m.pause();
+    }
+    function resume(e){
+      if(!e.isTrusted||e.key==='Tab'||e.key==='Escape'||e.metaKey||e.ctrlKey||e.altKey)return;
+      for(const ctx of held)if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      held.clear();
+    }
+    port.onmessage=e=>{if(e.data==='hold')stop()};
+    addEventListener('pointerdown',resume,true);
+    addEventListener('keydown',resume,true);
+    addEventListener('pagehide',stop);
+  }
+  addEventListener('message',e=>{
+    const frame=active();
+    if(!frame||e.origin!=='null'||e.source!==frame.contentWindow||e.data!=='ao-stage-attached'||e.ports.length!==1)return;
+    channel?.close();
+    const p=channel=e.ports[0];
+    p.onmessage=event=>{
+      if(frame.isConnected&&event.data==='audible')document.dispatchEvent(new Event('ao-tape-pause'));
+    };
+  });
+  document.addEventListener('ao-tape-play',()=>channel?.postMessage('hold'));
+  return ()=>'<script>('+String(player)+')('+JSON.stringify(location.origin)+')<\/script>';
+})();
+
+
+;
 (()=>{
 'use strict';
 const frame=document.querySelector('iframe'),btn=document.querySelector('#expand'),info=document.querySelector('#message');
 const source="\u003c!doctype html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\"\u003e\n\u003ctitle\u003eNight Ferry · Sable Sound Ferry Office\u003c/title\u003e\n\u003cstyle\u003e\n:root{--ink:#211939;--paper:#f6ecd2;color:var(--paper);background:var(--ink);font:15px Arial,sans-serif}\n*{box-sizing:border-box}\nbody{margin:0}\nheader,nav{display:flex;justify-content:center;gap:5px;align-items:center}\nheader{height:58px}\nbutton{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid #f6ecd27a;padding:9px 15px;border-radius:40px;cursor:pointer}\nbutton:hover,button[aria-pressed=true]{background:var(--paper);color:var(--ink)}\nbutton:focus-visible{outline:3px double var(--paper);outline-offset:2px}\n#view{height:calc(100vh - 58px);height:calc(100dvh - 58px);overflow:auto;scrollbar-color:var(--paper) var(--ink)}\nsvg{background:var(--paper);color:var(--ink);display:block;margin:auto;fill:currentColor;text-rendering:geometricPrecision}\n#sheet{width:min(calc(100vw - 28px),calc((100dvh - 80px)*1.414))}\n#sheet.large{width:max(1800px,100%)}\n#detail,nav{display:none}\n@media(max-width:740px) and (orientation:portrait){\n header{height:50px}\n button{padding:8px 12px;font-size:14px}\n #view{height:calc(100dvh - 50px)}\n #sheet{width:calc(100vw - 16px)}\n #view:not(.zoom) nav{display:flex;padding:10px 0}\n #view:not(.zoom) #detail{display:block;width:calc(100vw - 16px);margin-bottom:12px}\n}\n@page{size:A3 landscape;margin:0}\n@media print{\n :root,body,#view{background:white;overflow:visible;height:auto;width:100%;margin:0}\n header,nav,#view:not(.zoom) nav,#detail,#view:not(.zoom) #detail{display:none}\n #sheet,#sheet.large{width:100%;height:auto;max-height:100vh;background:transparent;--paper:white}\n}\n\u003c/style\u003e\n\u003cheader\u003e\n\u003cbutton id=\"zoom\" aria-pressed=\"false\"\u003eRead full size\u003c/button\u003e\n\u003cbutton id=\"fit\" aria-pressed=\"true\"\u003eFit sheet\u003c/button\u003e\n\u003cbutton id=\"print\" title=\"Print on A3 landscape. Open the sheet separately if printing is blocked.\"\u003ePrint\u003c/button\u003e\n\u003c/header\u003e\n\u003cdiv id=\"view\" tabindex=\"0\" aria-label=\"Timetable. Use arrow keys to pan at full size.\"\u003e\n\u003csvg id=\"sheet\" viewBox=\"0 0 1800 1273\" xmlns=\"http://www.w3.org/2000/svg\" role=\"group\" aria-label=\"Night Ferry, winter timetable. Eight circuits run from top to bottom. Seats two, four, six, eight, ten, twelve, fourteen and sixteen are vacant in turn.\"\u003e\n\u003cg id=\"page\"\u003e\u003c/g\u003e\n\u003c/svg\u003e\n\u003cnav aria-label=\"Read one panel\"\u003e\u003cbutton\u003eOutward\u003c/button\u003e\u003cbutton\u003eRegister\u003c/button\u003e\u003cbutton\u003eReturn\u003c/button\u003e\u003c/nav\u003e\n\u003csvg id=\"detail\" viewBox=\"0 520 600 746\" aria-hidden=\"true\"\u003e\u003cuse href=\"#page\"/\u003e\u003c/svg\u003e\n\u003c/div\u003e\n\u003cscript\u003e\nconst $=id=\u003edocument.getElementById(id),I='currentColor',P='var(--paper)';\nlet s='';\nconst path=(d,f=I,st='none',w=1)=\u003es+='\u003cpath d=\"'+d+'\" fill=\"'+f+'\" stroke=\"'+st+'\" stroke-width=\"'+w+'\"/\u003e',\nline=(d,w=2,c=I)=\u003epath(d,'none',c,w),\ncircle=(x,y,r,c=I)=\u003es+='\u003ccircle cx=\"'+x+'\" cy=\"'+y+'\" r=\"'+r+'\" fill=\"'+c+'\"/\u003e',\nrect=(x,y,w,h,c=I)=\u003epath('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z',c),\ngroup=t=\u003es+='\u003cg transform=\"'+t+'\"\u003e',end=()=\u003es+='\u003c/g\u003e';\nfunction type(x,y,size,txt,style='',anchor='start',width=0,space=0,color=I){\n s+='\u003ctext x=\"'+x+'\" y=\"'+y+'\" font-family=\"'+(style.includes('s')?'Times New Roman,Times,serif':'Arial,Helvetica,sans-serif')+'\" font-style=\"'+(style.includes('i')?'italic':'normal')+'\" font-weight=\"'+(style.includes('b')?'bold':'normal')+'\" font-size=\"'+size+'\" text-anchor=\"'+anchor+'\" letter-spacing=\"'+space+'\" fill=\"'+color+'\" '+(width?'textLength=\"'+width+'\" lengthAdjust=\"spacingAndGlyphs\"':'')+'\u003e'+txt+'\u003c/text\u003e'\n}\nfunction star(x,y,r,c=I){\n group('translate('+x+' '+y+')');for(let i=0;i\u003c3;i++){group('rotate('+60*i+')');rect(-r*.16,-r,.32*r,2*r,c);end()}end()\n}\nfunction herring(x,y,k,c=I,bg=P){\n group('translate('+x+' '+y+') scale('+k+')')\n path('M0 0 Q34 -33 80 -5 L101 -19 Q90 0 101 19 L80 5 Q35 33 0 0Z',c)\n circle(17,-3,3.6,bg);path('M30 -13 Q46 0 30 13 Q38 0 30 -13',bg)\n end()\n}\n// Alignment marks for the two folds\nfor(let x of [600,1200])line('M'+x+' 0v20 M'+x+' 1253v20',1.6)\nherring(52,44,1);herring(52,80,1)\ns+='\u003cpath transform=\"translate(52 116)\" d=\"M0 0 Q34 -33 80 -5 L101 -19 Q90 0 101 19 L80 5 Q35 33 0 0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-dasharray=\"4 4\"/\u003e'\nfor(let i=0;i\u003c2;i++)line('M44 '+(147+11*i)+'q15 -10 30 0t30 0t30 0t30 0',4)\ntype(190,87,46,'Sable Sound','b','start',284,-1.5)\ntype(190,135,46,'Ferry Office','b','start',265,-1.5)\ntype(901,143,166,'Night Ferry','sb','middle',778,-6.5)\ntype(1364,75,29,'WINTER','b','start',160,3)\ntype(1364,115,35,'1961–62','s','start',160)\ntype(1364,151,23,'EVERY NIGHT','b','start',160,1)\ntype(1754,152,154,'Nº4','sb','end',201,-8)\nrect(42,185,1716,5)\nconst stops=['Bell Hill','Ropewalk','Half Sound','Low Quay','East Bank'],xs=[115,465,900,1335,1685];\nline('M115 252H1685',6)\nfor(let [i,x] of xs.entries()){\n type(x,232,31,stops[i],'b','middle',i===2?167:0,-1)\n if(i===2){circle(x,252,19,P);star(x,252,18)}\n else {circle(x,252,11);circle(x,252,5,P)}\n}\n// The sound\nlet seed=13;\nfunction rng(){seed=(seed*16807)%2147483647;return seed/2147483647}\nfor(let side of [0,1]){\n group(side?'translate(1800 0) scale(-1 1)':'translate(0 0)')\n // long combs of tide\n for(let j=0;j\u003c8;j++){\n  let y=300+j*21,x=42;\n  while(x\u003c811){\n   let len=Math.min(815-x,20+rng()*126);\n   path('M'+x+' '+y+'q'+len*.5+' -5 '+len+' 0q-'+len*.6+' 3 -'+len+' 0')\n   x+=len+7+rng()*22;\n  }\n }\n // dorsal and pelvic fins\n path('M290 351 Q410 248 559 274 Q500 283 479 334Z M392 407 Q459 478 554 455 Q515 436 514 413Z')\n for(let j=0;j\u003c13;j++)line('M'+(317+j*12)+' 337q48 -48 '+(108+j*2)+' -67',2,P)\n // tail and body\n path('M44 279 Q137 283 205 354 C393 298 645 231 807 349 L780 358 L809 361 C645 474 404 421 205 371 Q147 439 44 444 Q111 360 44 279Z')\n for(let j=-6;j\u003c=6;j++){\n let a=Math.abs(j)/6;\n line('M'+(56+58*(1-a))+' '+(361+j*13)+' Q139 '+(361+j*7)+' 202 '+(362+j*.34),1.9,P)\n }\n path('M680 299 Q593 361 679 418 Q618 356 680 299 M652 295 Q567 360 650 425 Q582 360 652 295',P)\n circle(721,335,24,P);circle(721,335,17);circle(729,330,5,P)\n path('M231 366 Q436 393 613 368 Q488 414 231 366Z',P)\n path('M296 386 Q483 418 599 395 Q487 427 296 386Z',P)\n for(let j=0;j\u003c5;j++)for(let i=0;i\u003c12;i++){\n  let x=224+i*33+(j%2)*16,y=306+j*12;\n  if(y\u003c301+Math.pow((x-552)/46,2)*1.3)continue;\n  group('translate('+x+' '+y+')')\n  path('M-9 -5 Q11 0 -9 5 Q1 0 -9 -5',P);end()\n }\n for(let i=0;i\u003c5;i++)circle(670+i*13,363+i*3,3,P)\n for(let [x,y,r] of [[214,305,10],[717,281,7],[832,286,7],[831,403,6],[271,431,6],[122,268,4]])star(x,y,r)\n // dark water\n path('M42 456 Q120 442 198 455 T354 455 T510 455 T666 455 T822 455 Q861 460 901 435 V513H42Z')\n path('M851 461V421L900 386L901 464Z')\n line('M838 428L900 383',6)\n for(let i=0;i\u003c2;i++)for(let j=0;j\u003c2;j++)rect(865+10*i,430+10*j,7,7,P)\n line('M115 480H811Q835 480 846 464L852 455H900',4,P)\n for(let x of [115,465]){circle(x,480,10,P);circle(x,480,5)}\n for(let i=0;i\u003c4;i++){\n let x=[210,340,578,725][i];\n line('M'+x+' 490 l7 -10 -7 -10',2,P)\n }\n end()\n}\nrect(921,385,13,25)\npath('M873 453V425L900 407L927 425V453Z',I)\nstar(900,430,14,P)\n\ntype(900,494,35,'HOME','b','middle',115,3,P)\nherring(846,323,1.09)\ngroup('rotate(16 846 323)')\ncircle(846,332,10)\ncircle(846,332,6,P)\ntype(846,378,52,'¶','sb','middle')\nrect(850,371,13,4)\nrect(850,378,13,4)\nend()\nfor(let y of [280,293,359,372])circle(900,y,3)\nfor(let j=0;j\u003c3;j++){\n const a=[42,632,1232][j],b=[568,1168,1758][j],m=(a+b)/2;\n type(a,569,50,['Outward','Seat register','Return'][j],'sb','start',0,-2)\n type(b,566,23,['16 ABOARD','AT BELL HILL','15 ABOARD'][j],'b','end',0,1)\n rect(a,580,b-a,3)\n if(j===1){\n type(a+1,610,22,'Trip','b')\n type(m+16,610,22,'¶   Occupied','b','middle')\n type(b,610,22,'–   Vacant','b','end')\n }else for(let i=0;i\u003c5;i++){\n let label=stops[j===0?i:4-i],x=a+52.6+i*105.2;\n type(x,610,21,label,'b','middle',i===2?81:label.length\u003e8?90:0,-.5)\n if(i===2)star(x+49,597,5)\n }\n for(let r=0;r\u003c8;r++){\n let y=621+r*39;\n rect(a,y,b-a,r?1:2)\n if(j===1){\n type(a+4,y+30,28,'0'+(r+1),'si')\n for(let i=0;i\u003c16;i++){\n let x=a+72+i*30;\n if(i===2*r+1)rect(x-9,y+20,18,3)\n else type(x,y+29,28,'¶','sb','middle')\n }\n }else for(let i=0;i\u003c5;i++){\n let minutes=60*(22+r)+(j===0?0:30)+7*i;\n let t=String(Math.floor(minutes/60)%24).padStart(2,'0')+'.'+String(minutes%60).padStart(2,'0')\n type(a+52.6+i*105.2,y+30,31,t,i===0?'b':'','middle',76,-.6)\n }\n }\n rect(a,933,b-a,4)\n}\nfunction copy(x,y,lines,size=25){lines.forEach((l,i)=\u003etype(x,y+i*(size+7),size,l,'','start',l.length\u003e40?521:0))}\ntype(42,972,24,'Single  3d.     /     Return  5d.     /     Weekly  2s.','b','start',526)\ntype(900,972,25,'One passenger short on every circuit.','si','middle')\ntype(1758,972,24,'All times local.   Two minutes at each bank.','b','end',526)\nrect(42,992,1716,2)\ntype(42,1036,31,'Claims for short carriage','b','start',0,-1)\ncopy(42,1076,['Keep the unused half of the ticket.','Write the trip and vacant seat numbers','on the back in pencil. Count seats from','the left, beginning with one. Deliver to','the Claims Window at Bell Hill by noon.'])\ntype(1232,1036,31,'Payment of difference','b','start',0,-1)\ncopy(1232,1076,['We repay the difference of 2d. on sight.','For weekly holders we punch the next box','twice. If the passenger cannot attend,','the person who last saw them may sign','in the space marked “Passenger”.'])\nstar(675,1070,40)\ntype(935,1120,148,'Home','si','middle',431,-8)\ntype(900,1160,25,'Weekly holders may leave at Half Sound.','b','middle',520,-.4)\ntype(900,1195,25,'Show the third fish your kitchen key.','s','middle')\nrect(42,1216,1716,4)\ntype(42,1246,18,'SABLE SOUND FERRY OFFICE','b','start',0,2)\ntype(900,1246,18,'FOLD IN THIRDS','b','middle',0,2)\ntype(1758,1246,18,'PUBLIC TABLE  4    /    1 NOV. – 31 MAR.','b','end',0,2)\n$('page').innerHTML=s;\nconst view=$('view'),sheet=$('sheet');\nfunction zoom(large,x=.5,y=.5){\n sheet.classList.toggle('large',large);\n view.classList.toggle('zoom',large);\n $('zoom').setAttribute('aria-pressed',large)\n $('fit').setAttribute('aria-pressed',!large)\n sheet.style.cursor=large?'zoom-out':'zoom-in';\n view.scrollLeft=large?sheet.clientWidth*x-view.clientWidth/2:0\n view.scrollTop=large?sheet.clientHeight*y-view.clientHeight/2:0\n if(large)view.focus({preventScroll:true})\n}\n$('zoom').onclick=()=\u003ezoom(true,.5,0)\n$('fit').onclick=()=\u003ezoom(false)\nsheet.onclick=e=\u003e{\n let r=sheet.getBoundingClientRect()\n zoom(!view.classList.contains('zoom'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)\n}\ndocument.onkeydown=e=\u003e{\n if(e.key==='Escape')zoom(false)\n}\nlet printing=false;\nwindow.addEventListener('beforeprint',()=\u003e{printing=true})\n$('print').onclick=()=\u003e{\n printing=false;\n window.print()\n if(!printing)$('print').textContent='Print standalone'\n}\nconst buttons=[...document.querySelectorAll('nav button')]\nbuttons.forEach((b,i)=\u003eb.onclick=()=\u003e{\n buttons.forEach(x=\u003ex.setAttribute('aria-pressed',b===x))\n $('detail').setAttribute('viewBox',i*600+' 520 600 746')\n})\nbuttons[1].click();zoom(false)\n\u003c/script\u003e\n\u003c/html\u003e\n";
-const protect="\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'; media-src data: blob:; font-src data: blob:; form-action 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'; object-src 'none'\"\u003e\u003cmeta name=\"referrer\" content=\"no-referrer\"\u003e";
+let protect="\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'; media-src data: blob:; font-src data: blob:; form-action 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'; object-src 'none'\"\u003e\u003cmeta name=\"referrer\" content=\"no-referrer\"\u003e";
 let stage=false;
 function mode(full) {
   stage=full;
@@ -53,6 +113,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage&&!document.fu
 async function show(){
   let html=source;
 
+  protect+=window.aoPlayerHandshake();
   frame.onload=()=>{info.hidden=true;frame.focus({preventScroll:true})};
   frame.hidden=false;
   frame.srcdoc=/<head(?:\s[^>]*)?>/i.test(html)?html.replace(/<head(?:\s[^>]*)?>/i,v=>v+protect):html.replace(/^(?:\s*<!doctype[^>]*>)?(?:\s*<html[^>]*>)?/i,v=>v+protect);

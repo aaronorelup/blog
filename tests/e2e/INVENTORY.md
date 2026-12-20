@@ -333,6 +333,7 @@ the recording.
 | Reduced motion and `?tier=static` never stage the page: every stop stands in a document that scrolls | the inline script's own checks; `mount()` | home-16 |
 | The leaves door costs the homepage nothing: no request for `/leaves/` or its chunk; selecting another word, "leaves change" or a word in another card opens nothing | document `selectionchange`, `pointerdown` `pointerup` `pointercancel` (passive, capture), `keyup` → `leaves-door.js` check | leaves-1 |
 | A double-click on "leaves" in the hero line peels a leaf off the word, washes the page to its ground and opens `/leaves/`; the room strips the `#from=` hash | the same, on `pointerup` | leaves-2 (desktop: a phone long-presses; `@timing`: within 3 s, in `desktop-timing`) |
+| A peek at “chair” loads no player or media. Enter or a second tap plays tape 01. Tape 00 survives a reader view and navigation. Eject forgets it on Back. | `tape-door.js`, `/joy/tape.js`, Head's loader | tape-1 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to

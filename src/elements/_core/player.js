@@ -48,6 +48,15 @@ export function claim(p) {
 
 const onMediaPlay = (e) => { if (isMediaEl(e.target)) claim(playerOf(e.target)); };
 document.addEventListener('play', onMediaPlay, true);
+// The opted-in cassette spans reader views. Let it take over from a game or a
+// detached read-aloud player, then let that player claim the next press afresh.
+document.addEventListener('ao-tape-play', () => {
+  if (!current || isSilent(current) && !current.aoPause) return;
+  current._aoResume = null;
+  pausePlayer(current);
+  current = null;
+  nowPlaying.update(current);
+});
 // The bar's clock and buttons follow whatever the current player's media do.
 for (const type of ['pause', 'ended', 'timeupdate', 'volumechange']) {
   document.addEventListener(type, (e) => { if (current && isMediaEl(e.target) && playerOf(e.target) === current) nowPlaying.update(current); }, true);

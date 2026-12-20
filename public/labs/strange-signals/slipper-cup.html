@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; script-src 'sha256-F8MaGD9e/oyx0/zt5XP9mKnXsMeCQTr/OC4bdrJh3RA=' 'sha256-HDkiBAJOsyrB1+P8nnbx9WhDxEAxxB7Ia0lm2AYQDjk='; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-CqMYM8A3aX6i50RO1RPhfLc/gqxcspmBSAGtNbpor+I=' 'sha256-GYieMk6rU3IEX4qO1bLvztkBJjD2qcplPN03sJ7JJX8=' 'sha256-HDkiBAJOsyrB1+P8nnbx9WhDxEAxxB7Ia0lm2AYQDjk='; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>The Airborne Slipper Cup</title>
 <style>
 /* Noto Sans CJK JP subset. Copyright 2010-2012 Google Corporation
@@ -117,6 +117,7 @@ button:focus-visible{outline:2px solid #ffd263;outline-offset:-3px}
  #restart{font-size:20px}
 }
 </style>
+<script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
 <main><canvas width="1600" height="900" aria-label="Indoor slipper championship"></canvas><footer><button id="play">PLAY</button><span>Tap or press Space to kick when the ring turns gold.</span><button id="again">↻ RESTART</button></footer></main>
 <script>
 'use strict';
@@ -1189,6 +1190,7 @@ const sound=(()=>{
   const stamp=performance.now();
   live={stamp,paused:false};
   try{
+   document.dispatchEvent(new Event('ao-tape-pause'));
    const ctx=live.ctx=new (window.AudioContext||window.webkitAudioContext)();
    ctx.resume().catch(()=>{});
    const bus=(to,v)=>{let g=ctx.createGain();g.gain.value=v;g.connect(to);return g};
@@ -1503,7 +1505,7 @@ function toggle(){
  if(mode==='playing'){
   pausedTime=timeNow();if(usingAudio)sound.pause();cancelAnimationFrame(frame);mode='paused';play.classList.remove('running');play.textContent='PLAY'
  }else if(mode==='paused'){
-  if(usingAudio)sound.resume();zeroTime=performance.now()/1000-pausedTime;mode='playing';play.classList.add('running');play.textContent='STOP';tick()
+  if(usingAudio){document.dispatchEvent(new Event('ao-tape-pause'));sound.resume();}zeroTime=performance.now()/1000-pausedTime;mode='playing';play.classList.add('running');play.textContent='STOP';tick()
  }else start()
 }
 function act(){if(mode==='playing')kick();else toggle()}
@@ -1516,6 +1518,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyR')start();else if(e.code==='Space')act();else toggle()
  }
 });
+document.addEventListener('ao-tape-play',()=>{if(mode==='playing')toggle()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')toggle()});
 document.fonts.load('bold 32px Kuki','久喜').catch(()=>{}).then(()=>{
  ac.translate(800,150);paintGym(ac);shoePrints();reset();draw(0,true);loaded=true;requestAnimationFrame(()=>requestAnimationFrame(sound.prepare))

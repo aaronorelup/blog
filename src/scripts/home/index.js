@@ -5,6 +5,7 @@ import './theme.js';
 import { isLeaving, lazy } from '../lazy.js';
 import { bindCoin } from './coin.js';
 import { bindLeaves } from './leaves-door.js';
+import { bindChair } from './tape-door.js';
 import { flat } from './flat.js';
 import { mountOverlay, onPanel } from './overlay/panel.js';
 
@@ -15,6 +16,7 @@ mountOverlay();
 onPanel((state) => root.toggleAttribute('data-panel-up', state === 'open' || state === 'covered'));
 bindCoin();
 bindLeaves();
+bindChair();
 
 function webgl() {
   try {
