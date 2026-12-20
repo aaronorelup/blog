@@ -449,9 +449,36 @@ function displayBank(k){
  })
  channel=-1;sync()
 }
+// Some browsers can play the record without exposing a Web Audio context.
+const fallbackPads=[]
+function sampleWords(j){
+ const begin=lengths.slice(0,j).reduce((a,b)=>a+b,0)
+ return rawPads.subarray(begin,begin+lengths[j])
+}
+function simplePad(i,loop){
+ const j=(bank%2)*6+i
+ const from=lengths.slice(0,j).reduce((a,b)=>a+b,0)/24000
+ const end=from+lengths[j]/24000
+ let audio=fallbackPads[i]
+ if(!audio)audio=fallbackPads[i]=new Audio('/media/astra-as-a-dj/dj-pads.wav')
+ cancelAnimationFrame(audio.frame)
+ audio.onloadedmetadata=null
+ if(audio.readyState)audio.currentTime=from
+ else audio.onloadedmetadata=()=>{audio.currentTime=from}
+ audio.volume=vol*sampleG[j]*(loop ? .82 : 1)
+ const stop=()=>{
+  if(!audio.seeking&&audio.currentTime>=end-.022){audio.pause();return}
+  if(!audio.paused)audio.frame=requestAnimationFrame(stop)
+ }
+ audio.play().then(()=>{cancelAnimationFrame(audio.frame);stop()}).catch(e=>{
+  if(e.name!=='AbortError')$('padlegend').textContent='TAP AGAIN FOR SOUND'
+ })
+ pads[i].classList.add('hit')
+ burst(i)
+ setTimeout(()=>pads[i].classList.remove('hit'),116)
+}
 function hit(i,loop){
  analyze()
- if(!ac)return
  if(!rawPads){
   if(!loop){
    $('padlegend').textContent='LOADING SOUNDS'
@@ -462,6 +489,7 @@ function hit(i,loop){
   }
   return
  }
+ if(!ac||!dimmer)return simplePad(i,loop)
  if(!dc){
    dc=ac.createDynamicsCompressor()
    dc.threshold.value=-13;dc.knee.value=6;dc.ratio.value=4;dc.attack.value=.002;dc.release.value=.09
@@ -469,7 +497,7 @@ function hit(i,loop){
  }
  let j=(bank%2)*6+i
  if(!stocks[j]){
-  const begin=lengths.slice(0,j).reduce((a,b)=>a+b,0),words=rawPads.subarray(begin,begin+lengths[j])
+  const words=sampleWords(j)
   let buf=ac.createBuffer(1,words.length,24000)
   buf.copyToChannel(Float32Array.from(words,v=>v/32768),0)
   stocks[j]=buf
