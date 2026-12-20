@@ -94,7 +94,8 @@ An interactive demo written for one post. Attributes: `name="synthid"`, `part="t
 
 Code: `src/elements/ao-demo/demos/<name>/index.js` exporting `mount(host, part)` that returns `{ destroy }`, and its
 `style.css`; the element's text is the no-JS fallback. Demos today: `synthid`, `cf`, `goobie-lab`, `candy-card`,
-`tablecloth`. `goobie-lab` only replays recorded model calls;
+`tablecloth`, `night-shift`. The Night Shift demo plays samples and timed passages of the nine finished songs.
+`goobie-lab` only replays recorded model calls;
 `candy-card` never fetches the live command centre card or its API.
 
 ## <ao-diff>

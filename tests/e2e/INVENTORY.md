@@ -279,6 +279,9 @@ the recording.
 
 | Behaviour | Listener or attribute | Spec |
 |---|---|---|
+| night-shift: changing songs updates the link and five waveforms without playing audio | select `change` | night-shift-1 |
+| night-shift: play, seek and replay a cue, change sounds and yield to the cassette | `click`, slider `input`, `ao-tape-play` | night-shift-2 |
+| night-shift: an unavailable sample leaves the desk usable | media `error`, select `change` | night-shift-3 |
 | synthid `tournament`: a swapped word and another key redraw the tournament | word and key `click` | demo-synthid-1 |
 | synthid `certain`: removing the tail and another case change the pairs | checkbox `change`, case `click`, slider `input` | demo-synthid-2 |
 | synthid `detect`: fewer words checked change the score | range `input` | demo-synthid-3 |

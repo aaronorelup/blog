@@ -1,0 +1,245 @@
+[
+  {
+    "id": "01",
+    "title": "Fold the Sea",
+    "cue": 46,
+    "call": [
+      3,
+      6.27
+    ],
+    "duration": 135.254,
+    "lengths": [
+      5.02,
+      16.32,
+      3.27,
+      10.19
+    ],
+    "trace": [
+      "bbbbbbbbccdeegilnqqstuuuvwyvurqnljhgggfeeedddcccbbbbbbbaaaaaaaaaaaaaaaaa",
+      "prrqsuxqqrsuttsrfdlmooquvqrsvyrpvtddrrpporvrnqutsolhegmnosstxnrsvwprvpcb",
+      "djorstsppppopopqrqsrpnjiihgedcjppproqsssrrrprwyuutmlkiigfefigggcccbbbbaa",
+      "wonuopovoprssoyronvolurlowloruoouorrtpsuqopyqptptqqospopnusootkstrkllifc",
+      "mmogttuxwwwwvvwvwvwwwwwvxxwxxxwxvxxwwxwwwxvponqtvtwxxxxyxxwyyxwxxwxvvqka"
+    ],
+    "effect": "Pebble shore",
+    "voice": "Alto alone",
+    "line": "\"Waves, halt!\"",
+    "note": "The horn calls for the waves to stop. The surf runs backwards into a new verse."
+  },
+  {
+    "id": "02",
+    "title": "Bite Down, Darling",
+    "cue": 64,
+    "call": [
+      0,
+      1.19
+    ],
+    "duration": 134.409,
+    "lengths": [
+      5.02,
+      14.59,
+      1.19,
+      10.92
+    ],
+    "trace": [
+      "bdhinqxxuutigfdbaaaabdghnnqpigecbaaaaaabdhinquvsttuuvuuxyyxxshgdbbaaaaaa",
+      "wrvwsidfwowuuwwvuoxtvuqwqyteccbbbabbyswvsxooxjwquwukiqyquuuxxwvncbbbbaaa",
+      "aaaaaaaalrstuvwwvtrjkhjqputssrqpqmhgpstvvwwwwwywyxwvwtuvuuusrsrpothghied",
+      "wqkintkxspnngurohnluoiuqyspoppedtpqptmnkmoirsqfcirrnfnotoivpsponspecsoqk",
+      "jkqrxxwwwwwuwxuvxvusxxvxwwvvxuvyupittttttstvvxwvwvuwxuuxuvwxxuvxwwrsksia"
+    ],
+    "effect": "Dental drill",
+    "voice": "Tenor alone",
+    "line": "\"Open wide\"",
+    "note": "The drill winds down into a chord. The singer comes back over a heartbeat."
+  },
+  {
+    "id": "03",
+    "title": "A Bainha do Dia",
+    "cue": 66,
+    "call": [
+      25.78,
+      27.75
+    ],
+    "duration": 138.462,
+    "lengths": [
+      5.02,
+      17.76,
+      1.97,
+      9.25
+    ],
+    "trace": [
+      "tvutwvwvuwvvwvwxxuwuyytwvuvxwvwxuxxvvvyvywwwuuxyxuxwvvwxxvwvrvtsppifdbba",
+      "aarlyvxxuwodwxxvtrvttsmicbbbbbmxwqstrtldtvttuuvvsplgcbbaaaaaaaaaaaaaaaaa",
+      "kuwurqsyxwsqqrpomtwutrqqqwvwuuwvvspnnloponrqspopnxuusqqqqrruwuroqqookjyw",
+      "xrntwrptnvpmqurovrytppuqorqxqptusptowrortrqttwrnquqpspxtoqvqptuuopptqorh",
+      "jjtuttuxwvvwyttrutuustuttwwwuvxthjknnqstwvxxwyxuwxvrttuvvuuuwuwvvwwsqmpl"
+    ],
+    "effect": "Sewing machine",
+    "voice": "Mezzo alone",
+    "line": "\"One, two, three, four\"",
+    "note": "The needle sets the tempo. The piano comes in chasing it."
+  },
+  {
+    "id": "04",
+    "title": "The Moon Is Stuck",
+    "cue": 45,
+    "call": [
+      15.88,
+      19.12
+    ],
+    "duration": 134.4,
+    "lengths": [
+      5.02,
+      12.84,
+      3.24,
+      9.61
+    ],
+    "trace": [
+      "lotqnnspiqspspssspguuspqpgspfyukvvtmhpoenpdpkglicbaaabprlhohdccbbbbaaaaa",
+      "xwsnswdbbuurnuucbfyxyyrvowuuuvqsscbcqhqstwfrhywvrpvfbcwuvvuustuppbbaaaaa",
+      "iiqywusrqpoooonmmjhguxwtrqonlljihgffeewyvusrpnlmlkjiiifeyxusrqommmkklmpm",
+      "xpnoqqlonnqjumooolrktloqxtqopmkqpoppsornplssnortyurrqninmnpmsmqmqnpnsloo",
+      "fonttvuurvttvxsvswxwxwxuwwuxuxvstruuwutvrhptusvtwvuxvwywvuwuywtvsuutsqqk"
+    ],
+    "effect": "Chain hoist",
+    "voice": "Chant alone",
+    "line": "\"One, two, three\"",
+    "note": "The hoist takes over the melody from the strings."
+  },
+  {
+    "id": "05",
+    "title": "Room for Rain",
+    "cue": 61,
+    "call": [
+      27,
+      30.96
+    ],
+    "duration": 135.652,
+    "lengths": [
+      5.02,
+      18.02,
+      3.96,
+      10.45
+    ],
+    "trace": [
+      "ywvwwqsysuustutsstuuwuwqvyuvvuovstrwturxwsutuupwvvvtuuustwussssvvwxsqvxr",
+      "auyusswptwsqlfbbaaaabbrwrpqwquvssssrpokgbcdypnnlxvmmfecksluphtqpmfbaaaaa",
+      "hhhhhpoprqpolqoljrrtspidclqqppoywutrrpponmlqnkjieturqpliiihgeeddddcccclr",
+      "yrpmniqphtqomnqomjvrqookjhprppnsnppowtqooktogqqsoprpnowtqnplitnfgijhipom",
+      "jjqmtvwtvyuxwwuvttuwwqvwwuvwxwwxrlssuvwvvvphiooqjqwtxvywxxvwuxxvuwoqkhph"
+    ],
+    "effect": "Rain on tin",
+    "voice": "Singer alone",
+    "line": "\"One. Two. No room.\"",
+    "note": "One tap from the roof gets a solo."
+  },
+  {
+    "id": "06",
+    "title": "Ne quittez pas",
+    "cue": 76,
+    "call": [
+      5.29,
+      7.08
+    ],
+    "duration": 138.543,
+    "lengths": [
+      5.02,
+      15.26,
+      1.79,
+      9.54
+    ],
+    "trace": [
+      "yuturkhfeeddccbbbbbbbbbbbbbbbbbbbbbaalmmmlkmmlnmmknkmnomsbauibbdbaaaaaaa",
+      "uwwxutvxxqsrnjgccftssrknlmomkhfcaacdwxxyyoturqsrnjhbdbqtumrqnlkigebaaaaa",
+      "ddccccccjlttstvnoponljkmmknoonmhiiihjnnruxxyuuoopoqqrsttuvstptnfhfeedede",
+      "wvruvsrvustwtqvxuqxtsuwutwttrwtswvvsvvrtvtrwvtrwtsuuttytrsvurwutrwurwupg",
+      "hslmprrrtuttyuutwuupsppsuuuuuutuvutuwvupsnooqrttutntwvuwvvvuvvuuvuuppnga"
+    ],
+    "effect": "Rotary phone",
+    "voice": "Tenor alone",
+    "line": "\"Paris. Midnight.\"",
+    "note": "The telephone bell drops low enough to play the bass line."
+  },
+  {
+    "id": "07",
+    "title": "Thunder, Returned",
+    "cue": 64,
+    "call": [
+      1.13,
+      3.56
+    ],
+    "duration": 135,
+    "lengths": [
+      5.02,
+      15.02,
+      2.43,
+      9.38
+    ],
+    "trace": [
+      "ihljlmkhijkjvyvunnjntsnllsllnjkhiikiihkggffddddedccdddffecdeccccbbbbbbaa",
+      "ypopiclxmtrnhcbbcivsoslrglhsqnmmsndduqosrpmsdvutootspomkigebbaaaaaaaaaaa",
+      "mpqoopouxuryurnolortompruupqstrqmkkiiljgkimqqsqpoprsrttsuvqpnoiihhffedee",
+      "urotrqswsoutppvtslurruuprusppxorusnrvptvrqnvurrtpqutqouortvrnurqryqstsqh",
+      "onoqwwwvwwwwxwxxxuvuwwwwwvxwpsqqxxpsyxyxxxwwwwyxxxwwwwwvxxxtkmwuvvwvvvwk"
+    ],
+    "effect": "Thunder roll",
+    "voice": "Singer alone",
+    "line": "\"Nine, two, five\"",
+    "note": "The band goes quiet for the singer. The low rumble comes back as a kick drum."
+  },
+  {
+    "id": "08",
+    "title": "Before the Birds Wake",
+    "cue": 18,
+    "call": [
+      19.61,
+      22.94
+    ],
+    "duration": 128.78,
+    "lengths": [
+      5.02,
+      14.66,
+      3.33,
+      10.27
+    ],
+    "trace": [
+      "aaabbbbbbbcccccfdfjpyyupmnkiigfedccccccccbbbccbbcbbbbbbbbaaaaaaaaaaaaaaa",
+      "qrrrqqurttttuuvwwwvvwqvyyorrvvtsmdluuvyywvtsrqqpttrqmpqqnonmljdaaaaaaaaa",
+      "ddcsuwvvxwxuvvsoqrprorpnjpkkiiijqggfgomeefmtuttuwyxvwrtywvuurrsrnkkonorr",
+      "wstrrsvtqpxvttqqrvtnuuturssutrqwrtsrrsqqsysusssttsuxutwpomuvntvqttsswrle",
+      "kknrturuqlllnuutuuusxyxwxwrwuttumpmkmniuvutvuuuutvuvvwyxwxvvvutvsprqllia"
+    ],
+    "effect": "Pigeon wings",
+    "voice": "Tenor alone",
+    "line": "\"Blue, two. Red, four.\"",
+    "note": "The wings beat once in a flock, then in pieces between the snare hits."
+  },
+  {
+    "id": "09",
+    "title": "The Last Projectionist",
+    "cue": 92,
+    "call": [
+      100.17,
+      101.72
+    ],
+    "duration": 139.286,
+    "lengths": [
+      5.02,
+      17.18,
+      1.55,
+      10.74
+    ],
+    "trace": [
+      "tysvuuwwvvtvvwrtssursusttwtuvwyurpuuvvuvsttvmuvtvtnpvtxrspttxrvsntqrsput",
+      "vuqovukywxunusmhdmuvtwryuxtwyyxyvrttpkfckpxpsqkhccktsyxtokgcbbbbaaaaaaaa",
+      "eeeedfpuvutxurpttrrsrpomjllljhmrvtrrquyxtojqrrtvssqrsvwtqpoonnlgdaaaaaaa",
+      "yvtyttvxurwvtuxwuvwrwvvvsxuwuyvuwwvvvrwwvvsxwrvtuvxsxturvxxwvwrutxqtwtsi",
+      "mrstvxwxxvvwvvxwwwwwwvwwvwwvvwvvvxywxvxvnquurupnpromlwxxwxyxxwvwvvwwwsrl"
+    ],
+    "effect": "Projector",
+    "voice": "Singer alone",
+    "line": "\"You do\"",
+    "note": "As the projector slows down, you can hear the usher through the wall."
+  }
+]

@@ -1,0 +1,119 @@
+ao-demo[name="night-shift"] {
+  display: block; container-type: inline-size; margin: 26px auto;
+}
+.ns-desk {
+  --ink: var(--pc-strong);
+  --gold: var(--pc-head);
+  --muted: color-mix(in srgb, var(--pc-soft) 70%, var(--pc-body));
+  color: var(--ink); font: 500 15px/1.25 var(--font-body);
+  border: 1px solid var(--pc-line2); border-radius: 24px; overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pc-tile) 35%, var(--pc-page)), var(--pc-page));
+}
+.ns-desk *, .ns-desk *::before, .ns-desk *::after { box-sizing: border-box; }
+.ns-desk button {
+  font: inherit; color: inherit; padding: 0; border: none; background: none;
+  cursor: pointer; touch-action: manipulation;
+}
+.ns-desk :is(button, input):focus-visible, .ns-pick:focus-within {
+  outline: 3px solid var(--gold); outline-offset: 2px;
+}
+.ns-head {
+  display: flex; align-items: center; gap: 18px; min-height: 96px; padding: 14px 18px;
+  background: radial-gradient(ellipse at 25% 80%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 80%), var(--pc-tile);
+  border-bottom: 1px solid var(--pc-line2);
+}
+.ns-head .ns-art { width: 128px; height: auto; aspect-ratio: 16/9; border-radius: 0; flex: none; }
+.ns-head .ns-art[hidden] { display: none; }
+.ns-caption { flex: 1; min-width: 0; }
+.ns-count {
+  font-weight: 600; text-transform: uppercase; color: var(--muted);
+  font-size: 11.5px; letter-spacing: .12em; white-space: pre;
+}
+.ns-pick { position: relative; display: flex; align-items: center; width: fit-content; min-height: 40px; gap: 10px; }
+.ns-pick select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; cursor: pointer; }
+.ns-title { font: 700 23px/1.15 var(--font-display); color: var(--gold); letter-spacing: -.02em; }
+.ns-pick::after, .ns-turn button::after {
+  content: ""; display: block; flex: none; width: 8px; height: 8px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 2px 3px 0 0;
+}
+.ns-turn { display: flex; border: 1px solid var(--pc-line2); border-radius: 999px; }
+.ns-turn button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; }
+.ns-turn .ns-next::after { transform: rotate(-45deg); margin: 0 3px 0 0; }
+.ns-turn .ns-back::after { transform: rotate(135deg); margin: 0 0 0 3px; }
+.ns-strips { padding: 5px 19px; }
+.ns-row { display: grid; align-items: center; grid-template-columns: 182px 1fr 42px; gap: 12px; padding: 3px 0; }
+.ns-row + .ns-row { border-top: 1px solid var(--pc-line); }
+.ns-row .ns-play { display: flex; align-items: center; gap: 11px; text-align: left; min-height: 48px; border-radius: 8px; }
+.ns-mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--pc-line2); background: var(--pc-tile); color: var(--ink); flex-shrink: 0;
+}
+.ns-mark::before, .ns-cue::before {
+  content: ""; border-style: solid; border-color: transparent transparent transparent currentColor;
+  border-width: 5px 0 5px 8px; margin-left: 2px;
+}
+.ns-name, .ns-detail { display: block; }
+.ns-name { font: 600 16px/1.23 var(--font-body); }
+.ns-detail { color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+.ns-row:last-child .ns-mark, .ns-row[data-action="Pause"] .ns-mark {
+  color: var(--pc-page); background: var(--gold); border-color: var(--gold);
+}
+.ns-row[data-action="Pause"] .ns-mark::before {
+  border: solid currentColor; border-width: 0 3px; width: 9px; height: 11px; margin: 0;
+}
+.ns-wave { position: relative; display: grid; align-items: center; min-width: 0; height: 44px; }
+.ns-trace { height: 26px; position: relative; color: var(--pc-soft); }
+.ns-trace svg { position: absolute; width: 100%; height: 100%; inset: 0; opacity: .65; }
+.ns-trace svg + svg { color: var(--gold); clip-path: inset(0 calc(100% - var(--played)) 0 0); opacity: 1; }
+.ns-wave input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; }
+.ns-wave:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ns-wave::before {
+  content: ""; position: absolute; left: var(--played); width: 2px; margin-left: -1px;
+  height: 36px; background: var(--pc-accent); top: 4px;
+}
+.ns-clock { font: 13px/1.15 var(--font-mono); text-align: right; color: var(--pc-body); }
+.ns-row[data-action="Pause"] .ns-clock { color: var(--gold); }
+.ns-foot {
+  display: flex; align-items: center; gap: 12px; background: var(--pc-tile); padding: 11px 18px;
+  border-top: 1px solid var(--pc-line2); font-size: 14px; line-height: 1.35;
+}
+.ns-note { flex: 1; color: var(--pc-body); }
+.ns-foot .ns-cue {
+  padding: 0 11px; min-height: 40px; display: flex; gap: 7px; align-items: center; font: 13px var(--font-mono);
+  color: var(--ink); border: 1px solid var(--pc-line2); border-radius: 999px;
+}
+.ns-cue::before { color: var(--gold); }
+.ns-link { display: flex; align-items: center; min-height: 40px; font-weight: 600; }
+.ns-message:not(:empty) { padding: 5px 18px 12px; color: var(--ink); font-size: 14px; }
+@media (hover:hover) {
+  .ns-turn button:hover, .ns-foot .ns-cue:hover { background: var(--pc-hover); }
+  .ns-play:hover .ns-mark, .ns-cue:hover { border-color: var(--gold); }
+  .ns-row:hover .ns-trace svg { opacity: 1; }
+}
+@container (max-width: 510px) {
+  .ns-head { padding: 11px 13px; gap: 12px; min-height: 82px; }
+  .ns-head .ns-art { width: 94px; }
+  .ns-title { font-size: 19px; }
+  .ns-count { font-size: 10.5px; letter-spacing: .09em; }
+  .ns-pick { gap: 5px; min-height: 32px; }
+  .ns-turn button { width: 38px; height: 40px; }
+  .ns-strips { padding: 3px 13px; }
+  .ns-row { gap: 7px; grid-template-columns: 145px 1fr 36px; }
+  .ns-row .ns-play { gap: 8px; }
+  .ns-name { font-size: 15px; }
+  .ns-detail, .ns-clock { font-size: 12px; }
+  .ns-mark { width: 30px; height: 30px; }
+  .ns-foot { flex-wrap: wrap; gap: 6px 10px; padding: 10px 13px; }
+  .ns-note { flex: 1 1 calc(100% - 88px); }
+  .ns-link { min-height: 31px; margin-left: auto; }
+}
+@container (max-width: 425px) {
+  .ns-turn { display: none; }
+  .ns-pick { min-height: 41px; }
+}
+@container (max-width: 322px) {
+  .ns-head .ns-art { width: 75px; }
+  .ns-row { grid-template-columns: 144px 1fr 34px; gap: 5px; }
+  .ns-name { font-size: 14px; }
+  .ns-title { font-size: 17px; }
+}
