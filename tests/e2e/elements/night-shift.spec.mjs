@@ -8,9 +8,9 @@ test.beforeEach(async ({ page }) => {
   page.on('request', r => { if (r.url().includes('/media/records/') && r.url().includes('.mp3')) media.push(r.url()); });
   await open(page, pageWith('ao-demo', attrs => attrs.name === 'night-shift'));
   const card = desk(page);
-  await expect(card.getByRole('combobox')).toHaveValue('07');
-  await expect(card.getByRole('link', { name: 'Open song Thunder, Returned' })).toHaveAttribute('href', '/labs/strange-signals/records/07/');
-  await expect(card.getByRole('button', { name: 'Play Thunder roll' })).toBeVisible();
+  await expect(card.getByRole('combobox')).toHaveValue('03');
+  await expect(card.getByRole('link', { name: 'Open song A Bainha do Dia' })).toHaveAttribute('href', '/labs/strange-signals/records/03/');
+  await expect(card.getByRole('button', { name: 'Play Sewing machine' })).toBeVisible();
   expect(media).toEqual([]);
 });
 
@@ -45,17 +45,17 @@ test('night-shift-2 plays at the cue, seeks, and yields to the cassette', async 
   const card = desk(page);
   const time = () => card.evaluate(el => el.aoClock()?.currentTime || 0);
   await card.getByRole('button', { name: 'Play Final mix' }).click();
-  await expect.poll(time, { timeout: 20000 }).toBeGreaterThan(64.1);
+  await expect.poll(time, { timeout: 20000 }).toBeGreaterThan(66.1);
   const mix = card.getByRole('slider', { name: 'Seek Final mix' });
   await mix.press('Home');
   await expect.poll(time).toBeLessThan(8);
-  await card.getByRole('button', { name: 'Play the mix from 1:04' }).click();
-  await expect.poll(time, { timeout: 20000 }).toBeGreaterThan(64.1);
-  await card.getByRole('button', { name: 'Play Singer alone' }).click();
+  await card.getByRole('button', { name: 'Play the mix from 1:06' }).click();
+  await expect.poll(time, { timeout: 20000 }).toBeGreaterThan(66.1);
+  await card.getByRole('button', { name: 'Play Mezzo alone' }).click();
   await expect.poll(time, { timeout: 20000 }).toBeGreaterThan(0.1);
-  await expect(card.getByRole('button', { name: 'Pause Singer alone' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Pause Mezzo alone' })).toBeVisible();
   await page.evaluate(() => document.dispatchEvent(new Event('ao-tape-play')));
-  await expect(card.getByRole('button', { name: 'Resume Singer alone' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Resume Mezzo alone' })).toBeVisible();
   expect(await card.evaluate(el => el.aoPlaying())).toBe(false);
 });
 
@@ -66,11 +66,11 @@ test('night-shift-3 recovers when a sample is missing', async ({ page }) => {
   await page.evaluate(() => {
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
-      if (this.src.includes('/07-field-v1.mp3')) this.src = '/missing-night-shift-sample';
+      if (this.src.includes('/03-field-v1.mp3')) this.src = '/missing-night-shift-sample';
       return play.call(this);
     };
   });
-  await card.getByRole('button', { name: 'Play Thunder roll' }).click();
+  await card.getByRole('button', { name: 'Play Sewing machine' }).click();
   await expect(card.getByRole('status')).toContainText('Audio unavailable');
   await card.getByRole('combobox').selectOption('01');
   await expect(card.getByRole('status')).toBeEmpty();

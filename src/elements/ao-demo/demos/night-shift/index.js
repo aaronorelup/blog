@@ -104,7 +104,7 @@ export function mount(host) {
     link.setAttribute('aria-label', 'Open song ' + song.title);
   }
   select.onchange = () => show(select.selectedIndex);
-  show(songs.findIndex(song => song.id === '07'));
+  show(songs.findIndex(song => song.id === '03'));
   host.replaceChildren(desk);
   window.addEventListener('pagehide', deck.stop);
   return { destroy() {
