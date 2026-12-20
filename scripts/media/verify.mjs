@@ -31,6 +31,7 @@ const check = async (url) => {
   };
   const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2' };
   if (/^\/labs\/strange-signals\/stills\/case-media-[0-9a-f]{16}\.json$/.test(url)) want.type = 'application/json';
+  if (/^\/labs\/strange-signals\/media\/works\/(?:11|14)-[0-9a-f]{16}\.json$/.test(url)) want.type = 'application/json';
   if (url === '/labs/strange-signals/stills/slipper-kuki-388ce5e43da0.otf') want.type = 'font/otf';
   if (url === '/labs/strange-signals/stills/bookkeeping-5d0daf62f146b76e.webp') {
     want.cors = '*';

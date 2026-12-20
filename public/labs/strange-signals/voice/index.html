@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-XETg5Bnxz2XwGl/V1VMDChQ377Rmkcd6Q9ug3ufnmSk=' 'sha256-CqMYM8A3aX6i50RO1RPhfLc/gqxcspmBSAGtNbpor+I='; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Make the voice · The Airborne Slipper Cup</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 10%,#54605e,#232a29 88%);min-height:100vh;color:#262a28;font:15px/1.42 Arial,sans-serif;padding:4vh 14px}
+main{max-width:950px;margin:auto;background:linear-gradient(116deg,#efeada,#dad6c8);border-radius:11px;box-shadow:inset 0 2px 2px #fff9,0 5px #918f83,0 10px #30322e,0 26px 56px #0007;padding:28px 38px;position:relative}
+header,.row,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(31px,5vw,50px);margin:4px 0 0;letter-spacing:-.055em;line-height:1.08}
+small,h2,footer,.tag{font:bold 11px/1.4 'Courier New',monospace;letter-spacing:.105em;text-transform:uppercase}
+h2{margin:0;font-size:13px}
+header{margin-bottom:22px}
+header small{display:flex;align-items:center;gap:9px}
+.mark{width:30px;height:14px;background:repeating-linear-gradient(90deg,#b55523 0 5px,transparent 5px 8px);transform:skew(-24deg)}
+.grille{width:28%;height:66px;background:radial-gradient(circle,#292c28 1.7px,transparent 2.3px) 0 0/8px 8px;filter:drop-shadow(0 1px #fff)}
+.deck{display:grid;grid-template-columns:1fr 150px;gap:17px;background:linear-gradient(#404441,#303331);border-radius:6px;box-shadow:0 2px #fff9,inset 0 2px 3px #191c19;padding:16px}
+.screen,figure{background:#191f1d;color:#ffbe62;border:2px solid #151817;box-shadow:0 1px #ffffff42,inset 0 4px 10px #0007;border-radius:4px;margin:0;min-width:0;position:relative}
+.screen{padding:14px 20px;display:flex;flex-direction:column;justify-content:center}
+#jp{font:bold 28px/1.4 Arial,sans-serif;letter-spacing:.07em;text-shadow:0 0 8px #ff932334}
+#en{color:#ffdda0;font-size:16px}
+#wave{width:100%;height:54px;display:block;margin-top:7px}
+#meter{position:relative}
+#head{position:absolute;top:0;bottom:0;width:2px;background:#ffebba;box-shadow:0 0 6px orange}
+.actions{display:grid;grid-template-rows:1fr 45px;gap:12px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;font-weight:bold;min-height:44px;padding:8px 11px;border:1px solid #716f65;border-radius:4px;background:linear-gradient(#f7f4e9,#dedacf);box-shadow:inset 0 1px white,0 3px #98968b,0 4px 2px #24241f70}
+button:hover,select:hover{filter:brightness(1.05)}
+button:active,button[aria-pressed=true]{transform:translateY(2px);box-shadow:inset 0 2px 5px #0003,0 1px #181917}
+button[aria-pressed=true],#save{background:#373c39;color:#fffdf1;border-color:#252824}
+:focus-visible{outline:3px solid #0674ad;outline-offset:4px}
+.deck :focus-visible{outline-color:#fff}
+#play{background:linear-gradient(#ffbd5e,#efa040);font-size:21px;box-shadow:inset 0 1px #ffe1a2,0 3px #ac6027,0 5px 3px #171817;border-color:#482e16}
+select{width:100%;font-size:14px;padding:6px}
+section{padding:24px 0 20px}
+.hint{font-size:13px;color:#50534e}
+.keys{display:grid;gap:9px;margin:12px 0 14px;grid-auto-columns:1fr;grid-auto-flow:column}
+.keys button{display:flex;align-items:center;gap:10px;justify-content:center;height:55px}
+.keys b{font:13px monospace}
+.keys b:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#888a80;box-shadow:inset 0 1px 2px #2228;margin-right:7px}
+.keys [aria-pressed=true] b:before{background:#ffc05b;box-shadow:0 0 7px #ffa730}
+p{margin:0}
+#why{min-height:2.84em;max-width:76ch}
+.lower{display:grid;grid-template-columns:1fr 1.03fr;border-block:1px solid #aaa99e;box-shadow:inset 0 1px #fff7,0 1px #fff7}
+.lower section:first-child{padding-right:25px;border-right:1px solid #aaa99e}
+.lower section+section{padding-left:25px}
+.lower section{min-width:0}
+figure{margin-top:13px;padding:7px 9px 5px}
+#plot{width:100%;display:block;height:121px}
+#vowels button{font-size:19px;height:46px;gap:6px}
+#vowels span{font-size:14px;font-weight:400}
+#vowels [aria-pressed=true]{color:#ffc063}
+#edit{width:100%;background:#fffbee;border:1px solid #959386;box-shadow:inset 0 2px 3px #34302721;border-radius:3px;font:16px monospace;padding:10px;margin:13px 0 6px}
+summary{cursor:pointer;font-weight:bold;font-size:13px;padding:4px 0}
+details p{font-size:14px;margin:4px 0 10px}
+.pair{margin-top:12px}
+.pair label{flex:1;font-size:14px;font-weight:bold}
+output{float:right;font:14px monospace}
+input[type=range]{width:100%;display:block;accent-color:#424642;height:30px;margin:3px 0;cursor:pointer;background:repeating-linear-gradient(90deg,#959386 0 1px,transparent 1px 10%) bottom /100% 5px no-repeat}
+.tools{margin-top:12px}
+.tools button{flex:1;font-size:14px}
+#reset{padding:0 4px;background:none;border:none;box-shadow:none;text-decoration:underline;min-height:25px;font-size:13px}
+footer{padding-top:17px;color:#555852}
+#err{color:#922e11;font-weight:bold}
+@media(max-width:760px){
+body{padding:10px 7px 22px}main{padding:20px 15px}header{margin-bottom:16px}.grille{width:20%;height:48px}
+.deck{grid-template-columns:1fr;padding:10px;gap:10px}.actions{grid-template-columns:1fr 1fr;grid-template-rows:52px;margin-bottom:4px}
+.screen{padding:11px 12px}#jp{font-size:22px}#wave{height:44px}
+.lower{display:block}.lower section:first-child{border:0;border-bottom:1px solid #aaa99e;padding-right:0}.lower section+section{padding-left:0}
+.keys{gap:5px}.keys button{font-size:13px;flex-direction:column;padding:4px 1px;gap:4px;height:64px}
+#vowels button{flex-direction:row}section{padding:18px 0}.hint{font-size:12px}footer,small{font-size:10px}h2{font-size:12px}
+#why{min-height:4.26em}.tools button{padding:6px}.row{gap:5px}
+}
+@media(max-width:380px){.grille{display:none}.keys button{font-size:12px}.pair{gap:6px}output{font-size:12px}.row .hint{max-width:45%;text-align:right}}
+
+#play:before{content:"";display:inline-block;margin-right:10px;border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
+#play.active:before{border:0;background:currentColor;width:14px;height:14px}
+#echo{flex:1.45}.tools{gap:7px}.tools button{padding:6px 3px}
+@media(max-width:460px){header h1{font-size:clamp(24px,7.4vw,32px)}.grille{width:14%}.tools button{font-size:13px}#edit{font-size:16px;letter-spacing:-.35px}}
+@media(max-width:370px){select{font-size:12px;padding:2px}.actions{grid-template-columns: .9fr 1.1fr}#edit{letter-spacing:-1px;padding:10px 5px}#play{font-size:17px}}
+
+.links{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:18px;font:700 13px/1.25 Arial,sans-serif}
+.links a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:38px}
+.links a:hover{text-decoration-thickness:2px}
+.links a.back{text-decoration:none;margin-right:auto}
+.links a.back:hover{text-decoration:underline}
+.links a:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b84913;outline-offset:3px}
+.source{border-top:1px solid #868579;margin-top:18px}
+.source summary{font:700 15px/1.3 Arial,sans-serif;cursor:pointer;padding:13px 0 9px}
+.source p,.source blockquote{font:16px/1.52 Arial,sans-serif;letter-spacing:0;margin:8px 0 15px;max-width:72ch}
+.source blockquote{white-space:pre-line;border-left:3px solid var(--verm,#ae4b29);padding-left:18px}
+.source .caption{font:14px/1.5 Arial,sans-serif}
+.source a{color:inherit;text-underline-offset:3px}
+@media(max-width:610px){
+.links{gap:2px 13px;font-size:12px}
+.links .back{flex:1 1 auto}
+.links a{min-height:34px}
+}
+@media(max-width:410px){.links{gap:0 12px}.links a.back{margin-right:0}.links{justify-content:space-between;font-size:11px}}
+@media(max-width:348px){.links{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.links a{min-height:30px}}
+.links{margin:-12px 0 17px;border-bottom:1px solid #aaa99e}.source{margin-top:12px}body{padding-top:min(3vh,28px)}@media(max-width:760px){body{padding-top:8px}.links{margin-bottom:12px}}#room{padding:0 1px;min-height:32px;background:none;box-shadow:none;border:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:3px}</style>
+<main><div class="links" role="navigation" aria-label="More from the guide"><a class="back" href="../play/">← All work</a><a href="../slipper-cup.html">The game</a><a href="../ep/">Three songs</a><a href="../mix/">Hear the mix</a></div>
+<header><div><small><i class="mark"></i>Airborne Slipper Cup</small><h1>The gym announcer</h1></div><div class="grille"></div></header>
+<div class="deck">
+<div class="screen"><div id="jp" lang="ja"></div><div id="en"></div><div id="meter"><canvas id="wave" aria-label="Voice waveform before the gym reflections"></canvas><i hidden id="head"></i></div></div>
+<div class="actions"><button id="play">Listen</button><select id="preset" aria-label="Game announcement"></select></div>
+</div>
+<section>
+<div class="row"><h2>Building the voice</h2><span class="hint">Tap 01 to hear the buzz.</span></div>
+<div class="keys" id="stages"><button><b>01</b>Buzz</button><button><b>02</b>Vowels</button><button><b>03</b>Speech</button><button><b>04</b>Gym PA</button></div>
+<p id="why" aria-live="polite"></p><button id="room" type="button">Hear only the reflections</button>
+</section>
+<div class="lower">
+<section>
+<div class="row"><h2>Vowel resonances</h2><span class="tag">Hz</span></div>
+<figure><canvas id="plot" role="img"></canvas></figure>
+<div class="keys" id="vowels"></div>
+<p>Hold the pitch steady and change the vowel. Listen for the same buzz under each one. The three labeled peaks are formants, the frequencies your mouth would bring out. A fourth, quieter filter stays at 3,620 Hz. The chart follows the vowel you tap.</p>
+</section>
+<section>
+<div class="row"><h2><label for="edit">Write a call</label></h2><button id="reset">Reset</button></div>
+<input id="edit" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="120" aria-describedby="help err">
+<p id="err" role="alert"></p>
+<details><summary>How to write a line</summary><p id="help">Separate sounds with spaces. Try <code>o ha yo o</code> for “good morning.” Use a vowel alone or put one of these before it <br><code>k g gy s sh z j t ch ts d n h f b p m y r w</code>.</p>
+<p><code>N</code> hums through the nose. <code>S</code> is a hiss. A number followed by _ adds a rest (1–999 ms). At the usual pace of 0.84×, <code>105_</code> lasts 105 ÷ 0.84 = 125 ms. Use up to 24 sounds. Selecting a call restores its original pitch and pace. The sponsor’s line uses 158 Hz and 0.76×. The others use 137 Hz and 0.84×.</p></details>
+<div class="pair"><label>Base pitch <output id="hz"></output><input id="pitch" type="range" min="90" max="220" value="137"></label><label>Pace <output id="rate"></output><input id="pace" type="range" min="55" max="130" value="84"></label></div>
+<div class="pair tools"><button id="echo">Gym echo</button><button id="again">Replay</button><button id="save" aria-label="Download selected stage as WAV">↓ WAV</button></div>
+</section>
+</div>
+<footer><span lang="ja">市民体育館　放送設備</span><span id="status" role="status">22,050 Hz · Ready</span></footer>
+<details class="source"><summary>How it works and the original prompt</summary>
+<p>The original game brief asked for a presenter who reads an impossible rule just like the opening hours. The voice came out of the code. A repeating pulse feeds a set of filters, each emphasizing a different range of frequencies. A little pitch drift and bursts of noise give the syllables their edges. The game generates 22,050 samples a second.</p>
+<p class="caption">Original instrument brief, creative excerpt. The finished version includes all seven calls.</p>
+<blockquote>Keep the real speak, vowels, res, seed and 22050Hz voice of our game, match its court echo and boxy tone even if approximating the context. Default one-tap listen to the original Japanese &#x27;e e gyo o wa 105_ ku ji ka ra&#x27; opening hours announcement. Make it very easy to hear the transformation: source glottal pulses/buzz → vowel formants → consonants and pitch → gym PA. Make stages actual intermediate audio so listener can learn. Actual formant resonance graph or labeled animated visualization with five vowel keys to hear. Show simple English what and why only as needed. Presets of 4-6 actual Japanese game calls with translations, visible token string, small easy creative tool e.g. sliders for pitch/pace, safe supported Japanese phonetic editor to make new calls, listen to what changes, and a download your line as WAV. Support toggling dry/gym echo and resetting. Keep hardware atmosphere of a 1990s Japanese municipal gym PA control desk with tactile rectangular keys, aged ivory and charcoal, restrained amber, editorial clarity, mature human prose, mobile+desktop. No cartoons, robots, generic AI dashboard. Avoid essay, no marketing. Accurate: 105_ is a 105ms nominal rest stretched by pace 0.84 to 125 ms, &#x27;S&#x27; is a hiss, 137 Hz is base pitch not fixed. Accessible and offline single file. No telemetry, mic/camera, network or external libraries, no local storage. Avoid untrusted HTML.</blockquote>
+<p class="caption"><a href="../">Back to the guide</a></p></details>
+</main>
+<script>
+'use strict';
+ const sr=22050, tau=2*Math.PI, beat=60/128;
+ let seed=21872;
+ const fish=()=>((seed=Math.imul(seed,1664525)+1013904223|0)/2147483648);
+ const sin=Math.sin, exp=Math.exp, sat=Math.tanh, min=Math.min, max=Math.max;
+ function res(){
+  let y=0,z=0,last=0,f,b,A,B,C;
+  return (x,hz,bw)=>{
+   if(f!==hz||b!==bw){
+    f=hz;b=bw;let r=exp(-Math.PI*bw/sr);
+    A=2*r*Math.cos(tau*hz/sr);B=r*r;C=Math.sqrt(1-r*r);
+   }
+   let t=A*y-B*z+C*(x-last); z=y;y=t;last=x;return y;
+  };
+ }
+ // String of intervocalic targets for the tannoy's vocal tract.
+ const vowels={a:[780,1230,2650],i:[278,2230,3090],u:[315,1320,2290],e:[480,1890,2600],o:[520,887,2580],N:[250,1050,2060],_: [360,1330,2570]};
+ function speak(line,base=137,speed=.84){
+  let seq=[];
+  function part(ms,v,vo=1,n=0,hz=2000,bw=2600,nasal=0,tr=13){
+   seq.push({ms,v:vowels[v],vo,n,hz,bw,nasal,tr});
+  }
+  for(let token of line.split(' ')){
+   const start=seq.length;
+   if(!token)continue;
+   let v=token.slice(-1),c=token.slice(0,-1);
+   if(v==='_'){part(+c||75,'_',0);continue}
+   if(simple && (v==='N'||token==='S')){part(v==='N'?94:99,'_',0);continue}
+   if(v==='N'){part(94,'N',.8,0,600,300,1);continue}
+   if(c==='gy'){part(28,'N',.4);part(8,'i',0,.67);part(28,'i',.87)}
+   if(token==='S'){part(99,'u',0,.63,5520,2000);continue}
+   switch(c){
+    case 'k':case 'p':case 't':case 'g':case 'b':case 'd':{
+     let h=({k:2300,p:1200,t:5200,g:2100,b:1000,d:3700})[c],j='gbd'.includes(c);
+     part(j?27:41,'N',j?.3:0,0,500,500,1,5);
+     part(7,v,0,.9,h,2200,0,1);
+     part(j?5:18,v,0,.22,h,2900,0,2);break;
+    }
+    case 's':case 'sh':case 'ch':case 'ts':case 'z':case 'j':
+     if(c==='ch'||c==='ts'||c==='j')part(26,'_',0);
+     part(c==='s'?78:61,v,c==='j'||c==='z'?.32:0,.64,['sh','ch','j'].includes(c)?3400:5550,2050,0,6);break;
+    case 'h':case 'f':part(54,v,0,.26,c==='f'?1550:2220,3300);break;
+    case 'm':case 'n':part(54,'N',.9,0,700,450,1);break;
+    case 'r':part(10,'e',.57);part(11,'N',.14,0,670,430,1,2);break;
+    case 'w':part(41,'u',.79);break;
+    case 'y':part(43,'i',.76);break;
+   }
+   part(c?86:100,v,1,0,2300,3100,0,19);
+   if(simple){let duration=seq.splice(start).reduce((sum,q)=>sum+q.ms,0);part(duration,v)}
+  }
+  part(48,'_',0,0,0,1000,0,30);
+  const frames=seq.map(s=>Math.round(sr*.001*s.ms/speed)), length=frames.reduce((a,b)=>a+b,0);
+  let out=new Float32Array(length), x=0,phi=0,gl=0,pressure=0,
+      R1=res(),R2=res(),R3=res(),RN=res(),R4=res(),pre=seq[0];
+  for(let i=0;i<seq.length;i++){
+   let q=seq[i];
+   for(let k=0;k<frames[i];k++,x++){
+    let t=x/sr,u=x/length, a=min(1,k*1000*speed/(sr*q.tr)),w=1-a;
+    let f0=base*(1.022-.196*u+.078*sin(9.3*t-.76)+.019*sin(33*t)+.105*sin(2.86*u));
+    if(simple)f0=base;
+    phi+=f0/sr;if(phi>=1)phi-=1;
+    let vo=pre.vo*w+q.vo*a, n=pre.n*w+q.n*a, nas=pre.nasal*w+q.nasal*a;
+    let h=fish(),air=RN(h,q.hz,q.bw)*n;
+    let source=phi<.63?sin(phi*4.98665)**1.4:0,noise=fish();
+    let inp=((source-gl)*10+.031*noise)*vo+air*.43;
+    if(simple)inp=(source-gl)*10*vo;
+    gl=source;
+    let f1=pre.v[0]*w+q.v[0]*a,f2=pre.v[1]*w+q.v[1]*a,f3=pre.v[2]*w+q.v[2]*a;
+    let y=R1(inp,f1,90)*(1.55+1.67*nas)+R2(inp,f2,119)*(.86-.54*nas)+R3(inp,f3,182)*(.41-.33*nas)+R4(inp,3620,336)*.16;
+    if(simple===1)y=inp*2;
+    pressure=.36*pressure+.64*sat(.32*y+air*.56);
+    out[x]=pressure*(1-.22*u+.091*sin(13*t))*min(1,t*130,(length-x)/300);
+   }
+   pre=q;
+  }
+  return out;
+ }
+ const script=[
+ 'e e gyo o wa 105_ ku ji ka ra',
+ 'ku u chu u de 98_ ha ki ma S',
+ 'sa N zo ku 30_ de S',
+ 'ku ki no 68_ e e S',
+ 'ma da 55_ ki ma S',
+ 'sa i go 35_ de S',
+ 'he e ka N'
+ ];
+ function reflect(ctx){
+  const sr=ctx.sampleRate,ir=ctx.createBuffer(2,Math.floor(sr*.88),sr);
+  for(let k=0;k<2;k++){
+   let buf=ir.getChannelData(k),lp=0;
+   for(let j=350;j<buf.length;j++){
+    let t=j/sr;
+    lp=.73*lp+.27*fish();
+    buf[j]=.059*Math.sqrt(22050/sr)*lp*exp(-t*7);
+   }
+   for(let [tap,amp] of [[.023,.29],[.052,.26],[.073,.18],[.119,.13]])
+    buf[Math.floor(sr*tap*(k?.971:1.037))]=amp;
+  }
+  let c=ctx.createConvolver();c.normalize=false;c.buffer=ir;return c;
+ }
+const $=id=>document.getElementById(id);
+const calls=[
+[0,'Opening hours','営業は9時から','We open at nine.',-1328807984],
+[1,'Midair','空中で履きます','Put them on in midair.',593670733],
+[2,'Three pairs','三足です！','Three pairs!',215214140],
+[3,'Kuki’s ace · ad','久喜のエース','Kuki’s ace.',-2031793639],
+[4,'More coming','まだ来ます','More are coming.',203770508],
+[5,'Last one','最後です','This is the last one.',-876839521],
+[6,'Closing','閉館','The gym is closed.',1520241019]];
+const notes=[
+'Each pulse stands in for a brief opening of the vocal folds. Repeat it fast enough and the pulses blend into a buzz.',
+'Three moving filters pick out bands of the buzz. Their frequencies slide from vowel to vowel, like a mouth changing shape.',
+'Bursts of air and hisses shape the consonants. The pitch rises and falls around a base of 137 Hz. Listen for the little dip at the end.',
+'A quieter copy follows the original by 103 milliseconds, just under a quarter of a beat at 128 beats a minute. The closing call skips that second copy. The walls still echo.'
+];
+let simple=0,stage=3,context,playing,serial=0,preview,selected='a';
+const preset=$('preset'),edit=$('edit'),pitch=$('pitch'),pace=$('pace'),play=$('play');
+calls.forEach(([i,name],j)=>preset.add(new Option(name,j)));
+preset.add(new Option('Custom line','custom'));preset.lastChild.disabled=true;
+function pressed(group,i){Array.from($(group).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function line(){return edit.value.trim().split(/\s+/).join(' ')}
+function validate(){
+ let tokens=line().split(' '),bad=tokens.some(t=>! /^(?:(?:gy|sh|ch|ts|[kgszjtdnhfbpmyrw])?[aiueo]|[NS]|[1-9]\d{0,2}_)$/.test(t));
+ let msg=!line()?'Enter a sound to begin.':bad?'Check the sounds below. Try “ka ra”.':tokens.length>24?'Use up to 24 sounds.':tokens.every(t=>t.endsWith('_'))?'Add a sound between rests.':stage<2&&tokens.every(t=>t==='S'||t==='N'||t.endsWith('_'))?'Choose Speech or Gym PA to hear N or S alone.':'';
+ $('err').textContent=msg;edit.setAttribute('aria-invalid',!!msg);return !msg
+}
+function synth(text,index,vowel=false){
+ seed=calls.find(c=>script[c[0]]===text)?.[4]??21872;
+ simple=index<2?index+1:0;
+ let data=speak(text,+pitch.value,vowel?1:pace.value/100);
+ simple=0;return data
+}
+async function render(data,gym,closing,roomOnly=false){
+ const delay=Math.round(.22*beat*sr), offset=gym&&!closing?delay:0;
+ const ctx=new OfflineAudioContext(2,data.length+offset+(gym?Math.ceil(.88*sr):0),sr);
+ const src=ctx.createBufferSource(),buf=ctx.createBuffer(1,data.length+offset,sr),a=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++){a[i]+=data[i]*(closing?.66:.77);if(offset)a[i+offset]+=data[i]*.086}
+ src.buffer=buf;
+ let master=ctx.createGain();master.gain.value=.415;
+ const guard=ctx.createWaveShaper();
+ guard.curve=Float32Array.from({length:4097},(_,i)=>{let x=i/1024-2,a=Math.abs(x);return a<.72?x:Math.sign(x)*(.72+.25*sat((a-.72)*4))});
+ if(!roomOnly)src.connect(master);master.connect(guard);guard.connect(ctx.destination);
+ if(gym){seed=1184869891;let hall=reflect(ctx),wet=ctx.createGain();wet.gain.value=.81;src.connect(wet);wet.connect(hall);hall.connect(master)}
+ src.start();return ctx.startRendering()
+}
+function canvas(id){
+ let el=$(id),w=el.clientWidth,h=el.clientHeight,g=el.getContext('2d');
+ el.width=w*2;el.height=h*2;g.scale(2,2);return [g,w,h]
+}
+function waveform(data){
+ let [g,w,h]=canvas('wave');g.fillStyle='#5d523b';g.fillRect(0,h/2,w,1);
+ if(!data)return;
+ let peak=.001;for(let x of data)peak=max(peak,Math.abs(x));
+ g.fillStyle='#f6b34e';
+ for(let i=0;i<w;i+=3){let amp=0;for(let j=Math.floor(i*data.length/w);j<min(data.length,(i+3)*data.length/w);j++)amp=max(amp,Math.abs(data[j]));
+ let y=amp/peak*(h-2);g.fillRect(i,(h-y)/2,2,max(1,y))}
+}
+function graph(){
+ let [g,w,h]=canvas('plot'),freq=vowels[selected];
+ $('plot').setAttribute('aria-label',selected+' formant targets in Hz: '+freq.join(', '));
+ g.font='12px monospace';g.textAlign='center';
+ for(let f=0;f<=4000;f+=500){
+ let x=f*w/4000;g.fillStyle='#394039';g.fillRect(x,20,1,h-40);
+ if(f%1000===0){g.fillStyle='#ccc7ad';g.fillText(f,min(w-16,max(6,x)),h-3)}
+ }
+ for(let i=0;i<4;i++){g.fillStyle='#394039';g.fillRect(0,h-20-i*20,w,1)}
+ // Complex frequency response of the four parallel res() filters.
+ let filters=[...freq,3620].map((f,i)=>{
+ let r=exp(-Math.PI*[90,119,182,336][i]/sr);
+ return [2*r*Math.cos(tau*f/sr),r*r,Math.sqrt(1-r*r)*[1.55,.86,.41,.16][i]]
+ });
+ g.beginPath();
+ for(let x=0;x<=w;x++){
+ let t=tau*4000*x/w/sr,c=Math.cos(t),s=sin(t),re=0,im=0;
+ for(let [A,B,C] of filters){
+ let a=1-A*c+B*Math.cos(2*t),b=A*s-B*sin(2*t),d=C/(a*a+b*b);
+ re+=d*((1-c)*a+s*b);im+=d*(s*a-(1-c)*b)
+ }
+ let y=h-21-max(0,20*Math.log10(Math.hypot(re,im))+24)*1.62;g.lineTo(x,y)
+ }
+ g.strokeStyle='#ffba54';g.lineWidth=2;g.stroke();g.lineTo(w,h-20);g.lineTo(0,h-20);g.fillStyle='#ffa52c20';g.fill();
+ freq.forEach((f,i)=>{let x=f*w/4000;g.fillStyle='#ffcb7d';g.fillText(f,max(13,x),12);g.fillRect(x,16,1,5)})
+}
+function stop(){
+ serial++;if(playing){playing.onended=null;playing.stop();playing=null}
+ $('head').hidden=true;play.classList.remove('active');play.textContent='Listen';$('status').textContent='22,050 Hz · Ready'
+}
+function refresh(){
+ stop();$('hz').value=pitch.value+' Hz';$('rate').value=(pace.value/100).toFixed(2)+'×';
+ let call=calls.find(c=>script[c[0]]===line());preset.value=call?calls.indexOf(call):'custom';
+ $('jp').textContent=call?.[2]??'自由放送';$('en').textContent=call?.[3]??'Custom announcement';
+ pressed('stages',stage);$('echo').setAttribute('aria-pressed',stage===3);$('echo').textContent=stage===3?'Gym echo · On':'Gym echo · Off';
+ $('why').textContent=call?.[0]===6&&stage===3?'The closing call has no second copy. Listen for the walls answering the last nasal sound.':notes[stage].replace('137',pitch.value);
+ preview=validate()?synth(line(),stage):null;waveform(preview)
+}
+async function listen(vowel='',download=false,roomOnly=false){
+ stop();if(!vowel&&!validate()){edit.focus();return}
+ let ticket=serial;
+ try{
+ if(!download){document.dispatchEvent(new Event('ao-tape-pause'));context??=new (window.AudioContext||window.webkitAudioContext)();await context.resume()}
+ if(ticket!==serial)return;
+ let data=roomOnly?synth(line(),3):vowel?synth(Array(5).fill(vowel).join(' '),1,true):preview;
+ let buf=await render(data,roomOnly||(!vowel&&stage===3),!vowel&&line()===script[6],roomOnly);
+ if(ticket!==serial)return;
+ if(download){saveFile(buf);$('status').textContent='WAV ready';return}
+ let s=playing=context.createBufferSource();s.buffer=buf;s.connect(context.destination);
+ let start=context.currentTime;s.onended=()=>{if(playing===s){playing=null;stop()}};s.start();
+ play.classList.add('active');play.textContent='Stop';$('status').textContent=roomOnly?'Reflections only':vowel?'Vowel · '+vowel:'Playing · 0'+(stage+1);
+ if(!vowel&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let cursor=$('head');cursor.hidden=false;
+ function tick(){if(ticket!==serial)return;cursor.style.left=min(100,(context.currentTime-start)*sr/data.length*100)+'%';requestAnimationFrame(tick)}tick()}
+ }catch(e){stop();$('status').textContent='Audio unavailable. Try a current browser.'}
+}
+function saveFile(buf){
+ let n=buf.length*4,view=new DataView(new ArrayBuffer(44+n));
+ function tag(i,t){for(let c of t)view.setUint8(i++,c.charCodeAt(0))}
+ tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data');
+ [ [4,36+n],[16,16],[24,sr],[28,sr*4],[40,n] ].forEach(([i,v])=>view.setUint32(i,v,true));
+ [[20,1],[22,2],[32,4],[34,16]].forEach(([i,v])=>view.setUint16(i,v,true));
+ for(let k=0;k<2;k++)buf.getChannelData(k).forEach((x,i)=>view.setInt16(44+i*4+k*2,Math.round(max(-1,min(1,x))*32767),true));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([view],{type:'audio/wav'}));a.download='gym-'+(preset.value==='custom'?'custom':String(Number(preset.value)+1).padStart(2,'0'))+'-'+['buzz','vowels','speech','pa'][stage]+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+Array.from($('stages').children).forEach((b,i)=>b.onclick=()=>{stage=i;refresh();listen()});
+Array.from('aiueo').forEach((v,i)=>{
+ let b=document.createElement('button'),kana=document.createElement('span');kana.lang='ja';kana.textContent='あいうえお'[i];b.append(v.toUpperCase(),kana);$('vowels').append(b);
+ b.onclick=()=>{selected=v;pressed('vowels',i);graph();listen(v)}
+});
+function choose(i){
+ const n=calls[i][0];
+ pitch.value=n===3?158:137;pace.value=n===3?76:84;
+ edit.value=script[n];refresh()
+}
+preset.onchange=()=>{choose(+preset.value);listen()};
+play.onclick=()=>playing?stop():listen();
+$('again').onclick=()=>listen();
+$('save').onclick=()=>listen('',true);
+$('echo').onclick=()=>{stage=stage===3?2:3;refresh();listen()};
+$('reset').onclick=()=>{pitch.value=137;pace.value=84;stage=3;selected='a';pressed('vowels',0);graph();choose(0)};
+edit.oninput=pitch.oninput=pace.oninput=refresh;
+edit.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)listen()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('resize',()=>{graph();waveform(preview)});
+$('room').onclick=()=>listen('',false,true);document.addEventListener('ao-tape-play',stop);$('reset').click();
+</script>
+<script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script></html>

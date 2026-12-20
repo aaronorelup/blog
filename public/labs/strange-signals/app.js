@@ -776,6 +776,7 @@ window.installPrompts=function(host,{films,frame,play,copy,film}){
   const rank=w=>entries(w.examples).some(ex=>ex.i===current)?0:w.id?1:2;
   const options=Array.from(words.values()).filter(w=>!chosen.has(w.key)&&(!q||clean([w.term,w.means,w.direction,w.pitfall].join(' ')).includes(q))).sort((a,b)=>rank(a)-rank(b));
   $('#pr-dictionary').innerHTML=options.map(w=>`<div class="pr-suggestion"><button type="button" data-pr-add="${e(w.key)}"><b>+ ${e(w.term)}</b><span>${e(w.means||w.direction)}</span></button>${w.id?`<a href="#art/word-${encodeURIComponent(w.id)}" aria-label="Read about ${e(w.term)}">Read ↗</a>`:''}</div>`).join('')||'<p>No more matching ideas.</p>';
+  window.refreshPromptIdeas?.();
  }
  function listFilms(){
   const q=clean($('#pr-find').value);
@@ -833,6 +834,7 @@ window.installPrompts=function(host,{films,frame,play,copy,film}){
     if(t!=null)play(current,t,Math.min(15,by.get(current).duration-t));
   }
  };
+ window.addPromptIdea=term=>{const d=draft(),key=clean(term);if(!words.has(key))return false;if(!d.more.includes(key))d.more.push(key);updateWords();return true};
  window.promptFilm=i=>show(Number(i));
  const linked=location.hash.match(/^#prompts-(\d+)$/);
  show(linked&&by.has(+linked[1])?+linked[1]:current);
@@ -2724,6 +2726,8 @@ window.installFundamentals=(host,api)=>{
     if (root !== host) root.id = 'experiments';
     const wrap = add(root, 'div', 'ex-wrap');
     const intro = add(wrap, 'header', 'ex-intro');
+    const all=add(intro,'div','ex-back-gallery');
+    link(all,'← Try all the prompts',window.guideData.base+'play/');
     add(intro, 'h1', '', 'How much can a game maker learn from five phrases?');
     add(intro, 'p', '', 'Three independent teams of AI agents made games using descriptions of Barbapapa’s work. We left out the artist’s name and gave them no clips or pictures. Each team made one game, so the results suggest possibilities without proving what caused each choice.');
     add(intro, 'p', '', 'Even the five-phrase test had a detailed brief. Every team was asked for a playable short game, original 3D work, adult proportions, physical comedy and music made for the setting. The variable was how much more we said about style and staging.');
@@ -2732,7 +2736,7 @@ window.installFundamentals=(host,api)=>{
     add(instructions, 'p', '', "Shared presentation constraints of this exhibition. Make a genuinely playable 15–40 second game with meaningful physical action. A short story impossible to mistake for anyone else's. No cute characters or child-targeted imagery, no toy proportions, big eyes, robots, umbrellas, lighthouses, lanterns, generic mobile-game art, stock sprites, AI cliches or neon HUD. Depict adults, naturalistic proportions. All original. Prioritize creative decisions, unusual convincing 3D modeling, tactile lived-in details and original, location-specific MUSIC as much as animation. No stock blips, sine ping rewards, generic kick-and-arpeggio presets. Spend real time on composition, facial anatomy and gesture. Give 3 specialists 3D figure, scene and audio respectively. Build a complete offline single HTML file using your chosen rendering technology (incl custom 3D software renderer or inline JS; no external dependencies or network at runtime). No imported game assets, use code-made original graphics. Must run reliably from an opaque sandboxed iframe srcdoc only allow-scripts, no external libraries, no network, no other frames, no localStorage, cameras or telemetry. Responsive aspect ratio 16:9, keyboard and touch. Frame should look beautiful before pressing play, provide one-line clear English controls, don't put extra dashboards or menus over it. Silence until click, play/stop and restart. Test locally incl screenshots at desktop, phone and inspect playback. Iterate on the rendering. Size <=3 MB.");
     const nav = add(intro, 'nav');
     nav.setAttribute('aria-label', 'Related reading');
-    link(nav, 'Read the prompts', '#prompts');
+    link(nav, 'Write a prompt', '#prompts');
     nav.append(' ');
     link(nav, 'Explore how the films work', '#fundamentals');
 
@@ -2903,6 +2907,17 @@ window.installFundamentals=(host,api)=>{
       stop = () => {};
       buttons.forEach((node, n) => node.setAttribute('aria-pressed', String(briefs[n][0] === id)));
       article.replaceChildren();
+      const exhibit=add(article,'div','ex-gallery-link');
+      const base=window.guideData.base+'play/';
+      link(exhibit,'Explore 24 more works →',base);
+      const selection=add(exhibit,'div');
+      selection.append('Buy ');
+      link(selection,'one second of the afternoon',base+'#work/01');
+      selection.append(', hear ');
+      link(selection,'the auctioneer who calls up the tide',base+'#work/10');
+      selection.append(' or take ');
+      link(selection,'an eye test for seeing tomorrow',base+'#work/15');
+      selection.append('.');
       const data = records.find(record => record?.id === id) || {id};
       const main = add(article, 'div', 'ex-main');
       const name = string(data.title) || 'Game ' + id;
@@ -3038,7 +3053,7 @@ window.installFundamentals=(host,api)=>{
   'use strict';
   const G=window.Guide;
   const { $,e,p,by,films,data,words,list,num,clock,number,video,link,links,still,mark,figure,thumb,line,lead }=G;
-  const titles={about:'About',watch:'Watch',stories:'Stories',music:'Music',art:'Art',fundamentals:'Animation',prompts:'Try the prompts',experiments:'Experiments',archive:'Archive'};
+  const titles={about:'About',watch:'Watch',stories:'Stories',music:'Music',art:'Art',fundamentals:'Animation',prompts:'Write a prompt',experiments:'Experiments',archive:'Archive'};
   const channels=[
     {title:'A Snack for the Times',jp:'時代の肴',year:2022,i:35,t:46,len:17,url:'watch/shrimp',key:'don11',label:'Song show',link:'Read about the song',alt:'The singer offers the microphone to his audience under yellow stage lights.',text:'A child casts a spell on Grandpa. He’s a fried shrimp now. As he sings about the day they might share a drink, his face stays perfectly serious. Watch the wave travel from his hips to his fingertips.'},
     {title:'Jai Ball',jp:'ジャイボール',year:2022,i:31,t:50,len:18,url:'music/jai-ball',key:'ball1',label:'Jai Ball',link:'Read the commentary',alt:'A player from the blue team dances on court.',text:'A school sports final is also a musical. When Blue steals the ball, the band changes and the player breaks into a dance. The announcer has an explanation for the long pose. He’s transmitting Wi-Fi.'},
@@ -3080,6 +3095,18 @@ window.installFundamentals=(host,api)=>{
       </figure>
     </section>
     <nav class="tours" aria-label="Guided visits"><b>Take a guided tour</b><a href="#tour-30">30 minutes · Meet the artist</a><a href="#tour-60">60 minutes · Watch, listen and create</a></nav>
+    <section class="expand-front">
+      <a class="sleeve" tabindex="-1" aria-hidden="true" href="${e(data.base)}play/#work/b">${still('trial-b')}</a>
+      <div>
+        <h2><a href="${e(data.base)}play/">What can you make with a reference?</a></h2>
+        <p>We gave teams of AI agents descriptions of Barbapapa’s techniques and left out the videos. One invented a sport played with a flying slipper. Another wrote a song for a harbor auctioneer who calls up the tide.</p>
+        <nav aria-label="Original projects">
+          <a href="${e(data.base)}play/">Try the prompts →</a>
+          <a href="${e(data.base)}slipper-cup">Play Slipper Cup</a>
+          <a href="${e(data.base)}ep/">Listen to the EP</a>
+        </nav>
+      </div>
+    </section>
     <section class="picks"><div class="sectionhead"><h2>Where to start</h2><a href="#watch">More to watch →</a></div>
       <div class="three">
       <a href="#music">${still('film031-0016','A school band fills brightly colored stadium seats.')}<h3>You can hear who has the ball</h3><p>In <i>Jai Ball</i>, two school teams play an invented sport. Each team has a band. When the ball changes hands, the music changes too.</p><b>Listen to the two teams →</b></a>
@@ -3291,7 +3318,7 @@ window.installFundamentals=(host,api)=>{
     modal('Find a video or topic','<input type="search" id="lookup" aria-label="Find a video or topic" placeholder="Try a name, a song or a scene"><div id="hits" class="reading-list"></div>');
     const field=$('#lookup');
     field.value=q;
-    const fixed=[['about','Meet the artist'],['watch','Watch with English notes'],['stories','The stories and characters'],['music','Jai Ball · Play by ear'],['music/jai-ball','Jai Ball · English commentary'],['wordplay-air','The letter from the children’s show'],['art','How the animation works'],['fundamentals','Animation fundamentals'],['prompts','Try the prompts'],['archive','The video archive'],['library','Sources and downloads']];
+    const fixed=[['about','Meet the artist'],['watch','Watch with English notes'],['stories','The stories and characters'],['music','Jai Ball · Play by ear'],['music/jai-ball','Jai Ball · English commentary'],['wordplay-air','The letter from the children’s show'],['art','How the animation works'],['fundamentals','Animation fundamentals'],['prompts','Write a prompt'],['archive','The video archive'],['library','Sources and downloads']];
     const features=Object.entries(data.topics).flatMap(([key,v])=>v.map(t=>[key+'/'+t.slug,t.title,t.intro]));
     const glossary=words.map(w=>['art/word-'+w.id,w.term,w.means]);
     field.oninput=()=>{
@@ -3376,6 +3403,17 @@ window.installFundamentals=(host,api)=>{
       <div class="refs">${link('r-906 and Barbapapa discuss the two teams',plug)} ${link('Mushibu, a viewer, on following the game by ear','https://note.com/musibuno0902/n/n5f330401b5c2')}</div>
     </section>
     ${resource('music/jai-ball','Read the announcer’s commentary in English')}
+    <section class="expand-listen">
+      <h2>How do you give a loudspeaker a voice?</h2>
+      <div>
+        <p>The announcer in <a href="${e(data.base)}slipper-cup">Slipper Cup</a>, a game made for this guide, starts as a buzz. Change the shape of his vowels, then listen to three original songs with the voices and instruments on separate tracks.</p>
+        <nav aria-label="Music made for this guide">
+          <a href="${e(data.base)}voice/">Make the voice →</a>
+          <a href="${e(data.base)}ep/">Hear all three songs</a>
+          <a href="${e(data.base)}mix/">Mix the tracks</a>
+        </nav>
+      </div>
+    </section>
     ${menu('music')}
     <section class="topic-reads"><h2>Jokes in the Japanese</h2>${listnav(data.wordplay.slice(2).map(x=>['wordplay-'+x.slug,x.title]))}</section>`,
     bind(){return window.initRhythm($('#rhythm'))}};
@@ -3475,13 +3513,97 @@ window.installFundamentals=(host,api)=>{
 })();
 
 ;
+window.playSeeds={"ideas":[["deadpan","Deadpan Japanese absurdism",["a","b","c","01","18","19"]],["parody","Parody",["b","c","06","18","21"]],["escalation","escalation by repetition",["a","b","c","21"]],["anticlimax","abrupt anticlimax",["a","b","c","01","10","17","19"]],["mismatch","mundane location with mismatched CG assets",["a","b","c","19"]],["puppetry","uncanny 3D puppetry with a stiff mask face on a human-proportioned body",["a","b","c","19"]],["hybrid","Hybrid character design",["03"]],["hyperbole","Visual hyperbole",["09"]],["scalecontrast","Scale contrast",["03"]],["weight","Weight shift",["05","19"]],["openpose","Open pose",["09"]],["silhouette","Silhouette",["07"]],["ensemble","Ensemble staging",["07"]],["twoshot","Two-shot",["05","24"]],["highangle","High-angle shot",["08"]],["fixedframe","Static shot",["23"]],["cropping","Cropping",["07"]],["symmetry","Bilateral symmetry",["13","24"]],["texture","Texture contrast",["07","24"]],["resolution","Apparent image resolution",["14"]],["specular","Specular reflection",["08"]],["glow","Glow",["b","c","15"]],["mono","Monochrome",["13"]],["accent","Accent color",["02"]],["saturation","High color saturation",["14"]],["collage","Digital collage",["14"]],["noise","Visual noise",["15"]],["speedlines","Speed lines",["09"]],["outlinedtype","Outlined lettering",["14"]],["superimposition","Superimposition",["15"]],["hud","Heads-up display",["20"]],["insert","Insert shot",["18"]],["styleshift","Change of visual style",["06"]],["montage","Montage",["b","c","04","06","18"]],["motif","Visual motif",["17","22"]],["bookend","Bookending",["16","20"]],["synthesis","Vocal synthesis",["10","12","19","22"]],["chant","Chant",["11"]],["response","Call and response",["10","21","23"]],["number","Musical number",["05"]],["foundsound","Found sound",["10","20","23"]],["arrangement","Arrangement",["b","c","10","12","19"]],["bass","Bass",["10","11","12","21","chair-folding-finals","half-price-at-759","the-platform-is-leaving","hear-the-mix"]],["drumandbass","Drum and bass",["11"]],["drop","Drop",["04","10"]],["visualizer","Music visualizer",["11"]],["opening","Opening theme",["12"]],["outro","Outro",["06","12"]],["scene-diegetic-interface","diegetic interface",["01","23"]],["scene-figure-ground-contrast","figure–ground contrast",["15"]],["scene-impact-frame","impact frame",["04"]],["scene-false-agency","false agency",["20"]],["scene-figure-ground-reversal","figure–ground reversal",["13"]],["scene-dream-continuity","dream continuity",["02","23"]],["scene-kinetic-typography","kinetic typography",["22"]],["scene-restricted-point-of-view","restricted point of view",["16"]],["scene-repetition-with-variation","repetition with variation",["11","23"]],["scene-mock-field-report","mock field report",["04"]],["scene-foreground-occlusion","foreground occlusion",["04"]],["scene-exaggerated-scale","exaggerated scale",["08"]],["scene-comic-escalation","comic escalation",["18"]],["scene-figure-ground-ambiguity","figure–ground ambiguity",["02"]],["scene-extended-metaphor","extended metaphor",["16"]],["scene-chorus-line","chorus line",["21"]],["scene-real-time-narration","real-time narration",["04"]],["scene-visual-refrain","visual refrain",["18","24"]],["scene-autostereogram","autostereogram",["15"]],["scene-deadpan-juxtaposition","deadpan juxtaposition",["01"]],["scene-false-choice","false choice",["17","24"]],["scene-shape-repetition","shape repetition",["13"]],["scene-frame-narrative","frame narrative",["17"]],["scene-escalating-demonstration","escalating demonstration",["22"]],["scene-sound-image-synchronization","sound–image synchronization",["19"]],["scene-restricted-framing","restricted framing",["20"]],["scene-scale-cues","scale cues",["08"]],["scene-elliptical-storytelling","elliptical storytelling",["17"]],["scene-visual-analogy","visual analogy",["01"]],["scene-bathos","bathos",["03","13","21"]],["scene-selective-animation","selective animation",["b","c","19"]],["scene-subjective-camera","subjective camera",["20"]],["scene-visual-continuity","visual continuity",["20"]],["scene-radial-montage","radial montage",["06"]],["scene-overlapping-action","overlapping action",["05"]],["scene-bureaucratic-bathos","bureaucratic bathos",["13"]],["scene-industrial-scale-cues","industrial scale cues",["08"]],["scene-incongruity","incongruity",["15"]],["scene-seasonal-montage","seasonal montage",["04"]],["scene-false-ending","false ending",["06","11"]],["scene-multiplication-and-reversal","multiplication and reversal",["20","24"]],["scene-dramatic-irony","dramatic irony",["16"]],["scene-forced-perspective","forced perspective",["09"]],["scene-spiral-composition","spiral composition",["08"]],["scene-procedural-euphemism","procedural euphemism",["16","22"]],["scene-contact-shadow","contact shadow",["b","c","08"]],["scene-cosmic-scale-reversal","cosmic scale reversal",["06"]],["scene-selective-color","selective color",["09"]],["scene-stride-matching","stride matching",["05","24"]],["scene-negative-space-in-motion","negative space in motion",["05","23"]],["scene-blocking-for-unequal-partners","blocking for unequal partners",["03"]],["scene-ensemble-design","ensemble design",["07"]],["scene-comic-time-dilation","comic time dilation",["01"]],["scene-reflected-symmetry","reflected symmetry",["20"]],["scene-visual-pun","visual pun",["13"]],["scene-fixed-vantage-point","fixed vantage point",["04"]],["scene-visual-reprise","visual reprise",["02"]],["scene-mock-explanation","mock explanation",["02"]],["scene-near-miss","near miss",["02","20"]],["scene-anthropomorphism","anthropomorphism",["16"]],["scene-corporate-satire","corporate satire",["14"]],["scene-reveal-through-occlusion","reveal through occlusion",["08"]],["scene-synchronized-contrast","synchronized contrast",["12"]],["scene-interrupted-fable","interrupted fable",["17"]],["scene-change-of-venue","change of venue",["05"]],["scene-typographic-personification","typographic personification",["03"]],["scene-disproportionate-reward","disproportionate reward",["01"]],["scene-circular-choreography","circular choreography",["21"]],["scene-interruption","interruption",["18"]],["scene-visual-metaphor","visual metaphor",["15"]],["scene-speech-rhythm","speech rhythm",["10","16"]],["scene-genre-parody","genre parody",["18"]],["scene-minimal-expression","minimal expression",["07"]],["scene-emblem-as-character","emblem as character",["13"]],["scene-visual-multiplication","visual multiplication",["15"]],["scene-found-rhythm","found rhythm",["11"]],["scene-rhythmic-repetition","rhythmic repetition",["12"]],["scene-associative-montage","associative montage",["06"]],["scene-comic-timing","comic timing",["18","22"]],["scene-secondary-motion","secondary motion",["09","21"]],["scene-comic-framing","comic framing",["07"]],["scene-visual-weight","visual weight",["09"]],["scene-mock-product-demonstration","mock product demonstration",["14"]],["scene-freeze-pose","freeze pose",["09"]],["scene-instant-replay","instant replay",["04","21"]],["scene-opening-montage","opening montage",["06"]],["scene-verbal-irony","verbal irony",["17"]],["scene-held-close-up","held close-up",["23"]],["scene-drawing-song","drawing song",["11"]],["scene-direct-address","direct address",["17","22"]],["scene-typographic-emphasis","typographic emphasis",["13"]],["scene-comic-contradiction","comic contradiction",["14"]],["scene-prosodic-variation","prosodic variation",["11"]],["scene-deadpan-monologue","deadpan monologue",["16"]],["scene-jingle-variation","jingle variation",["12"]],["scene-inversion","inversion",["03"]],["scene-pareidolia","pareidolia",["02"]],["scene-deformation","deformation",["19"]],["scene-graphic-overlay","graphic overlay",["21"]],["scene-cultural-shorthand","cultural shorthand",["03"]],["scene-single-take-performance","single-take performance",["05"]],["scene-photographic-collage","photographic collage",["14"]],["scene-format-parody","format parody",["b","c","06"]]],"works":{"a":"Gentle Cycle","b":"The Airborne Slipper Cup","c":"Tomorrow’s Lines","01":"One Second of the Afternoon","02":"The Passing Place","03":"A Tonne & a Second","04":"Blind Spot","05":"Second Bell","06":"Valley Eight: A Short Break","07":"The Rescuers of Mere","08":"The Mending Works","09":"Lunar Hurdles","10":"High Bid","11":"Draw by Ear","12":"After You","13":"Night Ferry","14":"Won’t Take a Penny","15":"One Day Ahead","16":"The Underbidder","17":"Night, by the Yard","18":"The Thursday Test","19":"Fall School","20":"The Moth Meridian","21":"Final Passage","22":"The Apology Bell","23":"The Palace Baths","24":"What the Silk Keeps","chair-folding-finals":"Chair Folding Finals","half-price-at-759":"Half Price at 7:59","the-platform-is-leaving":"The Platform Is Leaving","gym-announcer":"The gym announcer","hear-the-mix":"Hear the mix"},"count":32};
+/* Attach to the original prompt builder, retaining each saved film draft and all existing hashes. */
+(()=>{
+ 'use strict';
+ const install=window.installPrompts,seeds=window.playSeeds;
+ if(!install||!seeds)return;
+ const norm=t=>t.trim().normalize('NFKC').toLocaleLowerCase();
+ const terms=new Map(seeds.ideas.map(row=>[norm(row[1]),row]));
+ const label=n=>n===1?'1 brief':n+' briefs';
+ window.installPrompts=function(host,api){
+   const base=window.guideData.base;
+   const start=location.protocol==='file:'?base:new URL(document.body.dataset.base||'./',document.baseURI).href.split(/[?#]/)[0];
+   const gallery=start+'play/';
+   const $=q=>host.querySelector(q);
+   const add=(root,t,c,text,href)=>{
+     let el=document.createElement(t);el.className=c;el.textContent=text;
+     if(href)el.href=href;root.append(el);return el
+   };
+   function selected(){
+     for(const item of host.querySelectorAll('#pr-selected .pr-word')){
+       if(item.querySelector('.seed-count'))continue;
+       const row=terms.get(norm(item.querySelector('span').textContent));
+       if(!row)continue;
+       const [id,term,list]=row;
+       const a=add(item,'a','seed-count',label(list.length),gallery+'#idea/'+id);
+       a.setAttribute('aria-label',label(list.length)+' containing '+term);
+       item.insertBefore(a,item.querySelector('button'));
+     }
+     const msg=$('.seed-confirm');
+     if(msg&&!Array.from(host.querySelectorAll('#pr-selected .pr-word span')).some(el=>norm(el.textContent)===msg.dataset.term))msg.remove()
+   }
+   function suggestions(){
+     for(const box of host.querySelectorAll('#pr-dictionary .pr-suggestion')){
+        const row=terms.get(box.querySelector('[data-pr-add]')?.dataset.prAdd);
+        if(!row||box.querySelector('.seed-by'))continue;
+        const [id,term,list]=row,read=box.querySelector('a');
+        const links=add(box,'div','seed-by','');
+        if(list.length){
+          const details=add(links,'details','seed-list','');
+          const summary=add(details,'summary','',label(list.length));
+          summary.setAttribute('aria-label','Show '+label(list.length)+' containing '+term);
+          for(const slug of list)add(details,'a','',seeds.works[slug],gallery+'#work/'+slug+'/idea/'+id);
+          add(details,'a','seed-all','See all together →',gallery+'#idea/'+id);
+        }else add(links,'a','seed-count','0 briefs',gallery+'#idea/'+id);
+        if(read)links.append(read);
+     }
+   }
+   window.refreshPromptIdeas=suggestions;
+   install(host,api);
+   const promo=add(host,'section','seed-promo','');
+   promo.setAttribute('aria-label','Try the prompts');
+   $('.pr-head').before(promo);
+   const copy=add(promo,'div','seed-copy','');
+   add(copy,'span','pr-kicker','A test of the wording');
+   add(copy,'h2','','Try the prompts');
+   add(copy,'p','','What does “a stiff mask face” mean? One team put a mask on a man. Another gave a sports star a face that barely moves. Play the games and see the words that led to each one.');
+   const actions=add(copy,'div','seed-actions','');
+   add(actions,'a','primary','Browse '+label(seeds.count)+' →',gallery);
+   add(actions,'a','','Explore '+seeds.ideas.length+' ideas',gallery+'#ideas');
+   const art=add(promo,'div','seed-art','');
+   for(const slug of ['a','b','c']){
+      const link=add(art,'a','','',gallery+'#work/'+slug);
+      const img=add(link,'img','','');img.src=window.trialShots[slug.toUpperCase()];img.alt='';img.width=480;img.height=270;
+      add(link,'span','',seeds.works[slug])
+   }
+   const oldLink=$('.pr-test a');
+   if(oldLink)oldLink.after(add(document.createElement('div'),'a','seed-full','Compare all the prompts →',gallery));
+   const raw=new URL(location.href),incoming=raw.searchParams.get('use');
+   const row=seeds.ideas.find(w=>w[0]===incoming);
+   const alreadyChosen=row&&Array.from(host.querySelectorAll('#pr-selected .pr-word span')).some(el=>norm(el.textContent)===norm(row[1]));
+   if(row&&(alreadyChosen||window.addPromptIdea?.(row[1]))){
+     const msg=add($('.pr-picks'),'p','seed-confirm','');
+     msg.dataset.term=norm(row[1]);
+     msg.setAttribute('role','status');msg.append('Your draft includes “'+row[1]+'”. ');
+     add(msg,'a','','Back to the briefs',gallery+'#idea/'+row[0]);
+     raw.searchParams.delete('use');history.replaceState(history.state,'',raw);
+     requestAnimationFrame(()=>{if(host.isConnected)$('.pr-head')?.scrollIntoView({block:'start'})})
+   }
+   selected();
+   new MutationObserver(selected).observe($('#pr-selected'),{childList:true});
+   if(!window.addPromptIdea)new MutationObserver(suggestions).observe($('#pr-dictionary'),{childList:true});
+ };
+})();
+;
 (() => {
  'use strict';
  const G=window.Guide;
  const { $, $$,titles,e,p,by,idMap,data,words,video,lead,pop,api }=G;
  const main=$('#main'),menu=$('#menu'),btn=$('#menubtn');
  const roots=['about','watch','stories','music','art','fundamentals','prompts','archive'];
- menu.innerHTML=roots.map(k=>`<a href="#${k}">${titles[k]}</a>`).join('');
+ menu.innerHTML=roots.map(k=>`<a href="#${k}">${titles[k]}</a>`).join('')+`<a class="play-link" href="${e(data.base)}play/">Try the prompts</a>`;
  const openMenu=open=>{btn.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open)};
  btn.onclick=()=>openMenu(btn.getAttribute('aria-expanded')!=='true');
  $('#search').onclick=()=>{openMenu(false);G.find()};
