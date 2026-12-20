@@ -8,7 +8,7 @@
   const tally=n=>n+' brief'+(n===1?'':'s');
   const matching=id=>works.filter(w=>w.ideas.includes(id)||w.mentions.includes(id));
   const group=cat=>works.filter(w=>w.category===cat);
-  const order=['trials','audio',...Object.keys(categories).filter(k=>!['trials','audio'].includes(k))];
+  const order=['trials','records','audio',...Object.keys(categories).filter(k=>!['trials','audio','records'].includes(k))];
   const categoryRoute=cat=>cat==='audio'?'listen':'category/'+cat;
   const sub=(v,max=155)=>v.length>max?v.slice(0,max).replace(/\s+\S*$/,'')+'…':v;
   const all=order.flatMap(group);
@@ -17,6 +17,7 @@
   const counter=t=>t&&Number.isFinite(+t)?Math.floor(Math.round(+t)/60)+':'+String(Math.round(+t)%60).padStart(2,'0'):'';
   const cues={a:'Try to get a tuna into dryer 05. The fish get bigger.',b:'Catch a flying slipper on your foot. A miss gives the other team a point.',c:'Get a roll of tape across the gym. Every stripe doubles the rolls.'};
   const groupCopy={
+    records:'Nine impossible jobs between sunset and sunrise. Open a song’s scene, hear a sample or take the prompt.',
     trials:'The three teams got the same ground rules. A got five phrases about style. B got directions for staging and sound. C got a setting and a performer to work with, too.',
     audio:'The Slipper Cup announcer has another shift. Hear him call a chair-folding final, mark down a bento and dispatch a railway platform.',
     open:'The team could choose what to make of the ideas.',
@@ -60,6 +61,7 @@
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',stop);
+  document.addEventListener('ao-tape-play',stop);
   function observe(){
     observer?.disconnect();
     const load=img=>{img.src=img.dataset.src;img.removeAttribute('data-src')};
@@ -74,6 +76,7 @@
     return '<img alt="" width="'+(square?480:800)+'" height="'+(square?480:450)+'" '+(eager?'fetchpriority="high" src':'decoding="async" data-src')+'="'+esc(w.poster)+'">'
   }
   function playName(w){
+    if(w.kind==='record')return 'Open scene';
     if(w.kind==='song')return 'Full track';
     if(w.kind==='demo')return 'Open demo';
     return ({open:'Open piece',film:'Watch film',art:'View illustration',print:'View design',music:'Play music',writing:'Read piece',game:'Play game',other:'Open piece'})[w.kind]||'Open piece'
@@ -117,6 +120,17 @@
   function formats(){
     return `<nav class="formats" aria-label="Choose a project type">${order.filter(k=>group(k).length).map(k=>`<a href="#${categoryRoute(k)}">${categories[k]} <sup>${group(k).length}</sup></a>`).join('')}</nav>`
   }
+  function overnight(){
+    const row=group('records');
+    return `<section class="wrap overnight">
+      <div><div class="eyebrow"><span class="stripes"></span> New album</div>
+        <h2><a href="../records/">Night Shift <span lang="ja">夜勤</span></a></h2>
+        <p>Fold the sea. Unstick the moon. Return a woman’s thunder. Each of these nine songs comes with a scene you can play.</p>
+        <div class="actions"><a class="button" href="../records/">Listen to the album ↗</a><a href="#category/records">Nine prompts →</a></div>
+      </div>
+      <div class="shifts">${[0,3,7].map(i=>`<a href="${esc(row[i].url)}" aria-label="Open ${esc(row[i].title)}">${image(row[i])}<span>${esc(row[i].title)}</span></a>`).join('')}</div>
+    </section>`
+  }
   function night(){
     const sounds=group('audio');
     if(!sounds.length)return '';
@@ -126,7 +140,7 @@
       <div class="night-lead"><div class="eyebrow"><span class="stripes"></span> After the Slipper Cup</div>
         <h2>The announcer gets an encore</h2>
         <p>Code gives Game B its muffled announcer. Hear him take three new jobs, then change what he says.</p>
-        <div class="actions"><a class="button" href="../ep/">Play the EP ↗</a><a href="#listen">All sound prompts →</a></div>
+        <div class="actions"><a class="button" href="../ep/">Play the EP ↗</a><a href="#listen">EP and demo prompts →</a></div>
       </div>
       <div class="shelf">${[...demos,...songs].map(w=>`<div class="cut">
         <a href="${w.url}" aria-label="Open ${esc(w.title)}">${image(w)}<span>${esc(w.title)}</span></a>
@@ -135,7 +149,7 @@
     </div></section>`
   }
   function home(){
-    const cases=works.filter(w=>!['audio','trials'].includes(w.category));
+    const cases=works.filter(w=>!['audio','trials','records'].includes(w.category));
     return `<section class="wrap welcome">
       <div class="invitation">
         <div class="eyebrow"><span class="stripes"></span> A test of the wording</div>
@@ -147,6 +161,7 @@
       ${originals()}
     </section>
     <section class="wrap quick"><h2>Start with a project</h2>${formats()}</section>
+    ${overnight()}
     ${night()}
     ${cases.length?`<section class="wrap selection"><div class="section-title"><h2>Eight starting points</h2><a href="#projects">All briefs →</a></div>
     <p>Each row starts with a different choice from the prompt builder. Watch a short, try an instrument or read a story.</p>
@@ -175,6 +190,7 @@
     const rows=cat?group(cat):all;
     return `<div class="wrap listing">
       <div class="lead"><h1>${cat?categories[cat]:'All briefs'}</h1><p>${desc}</p></div>
+      ${cat==='records'||cat==='audio'?'<p><a href="../records/">Play Night Shift · nine songs and their source sounds ↗</a></p>':''}
       ${chooser(cat)}
       <div id="results">${cat?trio(rows,categoryRoute(cat)):groupRows(rows,'projects')}</div>
     </div>`
@@ -226,6 +242,14 @@
     return text.split(re).map((s,i)=>i%2?'<mark>'+esc(s)+'</mark>':esc(s)).join('')
   }
   function promptText(w,v){
+    if(w.kind==='record'){
+      const start=w.prompt.indexOf('\n\nWrite, perform in code,');
+      if(start>0){
+        const a=w.prompt.slice(0,start),b=w.prompt.slice(start+2);
+        const open=v&&!norm(a).includes(norm(v.term))&&norm(b).includes(norm(v.term));
+        return '<pre>'+highlight(a,v)+'</pre><details class="shared" '+(open?'open':'')+'><summary>Shared instructions for all nine songs</summary><pre>'+highlight(b,v)+'</pre></details>'
+      }
+    }
     const shared=window.playCatalogue.shared;
     if(!w.prompt.startsWith(shared+'\n\n'))return '<pre>'+highlight(w.prompt,v)+'</pre>';
     const body=w.prompt.slice(shared.length+2);
@@ -254,18 +278,19 @@
           <h1>${esc(w.title)}</h1>
           <p>${esc(w.summary)}</p>
           ${w.controls?`<p class="controls">${esc(w.controls)}</p>`:''}
-          <div class="actions">${play(w,'button')}${previewButton(w)}${w.category==='trials'?'<a href="../#experiments-'+w.id+'">Original comparison ↗</a>':''}</div>
+          <div class="actions">${play(w,'button')}${previewButton(w)}${w.kind==='record'?'<a href="../records/#'+w.id+'">Album &amp; sampler ↗</a>':''}${w.category==='trials'?'<a href="../#experiments-'+w.id+'">Original comparison ↗</a>':''}</div>
         </div>
       </div>
       ${w.observation?`<p class="observation">${esc(w.observation)}</p>`:''}
       <div class="spread">
         <div class="paper">
-           <div class="section-title"><h2>The prompt</h2><button class="button" data-copy="${w.slug}">${icon} Copy ${audio?'text':'prompt'}</button></div>
+           <div class="section-title"><h2>${w.kind==='record'?'The composition':'The prompt'}</h2><button class="button" data-copy="${w.slug}">${icon} Copy ${audio?'text':w.kind==='record'?'composition prompt':'prompt'}</button></div>
            ${w.promptNote?'<p class="measure">'+esc(w.promptNote)+'</p>':''}
            ${audio?`<div class="source-link"><p>This brief uses the sound code from <a href="#work/b">The Airborne Slipper Cup</a>. Take the code along to recreate the announcer, instruments and gym echo. The copy includes the prompt above the original JavaScript.</p><div class="actions"><button data-source="${w.slug}">${icon} Copy prompt + game audio code</button><button data-download>Download code ↓</button></div></div>`:''}
            ${promptText(w,v)}
+          ${w.kind==='record'?['vocalPrompt','effectPrompt'].map((k,i)=>`<details class="revision"><summary>${i?'Sound effect':'Singing'} prompt</summary><button data-part="${k}" data-slug="${w.slug}">Copy ${i?'sound effect':'singing'} prompt</button><pre>${esc(w[k])}</pre></details>`).join(''):''}
            ${w.followup?`<details class="revision"><summary>We asked the maker to replace an umbrella. Read the follow-up.</summary><p>${esc(w.followup)}</p><button data-revision="${w.slug}">${icon} Copy prompt with follow-up</button></details>`:''}
-           <div class="actions"><button data-copy="${w.slug}">${icon} Copy ${audio?'text':'prompt'}</button><a href="../#prompts">Write your own ↗</a></div>
+           <div class="actions"><button data-copy="${w.slug}">${icon} Copy ${audio?'text':w.kind==='record'?'composition prompt':'prompt'}</button><a href="../#prompts">Write your own ↗</a></div>
         </div>
         <aside>
           ${v?`<div class="focus"><span class="small">Following an idea</span><h3>${esc(v.term)}</h3><a href="${builder(v)}">Add to my prompt ↗</a></div>`:''}
@@ -281,7 +306,7 @@
   function filter(){
     stop();
     const cat=$('#filter').value,q=norm($('#query').value);
-    const rows=(cat?group(cat):all).filter(w=>norm([w.title,w.summary,w.prompt,nameOf(w)].join(' ')).includes(q));
+    const rows=(cat?group(cat):all).filter(w=>norm([w.title,w.summary,w.prompt,w.vocalPrompt,w.effectPrompt,nameOf(w)].join(' ')).includes(q));
     $('#results').innerHTML=!rows.length?empty():q?`<p class="measure" role="status">${tally(rows.length)}</p>${trio(rows,cat?categoryRoute(cat):'projects')}`:cat?trio(rows,categoryRoute(cat)):groupRows(rows,'projects');
     observe()
   }
@@ -328,6 +353,7 @@
       $('#stage').innerHTML=showcase(feature)
     }else if(b.dataset.preview)preview(b.dataset.preview);
     else if(b.dataset.revision){const w=by.get(b.dataset.revision);copy(w.prompt+'\n\nFollow-up\n'+w.followup)}
+    else if(b.dataset.part)copy(by.get(b.dataset.slug)[b.dataset.part]);
     else if(b.dataset.copy)copy(by.get(b.dataset.copy).prompt);
     else if(b.dataset.source){
       copy(by.get(b.dataset.source).prompt+'\n\nReference code from The Airborne Slipper Cup (Game B)\n\n'+window.playCatalogue.audioSource)

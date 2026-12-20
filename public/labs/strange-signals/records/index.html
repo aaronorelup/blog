@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121d25">
+<meta name="description" content="Nine songs for impossible jobs between sunset and sunrise. Play Night Shift, step into each song's interactive scene or listen to the voices and sounds that went into it.">
+<title>Night Shift · Nine songs for impossible jobs</title>
+<link rel="canonical" href="https://aaronorelup.com/labs/strange-signals/records/">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Night Shift · Nine songs for impossible jobs">
+<meta property="og:description" content="Fold the sea, unstick the moon and return a stranger’s thunder. Listen to the album or enter each song’s interactive scene.">
+<meta property="og:image" content="https://aaronorelup.com/og/night-shift/album.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='7' fill='%23162229'/%3E%3Ccircle cx='18' cy='18' r='13' fill='%23ffdb83'/%3E%3Ccircle cx='24' cy='13' r='11' fill='%23162229'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="album.css">
+<script defer src="tracks.js"></script>
+<script defer src="album.js"></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the player</a>
+<div class="wrap">
+<nav aria-label="Guide" class="top"><a href="../play/">← Try the prompts</a><div><a href="../ep/">After the Slipper Cup</a><a href="../#music">Music guide</a></div></nav>
+<header>
+  <div class="heading"><h1>Night Shift</h1><span lang="ja">夜勤</span></div>
+  <p>Nine songs for impossible jobs between sunset and sunrise.</p>
+  <svg id="city" viewBox="0 0 530 150" aria-hidden="true">
+    <defs>
+      <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="var(--horizon)" stop-opacity="0"/><stop offset=".76" stop-color="var(--horizon)" stop-opacity=".22"/><stop offset="1" stop-color="var(--horizon)" stop-opacity=".58"/></linearGradient>
+      <linearGradient id="edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff"/></linearGradient>
+      <mask id="fade"><rect width="530" height="150" fill="url(#edge)"/></mask>
+    </defs>
+    <g mask="url(#fade)">
+      <rect width="530" height="150" fill="url(#dusk)"/>
+      <circle id="sun" r="37" cx="430" cy="88" fill="var(--horizon)"/>
+      <path fill="none" stroke="var(--horizon)" stroke-opacity=".52" stroke-width=".7" d="M300 71h98m-57 3h69m51-21h69m-128 53h108m-283-14h108m-257 16h110"/>
+      <g id="town"></g>
+      <g transform="translate(342,0)">
+        <path fill="#1e2730" stroke="#e4b870" stroke-width="1.2" d="M-25 142Q-8 106-6 80L-2 44H2L6 80Q8 106 25 142H15L10 128Q0 120-10 128L-15 142Z"/>
+        <path fill="none" stroke="#e8ae77" stroke-width="1.1" d="M0 43V14m-2 31 6 26-9 11 13 15-17 15 20 12M2 45-4 71l9 11-13 15 17 15-20 12"/>
+        <path fill="#f2b067" d="M-5 42H5v5H-5zm-8 32h26v7h-26zm-5 40h36v5h-36z"/>
+        <path stroke="#261f25" stroke-dasharray="2 1" stroke-width="2" d="M-11 77h22m-27 39h32"/>
+        <circle cx="0" cy="15" r="3.5" fill="#ff5e42"/>
+        <path id="radio" d="M-9 6q-10 9 0 18m18-18q10 9 0 18M-16 1q-16 14 0 28M16 1q16 14 0 28" fill="none" stroke="#f4c577" stroke-width="1.5"/>
+      </g>
+    </g>
+  </svg>
+</header>
+<main>
+  <div class="console">
+    <section class="deck" aria-label="Album player">
+      <div class="plate"><span class="lamp" id="status">Ready</span><span class="vent"></span><span id="tuning"></span></div>
+      <a class="monitor" id="scene"><img id="art" alt="" width="1200" height="675" fetchpriority="high"><span>Open interactive scene ↗</span></a>
+      <div class="titles"><span id="disc"></span><h2 id="track"></h2></div>
+      <div id="caption" class="caption"></div>
+      <div id="scrubber" class="scrubber">
+        <canvas aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" max="100" value="0" step=".05" aria-label="Song position">
+      </div>
+      <div class="time"><time id="elapsed">0:00</time><button id="lyricsJump">See lyrics ↓</button><time id="length"></time></div>
+      <div class="controls" id="controls" tabindex="-1">
+        <button id="previous" title="Previous song" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v16H3zm4 8 13-8v16z"/></svg></button>
+        <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg><span>Play album</span></button>
+        <button id="next" title="Next song" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4h3v16h-3zM17 12 4 20V4z"/></svg></button>
+        <label class="auto"><input type="checkbox" id="through" checked><i></i>Auto-next</label>
+      </div>
+      <p id="message" role="status" hidden></p>
+    </section>
+    <section class="schedule" aria-label="Track list">
+      <div class="printing"><span>Night service</span><span id="total"></span></div>
+      <div class="list" id="list"></div>
+      <div class="extra"><a download id="download">↓ Download MP3</a><button id="more">Song notes ↓</button></div>
+    </section>
+  </div>
+  <section class="sampler" id="sampler">
+    <div><div class="label"><span class="bars"></span>Sampler</div><p id="samplerText">Listen to one part of the song.</p></div>
+    <div class="pads" id="pads"></div>
+  </section>
+  <section class="notes" id="notes">
+    <div class="headingRow"><span>Track notes</span><span id="folio"></span></div>
+    <div class="columns">
+      <div>
+        <h2 id="noteTitle"></h2>
+        <p id="story"></p>
+        <p id="listen"></p>
+        <div class="chips"><a id="visit">Open the scene ↗</a><a id="gallery">Read the brief ↗</a></div>
+        <p id="directions" class="hint"></p>
+      </div>
+      <div>
+        <details id="words"><summary>Lyrics</summary><div id="sheet"></div></details>
+        <details id="making"><summary>Sounds &amp; credits</summary>
+          <p id="credits"></p><ul id="sounds"></ul>
+          <p>The sung voices were generated with ElevenLabs Music. The sound effects were generated with ElevenLabs Sound Effects.</p>
+        </details>
+        <details id="prompt"><summary>Composition prompt</summary><button id="copy">Copy composition prompt</button><pre id="text"></pre></details>
+        <details id="singing"><summary>Singing prompt</summary><button id="copyVoice">Copy singing prompt</button><pre id="vocalText"></pre></details>
+        <details id="effect"><summary>Sound effect prompt</summary><button id="copyEffect">Copy sound effect prompt</button><pre id="effectText"></pre></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><a href="../play/11/">Draw by Ear ↗</a><a href="../#prompts">Write a prompt ↗</a><a href="../">Barbapapa guide ↗</a></footer>
+</div>
+<noscript>This album player needs JavaScript.</noscript>
+<script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
+
+</body>
+</html>
