@@ -62,11 +62,13 @@ export function mount(host, options) {
   var card = section.querySelector('.site-card');
 
   NAMES.forEach(function (n) {
-    var el = document.createElement('div');
+    var link = n.kind === 'chip' && options.destinations && options.destinations[n.piece];
+    var el = document.createElement(link ? 'a' : 'div');
+    if (link) el.href = link.href;
     el.className = 'st-' + n.kind;
     if (n.kind === 'chip') {
-      var b = document.createElement('b'); b.textContent = n.title; el.appendChild(b);
-      var s = document.createElement('span'); s.textContent = n.sub; el.appendChild(s);
+      var b = document.createElement('b'); b.textContent = link ? link.title : n.title; el.appendChild(b);
+      var s = document.createElement('span'); s.textContent = link ? link.sub : n.sub; el.appendChild(s);
     } else el.textContent = n.text;
     labelBox.appendChild(el);
     n.el = el; n.shown = null;
@@ -136,7 +138,7 @@ export function mount(host, options) {
     W = root.clientWidth; H = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     tall = W / H < 0.8; narrow = W <= 820;
-    IN = tall ? 0 : Math.max(0, Math.min(W * 0.3, learnInset(W, H, railRect())));
+    IN = tall ? 0 : options.inset ? options.inset() : Math.max(0, Math.min(W * 0.3, learnInset(W, H, railRect())));
     // the name: look B's rule (learning.js, agents.js and closing.js have the same)
     var wtall = W / H < 0.9, wp = clamp(W * (wtall ? 0.15 : 0.115), 52, 190 * TEA.s()), sp = clamp(W * 0.0175, 17, 27 * TEA.s());
     if (!narrow) wp = Math.min(wp, H * 0.19);

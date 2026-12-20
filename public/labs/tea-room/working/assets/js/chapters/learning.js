@@ -42,7 +42,7 @@ export function mount(host, options) {
     reducedMotion: RM, top: pagesTop,
     inset: function () { return learnInset(root.clientWidth, window.innerHeight, railRect()); },
     from: function () { return learnPose(root.clientWidth, window.innerHeight, railRect()); },
-    onSeek: function (q) { var y = section.getBoundingClientRect().top + window.scrollY + q * LB * window.innerHeight; window.scrollTo({ top: Math.round(y), behavior: RM ? 'auto' : 'smooth' }); }
+    onSeek: options.onSeek || function (q) { var y = section.getBoundingClientRect().top + window.scrollY + q * LB * window.innerHeight; window.scrollTo({ top: Math.round(y), behavior: RM ? 'auto' : 'smooth' }); }
   });
   var pages = pagesTop.querySelector('.lb-css');
 

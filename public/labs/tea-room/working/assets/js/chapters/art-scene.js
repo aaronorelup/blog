@@ -163,7 +163,7 @@ export function mount(host, options = {}) {
     const b = make('div', 'gg-pic'); b._i = i;
     const halo = make('i', 'gg-halo', b), string = make('i', 'gg-string', b), cap = make('i', 'gg-cap', b), tassel = make('i', 'gg-tassel', b);
     const frame = make('span', 'gg-frame', b);
-    const lo = make('img', 'gg-lo', frame); lo.alt = ''; lo.decoding = 'async'; lo.draggable = false; lo.src = IMG('pictures/s/' + d.file + '.webp');
+    const lo = make('img', 'gg-lo', frame); lo.alt = ''; lo.decoding = 'async'; lo.draggable = false; lo.src = d.src || IMG('pictures/s/' + d.file + '.webp');
     const hi = make('img', 'gg-hi', frame); hi.alt = ''; hi.decoding = 'async'; hi.draggable = false;
     const dim = make('i', 'gg-dim', frame);
     b.style.visibility = 'hidden';
@@ -203,7 +203,7 @@ export function mount(host, options = {}) {
     const heroPx = tall ? 0.88 * W : Math.min(0.46 * W, 0.92 * H);
     f = heroPx * DH / 1.5; cx = W / 2; cy = cy0 = (tall ? 0.48 : 0.53) * H;
     sp = start ? start(W, H) : null;
-    A = tall ? 0 : 0.5; B = tall ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
+    A = tall || options.straight ? 0 : 0.5; B = tall && !options.straight ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
     const off = tall ? 0.22 : 0.62;
     Emax = tall ? 2.55 : 1.72; Tmax = (Emax + 0.12) * H - cy;
     moonE = tall ? 2.18 : 1.46; moonX = tall ? 0.68 : 0.64; moonR = tall ? 0.17 * W : 0.068 * W;
@@ -249,8 +249,8 @@ export function mount(host, options = {}) {
       const a = p.a;
       p.ww = tall ? (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.36 : 1.22) : (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.22 : 1.55 * a);
       p.wh = p.ww / a;
-      p.X = tall ? p.s * 0.1 : p.s * (A + off);
-      p.Y = tall ? EYE + p.s * (B + off) : EYE + 0.06 * Math.sin(p.i * 2.4);
+      p.X = options.straight ? (tall ? 0 : 0.58) : tall ? p.s * 0.1 : p.s * (A + off);
+      p.Y = options.straight ? EYE + (tall ? 0.33 : 0.06) : tall ? EYE + p.s * (B + off) : EYE + 0.06 * Math.sin(p.i * 2.4);
       p.Z = Z0 + p.i * DZ;
       p.bw = f * p.ww / DH; p.bh = p.bw / a;
       const top = p.Y + p.wh / 2;
@@ -281,7 +281,7 @@ export function mount(host, options = {}) {
     if (p.hiState) return;
     p.hiState = 1; pending++;
     const done = () => { pending--; onChange(); };
-    p.hi.src = IMG('pictures/' + p.d.file + '.webp');
+    p.hi.src = p.d.src || IMG('pictures/' + p.d.file + '.webp');
     const took = () => {
       if (p.hiState !== 1 || !(p.hi.naturalWidth > 0)) return done();
       toBitmap(p.hi).then((b) => {
@@ -546,7 +546,7 @@ export function mount(host, options = {}) {
 
     // --- the pictures
     const clear = [];                                     // where a picture hangs: no firefly is drawn across it
-    const skyIn = ss(N - 3.2, N - 1.4, k);                // the sky fills as the grove thins
+    const skyIn = options.straight ? 0 : ss(N - 3.2, N - 1.4, k);                // the sky fills as the grove thins
     const skyMin = tall ? 40 : 54 * Math.sqrt(W / 1440), skyMax = tall ? 118 : 156 * Math.sqrt(W / 1440);
     for (let i = 0; i < N; i++) {
       const p = P[i], kr = k - i, u = clamp(kr / 1.3);

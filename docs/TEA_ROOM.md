@@ -1,4 +1,19 @@
-# The tea room
+# The public Tea Room
+
+The tour lives at [aaronorelup.com/tea-room/](https://aaronorelup.com/tea-room/). Both
+`/tea/` and `/labs/tea-room/working/` redirect there. The redirects are exact so that
+the production tour can still load the original art, models, fonts and scene modules
+from `public/labs/tea-room/working/assets/`. Keep those assets and the garden gallery pictures.
+
+In `public/tea-room/`, edit room text and the dated Now entry in `index.html`.
+`collections.js` holds the music, episodes and gallery. `tour.js` maps short native scroll
+distances to poses in the scene modules, manages their lifetime, and supports links such as
+`#music`, `#sky`, and `#learning-2`. The Moon machines appear in passing without a directory entry.
+`evening.jpg` is the sharing image. Check the built page with
+`npm run e2e -- --project=desktop room-tour.spec.mjs`. Use the deployed site to check streaming
+media and the two aliases. The local static preview has no Worker redirects.
+
+## Earlier prototypes and engine notes
 
 The rebuilt tea room is built at `/labs/tea-room/engine/` beside today's `/tea/` (untouched until the swap, which
 moves it to `/tea/` in one revertable commit; `docs/TEA_HERO.md` describes today's hero). The frozen prototypes are

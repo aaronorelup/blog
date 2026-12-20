@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+ <defs>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#241b2b"/><stop offset=".5" stop-color="#674034"/><stop offset="1" stop-color="#291b26"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#ffd98e"/><stop stop-color="#e7924a" offset=".2" stop-opacity=".6"/><stop stop-color="#ae5a24" offset="1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="paper" x2="1" y2="0"><stop stop-color="#bd6034"/><stop offset=".45" stop-color="#ffe598"/><stop offset="1" stop-color="#c26738"/></linearGradient>
+  <pattern id="brick" width="215" height="130" patternUnits="userSpaceOnUse"><g stroke="#160f1c" opacity=".4" stroke-width="4" fill="none"><path d="M0 1h215M0 66h215M60 0v66m112 0v64"/></g><path d="M5 5h48M75 5h130M10 70h137" stroke="#a4694444" stroke-width="3"/></pattern>
+  <pattern id="wood" width="370" height="36" patternUnits="userSpaceOnUse"><rect width="370" height="36" fill="#351e20"/><path d="M-12 18C40 -8 122 36 234 15S300 20 389 12M0 28C100 4 111 47 230 21S300 27 370 24" fill="none" stroke="#683d2d" stroke-width="2"/></pattern>
+  <pattern id="rib" width="76" height="12" patternUnits="userSpaceOnUse"><rect width="76" height="2" fill="#68341e" opacity=".5"/></pattern>
+  <g id="light"><path d="M0-310V0" stroke="#21131c" stroke-width="7"/><path d="M-32 8q-29 65 0 142h64q29-83 0-142z" fill="url(#paper)"/><path d="M-32 8q-29 65 0 142h64q29-83 0-142z" fill="url(#rib)"/><path d="M-36 0h72v11h-72zm0 148h72v13h-72z" fill="#251826"/><path d="M0 160v32m-4-22-2 20m9-21 3 22" stroke="#ac3925" stroke-width="4"/></g>
+  <g id="crate" stroke="#1d1017" stroke-width="4"><rect width="196" height="130" fill="#70412c"/><path d="M2 28h194M2 64h194M2 99h194"/><path fill="#573025" d="M0 0h196v16H0zm0 112h196v16H0zm10-1L173 16h17v8L38 112z"/></g>
+  <g id="books" stroke="#140e1d" stroke-width="3"><rect x="10" y="20" width="30" height="114" fill="#864735"/><rect x="41" y="4" width="27" height="130" fill="#365055"/><rect x="69" y="12" width="43" height="122" fill="#b2834d"/><rect x="114" y="45" width="26" height="89" fill="#66323b"/><path d="M12 41h24m-23 7h23m9 70h18m13-87h30M77 109h27" stroke="#e6b46e"/></g>
+ </defs>
+ <rect width="1800" height="1050" fill="url(#earth)"/><rect width="1800" height="1050" fill="url(#brick)"/>
+ <path d="M0 0h1800v60L950 178 0 85z" fill="#19121b"/>
+ <g fill="url(#wood)" stroke="#160f19" stroke-width="6">
+  <path d="M0 40l1800 90v90L0 136zm0 800h1800v65H0z"/>
+  <path d="M0 0h110v955H0zM717 0h125v866H717zM1730 0h70v972h-70z"/>
+  <path d="M110 145v135l170-135zm607 30v100L584 169zM842 189v155l186-147z"/>
+ </g>
+ <path d="M0 920l720-57h960l120 24v163H0z" fill="#432424"/>
+ <path d="M0 970l1800-41M0 1030l1800-44M343 896 8 1050m500-167-71 158m430-168 40 288m280-298 211 187" fill="none" stroke="#261521" stroke-width="6"/>
+ <g fill="#101222" stroke="#371a21" stroke-width="14"><rect x="1175" y="218" width="480" height="186"/><path d="M1295 221v181m120-181v181m120-181v181m-360-90h480"/></g>
+ <path d="M1440 258a39 39 0 0 0 53 29 38 38 0 1 1-53-29" fill="#e1bb94"/>
+ <path stroke="#342125" stroke-width="32" d="M920 582h880M920 782h880"/>
+ <use href="#books" x="924" y="431"/><use href="#books" x="1512" y="431"/><use href="#crate" x="1332" y="632"/><use href="#crate" x="965" y="636"/>
+ <use href="#crate" x="22" y="795"/><use href="#crate" x="1540" y="761"/><use href="#crate" x="1633" y="822"/>
+ <ellipse cx="297" cy="300" rx="580" ry="600" fill="url(#lamp)" opacity=".52"/>
+ <ellipse cx="857" cy="283" rx="392" ry="395" fill="url(#lamp)" opacity=".66"/>
+ <use href="#light" x="857" y="194"/><use href="#light" x="102" y="110"/>
+ <path d="M-40 1021L1400 935l460 64v115H-40" fill="url(#wood)" stroke="#130f19" stroke-width="12"/>
+</svg>
