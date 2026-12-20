@@ -107,7 +107,7 @@
 .mu-controls,.mu-seek { display:flex; align-items:center; }
 .mu-seek { flex:1; gap:10px; }
 .mu-seek input { width:100%; min-width:40px; height:36px; accent-color:var(--pc-accent); cursor:pointer; }
-.mu-player button { display:grid; place-items:center; border:0; width:42px; height:42px; cursor:pointer; }
+.mu-player button:not([hidden]) { display:grid; place-items:center; border:0; width:42px; height:42px; cursor:pointer; }
 .mu-player button:not(.mu-toggle) { color:var(--pc-strong); background:none; font-size:27px; }
 .mu-player button:not(.mu-toggle):hover { color:var(--pc-accent); }
 .mu-player svg { width:19px; fill:currentColor; }
@@ -137,7 +137,7 @@
   .pc-scroll:has(.mu) { padding-top:16px; }
   .mu-grid { grid-template-columns:1fr; }
   .mu-set { display:block; padding-top:24px; }
-  .mu-set:not(.mu-feature) img { width:85px; float:left; margin:0 16px 10px 0; }
+  .mu-set:not(.mu-feature) .mu-sleeve { width:85px; float:left; margin:0 16px 10px 0; }
   .mu-set p { clear:both; font-size:16px; margin:14px 0; }
   .mu-feature { padding:20px 16px; }
   .mu-feature .mu-sleeve { width:min(58%,204px); margin:3px 0 22px 9%; }

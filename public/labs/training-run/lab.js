@@ -186,7 +186,9 @@ function schedule() {
     state.sources.set(bar, src);
   }
 }
+document.addEventListener('ao-tape-play', () => { if (state.playing) pause(); });
 function play() {
+  document.dispatchEvent(new Event('ao-tape-pause'));
   if (state.pos >= TOTAL_S - 0.05) state.pos = 0;
   state.playing = true;
   startFrom(state.pos);

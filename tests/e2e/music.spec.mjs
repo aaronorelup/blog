@@ -3,13 +3,14 @@ import { test, expect } from './fixtures.mjs';
 
 test('music-1 · a tab on every panel, no eager streams and a direct path to both DJ sets', async ({ page }) => {
   const requests = [];
-  page.on('request', r => { if (/\.(mp3|mp4)$|joy\/tape\.js/.test(r.url())) requests.push(r.url()); });
+  page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
   await page.evaluate(() => sessionStorage.setItem('ao:tape:v1', '{"i":1,"play":true}'));
   await page.locator('[data-nav=music]').click();
   await expect(page).toHaveURL(/\/music\/$/);
   await expect(page.locator('.mu-play').first()).toHaveRole('button');
   await expect(page.locator('.mu-player')).toBeHidden();
+  await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(page.locator('#night .mu-play')).toHaveCount(9);
   await expect(page.locator('.mu-top a[href="#gallery"]')).toBeVisible();
   await expect(page.locator('#gallery .mu-play')).toHaveCount(3);

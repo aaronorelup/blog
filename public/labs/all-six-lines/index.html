@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title> All Six Lines Are Open • Take 03 • Night School FM</title>
+<script defer src="/joy/resume.js"></script>
 <style>
 *{box-sizing:border-box}html{overflow-x:hidden;background:#e9d4a3;color:#231d1a;--ink:#211b19;--red:#d53d15;--paper:#f6e5bd}
 body{margin:0;min-height:100vh;min-height:100svh;font: min(1vw,1.605svh)/1.1 Arial,Helvetica,sans-serif;display:flex;justify-content:center;align-items:center;overflow-x:clip;background:radial-gradient(ellipse at 36% 14%,#f9ecc9,#efdfb7 58%,#d9c18c 108%)}
@@ -477,7 +478,13 @@ function simplePad(i,loop){
  burst(i)
  setTimeout(()=>pads[i].classList.remove('hit'),116)
 }
+document.addEventListener('ao-tape-play',()=>{
+ releaseAll();
+ for(const [node] of actives.values())node.stop();
+ for(const pad of fallbackPads)pad?.pause()
+});
 function hit(i,loop){
+ if(!loop)document.dispatchEvent(new Event('ao-tape-pause'))
  analyze()
  if(!rawPads){
   if(!loop){

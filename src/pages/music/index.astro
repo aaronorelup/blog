@@ -16,6 +16,7 @@ const releases = [
 const songs = [...new Set(music.films.map(f => f.song))];
 ---
 <PanelPage {...PAGES['/music/']} active="music" view="music" tagline="Music from the tea house.">
+  <script slot="head" is:inline defer data-tape-loader src="/joy/tape.js"></script>
   <div class="mu">
     <header id="sets" class="mu-top">
       <h1>Music</h1>
@@ -137,6 +138,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
         <img alt="" width="48" height="48"/>
         <strong aria-live="polite"></strong>
         <div class="mu-controls">
+          <button class="mu-unmute" hidden aria-label="Unmute" title="Unmute"><svg viewBox="0 0 20 20"><path d="M1 7h4l5-4v14l-5-4H1zM12 8l1-1 2 2 2-2 1 1-2 2 2 2-1 1-2-2-2 2-1-1 2-2z"/></svg></button>
           <button aria-label="Previous track" data-step="-1"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3L6 10l11 7Z"/></svg></button>
           <button aria-label="Play" class="mu-toggle"><span class="mu-glyph"></span></button>
           <button aria-label="Next track" data-step="1"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7Z"/></svg></button>

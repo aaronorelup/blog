@@ -222,8 +222,10 @@ export function startPlayer() {
     }
   }
 
+  document.addEventListener('ao-tape-play', pause);
   function play() {
     if (!st.film) return;
+    if (st.soundOn) document.dispatchEvent(new Event('ao-tape-pause'));
     if (st.t >= END_S - FRAME_S) st.t = 0;
     hidePoster(); st.started = true;
     st.playing = true; st.lastTs = null; st.drewLast = false;
@@ -344,7 +346,10 @@ export function startPlayer() {
       st.msgs.audio = ''; showStatus();
     } else {
       ensureAudioContext();
-      if (st.playing && !st.scrubbing) startClock();
+      if (st.playing && !st.scrubbing) {
+        document.dispatchEvent(new Event('ao-tape-pause'));
+        startClock();
+      }
     }
   }
 

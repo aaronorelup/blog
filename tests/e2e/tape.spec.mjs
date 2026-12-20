@@ -52,3 +52,60 @@ test('tape-1 · lift the chair, change the tape, read and eject', async ({ page,
   await expect(deck).toHaveCount(0);
   expect(await state()).toBeNull();
 });
+
+test('tape-2 · Music carries the queue across pages, then respects pause and close on Back', async ({ page }) => {
+  const state = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('ao:tape:v1')));
+  // Chromium needs a byte range to seek in the fixture, just like a streamed master.
+  const body = silence();
+  await page.route('**/*.mp3', route => route.fulfill({
+    status: 206, contentType: 'audio/wav', body,
+    headers: { 'accept-ranges': 'bytes', 'content-range': `bytes 0-${body.length - 1}/${body.length}` },
+  }));
+  await page.goto('/music/');
+  const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
+  expect(queue).toHaveLength(42);
+  await page.locator('.mu-sets .mu-play').last().click();
+  await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
+  await page.locator('[data-nav=about]').click();
+  const deck = page.locator('#tea-tape');
+  await expect(deck.locator('#title')).toHaveText('All Six Lines Are Open');
+  await deck.locator('#title').click();
+  // Let the audio clock reach the end, across the DJ sets / singles boundary.
+  await deck.locator('#seek').evaluate(input => {
+    input.value = '23.5';
+    input.dispatchEvent(new Event('input'));
+  });
+  await expect(deck.locator('#song')).toHaveText('Draw by Ear');
+  await expect.poll(async () => (await state())?.track).toBe(queue[2]);
+  await deck.locator('#run').click();
+  await deck.locator('#speaker').click();
+  await page.goBack();
+  await expect(page.locator('.mu-player strong')).toHaveText('Draw by Ear');
+  await expect(page.locator('.mu-toggle')).toHaveAccessibleName('Play');
+  expect((await state()).play).toBe(false);
+  await page.getByRole('button', { name: 'Unmute' }).click();
+  expect((await state()).v).toBeGreaterThan(0);
+  expect((await state()).play).toBe(false);
+  await page.locator('.mu-stop').click();
+  await page.goForward();
+  await expect(deck).toHaveCount(0);
+  expect(await state()).toBeNull();
+});
+
+test('tape-3 · choosing the chair and a Music recording replaces the other queue', async ({ page }) => {
+  await page.route('**/*.mp3', route => route.fulfill({ contentType: 'audio/wav', body: silence() }));
+  await page.goto('/music/');
+  await page.locator('#race .mu-play').first().click();
+  await page.goto('/?tier=static');
+  const deck = page.locator('#tea-tape');
+  await expect(deck.locator('#title')).toHaveText('Neurofunk Overdrive');
+  await page.locator('#pull-chair').press('Enter');
+  await expect(deck.locator('#song')).toHaveText('Chair Folding Finals');
+  await page.goto('/music/');
+  await expect(deck).toHaveCount(1);
+  await page.locator('#gallery .mu-play').last().click();
+  await expect(deck).toHaveCount(0);
+  await expect(page.locator('.mu-player strong')).toHaveText('After You');
+  await page.locator('.mu-player [data-step="1"]').click();
+  await expect(page.locator('.mu-player strong')).toHaveText('The Airborne Slipper Cup');
+});

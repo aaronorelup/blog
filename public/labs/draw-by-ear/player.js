@@ -211,8 +211,10 @@ function loadDance(){
 }
 function isPlaying(){return looping?!!danceNode:!song.paused&&!song.ended}
 function position(){return looping?loopStart+(danceNode?(ctx.currentTime-started)%loopLength:offset):song.currentTime}
+document.addEventListener('ao-tape-play',pauseDance);
 function startDance(){
  if(danceNode||!danceBuffer)return;
+ document.dispatchEvent(new Event('ao-tape-pause'));
  soundOn();
  const source=ctx.createBufferSource();source.buffer=danceBuffer;source.loop=true;
  source.loopStart=0;source.loopEnd=loopLength;
