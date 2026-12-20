@@ -2873,7 +2873,15 @@ window.installFundamentals=(host,api)=>{
         frame.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'");
         frame.referrerPolicy = 'no-referrer';
         hint.textContent = 'Loading the game…';
-        window.restoreExperiment(id, html).then(scene => {
+        window.restoreExperiment(id, html).then(async scene => {
+  await new Promise(resolve=>{
+            const waitForStage=()=>{
+              if(!frame.isConnected||frame.clientWidth>1&&frame.clientHeight>1)resolve();
+              else requestAnimationFrame(waitForStage);
+            };
+            requestAnimationFrame(waitForStage);
+          });
+
           if (!frame.isConnected) return;
           hint.textContent = 'Scrolling the game out of view or leaving this tab ends your round.';
         frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + policy + '">' + window.aoPlayerHandshake() +

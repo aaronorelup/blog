@@ -122,6 +122,14 @@ async function show(){
   protect+=window.aoPlayerHandshake();
   frame.onload=()=>{info.hidden=true;frame.focus({preventScroll:true})};
   frame.hidden=false;
+  await new Promise(resolve=>{
+    const waitForStage=()=>{
+      if(!frame.isConnected||frame.clientWidth>1&&frame.clientHeight>1)resolve();
+      else requestAnimationFrame(waitForStage);
+    };
+    requestAnimationFrame(waitForStage);
+  });
+  if(!frame.isConnected)return;
   frame.srcdoc=/<head(?:\s[^>]*)?>/i.test(html)?html.replace(/<head(?:\s[^>]*)?>/i,v=>v+protect):html.replace(/^(?:\s*<!doctype[^>]*>)?(?:\s*<html[^>]*>)?/i,v=>v+protect);
 }
 show().catch(()=>{
