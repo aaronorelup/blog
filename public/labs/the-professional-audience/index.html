@@ -6,152 +6,48 @@
 <meta name="theme-color" content="#24221f">
 <title>The Professional Audience</title>
 <script defer src="/joy/resume.js"></script>
-<script>
-// Start (seconds), tempo, name. The recording plays straight through.
-const tracks=[
- [0,120,"Paid By The Hand"],
- [128,160,"The Floor Is Our Next Guest"],
- [236,160,"By a Nose"],
- [332,120,"Fora do Compasso"],
- [460,144,"Smile For Your Money"],
- [580,180,"Draw by Fear"],
- [708,120,"On the Other Side"],
- [820,160,"Nobody’s Watching"],
- [940,144,"Overtime"],
- [1060,180,"The Sign Is Off"]
-];
-</script>
-<style>
-*{box-sizing:border-box}
-:root{--grain:url(/labs/strange-signals/media/music/grain.webp);--ink:#201c17;--dark:#24221f;--red:#c93115;--bright:#e43510;--paper:#f5e6c5;--gold:#ffbe1c}
-html{color:var(--ink);background:var(--dark)}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;font:16px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;background:radial-gradient(ellipse at 30% 0,#4a443b,#332e27 44%,#201e1a 95%);overflow-x:hidden}
-body:after,.pass:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background-image:var(--grain);mix-blend-mode:soft-light;opacity:.26}
-body:after{position:fixed;z-index:0;opacity:.2}
-svg{display:block;fill:currentColor}
-main{font-size:clamp(4.36px,min(calc((100svh - 80px)/100),calc((100vw - 92px)/171)),9.8px);display:grid;grid-template-columns:100em 66em;gap:5em;padding:5em 0;align-items:center;position:relative;z-index:1}
-button,input{cursor:pointer;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:solid 3px #1188bf;outline-offset:3px}
-button:disabled,input:disabled{opacity:.5;cursor:default}
-.sr{position:absolute!important;clip:rect(1px 1px 1px 1px);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap;padding:0;border:0}
-.sleeve{position:relative;display:block;isolation:isolate;aspect-ratio:1;width:100%;overflow:hidden;background:var(--paper);transform:rotate(-1.3deg);box-shadow:-.04em .1em .12em #f1c697,0 .26em .18em #885e32,0 .5em .46em #100d0aee,-.49em 1.25em 1.85em #130c098c,-1em 3.7em 6em #100c0675;user-select:none;-webkit-user-select:none}
-.sleeve:focus-visible{outline-color:var(--gold);outline-offset:7px}
-.sleeve img{position:absolute;display:block;user-select:none;pointer-events:none}
-.sheet{inset:0;width:100%;height:100%}
-#left,#right{will-change:transform;transform-origin:50% 70%}
-#left{left:22.611111%;top:71.388889%;width:26.111111%;height:21.833333%}
-#right{left:50.5%;top:77.388889%;width:27.222222%;height:17.5%}
-.sleeve:after{position:absolute;content:"";inset:0;background:linear-gradient(117deg,#fff9df0d,transparent 23% 75%,#34040405);box-shadow:inset .06em .12em .1em #fff3d54a,inset -.12em 0 .15em #2e0f0640}
-#pops{position:absolute;inset:0;pointer-events:none}
-#pops svg{width:100%;height:100%;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;fill:var(--gold)}
-.pass{position:relative;width:100%;height:100em;background:linear-gradient(110deg,#fff2d1 0%,var(--paper) 48%,#ecdcb6);box-shadow:0 .15em .22em #f0d8a3,0 .36em .4em #16100d77,-.38em 1.1em 2.2em #080503ad,-1em 2em 5em #0d080866;display:grid;grid-template-rows:9.5em 24em 1fr 11em;isolation:isolate}
-.pass:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(90deg,transparent 0 2px,#a9631719 2px 3px)}
-.pass:after{opacity:.112;mix-blend-mode:multiply}
-.pass>*{margin-inline:4em}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:.38em solid var(--ink)}
-.logotype{width:28em;height:5.5em}
-.seat{display:grid;grid-template-columns:auto auto;align-items:center;gap:1.3em;color:var(--red);padding:.28em 1em .26em;transform:rotate(-3deg);border:.32em solid;box-shadow:inset 0 0 0 .26em #fbeccd,inset 0 0 0 .37em var(--red);text-transform:uppercase}
-.seat span{font-size:2.18em;font-weight:900;letter-spacing:.05em;line-height:1}
-.seat b{font:900 4.4em/.93 Arial, sans-serif;letter-spacing:-.05em}
-.controls{display:grid;grid-template-rows:8.8em 4em 1fr;align-items:center;border-bottom:.31em solid}
-.titlerow{display:flex;align-items:center;gap:1.3em;overflow:visible;min-width:0}
-#name{margin:0;white-space:nowrap;letter-spacing:-.048em;font-weight:800;line-height:1.18;font-size:4.6em}
-.seekrow,.vol,.transport,.actions{display:flex;align-items:center}
-.seekrow,.actions{justify-content:space-between}
-.seekrow{gap:1.8em;font-variant-numeric:tabular-nums}
-.time{font-size:2.15em;font-weight:700;line-height:1;letter-spacing:-.03em}
-.scrub{position:relative;flex:auto}
-input[type=range]{appearance:none;-webkit-appearance:none;display:block;position:relative;width:100%;min-height:24px;height:4em;background:linear-gradient(to right,var(--red) 0%,var(--red) var(--v),var(--ink) var(--v),var(--ink) 100%) center/100% .63em no-repeat}
-input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:2.32em;height:2.32em;background:var(--red);border:0;box-shadow:0 0 0 .32em var(--paper);border-radius:50%}
-input[type=range]::-moz-range-thumb{width:2.32em;height:2.32em;background:var(--red);border:0;box-shadow:0 0 0 .32em var(--paper);border-radius:50%}
-#ticks{pointer-events:none;position:absolute;inset:0 1.16em}
-#ticks i{position:absolute;left:0;top:calc(50% + .64em);width:1px;height:.7em;background:var(--ink);opacity:.7}
-.actions{padding-right:.5em}
-.transport{gap:1.85em}
-.transport button,.vol button{display:grid;place-items:center;width:5em;aspect-ratio:1}
-.transport svg{width:3.2em}
-#play{background:var(--bright);color:#fff5d0;border-radius:50%;width:7.45em;box-shadow:0 .33em 0 #89210a}
-#play svg{width:3.68em}
-#play:active{transform:translateY(.28em);box-shadow:none}
-.icon-pause,.icon-off,.playing .icon-play,.muted .icon-on{display:none}
-.playing .icon-pause,.muted .icon-off{display:block}
-.vol{gap:1em}
-.vol svg{width:3.55em}
-.vol input[type=range]{width:14em;min-width:0;background-size:100% .47em}
-.vol input[type=range]::-webkit-slider-thumb{background:var(--ink);height:1.85em;width:1.85em}
-.vol input[type=range]::-moz-range-thumb{background:var(--ink);height:1.85em;width:1.85em}
-.list{display:grid;grid-template-rows:repeat(10,1fr)}
-.track{position:relative;display:grid;grid-template-columns:5.8em 1fr 7em;align-items:center;text-align:left;border-bottom:1px solid #74644a70;font-variant-numeric:tabular-nums}
-.track:last-child{border-bottom:none}
-.track b{font-weight:700;letter-spacing:-.025em;font-size:2.63em}
-.track .num,.track .start{font-family:"Courier New",monospace;font-size:2.24em;font-weight:bold;letter-spacing:-.06em}
-.track .start{text-align:right}
-.track:before{content:"";position:absolute;inset:0 -1em;z-index:-1}
-.track[aria-current]{color:#ae240f}
-.track[aria-current]:before{background:#ffbe1c50}
-.track[aria-current]:after{content:"";position:absolute;left:-2.65em;top:calc(50% - .7em);width:0;height:0;border:.7em solid transparent;border-left:1.18em solid var(--red)}
-.pass footer{position:relative;margin:0;display:flex;padding:0 4em;align-items:center;justify-content:space-between;border-top:.28em dashed #8f7c5c}
-footer:before,footer:after{content:"";position:absolute;top:-1.2em;width:1.2em;height:2.4em;background:#24201d;border-radius:0 2em 2em 0;left:0}
-footer:after{left:auto;right:0;transform:rotate(180deg)}
-#clap{display:flex;align-items:center;gap:1.5em;user-select:none;min-height:6.8em;padding:0 2em 0 0;white-space:nowrap}
-#clap svg{height:6.3em;width:5.8em;transform-origin:50% 90%}
-#clap span{font-weight:900;font-size:3.04em;letter-spacing:-.04em;border-bottom:.09em solid}
-#clap:active svg{transform:rotate(14deg)}
-#pay{display:flex;align-items:center;gap:1.2em;font-weight:900;color:var(--ink)}
-#pay span{font-size:3.2em}
-#yen{background:var(--ink);color:#fff5d6;font-size:3.4em;font-weight:bold;font-family:Consolas,monospace;letter-spacing:.2em;padding:.14em .1em .14em .32em;line-height:1.06;font-variant-numeric:tabular-nums}
-@media(hover:hover){
- .track:hover:before{background:#ffbe1c85}
- .transport button:hover,.vol button:hover,#clap:hover{color:var(--red)}
- #play:hover{background:#c1280c}
-}
-@media(min-width:816px) and (max-width:970px) and (min-aspect-ratio:13/12){
- main{font-size:calc((100vw - 48px)/171)}
- .track b{font-size:2.88em}
- .track .num,.track .start,.time{font-size:2.46em}
-}
-@media(max-width:815px),(max-aspect-ratio:13/12){
- main{display:flex;flex-direction:column;gap:3.5em;font-size:min(.906vw,5.1px);padding-block:max(20px,env(safe-area-inset-top)) max(38px,env(safe-area-inset-bottom));width:100em}
- .sleeve{transform:rotate(-.8deg)}
- .pass{font-size:1.51515em;height:auto;transform:rotate(0);grid-template-rows:9.5em 25em auto 11.8em}
- .track{min-height:max(44px,6.6em)}
- .track b{font-size:max(14px,2.7em)}
- .track .num,.track .start{font-size:max(12px,2.35em)}
- .transport button,.vol button{width:6em}
- .transport svg,.vol svg{width:3.5em}
- #play{width:8em}
- .seekrow .time{font-size:max(12px,2.15em)}
- .controls{grid-template-rows:8.8em 4.4em 1fr}
-}
-@media(max-width:350px){
- .pass{grid-template-rows:10.2em 29em auto 13em}
- .track b{font-size:13px}
- .controls{grid-template-rows:9em 6em 1fr}
-}
-@media(prefers-reduced-motion:reduce){#pops{display:none}}
-#flip{font-size:max(12px,2.28em);font-weight:800;color:#9b250e;letter-spacing:-.03em;padding:.63em .1em;text-decoration:underline;text-underline-offset:.17em}
-#flip:hover{color:var(--ink)}
-#liner{margin-block:1.42em;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a33b22 transparent;align-self:stretch}
-#liner[hidden],.list[hidden]{display:none}
-#liner h2{font-size:max(13px,2.37em);letter-spacing:.016em;color:#9b250e;margin:.65em 0 .7em;line-height:1.19}
-#liner p{font-weight:500;line-height:1.34;font-size:max(14px,2.66em);letter-spacing:-.018em;margin:.54em 0 0;max-width:99%}
-#liner .lang{font-size:max(15px,2.87em);font-weight:800;letter-spacing:-.024em;margin-top:.73em;line-height:1.23}
-#liner .meaning{font-size:max(14px,2.57em);font-style:italic;margin:.39em 0 .69em}
-#liner .listen{margin-top:.75em;border-top:1px solid #866849b0;padding:.8em 0;text-align:left;width:100%;line-height:1.22;font-weight:700;font-size:max(13px,2.55em)}
-#liner .listen strong{font-family:'Courier New',monospace;color:#a12410;white-space:nowrap}
-#liner .listen:hover,#liner .listen:focus-visible{background:#ffbe1c61}
-@media(max-width:700px){#liner{min-height:54em}#flip{letter-spacing:-.06em}}
-</style>
+<meta name="description" content="A live audience earns one yen per clap. One man can’t stop dancing. Play ten illustrated tracks, clap along and hear the crowd play back your rhythm.">
+<meta property="og:image" content="https://aaronorelup.com/labs/strange-signals/media/music/seat.webp">
+<link rel="icon" href="/labs/strange-signals/media/music/seat.webp">
+<link rel="preload" as="image" href="/labs/strange-signals/media/music/seat-eight-f54e2d976430/paper.webp">
+<link rel="preload" as="image" href="/labs/strange-signals/media/music/seat-eight-f54e2d976430/palmL.webp">
+<link rel="preload" as="image" href="/labs/strange-signals/media/music/seat-eight-f54e2d976430/palmR.webp">
+<link rel="stylesheet" href="./console.css?v=954223a1f5f1">
 </head>
 <body>
-<main>
-<h1 class="sr">The Professional Audience</h1>
+<main id="console">
+<section id="show" aria-label="Interactive album art">
+<div class="topline">
+<a href="/music/" aria-label="Back to Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10H8l6-6-2-2L2 12l10 10 2-2-6-6h14Z"/></svg>Music</a>
+<h1>The Professional Audience</h1>
+<button id="sides" type="button" title="Show the original sleeve" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h20v20H2Zm2 2v16h16V4Zm8 1.6a6.4 6.4 0 110 12.8 6.4 6.4 0 010-12.8Zm0 4a2.4 2.4 0 100 4.8 2.4 2.4 0 000-4.8Z"/></svg><span>Sleeve</span></button>
+<button id="share" type="button" title="Copy a link to this moment" aria-label="Copy a link to this moment"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 7l3-3a5 5 0 017 7l-3 3m-3 3-3 3a5 5 0 01-7-7l3-3m0 7L17 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share</span></button>
+<button id="full" type="button" title="Full screen (F)" aria-label="Full screen" aria-keyshortcuts="F" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v2.7H4.7V10H2Zm12 0h8v8h-2.7V4.7H14ZM2 14h2.7v5.3H10V22H2Zm17.3 0H22v8h-8v-2.7h5.3Z"/><path d="M2 7.3h5.3V2H10v8H2Zm12-5.3h2.7v5.3H22V10h-8ZM2 14h8v8H7.3v-5.3H2Zm12 0h8v2.7h-5.3V22H14Z"/></svg></button>
+</div>
+<div id="stage">
+<button type="button" id="print" title="Play The Professional Audience" aria-label="Play The Professional Audience">
+<canvas id="ink" width="1280" height="720"></canvas>
+</button>
 <button type="button" class="sleeve" id="cover" title="Play or pause" aria-label="Play The Professional Audience">
 <img class="sheet" src="/labs/strange-signals/media/music/seat.webp" draggable="false" alt="An empty theatre seat, number eight, surrounded by clapping hands. A pair of polished shoes tap-dance in front of the seat.">
 <img id="left" src="/labs/strange-signals/media/music/left.webp" draggable="false" alt="">
 <img id="right" src="/labs/strange-signals/media/music/right.webp" draggable="false" alt="">
 <span id="pops" aria-hidden="true"></span>
 </button>
+<output id="notice" aria-live="polite"></output>
+<span id="receipt" aria-hidden="true"></span>
+</div>
+<div class="bench">
+<div class="hint">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 1h4v8H7Zm0 16h4v-4H7ZM1 8H5v2H1Zm12 0h4v2h-4ZM2 3l2-1 2 3-2 1Zm10 10 2-1 2 3-2 1ZM2 15l2 1 2-3-2-1ZM12 5l2 1 2-3-2-1Z"/></svg>
+<span id="tip">Press C to clap</span>
+</div>
+<canvas id="crowd" width="800" height="70" aria-hidden="true"></canvas>
+<button type="button" id="sound" title="Hear your own claps (S)" aria-keyshortcuts="S" aria-pressed="true"><i></i>Clap sound</button>
+<button type="button" id="echo" title="Hear the other side of the room clap back one bar later (E)" aria-keyshortcuts="E" aria-pressed="false"><i></i>Echo</button>
+<button type="button" id="loop" title="Capture a bar of your claps and loop it in time (L)" aria-keyshortcuts="L" aria-pressed="false"><i></i>Loop</button>
+</div>
+</section>
 <section class="pass" aria-label="Player">
 <header>
 <svg class="logotype" aria-label="Program" role="img" viewBox="0 0 1000 193" preserveAspectRatio="none"><g transform="translate(0 189.11025489033787) scale(0.12610340479192939 -0.11440426793123888)" fill="#191612" stroke="#191612" stroke-width="17" stroke-linejoin="round"><path transform="translate(0 0)" d="M84 1619H508Q680 1619 772.5 1592.0Q865 1565 911.5 1514.0Q958 1463 974.5 1390.5Q991 1318 991 1166V1025Q991 870 959.0 799.0Q927 728 841.5 690.0Q756 652 618 652H505V0H84ZM505 1342V930Q523 929 536 929Q594 929 616.5 957.5Q639 986 639 1076V1209Q639 1292 613.0 1317.0Q587 1342 505 1342Z"/><path transform="translate(1018 0)" d="M84 1619H382Q680 1619 785.5 1596.0Q891 1573 957.5 1478.5Q1024 1384 1024 1177Q1024 988 977.0 923.0Q930 858 792 845Q917 814 960.0 762.0Q1003 710 1013.5 666.5Q1024 623 1024 427V0H633V538Q633 668 612.5 699.0Q592 730 505 730V0H84ZM505 1342V982Q576 982 604.5 1001.5Q633 1021 633 1128V1217Q633 1294 605.5 1318.0Q578 1342 505 1342Z"/><path transform="translate(2111 0)" d="M1046 671Q1046 427 1034.5 325.5Q1023 224 962.5 140.0Q902 56 799.0 11.0Q696 -34 559 -34Q429 -34 325.5 8.5Q222 51 159.0 136.0Q96 221 84.0 321.0Q72 421 72 671V948Q72 1192 83.5 1293.5Q95 1395 155.5 1479.0Q216 1563 319.0 1608.0Q422 1653 559 1653Q689 1653 792.5 1610.5Q896 1568 959.0 1483.0Q1022 1398 1034.0 1298.0Q1046 1198 1046 948ZM625 1203Q625 1316 612.5 1347.5Q600 1379 561 1379Q528 1379 510.5 1353.5Q493 1328 493 1203V447Q493 306 504.5 273.0Q516 240 558 240Q601 240 613.0 278.0Q625 316 625 459Z"/><path transform="translate(3220 0)" d="M1050 1023H629V1170Q629 1309 617.0 1344.0Q605 1379 560 1379Q521 1379 507.0 1349.0Q493 1319 493 1195V418Q493 309 507.0 274.5Q521 240 563 240Q609 240 625.5 279.0Q642 318 642 431V623H557V869H1050V0H785L746 116Q703 41 637.5 3.5Q572 -34 483 -34Q377 -34 284.5 17.5Q192 69 144.0 145.0Q96 221 84.0 304.5Q72 388 72 555V1036Q72 1268 97.0 1373.0Q122 1478 240.5 1565.5Q359 1653 547 1653Q732 1653 854.0 1577.0Q976 1501 1013.0 1396.5Q1050 1292 1050 1093Z"/><path transform="translate(4339 0)" d="M84 1619H382Q680 1619 785.5 1596.0Q891 1573 957.5 1478.5Q1024 1384 1024 1177Q1024 988 977.0 923.0Q930 858 792 845Q917 814 960.0 762.0Q1003 710 1013.5 666.5Q1024 623 1024 427V0H633V538Q633 668 612.5 699.0Q592 730 505 730V0H84ZM505 1342V982Q576 982 604.5 1001.5Q633 1021 633 1128V1217Q633 1294 605.5 1318.0Q578 1342 505 1342Z"/><path transform="translate(5432 0)" d="M811 1619 1052 0H621L600 291H449L424 0H-12L202 1619ZM588 578Q556 853 524 1257Q460 793 444 578Z"/><path transform="translate(6462 0)" d="M1383 1619V0H1015V1093L868 0H607L452 1068V0H84V1619H629Q653 1473 680 1275L738 863L834 1619Z"/></g></svg>
@@ -182,187 +78,12 @@ footer:after{left:auto;right:0;transform:rotate(180deg)}
 <div id="pay" aria-label="Audience pay"><span>¥</span><output id="yen" aria-label="Yen earned">0000</output></div>
 </footer>
 </section>
+
 </main>
 <audio preload="metadata" id="record" src="/media/music/the-professional-audience.mp3"></audio>
-<script>
-"use strict";
-const el=id=>document.getElementById(id);
-const a=el('record'),seek=el('seek'),vol=el('volume'),nameLine=el('name'),left=el('left'),right=el('right');
-const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const valid=t=>Number.isFinite(t)&&t>0;
-const duration=()=>valid(a.duration)?a.duration:1200;
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const clamp=(x,low=0,high=1)=>Math.max(low,Math.min(x,high));
-let current=-1,pay=0,free=false,frame=0,encore=-1000,volLast=1,analyser,spectrum,context;
-const buttons=tracks.map(([t,bpm,name],idx)=>{
- const b=document.createElement('button');b.type='button';b.className='track';
- b.innerHTML='<span class="num">'+String(idx+1).padStart(2,'0')+'</span><b></b><span class="start">'+mm(t)+'</span>';
- b.querySelector('b').textContent=name;b.title='Play '+name+' ('+(idx+1)%10+')';
- b.setAttribute('aria-label','Play '+name+' at '+mm(t));b.setAttribute('aria-keyshortcuts',String((idx+1)%10));
- b.onclick=()=>jump(idx);el('list').appendChild(b);
- if(t){const tick=document.createElement('i');tick.style.left=(100*t/1200)+'%';el('ticks').appendChild(tick)}
- return b
-});
-function fit(){
- nameLine.style.fontSize='';
- const ratio=nameLine.parentElement.clientWidth/(nameLine.scrollWidth+2);
- if(ratio<1)nameLine.style.fontSize=String(ratio*4.6)+'em'
-}
 
-const notes=[
-["SLAP BASS & STUDIO BRASS","八番のお客様。拍手をお願いします。","Guest in seat eight, please applaud.","The studio pays one yen each time your hands meet. The man in seat eight can’t earn a thing. The floor director leans into the mic. A little synthetic voice repeats every order, then refuses.","ja",41,"Hear the two voices argue in Japanese."],
-["SPEED GARAGE","次のゲストは、床です！","Our next guest is the floor!","The man in seat eight blames the floor. In his defence, it does appear to be answering him. The bass slides up an octave as the shoe comes off the wood. Try following just the squeaks.","ja",228,"The taps turn into a gallop."],
-["DUB & SKA","本日の対戦は、馬、対、キャベツ半分！","Today’s matchup is a horse against half a cabbage!","They need something worth cheering for. The starter’s bugle calls a race. The brass and woodwinds take turns in the lead until the camera shutter stops both bands cold.","ja",277,"Hear the photo finish and the objection."],
-["SAMBA","Meu pé saiu do compasso, meu coração foi atrás.","My foot slipped out of time. My heart followed.","The winner comes back in a smaller bowl. Seat eight goes on dancing. The flute keeps coming in just ahead of the beat. The tune comes back just before the two singers meet.","pt",411,"A trombone and two shoes get the floor."],
-["A COMMERCIAL IN EUROBEAT","にっこり、きっちり、八秒間！","Smile for exactly eight seconds!","If you can’t be happy on cue, the sponsor can help. Eight people endorse the product. They’re all in the same lift. The bell keeps time even when the ad starts eating its own tape.","ja",512,"Ride down with the survey panel."],
-["GLITCH JUNGLE","ドアを描いて、ドアを消して。","Draw a door. Erase the door.","A drawing lesson for anyone afraid of what’s on the other side. A marker squeaks the offbeats. Listen for the slippery little tune the shoe played earlier, now coming through the paper.","ja",653,"The eraser works. The knocking continues."],
-["TANGO & BIG BEAT","De quel côté du papier suis-je ?","Which side of the paper am I on?","The audience slips through the drawing. The band goes after them. A tango starts in D minor and comes out in D major. The French singer’s laugh gets cut up for the drummer.","fr",736,"The laugh goes into the break."],
-["LIQUID DRUM & BASS","誰も見てない。まだ踊ってる。","Nobody’s watching. Still dancing.","The show is out the back now. Six bars of samba percussion fit under eight of jungle. The flute has learned the new tempo. Two singers, in Portuguese and Japanese, finish each other’s thoughts.","ja",855,"Follow the flute into the duet."],
-["HARD DANCE & SWING","赤！　青！　残業！","Red! Blue! Overtime!","Hands and feet get a rematch. A walking bass and sax take the same tune the electronic band just played. The announcer holds the last train for one note. The note gets tired of waiting.","ja",986,"Follow that note all the way to the train."],
-["CHOIR & DOUBLE TIME","ここからは、無料です。","From here on, it’s free.","The sign is off. Listen to who starts the applause. The first band plays its eight bars of funk at the original speed while the drummer squeezes twelve bars into the same space. Then the little drawing tune grows into a string line.","ja",1134,"The floor director asks to go again."]
-];
-const flip=el('flip'),liner=el('liner');
-function annotate(){
- if(current<0||liner.hidden)return;
- const [kind,words,meaning,copy,lang,t,q]=notes[current];
- liner.innerHTML='<h2>'+String(current+1).padStart(2,'0')+' &nbsp; / &nbsp; '+kind+'</h2><p>'+copy+'</p><p class="lang" lang="'+lang+'">'+words+'</p><p class="meaning">'+meaning+'</p><button type="button" class="listen"><strong>▶ '+mm(t)+'</strong> &nbsp; '+q+'</button>';
- liner.querySelector('.listen').onclick=()=>{a.currentTime=t;update();start()};
- liner.scrollTop=0;
-}
-flip.onclick=()=>{
- const open=liner.hidden;
- el('list').hidden=open; liner.hidden=!open;
- flip.setAttribute('aria-pressed',open?'true':'false');
- flip.textContent=open?'← Tracks':'Notes →';
- annotate();
-};
-
-function headline(t){
- let idx=0;for(let i=1;i<tracks.length;++i)if(t>=tracks[i][0])idx=i;
- if(idx!==current){
-  if(current>=0)buttons[current].removeAttribute('aria-current');
-  current=idx;buttons[current].setAttribute('aria-current','true');
-  nameLine.textContent=tracks[current][2];fit();annotate();
- }
- const signOff=t>=tracks[9][0]+8*4*60/tracks[9][1];
- if(signOff!==free){free=signOff;el('fee').textContent=free?'Clap for free':'Clap for ¥1'}
-}
-function update(){
- const t=a.currentTime||0;
- headline(t);el('elapsed').textContent=mm(t);
- seek.value=String(t);seek.style.setProperty('--v',(100*t/duration())+'%');
- seek.setAttribute('aria-valuetext',mm(t)+' of '+mm(duration()));
-}
-function controls(){
- const paused=a.paused||a.ended;
- const label=paused?'Play':'Pause';
- document.body.classList.toggle('playing',!paused);
- el('play').setAttribute('aria-label',label);el('play').title=label+' (Space)';
- el('cover').setAttribute('aria-label',label+' The Professional Audience');
- if(!paused||a.ended)update();
- drawSoon()
-}
-function gain(){
- const off=a.muted||a.volume===0;
- if(a.volume>0)volLast=a.volume;
- const v=off?0:a.volume;
- vol.value=String(v);vol.style.setProperty('--v',(100*v)+'%');
- vol.setAttribute('aria-valuetext',Math.round(v*100)+'%');
- document.body.classList.toggle('muted',off);
- el('mute').title=off?'Unmute':'Mute';el('mute').setAttribute('aria-label',el('mute').title)
-}
-function readRhythm(){
- // The visual meter taps a copy. The master never runs through an effects chain.
- if(context||!a.captureStream||!window.AudioContext||motion.matches)return;
- try{
-  const stream=a.captureStream();
-  if(!stream.getAudioTracks().length)return;
-  context=new AudioContext();const src=context.createMediaStreamSource(stream);
-  analyser=context.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.47;
-  analyser.minDecibels=-92;analyser.maxDecibels=-9;
-  src.connect(analyser);spectrum=new Uint8Array(analyser.frequencyBinCount);
-  context.resume().catch(()=>{})
- }catch(_){analyser=null}
-}
-function start(){
- if(context&&context.state==='suspended')context.resume().catch(()=>{});
- a.play().catch(e=>{if(e.name!=='AbortError')problem()})
-}
-function toggle(){if(a.paused||a.ended)start();else a.pause()}
-function jump(idx){a.currentTime=tracks[(idx+tracks.length)%tracks.length][0];update();start()}
-function problem(){nameLine.textContent='Audio unavailable';fit()}
-el('play').onclick=el('cover').onclick=toggle;
-el('next').onclick=()=>jump(current+1);
-el('prev').onclick=()=>jump(Math.max(current-1,0));
-el('mute').onclick=()=>{if(a.muted||!a.volume){a.volume=volLast||1;a.muted=false}else a.muted=true;gain()};
-vol.oninput=()=>{a.volume=Number(vol.value);a.muted=false;gain()};
-seek.oninput=()=>{a.currentTime=Number(seek.value);update()};
-a.addEventListener('volumechange',gain);
-a.addEventListener('loadedmetadata',()=>{seek.max=String(duration());el('duration').textContent=mm(duration());update()});
-a.addEventListener('timeupdate',update);
-a.addEventListener('playing',readRhythm);
-a.addEventListener('play',controls);
-a.addEventListener('pause',controls);
-a.addEventListener('ended',controls);
-a.addEventListener('error',problem);
-window.addEventListener('resize',fit);
-function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
-const popSVG='<svg viewBox="0 0 1800 1800"><path d="M469 1446L361 1404L376 1363ZM505 1384L424 1275L467 1259ZM578 1348L557 1236L593 1228ZM1271 1416L1300 1295L1330 1317ZM1331 1453L1442 1339L1469 1382ZM1396 1520L1542 1473L1541 1511Z"/></svg>';
-function clap(){
- headline(a.currentTime);
- if(!free){
-  pay+=1;el('yen').textContent=String(pay).padStart(4,'0')
- }
- if(motion.matches)return;
- encore=performance.now();el('pops').innerHTML=popSVG;
- drawSoon()
-}
-el('clap').onclick=clap;
-window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
- if(e.code==='Space'||e.key===' '){
-  if(e.target.tagName==='BUTTON')return;
-  e.preventDefault();if(!e.repeat)toggle();return
- }
- if(e.key.toLowerCase()==='c'){e.preventDefault();if(!e.repeat)clap();return}
- if(e.target.tagName==='INPUT')return;
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-  e.preventDefault();a.currentTime=clamp(a.currentTime+(e.key==='ArrowRight'?5:-5),0,duration());update()
- }else if(/^[0-9]$/.test(e.key)&&!e.repeat)jump((9+Number(e.key))%10)
-});
-function draw(now){
- frame=0;
- if(motion.matches){el('pops').replaceChildren();left.style.transform=right.style.transform='';return}
- const active=!(a.paused||a.ended);
- const age=Math.max(0,now-encore),kick=age<330?Math.sin(Math.PI*Math.pow(age/330,.65)):0;
- if(el('pops').firstChild){
-  if(age>=240)el('pops').replaceChildren();
-  else el('pops').style.opacity=String(clamp(2-age/115))
- }
- if(!active&&age>=330){left.style.transform=right.style.transform='';return}
- const t=a.currentTime;headline(t);
- const [from,bpm]=tracks[current];
- let beat=(t-from)*bpm/60;
- if(current===8&&((t>=1026+2/3&&t<1033+1/3)||t>=1053+1/3))beat=(t-(t<1040?1026+2/3:1053+1/3))*3;
- const w=Math.PI*beat;
- const lift=p=>Math.pow(Math.max(0,Math.sin(p)),1.8);
- const travel=.5+.5*Math.sin(w/4);
- let pulse=.73,bass=.49;
- if(active&&analyser&&context.state==='running'){
-  analyser.getByteFrequencyData(spectrum);
-  bass=(spectrum[1]+spectrum[2]+spectrum[3])/765;
-  let mids=0;for(let i=10;i<44;++i)mids+=spectrum[i];
-  pulse=clamp(bass*.76+mids/9000*.7)
- }
- const punch=active?(.14+.89*pulse)*clamp((1199.7-t)/5):0;
- const steps=beat%8>6?2:1;
- const l=punch*lift(w*steps+.32),r=punch*lift(w*steps+.32+Math.PI);
- const sway=punch*Math.cos(w/2)*3;
- left.style.transform='translate('+(sway-3.5*kick)+'%,'+(-10*l-10*kick)+'%) rotate('+(-l*(7+6*travel)-kick*12)+'deg)';
- right.style.transform='translate('+(sway+2*kick)+'%,'+(-12*r-17*kick)+'%) rotate('+(r*(10+5*bass)+kick*14)+'deg)';
- drawSoon()
-}
-update();gain();controls();if(a.error)problem()
-</script>
+<script defer src="./score.js?v=a3ed0ade88d0"></script>
+<script defer src="./living.js?v=5a5c0e3fd7df"></script>
+<script defer src="./console.js?v=5cbeda814a3d"></script>
 </body>
 </html>
