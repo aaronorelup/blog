@@ -34,12 +34,12 @@ const songs = [...new Set(music.films.map(f => f.song))];
             <img src={t.art} alt="" fetchpriority={i?'auto':'high'} />
           </a>
           <div>
-            <span class="mu-kicker">{i?'DJ set  /  Take 03':'Latest DJ set  /  10 tracks'} · {stamp(t.duration)}</span>
+            <span class="mu-kicker">{i?'DJ set':'Latest DJ set'} / {t.edition} · {stamp(t.duration)}</span>
             <h2><a href={t.page}>{t.title}</a></h2>
             <p>{t.context}</p>
             <div class="mu-actions">
               <Play track={t} label="Play set" />
-              <a class="mu-more" href={t.page}>{i?'Play the pads':'Open the performance'} →</a>
+              <a class="mu-more" href={t.page}>{t.action} →</a>
             </div>
           </div>
         </article>

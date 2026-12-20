@@ -1,7 +1,7 @@
 // The music library works with an empty cache and never starts the secret tape deck.
 import { test, expect } from './fixtures.mjs';
 
-test('music-1 · a tab on every panel, no eager streams and a direct path to both DJ sets', async ({ page }) => {
+test('music-1 · a tab on every panel, no eager streams and a direct path to all three DJ sets', async ({ page }) => {
   const requests = [];
   page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
@@ -19,7 +19,8 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to bot
   await expect(page.locator('#race .mu-play')).toHaveCount(21);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
-  await expect(page.locator('.mu-actions .mu-more').first()).toHaveAttribute('href','/labs/the-professional-audience/');
+  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/bless-you-in-advance/');
+  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/the-professional-audience/');
   await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
   expect(requests).toEqual([]);
 });
