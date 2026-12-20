@@ -16,6 +16,10 @@ export const PAGES = {
     title: `Projects · ${SITE}`,
     description: 'Everything I’ve made or am making, sorted by what you can do with it: games to play in the browser, apps to download, films to watch, and the private tools behind them.',
   },
+  '/music/': {
+    title: `Music · ${SITE}`,
+    description: 'Play two DJ sets, open illustrated songs, flip through four cassettes, compare music videos and listen to the Jet Brigade Racers soundtrack.',
+  },
   '/about/': {
     title: `About · ${SITE}`,
     description: 'I build things with AI agents to find out where they actually hold up. Most of it is about making learning fun and open to anyone who wants it.',

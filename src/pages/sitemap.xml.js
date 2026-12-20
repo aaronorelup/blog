@@ -17,7 +17,7 @@ const LORE = '/courses/i-love-my-evening-television';
 // read only: the course repo writes them (CLAUDE.md)
 const COURSES = { 'the-hidden-curriculum': hiddenCurriculum, 'i-love-my-evening-television': eveningTelevision };
 const PAGES = [
-  '/', '/ledger/', '/projects/', '/about/', '/stats/', '/courses/', '/courses/the-hidden-curriculum/', '/research/',
+  '/', '/ledger/', '/projects/', '/music/', '/about/', '/stats/', '/courses/', '/courses/the-hidden-curriculum/', '/research/',
   // C-02, the lore course: its pages and one per episode, character and thing
   ...['', 'world/', 'timeline/', 'episodes/', 'characters/', 'things/', 'eggs/', 'threads/', 'questions/', 'steel/'].map((p) => `${LORE}/${p}`),
   ...(lore.episodes || []).map((e) => `${LORE}/episodes/${e.id}/`),

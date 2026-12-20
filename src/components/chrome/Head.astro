@@ -91,22 +91,5 @@ const ogCard = !!shareImage && new URL(shareImage).pathname.startsWith('/og/');
   })();
 </script>
 {seasonShips(CHRISTMAS) && <script is:inline set:html={seasonScript(CHRISTMAS, seasonCss)}></script>}
-<script is:inline>
-  // Restore a tape only on pages in the tab where the listener pulled it out.
-  (() => {
-    if (top !== window) return;
-    function resume() {
-      try {
-        if (!sessionStorage.getItem('ao:tape:v1') || document.querySelector('script[data-tape-loader]')) return;
-        const script = document.createElement('script');
-        script.src = '/joy/tape.js';
-        script.dataset.tapeLoader = '';
-        script.onerror = () => script.remove();
-        document.head.append(script);
-      } catch { /* Storage is optional. */ }
-    }
-    document.addEventListener('DOMContentLoaded', resume, { once: true });
-    addEventListener('pageshow', resume);
-  })();
-</script>
+<script is:inline defer src="/joy/resume.js"></script>
 {data && <script is:inline type="application/ld+json" set:html={scriptText(data)} />}

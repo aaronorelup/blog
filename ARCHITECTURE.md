@@ -210,6 +210,7 @@ fails the build, or only warns in a live notebook.
 | `src/lib/lore*.js` | the lore course's data and drawings |
 | `src/lib/projects.js` | the projects page's data: `SECTIONS`, order, state chips, needs glyphs, pictures or icons, `DERIVED` (the course's live lesson count); a card linking an unlisted post fails the build |
 | `src/pages/index.astro` + `src/layouts/Home.astro` | the homepage: the tea house scene's markup (classes from `home.css`, no inline style), `ModeToggle`, and its overlay frame (`PanelChrome` around an empty `[data-panel-host]`); `Home` links `site.css`, `views.css`, then `home.css`, and its head script marks a page the scene will stage (`data-stage-pending`: WebGL, no reduced motion, no `?tier=static`; off after 10 s whatever happens) |
+| `src/pages/music/` | The listening library and individual films. `src/data/music.json` lists the release order, media and original pages. `src/scripts/views/music.js` controls one shared player. |
 | `src/pages/{ledger,projects,about,courses,stats,404}.astro`, `ledger/[slug].astro`, `ledger/[slug]/notes.astro`, `now/index.astro`, `now/[date].astro` | the panel pages |
 | `src/pages/og/[slug].jpg.js`, `og/page/[name].jpg.js` | each listed post's share card, and each other listed page's (`src/lib/og/`) |
 | `src/pages/courses/**`, `src/pages/research/**` | the course and research pages; `research/[slug].md.js` writes each document's raw Markdown copy for agents, as `ledger/[slug].md.js` and `ledger/[slug]/notes.md.js` do for listed posts and their notes (`src/lib/agent-text.js`) |

@@ -1,0 +1,22 @@
+---
+// Each video has a shareable address. Only this cut is loaded when the visitor presses play.
+import PanelPage from '../../layouts/PanelPage.astro';
+import { films } from '../../data/music.json';
+import '../../styles/music.css';
+export function getStaticPaths() {
+  return films.map(film => ({ params: { film:film.name }, props: { film } }));
+}
+const { film }=Astro.props;
+const group=films.filter(f=>f.song===film.song);
+---
+<PanelPage active="music" title={film.song+' · '+film.title+' · Aaron Orelup'} image={film.art} description={film.description}>
+  <article class="mu mu-watch">
+    <a class="mu-more" href={'/music/#'+film.name}>← All music videos</a>
+    <h1>{film.song}</h1>
+    <video src={film.video} controls playsinline preload="none" poster={film.art} aria-label={film.title}></video>
+    <h2>{film.title}</h2><p>{film.description}</p>
+    <nav aria-label="Other versions">
+      {group.map(f=><a class="mu-more" aria-current={film.name===f.name?'page':undefined} href={'/music/'+f.name+'/'}>{f.title}</a>)}
+    </nav>
+  </article>
+</PanelPage>

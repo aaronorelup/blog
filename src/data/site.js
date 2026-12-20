@@ -6,6 +6,7 @@ export const NAV = [
   { key: 'ledger', href: '/ledger/', label: 'Ledger', overlay: true },
   { key: 'courses', href: '/courses/', label: 'Courses', overlay: true },
   { key: 'projects', href: '/projects/', label: 'Projects', overlay: true },
+  { key: 'music', href: '/music/', label: 'Music', overlay: false },
   { key: 'about', href: '/about/', label: 'About', overlay: true },
   { key: 'now', href: '/now/', label: 'Now', overlay: true },
 ];

@@ -31,13 +31,21 @@
    the switch, and on the narrowest (320px) its last links wrap onto a second line rather than off the edge. */
 .pc-navs-o { padding-right: 88px; }
 @media (max-width: 1380px) { .pc-navs { padding-right: 88px; } }
-@media (max-width: 480px) { .pc-navs, .pc-navs-o { padding-right: 0; gap: 6px 16px; flex-wrap: wrap; } }
+@media (max-width: 760px) {
+  .pc-bar-top { padding-block: 16px 12px; }
+  .pc-bar-top .pc-bar-row { row-gap: 17px; }
+  .pc-navs, .pc-navs-o { width: 100%; padding-right: 0; gap: 7px clamp(8px, 2.6vw, 16px); flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .pc-navs, .pc-navs-o { font-size: 12px; gap: 7px; }
+}
 .pc-nav { color: var(--pc-quiet); text-decoration: none; }
 /* The lit item is the panel's data-active-view (src/data/site.js NAV keys). */
 [data-active-view='stats'] .pc-nav[data-nav='stats'],
 [data-active-view='ledger'] .pc-nav[data-nav='ledger'],
 [data-active-view='courses'] .pc-nav[data-nav='courses'],
 [data-active-view='projects'] .pc-nav[data-nav='projects'],
+[data-active-view='music'] .pc-nav[data-nav='music'],
 [data-active-view='about'] .pc-nav[data-nav='about'],
 [data-active-view='now'] .pc-nav[data-nav='now'] { color: var(--pc-head); }
 
