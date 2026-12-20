@@ -339,6 +339,14 @@ the recording.
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
 its static rung mid-test.
 
+## The prompt gallery (`gallery.spec.mjs`)
+
+| Behaviour | Source | Test |
+| --- | --- | --- |
+| Reveal a zero-sized stage and start Fall School or Final Passage. The countdown advances without a page error. | `play/19/`, `play/21/` | gallery-19, gallery-21 |
+| Reveal the same stage for The Moth Meridian. Begin and move the glass. Its image changes without a page error. | `play/20/` | gallery-20 |
+| Without Web Audio the film plays and pauses, and the bath responds to a note. | `play/05/`, `play/23/` | gallery-quiet |
+
 ## The Christmas look (`season.spec.mjs`)
 
 Every page built with `chrome/Head` (all but `/ai-landscape/`, which has its own document), while the build ships the
