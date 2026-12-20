@@ -21,7 +21,8 @@ const songs = [...new Set(music.films.map(f => f.song))];
       <h1>Music</h1>
       <nav aria-label="Music sections">
         <a href="#sets">DJ sets</a><a href="#songs">Singles</a><a href="#night">Night Shift</a>
-        <a href="#tapes">Cassettes</a><a href="#films">Videos</a><a href="#race">Jet Brigade</a>
+        <a href="#gallery">Gallery</a><a href="#tapes">Cassettes</a><a href="#films">Videos</a>
+        <a href="#race">Jet Brigade</a><a href="#music-box">Music box</a>
       </nav>
     </header>
     <section class="mu-sets" aria-label="DJ sets">
@@ -102,6 +103,32 @@ const songs = [...new Set(music.films.map(f => f.song))];
       {music.racer.map((t,i) => <Play track={t} number={number(i)}>
         <b>{t.title}</b><span class="mu-style">{t.style}</span><time>{stamp(t.duration)}</time>
       </Play>)}
+    </section>
+    <section id="music-box">
+      <div class="mu-heading"><h2>Music box</h2></div>
+      <div class="mu-grid mu-pair">
+        <article>
+          <a class="mu-art" href={music.musicBox.page} aria-label="Open the interactive music box">
+            <img src={music.musicBox.art} loading="lazy" alt="" />
+          </a>
+          <div class="mu-copy">
+            <div class="mu-row"><Play track={music.musicBox}/><h3><a href={music.musicBox.page}>{music.musicBox.title}</a></h3><time>{stamp(music.musicBox.duration)}</time></div>
+            <p>A music box improvises as it learns 609 fiddle tunes. The surer it is of a note, the louder it plays.</p>
+            <a class="mu-more" href={music.musicBox.page}>Choose how it ends →</a>
+          </div>
+        </article>
+        <article>
+          <a class="mu-art" href="/labs/quiet-hour/" aria-label="Watch The Quiet Hour">
+            <img src="/media/three-ai-experiments/fable-opus-quiet-hour-lab-poster.webp" loading="lazy" alt="" />
+          </a>
+          <div class="mu-copy">
+            <span class="mu-kicker">Companion film · 1:40</span>
+            <h3><a href="/labs/quiet-hour/">The Quiet Hour</a></h3>
+            <p>On a late-night TV show, two hands feed paper into the music box. Each hole is a note it picked.</p>
+            <a class="mu-more" href="/labs/quiet-hour/">Watch the four endings →</a>
+          </div>
+        </article>
+      </div>
     </section>
     <a class="mu-more" href="#sets">Back to DJ sets ↑</a>
     <aside class="mu-player" hidden aria-label="Now playing">

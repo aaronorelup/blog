@@ -13,10 +13,26 @@ const group=films.filter(f=>f.song===film.song);
   <article class="mu mu-watch">
     <a class="mu-more" href={'/music/#'+film.name}>← All music videos</a>
     <h1>{film.song}</h1>
-    <video src={film.video} controls playsinline preload="none" poster={film.art} aria-label={film.title}></video>
+    <div class="mu-screen">
+      <video src={film.video} controls playsinline preload="none" poster={film.art} aria-label={film.title}></video>
+      <button type="button" hidden aria-label={'Play '+film.title}><span class="mu-glyph"></span></button>
+    </div>
     <h2>{film.title}</h2><p>{film.description}</p>
     <nav aria-label="Other versions">
       {group.map(f=><a class="mu-more" aria-current={film.name===f.name?'page':undefined} href={'/music/'+f.name+'/'}>{f.title}</a>)}
     </nav>
   </article>
 </PanelPage>
+
+<script>
+  // Some browsers ignore the first click on a poster when preload is off.
+  const screen = document.querySelector('.mu-screen');
+  const video = screen.querySelector('video');
+  const start = screen.querySelector('button');
+  start.hidden = !video.paused;
+  start.addEventListener('click', () => {
+    video.focus({ preventScroll: true });
+    video.play().catch(() => { start.hidden = false; });
+  });
+  video.addEventListener('playing', () => { start.hidden = true; });
+</script>

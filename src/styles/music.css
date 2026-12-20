@@ -86,6 +86,12 @@
 .mu-film .mu-kicker { margin:13px 0 4px; }
 .mu-watch h1,.mu-watch h2 { margin:20px 0; }
 .mu-watch video { display:block; width:100%; max-height:54svh; aspect-ratio:16/9; background:#080809; border-radius:10px; }
+.mu-screen { position:relative; }
+.mu-screen button:not([hidden]) {
+  position:absolute; inset:0; margin:auto; width:56px; height:56px; border-radius:50%; border:2px solid;
+  display:grid; place-items:center; background:#121219cf; color:white; cursor:pointer;
+}
+.mu-screen button:hover { background:#121219; }
 .mu-watch nav { margin-top:28px; }
 .mu-race { display:grid; grid-template-columns:1fr 42%; gap:24px; align-items:center; margin-bottom:20px; }
 .mu-race img { border-radius:10px; aspect-ratio:2.7; }

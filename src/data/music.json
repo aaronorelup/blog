@@ -1,6 +1,6 @@
 {
   "sets": [
-    {"title": "The Professional Audience", "duration": 1200, "audio": "/media/music/the-professional-audience.mp3", "art": "/labs/strange-signals/media/music/audience.webp", "page": "/labs/the-professional-audience/", "context": "Seat eight pays one yen per clap. Ten songs later, the applause sign goes dark."},
+    {"title": "The Professional Audience", "duration": 1200, "audio": "/media/music/the-professional-audience.mp3", "art": "/labs/strange-signals/media/music/audience.webp", "page": "/labs/the-professional-audience/", "context": "A TV studio pays its audience one yen per clap. The man in seat eight won’t clap, but his feet can’t keep still."},
     {"title": "All Six Lines Are Open", "page": "/labs/all-six-lines/", "audio": "/media/astra-as-a-dj/all-six-lines-are-open.mp3", "duration": 463.713, "art": "/labs/strange-signals/media/music/six.webp", "context": "A folding chair calls the station. Five more callers join the mix. Play the voices and DJ effects on six pads."}
   ],
   "singles": [
@@ -24,6 +24,13 @@
     {"title": "Half Price at 7:59", "audio": "/labs/strange-signals/media/audio/bento-mix-v1.mp3", "duration": 105.88236, "art": "/labs/strange-signals/media/audio/bento-v1.webp", "page": "/labs/strange-signals/ep/#02"},
     {"title": "The Platform Is Leaving", "audio": "/labs/strange-signals/media/audio/platform-mix-v1.mp3", "duration": 121, "art": "/labs/strange-signals/media/audio/platform-v1.webp", "page": "/labs/strange-signals/ep/#03"}
   ],
+  "musicBox": {
+    "title": "A training run you can hear",
+    "audio": "/media/three-ai-experiments/fable-training-run.mp3",
+    "duration": 92.55,
+    "art": "/media/three-ai-experiments/fable-training-run-lab-poster.webp",
+    "page": "/labs/training-run/"
+  },
   "racer": [
     {"title": "Neurofunk Overdrive", "duration": 95.06, "audio": "/media/music/jet-brigade/neurofunk-overdrive.mp3", "style": "Neurofunk"},
     {"title": "Retro Grid Runner", "duration": 95.01, "audio": "/media/music/jet-brigade/retro-grid-runner.mp3", "style": "Synthwave"},

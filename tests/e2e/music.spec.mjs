@@ -10,9 +10,39 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to bot
   await expect(page).toHaveURL(/\/music\/$/);
   await expect(page.locator('.mu-play').first()).toHaveRole('button');
   await expect(page.locator('.mu-player')).toBeHidden();
+  await expect(page.locator('#night .mu-play')).toHaveCount(9);
+  await expect(page.locator('.mu-top a[href="#gallery"]')).toBeVisible();
+  await expect(page.locator('#gallery .mu-play')).toHaveCount(3);
   await expect(page.locator('#tapes .mu-play')).toHaveCount(4);
   await expect(page.locator('#films .mu-art')).toHaveCount(11);
+  await expect(page.locator('#race .mu-play')).toHaveCount(21);
+  await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
+  await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
   await expect(page.locator('.mu-actions .mu-more').first()).toHaveAttribute('href','/labs/the-professional-audience/');
   await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
   expect(requests).toEqual([]);
+});
+
+test('music-2 · Space activates the focused ticket control without starting the set', async ({ page }) => {
+  await page.route('**/the-professional-audience.mp3', route => route.abort());
+  await page.goto('/labs/the-professional-audience/');
+  await expect(page.locator('#list .track')).toHaveCount(10);
+  await page.locator('#flip').press('Space');
+  await expect(page.locator('#liner')).toBeVisible();
+  await page.locator('#clap').press('Space');
+  await expect(page.locator('#yen')).toHaveText('0001');
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true);
+});
+
+test('music-3 · the poster starts the selected animatic on the first click', async ({ page }) => {
+  const requests = [];
+  await page.route('**/*.mp4', route => {
+    requests.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  await page.goto('/music/shift-animatic/');
+  await expect(page.locator('video')).toHaveAttribute('preload', 'none');
+  expect(requests).toEqual([]);
+  await page.getByRole('button', { name: 'Play The first dive' }).click();
+  await expect.poll(() => requests[0]).toBe('/media/still-on-shift/previs.mp4');
 });
