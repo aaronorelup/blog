@@ -161,7 +161,7 @@ function build() {
   {
     const w = 0.15, h = 0.21;
     lantern.add(kit.part(new BoxGeometry(w, h, w), kit.M.lampPaper, [0, 0.05 + h / 2, 0], null, 0));
-    lantern.add(kit.part(new BoxGeometry(w - 0.035, 0.012, w - 0.035), kit.M.lampGlow, [0, 0.062 + h, 0], null, 0));
+    // The paper glows through the sides. The solid wooden cap covers it from above.
     lantern.add(kit.merge([
       { geo: new BoxGeometry(w + 0.05, 0.035, w + 0.05), pos: [0, 0.045, 0] },
       { geo: new BoxGeometry(w + 0.03, 0.022, w + 0.03), pos: [0, 0.05 + h, 0] },

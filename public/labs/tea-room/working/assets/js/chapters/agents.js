@@ -154,7 +154,7 @@ export function mount(host, options) {
     return !!(m && m.scene && m.whole);
   }
 
-  function frame(q, t) {
+  function frame(q, t, pointer) {
     if (!laid) layout();
     if (pending > 0) return false;
     var p = q < 0 ? q : q * options.span();
@@ -171,7 +171,7 @@ export function mount(host, options) {
     var dq = clamp((p - P0) / LT);
     if (RM) dq = view.stops[Math.min(view.stops.length - 1, Math.floor(dq * view.stops.length * 0.9999))];
     // (once the set has left the frame in the turn to the lantern's corner, the terminal in its glass is not drawn)
-    if (!tvGone && !view.frame(dq, time)) return false;
+    if (!tvGone && !view.frame(dq, time, undefined, options.parallax && pointer)) return false;
 
     // a phone's room has no set of its own in the machines chapter: there it comes up into the frame as the bench goes,
     // already showing the terminal (it has no machine's picture to change from)

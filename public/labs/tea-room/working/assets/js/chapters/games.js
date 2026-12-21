@@ -127,7 +127,7 @@ export function mount(host, options) {
   // the second world: its stills and depth come with the chapter, its footage only when the reader is near it
   import('./games-bonk.js').then(function (m) {
     if (!alive) return;
-    bonk = m.mount(bonkEl, { reduced: RM, held: HELD, redraw: options.redraw });
+    bonk = m.mount(bonkEl, { lobbyOnly: options.lobbyOnly, reduced: RM, held: HELD, redraw: options.redraw });
     options.redraw();
   }).catch(function (err) {
     bonkGone = true;
@@ -337,7 +337,7 @@ export function mount(host, options) {
     }
     // the second world: Megabonk comes across from the right, the view goes on into it (its second loop, her arrival,
     // starts as its card lets go and rides up), and it goes back the way it came. With motion off: cuts.
-    var bk = 0, bpart = T.bonk > 0 && p >= T.bonk + 0.95 ? 1 : 0;
+    var bk = 0, bpart = !options.lobbyOnly && T.bonk > 0 && p >= T.bonk + 0.95 ? 1 : 0;
     var bonkDue = !lead && T.bonk > 0 && !bonkGone && (RM ? p >= T.bonk - 0.5 && p < T.bonkOut + 0.28 : p > T.bonk - 0.78 && p < T.bonkOut + 0.55);
     if (bonk && bonk.lost()) bonkGone = true;
     if (!lead && bonk && T.bonk > 0 && bonk.ready()) {

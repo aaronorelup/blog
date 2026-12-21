@@ -77,7 +77,7 @@ export function mount(host, options) {
     if (!alive) return;
     try {
       play = m.mountPlay({
-        canvas: canvas, hand: section, held: HELD, reduced: RM, img: IMG + 'room.webp', back: IMG + 'room-back.webp', redraw: options.redraw,
+        canvas: canvas, hand: section, manual: options.manual, held: HELD, reduced: RM, img: IMG + 'room.webp', back: IMG + 'room-back.webp', redraw: options.redraw,
         top: { tag: pick(top, '.tb-tag'), hint: pick(top, '.tb-hint'), hintText: pick(top, '.tb-hint span'), count: pick(top, '.tb-count') }
       });
       play.resize();
@@ -225,7 +225,7 @@ export function mount(host, options) {
         // the track: stretched so that its end comes as the first post comes up (the posts pass beside the huddle)
         var rr = r * 3.2 / Math.max(1.5, pTrack);
         // (motion off: the doorway's view with the box shut, then cuts to the huddle, and to the step back for the posts)
-        prog = RM ? (rr < 0.5 ? 0 : rr < 2.5 ? 0.6 : 1.0) : trackAt(rr);
+        prog = RM && options.manual ? (p < 4 ? 0.30 : 0.6) : RM ? (rr < 0.5 ? 0 : rr < 2.5 ? 0.6 : 1.0) : trackAt(rr);
         if (RM) rect = prog === 0 || !play ? door : play.rectAt(prog);
         // (a narrow screen turns to the box sooner: its doorway's view leaves the box half off the screen's left edge)
         else if (rr < 1.0) rect = mixRect(door, play ? play.rectAt(0.3) : door, ss(0, narrow ? 0.6 : 1, rr));
@@ -252,6 +252,16 @@ export function mount(host, options) {
       }
     }
     // (once the camera turns to the bench the toys are let be: no hand, no tag, no count over the bench's tabs)
+    // Keep the lid and the latch clear of the desktop caption, then
+    // ease back to the wide view as the cast lands on the floor.
+    if (options.manual && rect && hp >= 1 && W > 900) {
+      rect.x -= Math.min(rect.x, rect.w * 0.15) * ss(0, 0.8, rr) * (1 - ss(0.30, 0.48, prog));
+    }
+    if (options.manual && rect && hp >= 1 && play && play.phone) {
+      var close = play.rectAt(0.30);
+      close.y = PH - close.h;
+      rect = mixRect(rect, close, ss(0, 0.88, rr) * (1 - ss(0.30, 0.48, prog)));
+    }
     var hand = roomOn && hp >= 1 && active && turned <= 0 && !packed;
     if (play && roomOn) play.frame(rect, packed ? 0 : prog, active ? dt : 0, hand);
     else if (play) play.idle();

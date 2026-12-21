@@ -387,7 +387,7 @@ export function mount(host, options = {}) {
   let mouse = null, hot = -1, lastQ = 0, lastT = 0;
   const quad = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
 
-  function frame(q, time, pointer) {
+  function frame(q, time, pointer, lean) {
     if (!built) return false;
     q = clamp(q); lastQ = q; lastT = time;
     const S = STOPS;
@@ -398,6 +398,13 @@ export function mount(host, options = {}) {
     // the camera
     const c = built.cam(q);
     camera.position.set(c[0], Math.max(0.3, c[1]), c[2]); target.set(c[3], c[4], c[5]);
+    if (lean && !calm) {
+      const amount = Math.min(0.64, camera.position.distanceTo(target) * 0.054);
+      const yaw = Math.atan2(c[0] - c[3], c[2] - c[5]);
+      camera.position.x += Math.cos(yaw) * lean.x * amount;
+      camera.position.z -= Math.sin(yaw) * lean.x * amount;
+      camera.position.y = Math.max(0.3, camera.position.y - lean.y * amount * 0.58);
+    }
     camera.fov = c[6]; camera.lookAt(target); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     right.setFromMatrixColumn(camera.matrixWorld, 0);
     // the scenes, and the light of whichever the camera is with

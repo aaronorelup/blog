@@ -203,7 +203,7 @@ export function mount(host, options = {}) {
     const heroPx = tall ? 0.88 * W : Math.min(0.46 * W, 0.92 * H);
     f = heroPx * DH / 1.5; cx = W / 2; cy = cy0 = (tall ? 0.48 : 0.53) * H;
     sp = start ? start(W, H) : null;
-    A = tall || options.straight ? 0 : 0.5; B = tall && !options.straight ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
+    A = tall ? 0 : options.straight ? 0.118 : 0.5; B = tall && !options.straight ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
     const off = tall ? 0.22 : 0.62;
     Emax = tall ? 2.55 : 1.72; Tmax = (Emax + 0.12) * H - cy;
     moonE = tall ? 2.18 : 1.46; moonX = tall ? 0.68 : 0.64; moonR = tall ? 0.17 * W : 0.068 * W;
@@ -249,7 +249,7 @@ export function mount(host, options = {}) {
       const a = p.a;
       p.ww = tall ? (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.36 : 1.22) : (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.22 : 1.55 * a);
       p.wh = p.ww / a;
-      p.X = options.straight ? (tall ? 0 : 0.58) : tall ? p.s * 0.1 : p.s * (A + off);
+      p.X = options.straight ? (tall ? 0 : 0.58 + p.s * 0.24) : tall ? p.s * 0.1 : p.s * (A + off);
       p.Y = options.straight ? EYE + (tall ? 0.33 : 0.06) : tall ? EYE + p.s * (B + off) : EYE + 0.06 * Math.sin(p.i * 2.4);
       p.Z = Z0 + p.i * DZ;
       p.bw = f * p.ww / DH; p.bh = p.bw / a;
@@ -675,6 +675,7 @@ export function mount(host, options = {}) {
     }
 
     state.index = walking ? hero : -1; state.k = k; state.open = openIdx; state.flats = flats;
+    state.tilt = T / Tmax;
     state.phase = q < QA ? 'turn' : T > 0.5 * Tmax ? 'sky' : 'walk';
     return state;
   }

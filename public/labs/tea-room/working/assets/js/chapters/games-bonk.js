@@ -48,6 +48,7 @@ var FRAG = [
 ].join('\n');
 
 export function mount(host, options) {
+  var parts = options.lobbyOnly ? PARTS.slice(0, 1) : PARTS;
   var RM = options.reduced, HELD = options.held, alive = true;
   host.innerHTML = '<img class="gm-bonk-still" data-k="0" alt="" decoding="async"><img class="gm-bonk-still" data-k="1" alt="" decoding="async" hidden>' +
     '<canvas class="gm-bonk-gl" hidden></canvas><div class="gm-bonk-hold"></div>';
@@ -62,7 +63,7 @@ export function mount(host, options) {
     var dec = function () { (im.decode ? im.decode() : Promise.resolve()).then(go, go); };
     if (im.complete && im.naturalWidth) dec(); else { im.addEventListener('load', dec, { once: true }); im.addEventListener('error', go, { once: true }); }
   }
-  PARTS.forEach(function (P, i) {
+  parts.forEach(function (P, i) {
     // (each still covers the screen about where its own loop closes in: games.css has the lobby's place)
     stills[i].style.objectPosition = stills[i].style.transformOrigin = (P.at[0] * 100).toFixed(1) + '% ' + (P.at[1] * 100).toFixed(1) + '%';
     stills[i].src = IMG + P.still + '.webp';
@@ -105,7 +106,7 @@ export function mount(host, options) {
       var at = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
       ['pic', 'dep', 'fit', 'lean', 'dim'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
       gl.uniform1i(loc.pic, 0); gl.uniform1i(loc.dep, 1);
-      PARTS.forEach(function (P, i) {
+      parts.forEach(function (P, i) {
         tex[i].pic = texture(); tex[i].dep = texture();
         if (got[i].still) put(tex[i].pic, stills[i]);
         var d = new Image(); d.decoding = 'async'; d.src = IMG + P.depth + '.webp';
@@ -126,10 +127,11 @@ export function mount(host, options) {
   // ------------------------------------------------------------------ the loops (asked for only when the reader is near)
   var asked = false, playing = false;
   function near() {
+    if (options.lobbyOnly) return;  // Keep the still and its depth shader, without either movie.
     if (asked || !moving) return; asked = true;
     // (a reader who asked their browser to save data keeps the stills: they still lean with the view)
     if (navigator.connection && navigator.connection.saveData) return;
-    PARTS.forEach(function (P, i) {
+    parts.forEach(function (P, i) {
       var v = document.createElement('video');
       v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.disableRemotePlayback = true;
       v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.tabIndex = -1;

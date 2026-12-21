@@ -346,7 +346,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
 #about .warm {background-image:linear-gradient(90deg,#0e0f22af,#0c0c1ada 45%,#0b0d1cf0),url(/labs/tea-room/working/assets/img/film/garden-night.webp)}
 #now .warm {background-position:60% 80%;background-size:130%;background-image:linear-gradient(90deg,#260a1899,#0c0c1cdf),var(--art)}
 [data-room=home] #controls nav {pointer-events:auto}
-.still #again {display:none}
 @media (max-width:900px), (max-aspect-ratio:10/11) {
   #home::before {background:linear-gradient(transparent 25%,#0c0d1e30 35%,#0c0d1ef7 59%,#0c0d1e)}
   .moon {display:none}

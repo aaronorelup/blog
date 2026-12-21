@@ -211,7 +211,20 @@ export function mountPlay(o) {
     } else if (state === 'returning') toy.pivot.visible = false;
     countText = toys.length < CAST.length ? `${toys.length} of ${CAST.length} toys in the box` : '';
     dirty = true; o.redraw();
-  }, () => { loaded = true; dirty = true; o.redraw(); });
+    if (!o.manual) return;
+    // Upload a model's surfaces as it arrives. Binding all twenty for
+    // the first time during the burst would stall the opening animation.
+    toy.pivot.traverse(node => {
+      if (!node.isMesh) return;
+      for (const material of [].concat(node.material)) {
+        for (const value of Object.values(material)) if (value?.isTexture) renderer.initTexture(value);
+      }
+    });
+  }, () => {
+    if (!alive) return;
+    loaded = true; dirty = true; o.redraw();
+    if (o.manual) renderer.compileAsync?.(scene, camera).catch(() => {});
+  });
 
   /* -------------------------------------------------------------- the hand */
   const ray = { ox: 0, oy: PAINT.HC, oz: 0, dx: 0, dy: 0, dz: -1 };
@@ -338,7 +351,7 @@ export function mountPlay(o) {
   o.hand.addEventListener('lostpointercapture', lost);
   o.hand.addEventListener('touchmove', onTouchMove, { passive: false });
 
-  function openByHand() { forced = true; forcedAt = prog; burst(); hinted = false; hint(); o.redraw(); }
+  function openByHand() { forced = true; forcedAt = prog; if (RM) settle(); else burst(); hinted = false; hint(); o.redraw(); }
   const onHint = () => { if (state === 'closed') openByHand(); };
   elHint.addEventListener('click', onHint);
 
@@ -387,7 +400,7 @@ export function mountPlay(o) {
   let prog = 0, lastProg = -1, acc = 0, frames = 0, firstFrame = true, need = false, lastRect = '';
   function resize() {
     layout();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, o.manual ? 1.4 : 2);
     renderer.setPixelRatio(dpr); renderer.setSize(vw, vh, false);
     box.setPlace(lay.box.x, lay.box.z, lay.scale);
     mouth.set(lay.box.x, box.bounds.y1 + 0.05, lay.box.z);
@@ -411,11 +424,11 @@ export function mountPlay(o) {
   }
   function tick(dt) {
     if (prog !== lastProg) { lastProg = prog; dirty = true; }
-    if (RM) { if (state !== 'open' && toys.length && prog >= Y_CLOSE) settle(); else if (state === 'open' && prog < Y_CLOSE) { for (const t of toys) { t.body.on = false; t.pivot.visible = false; } state = 'closed'; box.setOpen(0, true); dirty = true; } }
-    else {
-      if (forced && prog < Math.min(forcedAt - 0.04, Y_CLOSE)) forced = false;
-      if (forced && prog < 0.004 && forcedAt > 0.03) forced = false;
-      const want = prog >= Y_BURST || forced || (state === 'open' && prog >= Y_CLOSE);
+    if (RM && !o.manual) { if (state !== 'open' && toys.length && prog >= Y_CLOSE) settle(); else if (state === 'open' && prog < Y_CLOSE) { for (const t of toys) { t.body.on = false; t.pivot.visible = false; } state = 'closed'; box.setOpen(0, true); dirty = true; } }
+    else if (!RM) {
+      if (!o.manual && forced && prog < Math.min(forcedAt - 0.04, Y_CLOSE)) forced = false;
+      if (!o.manual && forced && prog < 0.004 && forcedAt > 0.03) forced = false;
+      const want = o.manual ? forced : prog >= Y_BURST || forced || (state === 'open' && prog >= Y_CLOSE);
       if (want && state !== 'open') { if (STILL || firstFrame) settle(); else burst(); }
       else if (!want && state === 'open') { if (STILL || firstFrame) { for (const t of toys) { t.body.on = false; t.pivot.visible = false; } state = 'closed'; box.setOpen(0, true); dirty = true; } else goHome(); }
     }
@@ -476,6 +489,13 @@ export function mountPlay(o) {
     rectAt: (t) => { layout(); return rectAt(t, {}); },
     get phone() { return phone; },
     get state() { return state; },
+    get loaded() { return loaded; },
+    close() { forced = false; if (RM) { for (const t of toys) { t.body.on = false; t.pivot.visible = false; } state = "closed"; box.setOpen(0,true); } else goHome(); dirty = true; o.redraw(); },
+    open() {
+      if (state !== 'closed' || !toys.length) return;
+      if (RM) settle(); else openByHand();
+      o.redraw();
+    },
     get ready() { return roomIn; },
     resize,
     // one frame: r is the part of the painting the camera sees ({x, y, w, h}, painting pixels), p the box's track,

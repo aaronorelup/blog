@@ -13,10 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aaronorelup.com/tea-room/evening.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="cup.svg">
+<link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/labs/tea-room/working/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/labs/tea-room/working/assets/css/diorama.css">
 <link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-ground.webp">
+<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/room.webp">
+<link rel="modulepreload" href="/labs/tea-room/working/assets/lib/three.module.min.js">
 <script type="importmap">{"imports":{"three":"/labs/tea-room/working/assets/lib/three.module.min.js","scenes/":"/labs/tea-room/working/assets/js/chapters/"}}</script>
 <script type="module" src="tour.js"></script>
 </head>
@@ -30,7 +34,18 @@
   <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
 </svg>
 <header id="mast">
-  <a class="signature" href="#home" aria-label="The Tea Room, home"><img src="cup.svg" alt=""> Aaron Orelup</a>
+  <div class="signature"><button type="button" id="coin" aria-label="Flip Aaron’s portrait" title="Give me a spin"><span><img src="/aaron.webp" alt=""><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false" class="coin-svg">
+                      <circle cx="50" cy="50" r="50" fill="#211F33"></circle>
+                      <circle cx="50" cy="50" r="41" fill="none" stroke="#3A3550" stroke-width="2"></circle>
+                      <circle cx="50" cy="47" r="26" fill="#3A3050" opacity="0.55"></circle>
+                      <circle cx="50" cy="47" r="19" fill="#5A4331" opacity="0.7"></circle>
+                      <rect x="37" y="34" width="26" height="30" rx="2" fill="#FFD892"></rect>
+                      <rect x="41" y="38" width="18" height="22" rx="1" fill="#FFF0C8"></rect>
+                      <rect x="33" y="30" width="34" height="5" rx="1.6" fill="#4A2F1C"></rect>
+                      <rect x="34" y="63" width="32" height="4.6" rx="1.4" fill="#4A2F1C"></rect>
+                      <rect x="31" y="68" width="38" height="4" rx="1.4" fill="#3B2416"></rect>
+                      <path d="M37 34 V64 M63 34 V64 M50 34 V64" stroke="#8A5E28" stroke-width="1.5" opacity="0.55"></path>
+                    </svg></span></button><a href="#home" aria-label="The Tea Room, home">Aaron Orelup</a></div>
   <nav aria-label="Main">
     <a class="journal" href="/ledger/">The Ledger <svg><use href="#out"/></svg></a>
     <button class="outline" data-rooms aria-haspopup="dialog"><svg><use href="#menu"/></svg> Rooms</button>
@@ -38,7 +53,7 @@
 </header>
 <main>
   <section id="home" data-title="The garden" data-guide="Start at the front door">
-    <div class="garden scenery" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="door"></div><div class="lawn"></div></div>
+    <div class="garden scenery" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="door"><div id="parlor"></div></div><div class="lawn"></div></div>
     <a href="#tv" class="garden-tv" aria-label="Watch Evening Television"></a>
     <div class="intro">
       <p class="eyebrow ornament">Welcome to</p>
@@ -49,17 +64,17 @@
       <button class="link" data-rooms>Choose a room</button></div>
     </div>
   </section>
-  <section id="tv" data-title="Evening television" data-guide="A painting show, a Moon base and a twist">
-    <div class="scenery room-blue"></div>
+  <section id="tv" data-title="Evening television" data-guide="Painting, moonlight and a café full of maths">
+    <div class="scenery room-blue"></div><div id="afterglow" aria-hidden="true"></div>
     <div class="spread">
       <div class="screening">
-        <div class="telecast"><img alt="" id="still"><span></span><button id="screen" class="circle"><svg><use href="#play"/></svg></button></div>
+        <div class="telecast"><div class="broadcast"><img alt="" id="still"><video muted loop playsinline id="trailer" aria-hidden="true"></video><div id="effects" aria-hidden="true"></div></div><span></span><button id="screen"><i></i></button></div>
         <div id="episodes" class="choices" role="group" aria-label="Episodes"></div>
       </div>
       <div class="copy">
         <p class="eyebrow">I Love My Evening Television</p>
-        <h2>A quiet show.<br><em>Until minute 20.</em></h2>
-        <p>I wanted to see how much of a TV show AI could make from one prompt. I gave a crew of agents the writing, art and sound. My rule for the half-hour shows was simple. Give me twenty calm minutes, then let something go wrong.</p>
+        <h2>A quiet show.<br><em>Then a twist.</em></h2>
+        <p>I wanted to see how much of a TV show AI could make from one prompt. I gave a crew of agents the writing, art and sound. For the first two, I asked for twenty calm minutes before anything went wrong. Then I tried a café full of mathematicians.</p>
         <div class="note" aria-live="polite"><h3 id="ep-title"></h3><p id="ep-story"></p></div>
         <div class="actions"><button id="watch" class="primary"></button><a id="making" class="link">How we made it</a></div>
       </div>
@@ -106,13 +121,13 @@
       <a class="link" href="/ledger/modding-megabonk/">How the tail jump works</a>
     </div>
   </section>
-  <section id="art" data-title="Art" data-guide="Three forest lanterns and a sky of pictures">
+  <section id="art" data-title="Art" data-guide="Meet my characters under the lanterns">
     <div class="caption art-caption">
       <h2>Lantern gallery</h2>
       <p>I keep coming back to the same characters. Can I change the light, the setting, even the medium, and still recognise them?</p>
       <div class="actions"><button class="primary" id="enlarge">View artwork</button><a class="link" href="#sky">Look up</a></div>
     </div>
-    <div class="sky-caption"><h2>Pick a picture in the sky</h2><button id="gallery" class="link">See the whole collection</button></div>
+    <div class="sky-caption"><h2>Pick a lantern in the sky</h2><button id="gallery" class="link">See the whole collection</button></div>
     <div id="constellation" aria-label="Pictures in the sky"></div>
   </section>
   <section id="toybox" data-title="3D & animation" data-guide="Open a box of different Jefries">
@@ -120,15 +135,24 @@
       <p class="eyebrow">3D &amp; animation</p><h2>Why so many Jefries?</h2>
       <p>They’re all attempts at the same character. I want a cheaper, faster way to get exactly the model I picture. So I gave AI agents tools to build her shape by shape, then tried generating her from a single image.</p>
       <p>Some versions could walk. The one that looked most like her couldn’t bend. <a class="link" href="/ledger/jefrie-in-3d/">Compare the methods</a></p>
-      <p class="hint">Pick up a model to see how I made it.</p>
-      <button class="link" id="again">Open the box again</button>
+      <button class="primary" id="again" disabled>Open the box</button>
+      <p class="hint" id="toy-hint" aria-live="polite">Click the chest to let them out.</p>
     </div>
   </section>
-  <section id="machines" aria-label="On the way to the terminal">
-    <a class="aside-link" href="/ledger/teardown-lab/">From <i>Earthlight</i>’s Moon base. See how I built these machines <svg><use href="#right"/></svg></a>
+  <section id="machines" aria-label="Teardown Lab">
+    <div class="caption lab-caption">
+      <p class="eyebrow">From the Moon in Earthlight</p>
+      <h2>Teardown Lab</h2>
+      <p>What would it take to build a base on the Moon? I made little working machines so you can look inside while they’re on the job.</p>
+      <div id="vehicles" role="group" aria-label="Pick a machine"><button aria-pressed="true">DRAY</button><button aria-pressed="false">MOLE-1</button></div>
+      <p id="job" aria-live="polite"></p>
+      <div id="xray" role="group" aria-label="Machine view"><button aria-pressed="true">Whole</button><button>Cut away</button><button>Isolate</button></div>
+      <p class="hint" id="lab-hint">Move your mouse to look around.</p>
+      <a class="link" href="/ledger/teardown-lab/">Explore the full lab</a>
+    </div>
   </section>
   <section id="agents" data-title="Working with AI agents" data-guide="Follow one job through a team of AIs">
-    <div class="caption agent-caption" aria-live="polite"><h2></h2><p></p><a class="link"></a></div>
+    <div class="caption agent-caption" aria-live="polite"><h2></h2><p></p><a class="link"></a><div id="fieldnote" role="tooltip"></div></div>
   </section>
   <section id="learning" data-title="Learning to build with AI" data-guide="Turn the pages of my first experiments">
     <article id="flat-book"></article>
@@ -137,35 +161,22 @@
   <section id="site" data-title="This website" data-guide="Take the tea house apart, layer by layer">
     <div class="site-card"></div>
     <div class="caption site-caption"><h2>Inside this website</h2><p>This house is a way to find your way around my site. Take off the roof and you can see where the journal, games and lessons live.</p>
-    <a class="link" href="/ledger/what-my-website-runs-on/">How I built the site</a></div>
+    <div class="actions"><a class="link" id="site-post" href="/ledger/what-my-website-runs-on/">How I built the site</a><a id="site-extra" class="link" href="/stats/">Live stats</a></div></div>
   </section>
-  <section id="projects" data-title="Projects" data-guide="Open the drawers in the basement workshop">
-    <div class="scenery cellar"></div>
+  <section id="projects" data-title="Projects" data-guide="Explore my basement workshop">
     <div class="spread">
       <div class="cabinet">
-        <h2>The project drawers</h2>
-        <div id="drawers" role="group" aria-label="Project drawers"></div>
+        <div id="drawers" role="group" aria-label="Workshop stations"></div>
         <a class="link" href="/projects/">Browse every project <svg><use href="#out"/></svg></a>
       </div>
       <div class="copy workshop">
         <p class="eyebrow">Downstairs &nbsp; / &nbsp; The workshop</p>
         <div id="sample" aria-live="polite"></div>
-        <div id="samples" role="group" aria-label="Projects in this drawer"></div>
+        <div id="samples" role="group" aria-label="Projects at this station"></div>
       </div>
     </div>
   </section>
-  <section id="courses" data-title="Courses" data-guide="Two ways into the lessons">
-    <div class="scenery warm"></div>
-    <div class="school">
-      <p class="eyebrow">Courses</p><h2>Where would you like to start?</h2>
-      <div class="lessons">
-        <a href="/courses/the-hidden-curriculum/"><div></div><h3>The Hidden Curriculum <svg><use href="#right"/></svg></h3><p>My first AI projects stalled on things like file paths and secret keys. I made a free video course about the steps I wish someone had shown me.</p></a>
-        <a href="/courses/i-love-my-evening-television/"><div></div><h3>Evening Television <svg><use href="#right"/></svg></h3><p>What does a Moon base have to do with an oil painting show? Follow the connections across the series in nine short lessons, all built from one source.</p></a>
-      </div>
-    </div>
-  </section>
-  <section id="now" data-title="Now" data-guide="Hear the latest mix on my desk">
-    <div class="scenery warm"></div>
+  <section id="now" data-title="Now" data-guide="My latest mix and the tools on my desk">
     <div class="spread">
       <a class="latest" href="/labs/all-six-lines/"><img loading="lazy" src="/media/previews/astra-as-a-dj.webp" alt="Play the All Six Lines Are Open DJ set"><span>All Six Lines Are Open</span></a>
       <div class="copy"><p class="eyebrow">On my desk &nbsp; / &nbsp; December 2026</p>
@@ -173,11 +184,11 @@
       <p>I picked six of my favourite tracks and asked Astra to mix them. We nearly cut a song because the singer sounded wrong. He needed nine bars to finish a line. We’d given him eight.</p>
       <p>On take three, we changed the band instead. Listen at 3:06 for the two breaths he finally gets to take.</p>
       <div class="actions"><a href="/labs/all-six-lines/" class="primary">Play the set <svg><use href="#right"/></svg></a><a href="/ledger/astra-as-a-dj/" class="link">How it came together</a></div>
+      <p class="tools"><b>On my desk</b> I’m mainly working with Codex right now. I also use Claude Code, and I test how far I can get running models on my laptop.</p>
       <a href="/now/" class="link">More of what I’m doing</a></div>
     </div>
   </section>
   <section id="about" data-title="About me" data-guide="A little about me and how to say hello">
-    <div class="scenery warm"></div>
     <div class="letter">
       <img loading="lazy" src="/aaron.webp" alt="Aaron Orelup">
       <div><p class="eyebrow">About me</p><h2>I’m Aaron Orelup.</h2>
@@ -188,6 +199,7 @@
     </div>
   </section>
 </main>
+<div id="passage" aria-hidden="true"></div>
 <footer id="controls">
   <div id="where" aria-live="polite"><span id="number"></span><span id="room-name"></span></div>
   <div id="steps" role="group" aria-label="Explore this room"></div>

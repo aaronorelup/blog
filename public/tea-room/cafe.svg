@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+ <defs>
+  <radialGradient id="m"><stop stop-color="#ffe5bd"/><stop offset="1" stop-color="#ae7e61"/></radialGradient>
+  <radialGradient id="c"><stop stop-color="#211213"/><stop offset=".8" stop-color="#4d2619"/><stop offset="1" stop-color="#bc7638"/></radialGradient>
+  <filter id="grain"><feTurbulence baseFrequency=".01 .023" numOctaves="4" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="shadow"><feDropShadow dx="-7" dy="10" stdDeviation="7" flood-color="#331d17" flood-opacity=".55"/></filter>
+  <g id="cup" filter="url(#shadow)">
+   <circle r="92" fill="#e8ceaa" stroke="#6b3526" stroke-width="4"/><circle r="84" fill="none" stroke="#207879" stroke-width="4"/>
+   <circle r="74" fill="#b49168"/><ellipse cx="60" rx="18" ry="12" fill="none" stroke="#fff6d6" stroke-width="9"/>
+   <circle r="60" fill="#f6dfb7" stroke="#fff2d7" stroke-width="6"/><circle r="49" fill="url(#c)"/>
+   <path d="M-29 -27Q-5 -51 24 -33" stroke="#ffdb9b" stroke-width="5" opacity=".63" fill="none"/>
+  </g>
+  <g id="pen" filter="url(#shadow)"><rect x="-9" y="0" width="18" height="215" rx="8" fill="#202632"/><path fill="#ffbf68" d="M-9 202h18v16l-9 26-9-26Z M-9 79h18v5H-9Z"/><path stroke="#e69a48" stroke-width="5" d="M4 12v58"/></g>
+  <pattern id="tile" patternUnits="userSpaceOnUse" width="70" height="61"><path d="M0 0h35l18 30-18 31H0l-17-31Z" stroke="#335558" stroke-width="2" fill="#7cbbb3"/><path d="M35 0h35v61H35l18-31Z" stroke="#7a4a2e" stroke-width="2" fill="#f2c178"/></pattern>
+ </defs>
+ <rect width="960" height="540" fill="#3c2622"/><ellipse cx="480" cy="260" rx="528" ry="409" fill="url(#m)" stroke="#df9d56" stroke-width="18"/>
+ <rect width="960" height="540" filter="url(#grain)" opacity=".31" style="mix-blend-mode:multiply"/>
+ <g filter="url(#shadow)" transform="rotate(-9 440 270)">
+  <rect x="230" y="79" width="503" height="358" rx="14" fill="#2d4144" stroke="#bc9151" stroke-width="7"/>
+  <path d="M246 94Q330 68 480 100Q593 77 717 99V410Q605 392 480 420Q368 392 246 410Z" fill="#ffedc9"/>
+  <path d="M480 100V420" stroke="#b19274" stroke-width="4"/>
+  <text x="360" y="159" text-anchor="middle" font-family="Georgia,serif" font-size="58" fill="#893826" font-style="italic">Sorry</text>
+  <g fill="none" stroke="#604236" stroke-width="3"><path d="M819 35l38 48M286 190h146M280 368h121m-120-23h148m-145-23h110"/><circle cx="352" cy="253" r="48"/><path d="M304 253h96l-35-46-43 78Z"/></g>
+  <rect x="515" y="138" width="166" height="151" fill="url(#tile)"/>
+  <text x="511" y="340" font-family="Georgia,serif" font-size="31" fill="#26323b" font-style="italic">1 + 2 + 3 + …</text>
+ </g>
+ <use href="#cup" transform="translate(155 111) rotate(-45)"/><use href="#cup" transform="translate(791 35) rotate(23) scale(.86)"/>
+ <use href="#cup" transform="translate(834 415) rotate(153)"/><use href="#cup" transform="translate(181 506) rotate(211) scale(.81)"/>
+ <use href="#pen" transform="translate(158 221) rotate(-12)"/><use href="#pen" transform="translate(808 133) rotate(19)"/>
+</svg>
