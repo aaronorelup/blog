@@ -6,6 +6,9 @@ import { drawShell, icon } from './tape-shell.js';
 const queue = [...music.sets, ...music.singles, ...music.night, ...music.gallery,
   ...music.tapes, ...music.racer, music.musicBox];
 const byFile = new Map(queue.map(track => [track.audio, track]));
+// Resume any previous mix at the same point in the current release.
+const savedFiles = new Map(queue.flatMap(track =>
+  (track.previousAudio || []).map(file => [file, track])));
 
 export function startDeck(library) {
   const key = 'ao:tape:v1';
@@ -20,8 +23,7 @@ export function startDeck(library) {
   function read() {
     try {
       const x = JSON.parse(sessionStorage.getItem(key));
-      // Resume the latest mix at the same time when a saved tab names its predecessor.
-      const track = byFile.get(x?.track) || (x?.track && queue.find(item => item.previousAudio === x.track));
+      const track = byFile.get(x?.track) || savedFiles.get(x?.track);
       if (!x || (x.track != null ? !track : !Number.isInteger(x.i) || !records[x.i]) || !Number.isFinite(x.t) ||
           !Number.isFinite(x.v) || x.v < 0 || x.v > 1) return null;
       return { ...(track ? { track: track.audio } : { i: x.i }),
