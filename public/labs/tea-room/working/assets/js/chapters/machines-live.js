@@ -233,9 +233,13 @@ export function createLive(machine, holder, { onReady, onFail, nap = false, lite
   const reconcile = () => {
     if (dead || !ready || asleep || cooling()) return;
     try {
-      if (!jobOn) { startJob(); return; }
-      if (applied.view !== machine.view) { setView(); return; }
-      if (step()) { settledAt = 0; return; }
+      // Some consoles have their own running clock and accept a look
+      // directly on frame(). They need neither a timeline nor UI presses.
+      if (!machine.present) {
+        if (!jobOn) { startJob(); return; }
+        if (applied.view !== machine.view) { setView(); return; }
+        if (step()) { settledAt = 0; return; }
+      }
       // nothing left to change: it is shown after a run of smooth frames with its camera at rest, or put to sleep
       // until it is wanted
       if (!shown) {
@@ -245,7 +249,7 @@ export function createLive(machine, holder, { onReady, onFail, nap = false, lite
       }
     } catch (e) { fail('reconcile'); }
   };
-  const lookAtRest = () => typeof machine.aim === 'function' || lookStill >= 8;
+  const lookAtRest = () => !!machine.present || typeof machine.aim === 'function' || lookStill >= 8;
   const step = () => {
     const partNames = machine.allParts, want = wanted;
     if (machine.kind === 'set') {
@@ -336,26 +340,30 @@ export function createLive(machine, holder, { onReady, onFail, nap = false, lite
   // turned by what machines.js asks, eased over a fraction of a second of real time (the same on any frame rate)
   const camera = (c, state) => {
     const v = machine.cam;
-    const az = v.az + aim.az, el = (v.el != null ? v.el : c.el / D2R) + aim.el;
+    const unit = v.degrees ? 1 : D2R;
+    const az = v.az + aim.az, el = (v.el != null ? v.el : c.el / unit) + aim.el;
     const now = performance.now(), dt = Math.min(0.25, Math.max(0, (now - camT) / 1000)); camT = now;
-    if (!cam) cam = { az: c.az / D2R, el: c.el / D2R, d: c.d };
+    if (!cam) cam = { az: c.az / unit, el: c.el / unit, d: c.d };
     // (unseen, or just woken: straight to its place, nothing to ease from)
     const k = snap || !shown ? 1 : 1 - Math.exp(-dt / 0.35);
     cam.az += (az - cam.az) * k; cam.el += (el - cam.el) * k;
     if (v.d) cam.d += (v.d - cam.d) * k;
     snap = false;
-    const o = { ...c, az: cam.az * D2R, el: Math.max(-15, Math.min(70, cam.el)) * D2R };
+    const o = { ...c, az: cam.az * unit, el: Math.max(-15, Math.min(70, cam.el)) * unit };
     if (v.d) o.d = cam.d;
     if (v.sy != null) o.sy = v.sy;
     if (v.sx != null) o.sx = v.sx;
     // the camera's aim held on the machine itself (the page's own aim comes after it, a little behind)
-    const a = typeof machine.aim === 'function' && state && state.pose ? machine.aim(state.pose) : null;
+    const a = machine.target ? machine.target(state) : machine.aim && state?.pose ? machine.aim(state.pose) : null;
     if (a && a.length === 3 && a.every(Number.isFinite)) { o.tx = a[0]; o.ty = a[1]; o.tz = a[2]; }
     return o;
   };
   const wrapFrame = () => {
     const orig = stage.frame;
-    stage.frame = function (state, c, look) {
+    stage.frame = function (state, c, look, ...rest) {
+      // PAWN and the lander put the look before the camera. The lander
+      // additionally needs the lab clock in its fourth argument.
+      if (machine.lookFirst) [c, look] = [look, c];
       coolF++; frames++;
       last = state;
       // the run of smooth frames; the page's own aim at rest
@@ -366,10 +374,11 @@ export function createLive(machine, holder, { onReady, onFail, nap = false, lite
         if (lookWas) lookStill = Math.abs(c.tx - lookWas[0]) + Math.abs(c.ty - lookWas[1]) + Math.abs(c.tz - lookWas[2]) < 0.004 ? lookStill + 1 : 0;
         lookWas = [c.tx, c.ty, c.tz];
       }
-      if (!dead && jobOn && applied.view === machine.view && c && typeof c.az === 'number') {
+      if (!dead && (machine.present || (jobOn && applied.view === machine.view)) && c && typeof c.az === 'number') {
         try { c = camera(c, state); } catch (e) { /* the page's own camera */ }
       }
-      const out = orig.call(this, state, c, look);
+      if (machine.present) look = machine.present(look, wanted.mode);
+      const out = machine.lookFirst ? orig.call(this, state, look, c, ...rest) : orig.call(this, state, c, look, ...rest);
       if (veilOn && frames >= veilOff) veilDown(veilTurned() ? 150 : machine.job.fade || 700);
       return out;
     };
@@ -377,6 +386,7 @@ export function createLive(machine, holder, { onReady, onFail, nap = false, lite
 
   // every control this file will press must be there, or the machine stays on its still and film
   const controlsOk = () => {
+    if (machine.present) return !!stage && typeof stage.frame === 'function';
     const words = [machine.view, ...Object.values(machine.modes)];
     machine.open.forEach((o) => { if (o.part) words.push(o.part); });
     if (words.some((w) => !find(w))) return false;

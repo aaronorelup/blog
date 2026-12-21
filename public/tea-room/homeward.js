@@ -3,13 +3,12 @@
 import {acquire,release} from 'scenes/learning/house.js'
 const ease=t=>t*t*(3-2*t)
 const path=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
-export function mount(host,{gate=false}) {
+export function mount(host) {
   const world=acquire()
   const {renderer,camera,scene,canvas}=world
-  const name=gate?'torii':'return'
   let dirty=true
   function frame(p,t,point) {
-    if (world.claim(host,name) || dirty) {
+    if (world.claim(host,'return') || dirty) {
       dirty=false
       for(const piece of world.pieces) {
         piece.obj.position.copy(piece.home)
@@ -36,14 +35,13 @@ export function mount(host,{gate=false}) {
     const table=tall?[1.4,1.8,2.4,-3.2,1.5,-4.6,58]:[1.1,1.6,1.4,-2.48,1.35,-4.63,46]
     const door=[.2,2,8.6,0,1.7,-1,tall?58:44]
     let pos
-    if (gate) pos=path([0,2.75,34,0,2.6,7,50],[0,2.2,12,0,2,1,52],p)
-    else if (p<0) pos=path([1.1,.53,1.7,-1,.63,-2,56],table,p+1)
+    if (p<0) pos=path([1.1,.53,1.7,-1,.63,-2,56],table,p+1)
     else pos=p<.46 ? path(table,door,p/.46) : path(door,garden,(p-.46)/.54)
     const [x,y,z,a,b,c,fov]=pos
     camera.position.set(x+.3*point.x,y-.16*point.y,z)
     camera.lookAt(a,b,c)
     camera.fov=fov
-    if(tall && !gate) camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.278*ease(Math.max(0,p)),innerWidth,innerHeight)
+    if(tall) camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.278*ease(Math.max(0,p)),innerWidth,innerHeight)
     camera.updateProjectionMatrix()
     world.burn(t,()=>1)
     world.petals.update(t)

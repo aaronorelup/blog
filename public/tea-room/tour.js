@@ -1,4 +1,4 @@
-import { createJourney, glideLength, travel, warmGarden } from './journey.js'
+import { createJourney, glideLength, travel } from './journey.js'
 import { POSTS, MORE } from 'scenes/learning/posts.js'
 import { makeGarden } from 'scenes/toybox-garden.js'
 import { collections, images, setupDialogs, number, enlarge, pictures } from './collections.js'
@@ -34,7 +34,7 @@ const shots = {
 }
 const names = {
   games:['Storm Bell Fighter','Jefrie in Megabonk'],
-  art:['First lantern','Second lantern','Third lantern','Sky gallery'],
+  art:['Jefrie','BloodTailor','Echo','Sky gallery'],
   learning:['First projects','Monster game','A missing lesson','An AI’s log','More lessons'],
   agents:agents.map(a=>a[0]),site:['The house','Take off the roof','Inside the rooms']
 }
@@ -132,7 +132,6 @@ function finish() {
     c.section.removeAttribute('style')
     c.section.style.removeProperty('--copy')
   }
-  $('#passage').style.opacity=0
   root.classList.remove('travelling')
   if (current!==m.to) activate(m.to)
   restore()
@@ -155,9 +154,9 @@ function go(index, instant=false) {
   const m=motion={from,to:index,a,b,adjacent,forward:index>from,start:0,elapsed:0,
     duration:adjacent || a.c===b.c ? glideLength(index>from?a:b,index>from?b:a) : 490}
   clearTimeout(warmTimer)
+  if (b.c.id==='art' && a.c!==b.c) artStop(b)
   prime(b.c)
   if (a.c.id==='music') $('#audio').pause()
-  if (a.c.id==='games' && b.c.id==='art' || b.c.id==='games' && a.c.id==='art') warmGarden()
   draw()
 }
 function jump(id) {
@@ -213,7 +212,7 @@ window.addEventListener('keydown',e=>{
 const base = '/labs/tea-room/working/assets/'
 const styles = new Map()
 const custom={machines:'./moon.js',projects:'./workshop.js',now:'./homeward.js',about:'./homeward.js'}
-const moduleFor=id=>import(custom[id] || 'scenes/'+(id==='art'?'art-scene':id)+'.js')
+const moduleFor=id=>import(id==='art'?'./gallery.js':custom[id] || 'scenes/'+id+'.js')
 function prime(c) {
   if (c && shots[c.id] && !c.pending && !c.scene && !c.failed) mount(c)
 }
@@ -275,7 +274,7 @@ async function mount(c) {
         desk:{title:'The Ledger',sub:'The writing desk',href:'/ledger/'},
         table:{title:'Right now',sub:'The tea table',href:'#now'}
       },
-      pictures:pictures.slice(0,3),straight:true,still:reduced,onChange:draw
+      pictures:pictures.slice(0,3),still:reduced,onChange:draw
     })
     c.pending = null
     c.scene.resize()
@@ -292,6 +291,16 @@ function pauseScenes() {
   for (const c of sections) c.scene?.setActive(!pause && c===stops[current].c)
   if (document.hidden) $('#audio').pause()
   draw()
+}
+function artStop({c,i}) {
+  if (i<3) {
+    $('.art-caption h2').textContent=pictures[i].character
+    $('.art-caption p').textContent=pictures[i].story
+    $('#enlarge').textContent=pictures[i].weather?'Step into the picture':'View artwork'
+  }
+  c.section.classList.toggle('looking-up',i===3)
+  c.section.classList.toggle('caption-right',i===1)
+  if (i<3) $('#enlarge').onclick=()=>enlarge(i)
 }
 function activate(index) {
   const prev = stops[current]?.c
@@ -360,15 +369,7 @@ function activate(index) {
       'I built a tool to read my sessions back, one action at a time.'
     ][i]
   }
-  if (c.id==='art') {
-    if (i<3) {
-      $('.art-caption h2').textContent=pictures[i].title
-      $('.art-caption p').textContent=pictures[i].story
-      $('#enlarge').textContent='Step into the picture'
-    }
-    c.section.classList.toggle('looking-up',i===3)
-    if (i<3) $('#enlarge').onclick=()=>enlarge(i)
-  }
+  if (c.id==='art') artStop(s)
   if (c.id==='site') {
     const [title,story,slug,label,href,extra]=[
       ['Inside this website','I write about the site itself, right down to the bills. Nearly all the code came from AI. What does it actually take to keep the whole thing running?', 'what-my-website-runs-on','What it costs','/ledger/','Read The Ledger'],
@@ -430,11 +431,6 @@ function picture(s,pose,ms,raw=false) {
     }
     if (custom[c.id]) q=pose
     c.whole=scene.frame(q,t,point)
-    if (c.id==='art') {
-      const lift=clamp(scene.state.tilt||0)
-      c.section.style.setProperty('--lift',lift)
-      c.section.classList.toggle('sky-rising',lift>0.001)
-    }
     if (c.whole) c.section.classList.add('painted')
   } catch(e) {fallback(c,e)}
 }
@@ -465,7 +461,7 @@ function render(ms) {
     const t=clamp(m.elapsed/m.duration)
     if (m.a.c===m.b.c && t>=.5 && current!==m.to) activate(m.to)
     progress(m.from+(m.to-m.from)*ease(t))
-    travel(m,t,ms,picture,point)
+    travel(m,t,ms,picture)
     if (t>=1) finish()
   }
   const active=stops[current].c
@@ -523,7 +519,6 @@ function preload(index) {
     // Nearby rooms load in the background. The lunar simulator stays
     // asleep until the camera moves towards it.
     prime(following)
-    if (c.id==='games') warmGarden()
     const later=sections[n+2]
     if (later && shots[later.id]) {
       moduleFor(later.id).catch(()=>{})

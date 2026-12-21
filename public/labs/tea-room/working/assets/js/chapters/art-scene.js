@@ -200,10 +200,10 @@ export function mount(host, options = {}) {
   function layout() {
     W = host.clientWidth || 1; H = host.clientHeight || 1; tall = W / H < 0.9;
     DPR = Math.min((doc.defaultView && doc.defaultView.devicePixelRatio) || 1, 1.5);
-    const heroPx = tall ? 0.88 * W : Math.min(0.46 * W, 0.92 * H);
+    const heroPx = tall ? 0.88 * W : Math.min(0.46 * W, (options.shortWalk ? 0.73 : 0.92) * H);
     f = heroPx * DH / 1.5; cx = W / 2; cy = cy0 = (tall ? 0.48 : 0.53) * H;
     sp = start ? start(W, H) : null;
-    A = tall ? 0 : options.straight ? 0.118 : 0.5; B = tall && !options.straight ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
+    A = tall ? 0 : options.shortWalk ? 0.23 : 0.5; B = tall && !options.shortWalk ? 0.66 : 0; EYE = tall ? 1.85 : 1.6;
     const off = tall ? 0.22 : 0.62;
     Emax = tall ? 2.55 : 1.72; Tmax = (Emax + 0.12) * H - cy;
     moonE = tall ? 2.18 : 1.46; moonX = tall ? 0.68 : 0.64; moonR = tall ? 0.17 * W : 0.068 * W;
@@ -249,8 +249,8 @@ export function mount(host, options = {}) {
       const a = p.a;
       p.ww = tall ? (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.36 : 1.22) : (a >= 1.25 ? 1.5 : a >= 0.8 ? 1.22 : 1.55 * a);
       p.wh = p.ww / a;
-      p.X = options.straight ? (tall ? 0 : 0.58 + p.s * 0.24) : tall ? p.s * 0.1 : p.s * (A + off);
-      p.Y = options.straight ? EYE + (tall ? 0.33 : 0.06) : tall ? EYE + p.s * (B + off) : EYE + 0.06 * Math.sin(p.i * 2.4);
+      p.X = options.shortWalk && tall ? 0 : tall ? p.s * 0.1 : p.s * (A + off);
+      p.Y = options.shortWalk && tall ? EYE + 0.33 : tall ? EYE + p.s * (B + off) : EYE + 0.06 * Math.sin(p.i * 2.4);
       p.Z = Z0 + p.i * DZ;
       p.bw = f * p.ww / DH; p.bh = p.bw / a;
       const top = p.Y + p.wh / 2;
@@ -546,7 +546,7 @@ export function mount(host, options = {}) {
 
     // --- the pictures
     const clear = [];                                     // where a picture hangs: no firefly is drawn across it
-    const skyIn = options.straight ? 0 : ss(N - 3.2, N - 1.4, k);                // the sky fills as the grove thins
+    const skyIn = options.shortWalk ? ss(N - 0.8, N + 0.35, k) : ss(N - 3.2, N - 1.4, k);                // the sky fills as the grove thins
     const skyMin = tall ? 40 : 54 * Math.sqrt(W / 1440), skyMax = tall ? 118 : 156 * Math.sqrt(W / 1440);
     for (let i = 0; i < N; i++) {
       const p = P[i], kr = k - i, u = clamp(kr / 1.3);
@@ -574,7 +574,7 @@ export function mount(host, options = {}) {
         haloO = 0.5 + 0.5 * (1 - ss(DH, 10, d));
         gO = u < 0.5 ? (1 - ss(3.5, 9, d)) * (1 - u * 2) * grove * (tall ? 0.8 : 1) : 0;
       } else {                                                       // in the sky
-        const vis = ss(i + 1.5, i + 2.6, k) * skyIn;
+        const vis = options.shortWalk ? 0 : ss(i + 1.5, i + 2.6, k) * skyIn;
         if (vis <= 0.002) { hide(p); glowOff(p); continue; }
         const t = mod(p.e + time * 0.0045, 1), r = river(t);     // it drifts up the river, and comes round again
         sx = (r.x + (p.xs - 0.5) * r.spread) * W - px * (6 + 26 * r.n) + Math.sin(time * 0.27 + p.ph) * 6 * (0.3 + r.n);
@@ -676,6 +676,7 @@ export function mount(host, options = {}) {
 
     state.index = walking ? hero : -1; state.k = k; state.open = openIdx; state.flats = flats;
     state.tilt = T / Tmax;
+    state.skyOffset = T - Tmax;
     state.phase = q < QA ? 'turn' : T > 0.5 * Tmax ? 'sky' : 'walk';
     return state;
   }

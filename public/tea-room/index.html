@@ -128,7 +128,7 @@
       <div class="actions"><button class="primary" id="enlarge">View artwork</button><a class="link" href="#sky">Look up</a></div>
     </div>
     <div class="sky-caption"><h2>Pick a lantern in the sky</h2><button id="gallery" class="link">See the whole collection</button></div>
-    <div id="constellation" aria-label="Pictures in the sky"></div>
+    <div id="constellation" hidden aria-label="Pictures in the sky"></div>
   </section>
   <section id="toybox" data-title="3D & animation" data-guide="Open a box of different Jefries">
     <div class="caption toy-caption">
@@ -143,8 +143,8 @@
     <div class="caption lab-caption">
       <p class="eyebrow">From the Moon in Earthlight</p>
       <h2>Teardown Lab</h2>
-      <p>What would it take to build a base on the Moon? I made little working machines so you can look inside while they’re on the job.</p>
-      <div id="vehicles" role="group" aria-label="Pick a machine"><button aria-pressed="true">DRAY</button><button aria-pressed="false">MOLE-1</button></div>
+      <p>I built the machines from my Moon story so you can take them apart while they work.</p>
+      <div id="vehicles" role="group" aria-label="Pick a machine"><button aria-pressed="true">DRAY</button><button aria-pressed="false">MOLE-1</button><button aria-pressed="false">FINCH</button><button aria-pressed="false">LOOM</button><button aria-pressed="false">PAWN</button><button aria-pressed="false">Lander</button></div>
       <p id="job" aria-live="polite"></p>
       <div id="xray" role="group" aria-label="Machine view"><button aria-pressed="true">Whole</button><button>Cut away</button><button>Isolate</button></div>
       <p class="hint" id="lab-hint">Move your mouse to look around.</p>
@@ -199,7 +199,6 @@
     </div>
   </section>
 </main>
-<div id="passage" aria-hidden="true"></div>
 <footer id="controls">
   <div id="where" aria-live="polite"><span id="number"></span><span id="room-name"></span></div>
   <div id="steps" role="group" aria-label="Explore this room"></div>

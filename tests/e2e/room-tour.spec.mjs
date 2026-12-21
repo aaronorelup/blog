@@ -31,14 +31,19 @@ test('A new visitor can reach a show, choose a room and play a song', async ({ p
 test('The sky opens a picture, keeps the chosen spot and offers the full gallery', async ({ page }) => {
   await page.goto(url + '#sky');
   const sky = page.locator('#constellation button');
-  await expect(sky).toHaveCount(45);
+  const count = await sky.count();
+  expect(count).toBeGreaterThanOrEqual(12);
+  await expect(page.locator('#art')).toHaveClass(/painted/);
+  await expect(sky.first()).toBeInViewport();
+  await expect.poll(() => sky.locator('img').evaluateAll(images =>
+    images.every(image => image.naturalWidth > 0))).toBe(true);
   await sky.first().click();
   const picture = page.locator('#inside img');
   const first = await picture.getAttribute('src');
   await page.keyboard.press('ArrowRight');
   await expect(picture).not.toHaveAttribute('src', first);
   await page.locator('#all-art').click();
-  expect(await page.locator('#inside [data-art]').count()).toBeGreaterThan(45);
+  await expect(page.locator('#inside [data-art]')).toHaveCount(count + 3);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/#sky$/);
   await expect(sky.first()).toBeVisible();
@@ -101,4 +106,40 @@ test('Megabonk stays on the lobby image and loads neither movie', async ({ page 
   await expect(page.locator('#games .gm-bonk-still').first()).toHaveAttribute('src', /bonk-lobby\.webp/);
   await expect(page.locator('#games')).toHaveClass(/painted/);
   expect(movies).toEqual([]);
+});
+
+test('Megabonk and the first lantern share a scrolling edge', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Desktop motion');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(url + '#games-2');
+  await expect(page.locator('#games')).toHaveClass(/painted/);
+  await page.locator('#next').click();
+  await page.waitForFunction(() => {
+    const game = document.querySelector('#games');
+    const art = document.querySelector('#art');
+    const edge = game.getBoundingClientRect().bottom;
+    return edge > 0 && edge < innerHeight && Math.abs(edge - art.getBoundingClientRect().top) < 1 &&
+      getComputedStyle(art).opacity === '1' && getComputedStyle(game).opacity === '1';
+  });
+  await expect(page).toHaveURL(/#art$/, { timeout: 15_000 });
+  await expect(page.locator('.art-caption h2')).toHaveText('Jefrie');
+  await expect(page.locator('#passage')).toHaveCount(0);
+  await expect(page.locator('#art .gg-pic')).toHaveCount(3);
+  await expect(page.locator('#steps button')).toHaveCount(4);
+  await expect(page.locator('#steps button').nth(1)).toHaveAttribute('aria-label', 'BloodTailor');
+  await expect(page.locator('#steps button').nth(2)).toHaveAttribute('aria-label', 'Echo');
+});
+
+test('Each lunar machine has a motion-free view and description', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url + '#machines');
+  const vehicles = page.locator('#vehicles button');
+  await expect(vehicles).toHaveCount(6);
+  for (const [i, name] of ['DRAY', 'MOLE-1', 'FINCH', 'LOOM', 'PAWN', 'Resupply 6'].entries()) {
+    await vehicles.nth(i).click();
+    await expect(vehicles.nth(i)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#job')).toContainText(name);
+    await expect.poll(() => page.locator('.simulator img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  await expect(page.locator('.simulator iframe')).toHaveCount(0);
 });

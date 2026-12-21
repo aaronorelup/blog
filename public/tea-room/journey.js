@@ -48,20 +48,13 @@ export function createJourney(garden,images) {
     }
   }
 }
-let gate, loading
-export function warmGarden() {
-  if (!loading) loading=import('./homeward.js').then(module=>{
-    gate=module.mount($('#passage'),{gate:true})
-    if (document.documentElement.dataset.room==='games') gate.frame(0,0,{x:0,y:0})
-  }).catch(()=>{})
-}
 export function glideLength(a,b) {
   if(a.c===b.c) return {agents:2350,learning:1720,art:b.i===3?2850+(2-a.i)*680:2050,site:2500,games:1850}[a.c.id] || 1400
-  return {home:3850,tv:1530,music:2800,film:2650,games:3360,art:3600,toybox:1900,machines:3310,agents:3950,learning:3100,site:3550,projects:2450,now:3260}[a.c.id]||1450
+  return {home:3850,tv:1530,music:2800,film:2650,games:1600,art:4700,toybox:1900,machines:3310,agents:3950,learning:3100,site:3550,projects:2450,now:3260}[a.c.id]||1450
 }
 // Draw every join in the same coordinate system in either direction. Panels
 // disappear before the camera passes them, then settle at the destination.
-export function travel(m,t,ms,draw,point) {
+export function travel(m,t,ms,draw) {
   const a=m.forward?m.a:m.b, b=m.forward?m.b:m.a, u=m.forward?t:1-t, v=ease(u)
   const left=a.c.id, from=a.c.section, to=b.c.section
   const renderA=(p=a.pose,raw=false)=>draw(a,p,ms,raw)
@@ -69,6 +62,7 @@ export function travel(m,t,ms,draw,point) {
   const copy=(el,k)=>el.style.setProperty('--copy',k)
   if (a.c===b.c) {
     copy(from,1-ramp(t,.08,.39)+ramp(t,.61,.96))
+    if (left==='art' && b.i===3) copy(from,1-ramp(u,0,.2)+ramp(u,.9,1))
     if (left==='art' && a.c.scene) {
       const sc=a.c.scene
       // The camera tips only after it has passed the last picture.
@@ -117,21 +111,34 @@ export function travel(m,t,ms,draw,point) {
       break
     }
     case 'games': {
-      overlay(gate?.72:.25,.95)
-      if (u<.27 || !gate) renderA()
-      if (u>.57 || !gate) renderB((b.c.scene?.qOf(0) || 0)*ramp(u,.61,1),true)
-      if (gate) {
-        const k=ramp(u,.05,.91)
-        $('#passage').style.opacity=ramp(u,.02,.26)*(1-ramp(u,.66,.96))
-        gate.frame(k,ms/1000,point)
+      // Two opaque pages share one edge, even in reverse. The last game
+      // stays at its resting pose until its entire page has left the screen.
+      const height=from.clientHeight, y=Math.round(height*v)
+      renderA()
+      renderB()
+      copy(from,1);copy(to,1)
+      to.style.opacity=1
+      from.style.transform='translate3d(0,'+(-y)+'px,0)'
+      to.style.transform='translate3d(0,'+(height-y)+'px,0)'
+      break
+    }
+    case 'art': {
+      // The gallery and the toy room share a frame of the garden. Hand off
+      // there, before walking to the door, with no dissolve through the box.
+      copy(from,1-ramp(u,0,.07))
+      const join=.4
+      const garden=a.c.scene?.gardenReady()
+      if (!garden || !b.c.scene) {
+        renderA();renderB();overlay(.08,.72)
+      } else if (u<join) {
+        to.style.opacity=0
+        renderA(1+ease(u/join),true)
+      } else {
+        to.style.opacity=1
+        renderB(mix(-.8,3.75,part(u,join,1)),true)
       }
       break
     }
-    case 'art':
-      overlay(.19,.39)
-      if (u<.40) renderA(mix(.975,.825,part(u,0,.37)),true)
-      renderB(mix(-.8,3.75,part(u,.14,1)),true)
-      break
     case 'toybox':
       if (u<.85) renderA()
       from.style.transform='scale('+(1+.45*v)+')'

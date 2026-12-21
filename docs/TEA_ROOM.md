@@ -6,13 +6,17 @@ the production tour can still load the original art, models, fonts and scene mod
 from `public/labs/tea-room/working/assets/`. Keep those assets and the garden gallery pictures.
 
 In `public/tea-room/`, edit room text and the dated Now entry in `index.html`.
-`collections.js` holds the music, five episodes and gallery (three feature pictures and
-45 sky lanterns). `tour.js` handles navigation and preloading. A wheel gesture or swipe starts
+`collections.js` holds the music, five episodes and artwork viewer. The three character
+lanterns and sky selections live in `art/selection.js`. Each numbered image has a small
+`-sm.webp` for the sky and a full-size WebP for the viewer. `gallery.js` connects the
+original forest to the toy room using the garden layers and the shared sky height.
+`tour.js` handles navigation and preloading. A wheel gesture or swipe starts
 one timed camera move in `journey.js`. The native scrollbar follows at the end. Reduced motion
 and direct entry links such as `#music`, `#sky` and `#learning-2` settle directly on a pose.
 The 13 rooms share a route with an interactive lunar interlude (`moon.js`) between
-the toy box and agents. `workshop.js` builds the basement and `homeward.js` uses the book's
-house for the torii gate and the return to the garden. The old courses link opens the last
+the toy box and agents. It runs one of six original simulators at a time.
+`workshop.js` builds the basement and `homeward.js` uses the book's
+house for Now and the return to the garden. The old courses link opens the last
 spread of the book.
 `evening.jpg` is the sharing image. Check the built page with
 `npm run e2e -- --project=desktop room-tour.spec.mjs`. Use the deployed site to check streaming

@@ -145,14 +145,8 @@ main>section:not(.active) * {pointer-events:none!important}
 #film .film-caption p {font-size:var(--ui)}
 #art:not(.looking-up) {cursor:zoom-in}
 .art-caption {cursor:auto}
-#art:not(.looking-up) :is(#constellation,.sky-caption),.looking-up .art-caption {display:none}
+#art:not(.looking-up) .sky-caption,.looking-up .art-caption {display:none}
 .sky-caption {position:absolute;top:var(--bar);left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:2em}
-#constellation {display:grid;position:absolute;inset:calc(var(--bar) + 4em) 7vw calc(var(--bar) + 2vh);grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:2vh 2vw}
-#constellation button {position:relative;min-height:0;min-width:0;transform:rotate(-3deg) translateY(6%)}
-#constellation button:nth-child(even) {transform:rotate(3deg) translateY(-6%)}
-#constellation button:nth-child(3n) {transform:rotate(-1deg) scale(.9)}
-#constellation img {height:100%;width:auto;max-width:100%;margin:auto;object-fit:cover;border:2px solid #e7c181;border-radius:3px;box-shadow:0 0 24px #ffc86f2e}
-#constellation button:hover,#constellation button:focus-visible {transform:scale(1.13);z-index:2}
 #toybox .tb-count {display:none}
 #toybox .tb-hint {bottom:var(--bar)}
 .aside-link {position:absolute;bottom:var(--bar);left:var(--pad);background:#121224d9;padding:.7em 1em;font-size:var(--ui);text-decoration:none}
@@ -306,8 +300,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   .book-caption {display:none}
   .agent-caption {left:50%;transform:translateX(-50%);font-size:15px}
   .sky-caption {top:calc(var(--bar) + .7em);flex-direction:column;gap:.5em}
-  #constellation {grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);inset:calc(var(--bar) + 7em) 5vw calc(var(--bar) + 3vh)}
-  #constellation img {max-height:100%}
   #projects .spread {gap:2vh}
   #drawers {display:grid;grid-template-columns:1fr 1fr;margin:.8em auto;width:100%}
   #drawers button {height:6.6vh;min-height:40px;margin:auto}

@@ -1,10 +1,10 @@
 // Things to watch, hear and try. The tour has one shared viewer, so sound and
 // keyboard focus stay with the thing that the visitor actually opened.
 import { PROJECTS } from 'scenes/projects/data.js'
-import { PICTURES } from 'scenes/art-pictures.js'
+import { pictures } from './art/selection.js'
+export { pictures }
 
 const $ = selector => document.querySelector(selector)
-const artPath = '/labs/tea-room/tests/garden-gallery/img/pictures/'
 export const images = '/labs/tea-room/working/assets/img/'
 export const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 export const number = n => String(n).padStart(2, '0')
@@ -189,30 +189,7 @@ function projects() {
   })
 }
 
-// The short walk is deliberately separate from the much larger sky.
 const wall='wallpapers-nobody-saw'
-const newer=[
-  {title:'BloodTailor and Jefrie',slug:wall,file:'sept-bloodtailor',weather:'rain',cast:true,
-    story:'These two keep turning up in my games, films and wallpapers. Open the picture to see them in the rain, then try directing the 3D versions.'},
-  {title:'Jefrie on the dome',slug:wall,file:'sept-climbing',weather:'cage',
-    story:'I spent five hours cutting the steel bars away from Jefrie and the storm clouds. Move your mouse in the picture to see why the order of those layers matters.'},
-  {title:'Yusef and the lantern',slug:'candy-machine',file:'early-yusef-lantern',weather:'snow',
-    story:'Yusef is another of my characters. This came out of my Candy Machine, a running series of small art experiments on my laptop. Look at how his lantern lights the snow.'},
-  {title:'Echo at the door',slug:'echo-the-borrowed-voice',file:'echo/storybook-doorway',weather:'rain'},
-  {title:'Jefrie by the fire',slug:wall,file:'pilot-source',clip:'wallpapers-nobody-saw/pilot-v016'},
-  {title:'A folding screen in motion',slug:'candy-machine',file:'folding-screen-tour',clip:'candy-machine/folding-screen-tour'},
-  {title:'The puppet fight',slug:'candy-machine',file:'puppet-kept-fight',clip:'candy-machine/puppet-kept-fight'},
-  {title:'Jefrie reading',slug:wall,file:'sept-reading'},
-  {title:'Echo delivers a letter',slug:'echo-the-borrowed-voice',file:'echo/delivery'},
-  {title:'The last move',slug:'crimson-coil',file:'final'},
-  {title:'Jefrie, cut from paper',slug:'paper-jefrie',file:'paper_jefrie',clip:'paper-jefrie/paper_jefrie'},
-  {title:'A walk through a painted room',slug:'candy-machine',file:'tea-room-tour',clip:'candy-machine/tea-room-tour'},
-  {title:'Jefrie, mid-spin',slug:wall,file:'sept-dancing'},
-  {title:'Jefrie asleep',slug:'candy-machine',file:'early-jefrie-asleep'},
-  {title:'A fight in three poses',slug:'candy-machine',file:'fight-keyframes',clip:'candy-machine/fight-keyframes'}
-].map(p=>({...p,w:1600,h:900,src:'/media/'+(p.file.includes('/')?'':p.slug+'/')+p.file+'.webp'}))
-const previous=PICTURES.map(p=>({...p,src:artPath+p.file+'.webp',thumb:artPath+'s/'+p.file+'.webp'}))
-export const pictures=[...newer,...previous]
 const tile = (p,i) => '<button data-art="'+i+'" title="'+p.title+'"><img loading="lazy" src="'+(p.thumb||p.src)+'" alt="'+p.title+'"></button>'
 let index = 0
 export function enlarge(i) {
@@ -278,16 +255,7 @@ function gallery() {
   show('<h2>The gallery</h2><div class="grid">'+pictures.map(tile).join('')+'</div>', 'collection')
 }
 function art() {
-  const sky=[15,46,5,22,2,53,17,66,26, 40,11,57,30,9,55,50,51,7, 37,6,3,1,33,0,10,27,29, 61,21,14,20,12,4,34,49,8, 43,24,16,54,13,69,39,25,62]
-  $('#constellation').innerHTML = sky.map(i=>tile(pictures[i],i)).join('')
-  $('#constellation').querySelectorAll('button').forEach((b,i)=>{
-    b.style.setProperty('--roll',Math.sin(i*4.6)*7+'deg')
-    b.style.setProperty('--drop',Math.cos(i*1.7)*16+'%')
-    b.style.setProperty('--dist',.7+((i*17)%7)/16)
-    b.style.setProperty('--speed',6+i%6+'s')
-    b.style.setProperty('--when',-i*1.36+'s')
-    if(pictures[sky[i]].clip || pictures[sky[i]].weather) b.classList.add('alive')
-  })
+  $('#constellation').innerHTML=pictures.slice(3).map((p,i)=>tile(p,i+3)).join('')
   $('#gallery').onclick = gallery
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-art]')
