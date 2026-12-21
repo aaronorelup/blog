@@ -20,7 +20,8 @@ export function startDeck(library) {
   function read() {
     try {
       const x = JSON.parse(sessionStorage.getItem(key));
-      const track = byFile.get(x?.track);
+      // Resume the latest mix at the same time when a saved tab names its predecessor.
+      const track = byFile.get(x?.track) || (x?.track && queue.find(item => item.previousAudio === x.track));
       if (!x || (x.track != null ? !track : !Number.isInteger(x.i) || !records[x.i]) || !Number.isFinite(x.t) ||
           !Number.isFinite(x.v) || x.v < 0 || x.v > 1) return null;
       return { ...(track ? { track: track.audio } : { i: x.i }),

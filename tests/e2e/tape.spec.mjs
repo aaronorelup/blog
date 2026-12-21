@@ -112,7 +112,7 @@ test('tape-3 · choosing the chair and a Music recording replaces the other queu
 
 test('tape-4 · the Bless You sampler takes over a paused or playing set without a second deck', async ({ page }) => {
   const body = silence();
-  await page.route('**/bless-you-in-advance.mp3', route => route.fulfill({
+  await page.route('**/bless-you-in-advance-v2.mp3', route => route.fulfill({
     status: 206, contentType: 'audio/wav', body,
     headers: { 'accept-ranges': 'bytes', 'content-range': 'bytes 0-' + (body.length - 1) + '/' + body.length },
   }));
@@ -139,4 +139,16 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
   await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(audio).toHaveJSProperty('paused', false);
   await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(9);
+});
+
+test('tape-5 · a tab saved during the first mix resumes at the same point in the recast', async ({ page }) => {
+  const track = '/media/music/bless-you-in-advance-v2.mp3';
+  await page.addInitScript(() => sessionStorage.setItem('ao:tape:v1', JSON.stringify({
+    track: '/media/music/bless-you-in-advance.mp3', t: 573, v: .65, play: false, view: 'slim',
+  })));
+  await page.goto('/music/');
+  await expect(page.locator('.mu-player audio')).toHaveAttribute('src', track);
+  await expect(page.locator('.mu-toggle')).toHaveAccessibleName('Play');
+  await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem('ao:tape:v1'))))
+    .toMatchObject({ track, t: 573, v: .65, play: false });
 });
