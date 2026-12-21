@@ -107,7 +107,12 @@ test('a folder that shows only some of its files answers the rest as not there, 
   const shown = await serve(get('/media/guitar-tabs-from-video/song-003.mp4'), env);
   assert.equal(shown.status, 200);
   assert.equal(shown.headers.get('X-Media-Source'), 'r2');
-  for (const path of ['/media/guitar-tabs-from-video/song-000.mp4', '/media/guitar-tabs-from-video%2Fsong-000.mp4', '/media/guitar-tabs-from-video/opus-blind-000.mp3', '/media/guitar-tabs-from-video/song-003.mp4.bak.mp4']) {
+  for (const path of [
+    '/media/guitar-tabs-from-video/song-000.mp4', '/media/guitar-tabs-from-video%2Fsong-000.mp4',
+    '/media/guitar-tabs-from-video/opus-blind-000.mp3', '/media/guitar-tabs-from-video/song-003.mp4.bak.mp4',
+    '/labs/strange-signals/media/backwards/backwards-840d73b433.mp3',
+    '/labs/strange-signals/media/backwards%2Fbackwards-d6d5c746e2.flac',
+  ]) {
     for (const method of ['GET', 'HEAD']) {
       const res = await serve(new Request(`https://aaronorelup.com${path}`, { method }), env);
       assert.equal(res.status, 404, `${method} ${path}`);

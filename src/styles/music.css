@@ -64,7 +64,7 @@
 .mu-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .mu-pair article { display:grid; grid-template-columns:34% 1fr; gap:18px; align-items:center; }
 .mu-pair .mu-row { margin:0; }
-.mu-pair img { aspect-ratio:1; }
+.mu-pair .mu-art img { aspect-ratio:1; }
 .mu-tapes { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .mu-tapes h3 { font-size:17px; }
 .mu-tape {
@@ -115,7 +115,6 @@
   .mu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .mu-pair article { display:block; }
   .mu-pair .mu-row { margin-top:14px; }
-  .mu-pair img { aspect-ratio:1.5; }
   .mu-tapes { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:730px) {
