@@ -185,9 +185,20 @@ document.querySelectorAll('[data-rooms]').forEach(b=>b.onclick = ()=>menu.showMo
 window.addEventListener('hashchange',()=>jump(location.hash.slice(1)))
 function onward() {
   if (current===stops.length-1) {
-    const leave=()=>location.assign('/')
-    if (!reduced && document.startViewTransition) document.documentElement.classList.add('leaving')
-    setTimeout(leave,reduced?0:260)
+    if (root.classList.contains('leaving')) return
+    if (reduced) {location.assign('/');return}
+    // Opt in only for the step back to the homepage garden. Other
+    // destinations are ordinary links and do not share a transition.
+    const style=document.createElement('style')
+    style.textContent='@view-transition {navigation:auto}'
+    document.head.append(style)
+    root.classList.add('leaving')
+    window.addEventListener('pageshow',()=>{
+      style.remove()
+      root.classList.remove('leaving')
+      draw()
+    },{once:true})
+    setTimeout(()=>location.assign('/'),260)
   } else go(adjacent(1))
 }
 next.onclick=onward

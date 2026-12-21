@@ -28,6 +28,16 @@ const {
     <Head title={title} description={description} image={await shareImage(Astro.url.pathname)} home />
     <script is:inline>
       (function () {
+        // Match the Tea Room's final garden for this arrival only.
+        if (document.referrer.startsWith(location.origin + '/tea-room/')) {
+          var entry = document.createElement('style');
+          entry.textContent = '@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.72s}';
+          document.head.append(entry);
+          addEventListener('pagereveal', function (event) {
+            if (event.viewTransition) event.viewTransition.finished.then(function () { entry.remove(); });
+            else entry.remove();
+          }, { once: true });
+        }
         var d = document.documentElement;
         if (!window.WebGLRenderingContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (new URLSearchParams(location.search).get('tier') === 'static') return;
