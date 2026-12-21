@@ -63,7 +63,7 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
   }));
   await page.goto('/music/');
   const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
-  expect(queue).toHaveLength(43);
+  expect(queue).toHaveLength(42);
   await page.locator('.mu-sets .mu-play').last().click();
   await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
   await page.locator('[data-nav=about]').click();
@@ -112,7 +112,7 @@ test('tape-3 · choosing the chair and a Music recording replaces the other queu
 
 test('tape-4 · the Bless You sampler takes over a paused or playing set without a second deck', async ({ page }) => {
   const body = silence();
-  await page.route('**/bless-you-in-advance-v3.mp3', route => route.fulfill({
+  await page.route('**/bless-you-in-advance-v4.mp3', route => route.fulfill({
     status: 206, contentType: 'audio/wav', body,
     headers: { 'accept-ranges': 'bytes', 'content-range': 'bytes 0-' + (body.length - 1) + '/' + body.length },
   }));
@@ -141,9 +141,9 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
   await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(9);
 });
 
-for (const take of ['', '-v2']) {
-  test('tape-5 · a tab saved during take ' + (take ? '02' : '01') + ' resumes on take 03', async ({ page }) => {
-    const track = '/media/music/bless-you-in-advance-v3.mp3';
+for (const [number, take] of Object.entries({ '01': '', '02': '-v2', '03': '-v3' })) {
+  test('tape-5 · a tab saved during take ' + number + ' resumes on take 04', async ({ page }) => {
+    const track = '/media/music/bless-you-in-advance-v4.mp3';
     await page.addInitScript(version => sessionStorage.setItem('ao:tape:v1', JSON.stringify({
       track: '/media/music/bless-you-in-advance' + version + '.mp3', t: 573, v: .65, play: false, view: 'slim',
     })), take);
@@ -162,8 +162,26 @@ test('tape-6 · rap comparison opens quietly even with another set playing in th
   await page.goto('/labs/bless-you-in-advance/#rap-test');
   await expect(page.locator('#voiceWindow')).toBeVisible();
   await expect(page.locator('#takes button')).toHaveCount(3);
+  await expect(page.locator('#takes [data-v="2"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#hear')).toHaveText('Play C');
   await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
   await expect(page.locator('#tea-tape')).toHaveCount(0);
-  await expect(page.locator('#download')).toHaveAttribute('href', /bless-you-in-advance-v3\.mp3$/);
-  await expect(page.locator('#take02')).toHaveAttribute('href', '/media/music/bless-you-in-advance-v2.mp3');
+  await expect(page.locator('#download')).toHaveAttribute('href', /bless-you-in-advance-v4\.mp3$/);
+  await expect(page.locator('#take03')).toHaveAttribute('href', '/media/music/bless-you-in-advance-v3.mp3');
+});
+
+test('tape-7 · the Voices link enters the lyric sheet with the saved mix paused', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('ao:tape:v1', JSON.stringify({
+    track: '/media/music/bless-you-in-advance-v3.mp3', t: 572, v: .6, play: true, view: 'slim',
+  })));
+  await page.goto('/labs/bless-you-in-advance/#voices');
+  await expect(page.locator('#voices')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#translations')).toBeVisible();
+  await expect(page.locator('#phrases .solo')).toHaveCount(30);
+  await expect(page.locator('#audio')).toHaveAttribute('src', '/media/music/bless-you-in-advance-v4.mp3');
+  await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
+  await expect(page.locator('#tea-tape')).toHaveCount(0);
+  await page.locator('#list').click();
+  await expect(page.locator('#translations')).toBeHidden();
+  await expect(page.locator('#songs')).toBeVisible();
 });
