@@ -129,7 +129,8 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
   const audio = page.locator('#audio');
   await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(audio).toHaveJSProperty('paused', true);
-  await expect.poll(() => audio.evaluate(a => Math.round(a.currentTime))).toBe(9);
+  // An early currentTime can be optimistic until the browser finishes seeking.
+  await expect.poll(() => audio.evaluate(a => a.readyState > 0 && !a.seeking && Math.round(a.currentTime))).toBe(9);
   await page.locator('#toggle').click();
   await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(9);
   await page.locator('header a').click();

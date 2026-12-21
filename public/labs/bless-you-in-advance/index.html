@@ -508,7 +508,7 @@ function lines(t){
  }
  return key('TRACK '+tw(i+1),tracks[i],'')
 }
-function refresh(t=a.currentTime){
+function refresh(t=seekIntent??a.currentTime){
  const i=track(t)
  if(current!==i){
   current=i
@@ -544,7 +544,7 @@ let activePhrase=-1, centeredPhrase=-1, following=true
 function followMusic(on){
  following=on
  followButton.setAttribute('aria-pressed',String(on))
- if(on)syncPhrases(a.currentTime,true)
+ if(on)syncPhrases(seekIntent??a.currentTime,true)
 }
 followButton.onclick=()=>followMusic(!following)
 for(const type of ['touchmove','wheel','pointerdown','keydown']){
@@ -664,7 +664,11 @@ function start(){
 function play(){if(a.paused)start();else a.pause()}
 function jump(t,run=true){
  stopSolo()
- t=Math.max(0,Math.min(1200,t));seekIntent=a.readyState===0?t:null;a.currentTime=t;refresh(t)
+ t=Math.max(0,Math.min(1200,t))
+ // WebKit can reset a stream to zero if it seeks before the duration is known.
+ seekIntent=a.readyState===0?t:null
+ if(seekIntent===null)a.currentTime=t
+ refresh(t)
  if(run)start()
 }
 a.onloadedmetadata=()=>{if(seekIntent!==null){a.currentTime=seekIntent;seekIntent=null}}
