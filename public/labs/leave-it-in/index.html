@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leave It In · Aaron Orelup</title>
+<meta name="description" content="Something skips in the first minute and they keep it. Twenty minutes in ten movements, with a studio log and a drawer you can play.">
+<meta name="theme-color" content="#101220">
+<meta property="og:title" content="Leave It In">
+<meta property="og:description" content="Something skips in the first minute and they keep it. Twenty minutes in ten movements.">
+<meta property="og:image" content="https://aaronorelup.com/labs/leave-it-in/cover.webp">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/zen-maru-gothic-700-latin.9d65f92a.woff2">
+<link rel="stylesheet" href="./room.css">
+<script src="./score.js" defer></script>
+<script src="./room.js" defer data-tape-loader></script>
+</head>
+<body data-scene="night">
+<div class="room" aria-hidden="true">
+ <svg class="pane" viewBox="0 0 400 400" preserveAspectRatio="none">
+  <defs><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+  <g filter="url(#soft)" fill="currentColor">
+   <path d="M92 20h86l-22 104H62z"/><path d="M190 20h86l-34 104h-74z"/><path d="M288 20h86l-46 104h-74z"/>
+   <path d="M59 136h94l-24 110H27z"/><path d="M165 136h74l-36 110h-62z"/><path d="M251 136h74l-48 110h-62z"/>
+   <path d="M24 258h102l-25 118H-10z"/><path d="M138 258h62l-39 118h-48z"/><path d="M212 258h62l-51 118h-50z"/>
+  </g>
+ </svg>
+ <svg class="crack" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <path pathLength="1" d="M462 1000l-14-62 19-71-31-58 12-84-22-39-86-27 4-70 21-88-15-92 18-81-23-70 11-83-24-71 9-104"/>
+  <path pathLength="1" d="M448 938l66 9 77-18 60 21 63-31 16-88-13-90 19-97-17-88 14-104-22-74 20-93-11-81 17-104"/>
+  <path pathLength="1" d="M349 548l-72-14-61 21-83-27-54 16-79-9"/>
+  <path pathLength="1" d="M731 354l71-19 54 22 66-25 78 12"/>
+ </svg>
+</div>
+
+<header class="top">
+ <a class="door" href="/music/"><span class="arrow" aria-hidden="true">←</span> Music</a>
+ <a class="take" href="/media/music/leave-it-in.mp3" download>MP3 <span aria-hidden="true">↓</span></a>
+</header>
+
+<main>
+ <section class="left" aria-label="Player">
+  <h1 aria-label="Leave It In"><span aria-hidden="true">Leave It In<i class="again">n</i></span></h1>
+  <p class="lede">Ollie has all the taste and no hands. Ike can play anything. Something skips in the first minute and they keep it.</p>
+  <div class="deck">
+   <div class="reels" aria-hidden="true">
+    <div class="reel" id="feed"><i></i><img src="./reel.webp" alt="" width="420" height="420" draggable="false"></div>
+    <div class="reel" id="wind"><i></i><img src="./reel.webp" alt="" width="420" height="420" draggable="false"></div>
+    <svg class="path" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M16 0Q60 50 150 50H250Q340 50 384 0"/></svg>
+    <b class="head"></b>
+   </div>
+   <p class="now"><span id="num">1</span><b id="title">Leave It In</b><span id="note"></span></p>
+   <input type="range" id="seek" aria-label="Seek" min="0" max="1200" step=".1" value="0">
+   <div class="times"><time id="at">0:00</time><time id="end">20:00</time></div>
+   <div class="keys">
+    <button type="button" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
+    <button type="button" id="toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="glyph" d="M5 3l16 9-16 9z"/></svg><span id="word">Play</span></button>
+    <button type="button" id="next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM4 4v16l12-8z"/></svg></button>
+   </div>
+   <div class="level">
+    <button type="button" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9q2.6 3 0 6M19 6q5 6 0 12"/></svg></button>
+    <input type="range" id="gain" aria-label="Volume" min="0" max="1" step=".01" value="1">
+    <svg class="mains" viewBox="0 0 92 34" aria-hidden="true"><rect x="60" y="3" width="28" height="28" rx="4"/><circle cx="74" cy="12" r="2.4"/><circle cx="74" cy="22" r="2.4"/><g class="plug"><path d="M0 17h26"/><path class="case" d="M26 8h18v18H26z"/><path class="pin" d="M44 12h10M44 22h10"/></g></svg>
+    <i class="lamp" aria-hidden="true"></i>
+   </div>
+  </div>
+  <p class="care">Tracks 7 and 8 have screaming and panic in them.</p>
+  <p id="problem" role="status"></p>
+  <audio id="audio" preload="none" src="/media/music/leave-it-in.mp3"></audio>
+  <noscript><audio controls preload="none" src="/media/music/leave-it-in.mp3"></audio></noscript>
+ </section>
+
+ <section class="log" aria-label="Studio log">
+  <div class="sheet">
+   <div class="page">
+    <div class="through" aria-hidden="true"><span>Somebody! Can anybody hear us?</span><span>Ollie, I can't see you!</span><span>Keep talking, I'm coming</span></div>
+    <h2>Studio log</h2>
+    <div class="lines" id="lines" tabindex="0" role="group" aria-label="What has been said so far"><ol id="said"></ol><p class="none" id="none">Nobody has said anything yet.</p></div>
+   </div>
+   <div class="strip" aria-hidden="true"></div>
+   <svg class="seam" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 0L6 6 3 13 7 21 4 28 6 35 2 43 6 51 4 58 8 66 4 73 6 81 3 88 6 94 4 100"/></svg>
+  </div>
+  <button type="button" id="latest" hidden>Newest line ↓</button>
+ </section>
+
+ <section class="box" aria-label="Tracks">
+  <h2>Ten movements</h2>
+  <ol id="tracks"></ol>
+  <p class="spine" aria-hidden="true"><span>Leave It In</span><span>20:00</span></p>
+ </section>
+</main>
+
+<section class="drawer" aria-label="Drawer">
+ <div class="slot" id="slot" aria-hidden="true"></div>
+ <div class="lip" aria-hidden="true"></div>
+ <div class="apron">
+  <div class="inside" id="inside"><div><ol class="pads" id="pads"></ol></div></div>
+  <button type="button" class="front" id="pull" aria-expanded="false" aria-controls="inside">
+   <span class="card" aria-hidden="true"><span id="inventory">empty</span></span>
+   <img class="handle" src="./handle.webp" alt="" width="460" height="211" draggable="false">
+   <span class="hint" aria-hidden="true" id="hint">Open</span>
+  </button>
+ </div>
+ <svg class="petal" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 17C5 5 18-1 38 6l-7 4 5 5C25 27 10 27 2 17z"/><path d="M8 17q12-5 21-7" fill="none"/></svg>
+</section>
+<p class="sr" id="status" role="status"></p>
+</body>
+</html>

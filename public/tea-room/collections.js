@@ -151,7 +151,8 @@ const sets = [
   ["The Professional Audience", 1200, "/labs/the-professional-audience/", "/labs/strange-signals/media/music/audience.webp", "/media/music/the-professional-audience.mp3", "A TV studio pays its audience one yen per clap. The man in seat eight won’t clap, but his feet can’t keep still."],
   ["Please Take a Number", 1200, "/labs/please-take-a-number/", "/labs/please-take-a-number/cover.svg", "/media/music/please-take-a-number.mp3", "A director asks a musician to take out beat four. The ticket machine keeps it. They have twenty minutes to get it back."],
   ["Hold That Floor", 1200, "/labs/hold-that-floor/", "/labs/hold-that-floor/cover.svg", "/media/music/hold-that-floor.mp3", "Two men test a musical elevator. They let the bass go up alone. When they press stop, the elevator stops them. Contains panic and screaming."],
-  ["Keep Warm", 1233, "/labs/keep-warm/", "/labs/keep-warm/cover.webp", "/media/music/keep-warm.mp3", "Two people make music in a kitchen at two in the morning while the rice cooks. The fridge is in G and it keeps the saxophone."]
+  ["Keep Warm", 1233, "/labs/keep-warm/", "/labs/keep-warm/cover.webp", "/media/music/keep-warm.mp3", "Two people make music in a kitchen at two in the morning while the rice cooks. The fridge is in G and it keeps the saxophone."],
+  ["Leave It In", 1200, "/labs/leave-it-in/", "/labs/leave-it-in/cover.webp", "/media/music/leave-it-in.mp3", "Ollie has all the taste and no hands. Ike can play anything. Something skips in the first minute and they keep it. Contains panic and screaming."]
 ]
 let selectPart
 export function musicPart(part) { selectPart(part) }

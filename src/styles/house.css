@@ -93,7 +93,7 @@
 .mu-actions { flex-wrap:wrap; gap:12px 20px; }
 .mu-sleeve { position:absolute; inset:0; }
 
-#please-take-a-number .room { --copy:27.5%; } :is(#all-six-lines,#bless-you-in-advance) .room { --copy:30%; }
+#leave-it-in .room { --copy:27%; } #please-take-a-number .room { --copy:27.5%; } :is(#all-six-lines,#bless-you-in-advance) .room { --copy:30%; }
 
 /* The parts of a set, as wide as they are long. */
 .mu-set .room:has(.parts) { --parts:58px; }

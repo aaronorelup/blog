@@ -118,3 +118,34 @@ test('music-6 · the kitchen waits for the button and keeps sung lines private u
     await expect.poll(() => requested.length).toBeGreaterThan(0);
   }
 });
+
+test('music-15 · the drawer waits to play, fills as the record goes and empties going back', async ({ page }) => {
+  const requested = [];
+  await page.route(/\/media\/music\/leave-it-in/, route => {
+    requested.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/labs/leave-it-in/');
+  const tracks = page.locator('#tracks button'), pads = page.locator('#pads button:visible'), pull = page.locator('#pull');
+  await expect(tracks).toHaveCount(10);
+  await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
+  await expect(pull).toHaveAttribute('aria-expanded', 'false');
+  expect(requested).toEqual([]);
+  // The times come from the page's own score, which is rewritten whenever the record is mixed again.
+  const at = await page.evaluate(() => [0, 8].map(i => {
+    const { start, title } = SCORE.tracks[i];
+    return { title, pads: SCORE.drawer.filter(d => d.from <= start).length };
+  }));
+  expect(at[1].pads).toBeGreaterThan(at[0].pads);
+  await tracks.nth(8).click();
+  await expect(tracks.nth(8)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#title')).toHaveText(at[1].title);
+  await pull.click();
+  await expect(pull).toHaveAttribute('aria-expanded', 'true');
+  await expect(pads).toHaveCount(at[1].pads);
+  const said = await page.locator('#said li:visible').count();
+  await expect.poll(() => requested.length).toBeGreaterThan(0);
+  await tracks.first().click();
+  await expect(pads).toHaveCount(at[0].pads);
+  await expect.poll(() => page.locator('#said li:visible').count()).toBeLessThan(said);
+});
