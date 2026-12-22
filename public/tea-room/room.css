@@ -95,13 +95,7 @@ main>section:not(.active) * {pointer-events:none!important}
 [data-room=home] #next span {display:none}
 .spread {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6vw;margin:auto;position:absolute;inset:var(--bar) 7vw}
 .copy>p:not(.eyebrow),.letter p:not(.eyebrow),.caption p:not(.eyebrow) {margin-top:.85em}
-.room-blue,.warm,.music-bg {background:linear-gradient(90deg,#0e0e2030 10%,#0d1021ce 70%),var(--art) center/cover;transform:scale(1.04) translateX(calc(var(--lean,0)*-14px))}
-.room-blue {--art:url(/labs/tea-room/working/assets/img/room-tv.webp)}
-.telecast {position:relative;border:clamp(10px,1.3vw,24px) solid #30202a;box-shadow:0 0 0 2px #95714c,0 0 0 7px #442d29,0 16px 1px 6px #110e19,0 36px 48px 8px #010114be,0 0 100px #8a7fb733;background:#17131f;border-radius:5% / 9%;transform:perspective(1300px) rotateY(6deg);overflow:hidden}
-.telecast img {width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9% / 12%}
-.telecast span {position:absolute;inset:0;background:repeating-linear-gradient(#120d1a12 1px,transparent 3px),radial-gradient(transparent 45%,#0e0e1b77)}
-#screen {position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:1.2em;background:#0e1022a8;border-color:var(--paper)}
-#screen:hover {color:white;background:#18172e}
+.warm,.music-bg {background:linear-gradient(90deg,#0e0e2030 10%,#0d1021ce 70%),var(--art) center/cover;transform:scale(1.04) translateX(calc(var(--lean,0)*-14px))}
 .choices {display:flex;gap:.4em;justify-content:space-between;margin-top:2.6em}
 .choices button {flex:1;align-self:stretch;font:600 var(--ui)/1.1 Karla;padding:.75em .18em;color:#e4d9cf;border-top:1px solid var(--line)}
 .choices small {display:block;margin-bottom:.55em;opacity:.8}
@@ -156,8 +150,6 @@ main>section:not(.active) * {pointer-events:none!important}
 .agent-caption p:not(.eyebrow) {margin:.4em 0 0}
 .agent-caption>.link {margin-top:.25em}
 .agent-caption::before {inset:-2em -7em;background:linear-gradient(transparent,#11111ff2 28% 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
-.book-caption {top:var(--bar);width:18vw;font-size:var(--ui)}
-.book-caption h2 {font-size:2em}
 .site-card {position:absolute;top:130%;width:1px;height:1px}
 #site a.st-chip {pointer-events:auto;text-decoration:none;box-shadow:0 0 0 1px #ffcf8870}
 #site a.st-chip b::after {content:" →";font-family:system-ui,sans-serif}
@@ -274,8 +266,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   .copy h2 br {display:none}
   .copy h2 em {margin-left:.2em}
   .copy>p:not(.eyebrow),.letter p:not(.eyebrow) {margin-top:.55em}
-  .telecast {width:min(93%,42vh);margin:auto;border-width:8px}
-  .telecast img {aspect-ratio:2/1}
   .choices {margin-top:1.45em}
   .choices button {font-size:12px;padding:.33em 0}
   .choices small {margin-bottom:.3em}
@@ -285,7 +275,7 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   .primary {padding:.8em 1.2em}
   .turntable {width:min(48vw,21vh);left:-10vw}
   .transport {margin:1em auto 0}
-  .music-bg,.room-blue,.warm {background-image:linear-gradient(#0c0b1955,#0c0c1ce6 50%),var(--art)}
+  .music-bg,.warm {background-image:linear-gradient(#0c0b1955,#0c0c1ce6 50%),var(--art)}
   #tracks {margin:.7em 0}
   #tracks button {padding:.4em}
   #film .film-caption,.caption {left:var(--pad);width:90vw;max-width:none;top:auto;bottom:var(--bar);transform:none;font-size:var(--body);padding:12px 0}
@@ -297,7 +287,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   #film .fm-dock {display:flex;gap:5px}
   #film .fm-now {font-size:14px}
   #film .fm-switch button {font-size:14px}
-  .book-caption {display:none}
   .agent-caption {left:50%;transform:translateX(-50%);font-size:15px}
   .sky-caption {top:calc(var(--bar) + .7em);flex-direction:column;gap:.5em}
   #projects .spread {gap:2vh}
@@ -324,24 +313,18 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   #inside {clear:both;padding-top:.7em}
 }
 .moon {position:absolute;left:54%;top:6vh;width:min(5.2vw,9vh);aspect-ratio:1;background:#fff0cd;border-radius:100%;box-shadow:0 0 36px #ffeabe70,0 0 90px #ffdc9652}
-.garden-tv {position:absolute;top:69%;left:3%;width:17%;height:23%;border-radius:20%}
-.garden-tv:hover {background:radial-gradient(ellipse,#fff3c52e,transparent 68%)}
 #home::before {background:linear-gradient(90deg,transparent 41%,#0d0f1e10 46%,#0b0d1edb 58%,#0c0f21 91%)}
 #agents .at-key,#agents .at-sound-say {display:none}
 #agents .at-sound {transform:none!important;top:auto!important;left:auto!important;right:var(--pad)!important;bottom:calc(var(--bar) + 1.5em)!important;width:auto}
 #agents .at-sound button {font-size:var(--ui)}
 #agents .at-sound .at-switch {flex:0 0 auto}
 #agents .at-now {display:none}
-#learning .book-caption {width:16vw;font-size:clamp(14px,1.13vw,23px);top:calc(var(--bar) + 1vh);left:2.4vw}
-#learning .book-caption h2 {font-size:1.65em}
-#learning .book-caption::before {inset:-12vh -4vw -8vh -3vw;background:linear-gradient(90deg,#29121ac9 45%,transparent);mask-image:linear-gradient(black 55%,transparent)}
 #about .warm {background-image:linear-gradient(90deg,#0e0f22af,#0c0c1ada 45%,#0b0d1cf0),url(/labs/tea-room/working/assets/img/film/garden-night.webp)}
 #now .warm {background-position:60% 80%;background-size:130%;background-image:linear-gradient(90deg,#260a1899,#0c0c1cdf),var(--art)}
 [data-room=home] #controls nav {pointer-events:auto}
 @media (max-width:900px), (max-aspect-ratio:10/11) {
   #home::before {background:linear-gradient(transparent 25%,#0c0d1e30 35%,#0c0d1ef7 59%,#0c0d1e)}
   .moon {display:none}
-  .garden-tv {left:7%;top:36%;width:34%;height:13%}
   #agents .at-sound {top:var(--bar)!important;bottom:auto!important;padding:4px}
   #agents .at-switch button {padding:6px 11px}
   .toy-caption {pointer-events:none}
@@ -351,7 +334,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
   [data-room=agents] #next span {display:none}
 }
 #flat-book {display:none}
-#learning.unavailable .book-caption {display:none}
 .unavailable #flat-book {display:block;width:min(83%,620px);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:2em;background:#f7ecd5;color:#251e29}
 #flat-book p {margin:1em 0}
 #flat-book a {color:#9f411e}
@@ -362,7 +344,7 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
 #games.unavailable {--art:url(/media/projects/storm-bell-fighter.webp)}
 #film.unavailable {--art:url(/labs/tea-room/working/assets/img/cinema.webp)}
 #site.unavailable {--art:url(/media/candy-machine/folding-screen-tour.webp)}
-[data-step=games-2] #fighter, html:not([data-step=games-2]) #mod {display:none}
+#games[data-part="0"] :is(#mod,#fighter), #games[data-part="1"] :is(#mod,#games-intro), #games[data-part="2"] :is(#fighter,#games-intro) {display:none}
 .hint {font-size:var(--ui);font-style:italic;color:var(--gold)}
 .still #fighter .hint {display:none}
 #games .game-caption .hint {margin-top:1.4em}
@@ -371,7 +353,6 @@ noscript {position:fixed;z-index:40;inset:20%;padding:1em}
 #mod a {margin-top:1em}
 @media(max-width:900px),(max-aspect-ratio:10/11) {
   #toybox .toy-caption {width:90vw}
-  #learning .book-caption {display:none}
   #toybox .toy-caption .hint {display:none}
 }
 

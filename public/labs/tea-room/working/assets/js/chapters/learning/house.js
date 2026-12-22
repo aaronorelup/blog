@@ -1,7 +1,5 @@
-// THE TEA HOUSE, ONE FOR TWO CHAPTERS. The homepage's tea house by night (world/, the homepage's own builders), built
-// once and drawn by one renderer for both "Learning to build with AI" (learning/scene.js: the desk and the ledger) and
-// "This website" (../site.js: the camera backs out of the room and the house comes apart, the tea room test
-// tests/tea-house-apart/). The camera simply goes on from one chapter into the next: no second room, no cut.
+// The Ledger, This website and the return to the garden share one tea house and one renderer.
+// Each view claims the canvas and sets up the props for its own camera.
 //
 //   const H = acquire();   the world (built at the first call); every acquire() is answered by one release()
 //   H.claim(host)          the canvas goes into that chapter's layer (the chapter that draws, draws there)
@@ -21,7 +19,7 @@ import { MORE, POSTS } from './posts.js';
 import { buildGarden } from './world/garden.js';
 import { buildHouse } from './world/house.js';
 import { buildInterior, DESK } from './world/interior.js';
-import { makeKit } from './world/kit.js';
+import { makeKit, OUTLINE } from './world/kit.js';
 import { ANDON, buildLamps } from './world/lamps.js';
 import { P, makeRig, setPalette } from './world/palette.js';
 import { buildPetals } from './world/petals.js';
@@ -268,6 +266,33 @@ function build() {
     pieces.forEach(p => lit(p.obj, true));
   }
 
+  // Both wide views can open without ever visiting the book. Recreate its layout from
+  // the viewport, as in scene.js, so the closed ledger and its lamp rest on the desktop.
+  function closeLedger(W, H, tall, IN = 0) {
+    const M = book.M;
+    let PW, PH, sx, px;
+    if (!tall) {
+      PW = 0.54; PH = 0.63; sx = -0.07;
+      const t2 = 2 * Math.tan(rad(24) / 2);
+      const el = rad(58), w = 2 * (PW + M), h = (PH + 2 * M) * Math.sin(el), WI = W - IN;
+      const fw = clamp(0.92 - 0.29 * (WI / H - 0.9) / 0.7, 0.63, 0.92) * (IN > 0 ? 0.95 : 1), fh = 0.64 * (IN > 0 ? 0.95 : 1);
+      const d = Math.max(w / (fw * t2 * WI / H), h / (fh * t2));
+      px = H / (d * t2);
+      lantern.position.set(-0.81, DESK.top, -0.16);
+    } else {
+      const mt = Math.max(80, H * 0.12), mb = Math.max(48, H * 0.08), mx = Math.max(12, W * 0.034), ah = H - mt - mb, aw = W - 2 * mx;
+      PH = 0.76; PW = (clamp(ah / aw, 1.68, 1.86) * (PH + 2 * M) - 2 * M) / 2; sx = 0;
+      px = Math.min(aw / (PH + 2 * M), ah / (2 * (PW + M)));
+      lantern.position.set(-(PW + M) - 0.092, DESK.top, -0.25);
+    }
+    petalsWide.visible = !tall; petalsTall.visible = tall;
+    book.layout({ tall, PW, PH, sx, top: DESK.top, px, ink: Math.min(OUTLINE, 4 / px) });
+    book.shut(1);
+    const f = book.faces[0];
+    coverGL.userData.paint(f.w, f.h, parseFloat(f.el.style.fontSize) || 10, tall);
+    coverGL.visible = true;
+  }
+
   // The desk's things go with the desk when the furniture lifts: both frames are carried by the desk piece.
   const desk = byName.get('desk');
   desk.obj.updateMatrixWorld(true);
@@ -292,7 +317,7 @@ function build() {
     moon(f, soft) {
       patches.forEach((m) => { const o = m.userData.strength * f * (m.userData.soft ? soft : m.userData.desk ? 1 : 1 - soft); m.material.opacity = o; m.visible = o > 0.0005; });
     },
-    deskGL, deskCSS, book, lantern, petalsWide, petalsTall, coverGL, seek, look,
+    deskGL, deskCSS, book, lantern, petalsWide, petalsTall, coverGL, seek, look, closeLedger,
     // the canvas goes into the layer of the chapter that draws (it keeps its picture and its context when it moves)
     claim(host, who) {
       if (canvas.parentNode !== host) host.insertBefore(canvas, host.firstChild);

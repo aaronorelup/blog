@@ -1,4 +1,4 @@
-import {roomS0} from 'scenes/toybox-garden.js'
+import { createParlor } from './tv.js'
 const clip=x=>Math.min(1,Math.max(0,x))
 const ease=x=>x*x*(3-2*x)
 const part=(p,a,b)=>clip((p-a)/(b-a))
@@ -9,47 +9,31 @@ const $=s=>document.querySelector(s)
 // The lawn's own perspective continues through the hole in the painted doorway.
 // Each prop has its own depth and a pivot where it touches the mats.
 export function createJourney(garden,images) {
-  const room=$('#parlor'), door=$('.door'), lawn=$('.garden')
-  const planes=[
-    ['room-back',0,0,1.12,3200,.5],['room',0,0,1,2752,.5],
-    ['room-tv',0,0,1,2752,.5],['prop-vase',-130,180,.97,121,1],
-    ['prop-table',-455,384,.62,460,1],['prop-cushions',515,405,.52,400,1],
-    ['tv-body',-340,330,.5,460,1]
-  ].map(([name,x,y,d,w,pivot])=>{
-    const el=new Image()
-    el.src=images+name+'.webp';el.alt=''
-    room.append(el)
-    return {el,x,y,d,w,pivot,name}
-  })
-  let width,height,s
+  const parlor=createParlor(garden,images)
+  const door=$('.door'), lawn=$('.garden')
   return {
-    resize() {width=document.documentElement.clientWidth;height=innerHeight;s=roomS0(width,height)},
-    frame(p,time) {
-      if (!garden.whole()) return
+    resize() {parlor.resize()},
+    frame(p,time,point) {
+      if (p<1 && !garden.whole()) return
       const approach=part(p,0,.7)
-      const g=garden.draw(approach,time)
-      const dark=ramp(p,.66,.97)
+      const g=p>=1?null:garden.draw(approach,time)
       lawn.style.translate=innerWidth<=900?'0px':(ramp(p,0,.45)*9)+'vw'
       $('.moon').style.opacity=1-ramp(approach,.02,.35)
       door.style.clipPath=approach>.3?'none':''
       door.style.visibility=approach>.3?'inherit':'hidden'
-      if (approach<=.3) return
-      const cam=garden.roomCam(g)
-      cam.m+=dark*.065
-      cam.C[0]-=dark*(innerWidth<=900?600:140)
-      for(const {el,x,y,d,w,pivot,name} of planes) {
-        const z=s*d/(d-cam.m)
-        const dx=(x-cam.C[0]/d)*z-s*cam.o[0]
-        const dy=(y-cam.C[1]/d)*z-s*cam.o[1]
-        el.style.width=w*z+'px'
-        el.style.transform='translate3d('+dx+'px,'+dy+'px,0) translate(-50%,'+(-pivot*100)+'%)'
-        el.style.opacity=name==='room-tv'||name==='tv-body'?dark:name.startsWith('prop')?1-dark:1
+      if (approach<=.3) {
+        // Direct jumps can leave the TV in its viewing position. Tuck the
+        // whole room behind the door before the next approach starts.
+        const room=$('#parlor')
+        if (room.parentNode!==door) door.append(room)
+        return
       }
+      parlor.frame(p,time,g,point)
     }
   }
 }
 export function glideLength(a,b) {
-  if(a.c===b.c) return {agents:2350,learning:1720,art:b.i===3?2850+(2-a.i)*680:2050,site:2500,games:1850}[a.c.id] || 1400
+  if(a.c===b.c) return {agents:2350,learning:1720,art:b.pose===3?2850+(2-a.pose)*680:2050,site:2500,games:1850}[a.c.id] || 1400
   return {home:3850,tv:1530,music:2800,film:2650,games:1600,art:4700,toybox:1900,machines:3310,agents:3950,learning:3100,site:3550,projects:2450,now:3260}[a.c.id]||1450
 }
 // Draw every join in the same coordinate system in either direction. Panels
@@ -62,12 +46,12 @@ export function travel(m,t,ms,draw) {
   const copy=(el,k)=>el.style.setProperty('--copy',k)
   if (a.c===b.c) {
     copy(from,1-ramp(t,.08,.39)+ramp(t,.61,.96))
-    if (left==='art' && b.i===3) copy(from,1-ramp(u,0,.2)+ramp(u,.9,1))
+    if (left==='art' && b.pose===3) copy(from,1-ramp(u,0,.2)+ramp(u,.9,1))
     if (left==='art' && a.c.scene) {
       const sc=a.c.scene
       // The camera tips only after it has passed the last picture.
-      const q=b.i===3 ? u<.44 ? mix(sc.qOf(a.i),.825,ease(u/.44)) : mix(.825,sc.skyQ,part(u,.44,1))
-        : mix(sc.qOf(a.i),sc.qOf(b.i),v)
+      const q=b.pose===3 ? u<.44 ? mix(sc.qOf(a.pose),.825,ease(u/.44)) : mix(.825,sc.skyQ,part(u,.44,1))
+        : mix(sc.qOf(a.pose),sc.qOf(b.pose),v)
       renderA(q,true)
     } else renderA(mix(a.pose,b.pose,left==='games'?u:v))
     return
@@ -84,16 +68,14 @@ export function travel(m,t,ms,draw) {
   switch(left) {
     case 'home':
       renderA(u)
-      overlay(.79,.99)
-      to.style.transform='scale('+mix(.925,1,ramp(u,.74,1))+')'
+      to.style.backgroundColor='transparent'
+      to.style.opacity=1
       copy(to,ramp(u,.8,1))
       break
     case 'tv':
-      from.style.transform='translateX('+(-18*v)+'%) scale('+(1+.21*v)+')'
-      to.style.transform='translateX('+(20*(1-v))+'%) scale('+(1.17-.17*v)+')'
-      to.style.clipPath='inset(0 0 0 '+(100*(1-v))+'%)'
-      to.style.opacity=1
-      copy(from,1-ramp(u,.08,.51));copy(to,ramp(u,.47,.98))
+      renderA(1+v)
+      overlay(.78,1)
+      copy(from,1-ramp(u,0,.29));copy(to,ramp(u,.64,1))
       break
     case 'music':
       overlay(.17,.58)
@@ -102,12 +84,12 @@ export function travel(m,t,ms,draw) {
       renderB(1.9*part(u,.24,1))
       break
     case 'film': {
-      const dive=part(u,.28,.89)
-      // Film publishes its screen corners to the arena on every frame.
-      renderA(u<.28?mix(a.pose,5,ramp(u,0,.28)):5+6*dive)
+      // Keep the camera moving forward. Games projects onto the current
+      // corners of the screen until the image fills the viewport.
+      renderA(mix(a.pose,11,u))
       to.style.backgroundColor='transparent'
-      renderB(u<.89?-2.5*(1-dive):b.pose*ramp(u,.89,1))
-      overlay(.29,.4)
+      renderB(-2.5*(1-u))
+      to.style.opacity=1
       break
     }
     case 'games': {
@@ -123,19 +105,19 @@ export function travel(m,t,ms,draw) {
       break
     }
     case 'art': {
-      // The gallery and the toy room share a frame of the garden. Hand off
-      // there, before walking to the door, with no dissolve through the box.
-      copy(from,1-ramp(u,0,.07))
-      const join=.4
-      const garden=a.c.scene?.gardenReady()
-      if (!garden || !b.c.scene) {
+      // Begin the walk while the sky is still tipping down. Both renderers
+      // sample the same forward motion at the hand-off, in either direction.
+      copy(from,1-ramp(u,0,.09))
+      const join=.405, walk=part(u,.295,.82)
+      if (!a.c.scene?.gardenReady() || !b.c.scene) {
         renderA();renderB();overlay(.08,.72)
       } else if (u<join) {
         to.style.opacity=0
+        a.c.scene.approach(walk)
         renderA(1+ease(u/join),true)
       } else {
         to.style.opacity=1
-        renderB(mix(-.8,3.75,part(u,join,1)),true)
+        renderB(.25+2.6*walk+.9*part(u,.82,1),true)
       }
       break
     }

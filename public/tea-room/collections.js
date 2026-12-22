@@ -1,7 +1,7 @@
 // Things to watch, hear and try. The tour has one shared viewer, so sound and
 // keyboard focus stay with the thing that the visitor actually opened.
 import { PROJECTS } from 'scenes/projects/data.js'
-import { pictures } from './art/selection.js'
+import { pictures, skyGroups, shuffleSky } from './art/selection.js'
 export { pictures }
 
 const $ = selector => document.querySelector(selector)
@@ -62,64 +62,97 @@ function film(src, name, href) {
   show('<video playsinline controls autoplay src="'+src+'"></video><p>'+name+(href ? ' &nbsp; <a class="link" href="'+href+'">Behind the film</a>' : '')+'</p>', 'cinema')
 }
 
+// The two animated WebPs are short renders from the episode sources. In
+// Sorry the clay is cut at 17:35. In Context Window the hammer falls at 26:01.
 const episodes = [
-  ['Crimson Coil','An unseen painter works on two of my characters in oils. Meanwhile, a salesman is trying to sell you everything in the picture.','crimson-coil','e1-a','7TusXDOgV4Y','/media/tea/film/crimson-coil.mp4'],
-  ['Earthlight','A draftsman draws a city on the Moon, live on air. A little girl watches him from inside the base. She’s the only one there.','earthlight','e2-a','URjg8hSlzz8','/media/tea/film/earthlight.mp4'],
-  ['Sorry','Four friends at a café try to outdo each other with real maths. One wants every proof to fit on a napkin. One never touches her coffee.',null,'cafe','L65w-qpeqtM'],
-  ['Context Window','An AI that can’t see pictures has to make you feel something about a watermelon. At minute 20 its memory gets squeezed into a paragraph.','context-window','e3-b'],
-  ['Touch Move','A teacher, a nine-year-old and a brass clock play through a famous chess game from 1858. The clock runs even while they talk.','touch-move','e4-a',null,'/media/previews/touch-move.mp4']
+  ['Crimson Coil','An unseen painter works on two of my characters in oils. Meanwhile, a salesman is trying to sell you everything in the picture.','crimson-coil',images+'e1-a.webp','7TusXDOgV4Y','/media/tea/film/crimson-coil.mp4'],
+  ['Earthlight','A draftsman draws a city on the Moon, live on air. A little girl watches him from inside the base. She’s the only one there.','earthlight',images+'e2-a.webp','URjg8hSlzz8','/media/tea/film/earthlight.mp4'],
+  ['Sorry','Four friends try to outdo each other with real maths at a café. Can a ball of clay and a cheese wire tell them how to seat people who can’t stand each other?',null,'cafe.svg','L65w-qpeqtM','tv-sorry.webp'],
+  ['Context Window','I asked an AI that can’t see pictures to make you care about a watermelon. Then, twenty minutes in, its memory filled up.','context-window','/media/context-window/hero.webp',null,'tv-context.webp'],
+  ['Touch Move','A teacher, a nine-year-old and a brass clock play through a famous chess game from 1858. The clock runs even while they talk.','touch-move',images+'e4-a.webp',null,'/media/previews/touch-move.mp4']
 ]
 function television() {
-  const trailer=$('#trailer'), room=$('#tv')
+  const trailer=$('#trailer'), room=$('#tv'), loop=$('#tv-loop')
+  const set=$('#tv-set'), toggle=$('#tv-toggle'), screen=$('#screen')
+  const root=document.documentElement
+  const autoplay=()=>!root.classList.contains('still') && !navigator.connection?.saveData
+  let channel=0, automatic=autoplay(), enabled=automatic
   function play() {
-    if (room.classList.contains('active') && !document.hidden && !viewer.open && !$('#directory').open &&
-      !document.documentElement.classList.contains('still') && trailer.hasAttribute('src')) {
+    const active=room.matches('.active,.moving') && !document.hidden && !viewer.open && !$('#directory').open
+    const clip=episodes[channel][5], movie=clip.endsWith('.mp4')
+    const show=enabled && active
+    if (movie && show) {
+      if (trailer.getAttribute('src')!==clip) trailer.src=clip
       trailer.play().catch(()=>{})
     } else trailer.pause()
+    trailer.hidden=!movie
+    loop.hidden=!show || movie
+    if (!loop.hidden && loop.getAttribute('src')!==clip) loop.src=clip
+    const label=enabled?'Pause preview':'Play preview'
+    toggle.title=label
+    toggle.setAttribute('aria-label',label)
+    toggle.innerHTML=icon(enabled?'pause':'play')
   }
-  const observer=new MutationObserver(play)
-  for (const el of [room,document.documentElement,viewer,$('#directory')])
+  const observer=new MutationObserver(changes=>{
+    if (changes.some(change=>change.target===root) && automatic!==autoplay()) enabled=automatic=autoplay()
+    play()
+  })
+  for (const el of [room,root,viewer,$('#directory')])
     observer.observe(el,{attributes:true,attributeFilter:['class','open']})
   document.addEventListener('visibilitychange',play)
-  trailer.onplaying=()=>trailer.classList.add('playing')
-  trailer.onerror=()=>trailer.classList.remove('playing')
-  buttons('#episodes', episodes.map(([name],i)=>'<small>'+number(i+1)+'</small>'+name),i=>{
-    const [name,text,slug,img,youtube,clip]=episodes[i]
-    room.dataset.show=i
-    const src=i===2?'cafe.svg':images+img+'.webp'
+  trailer.onplaying=()=>trailer.classList.add('tuned-in')
+  trailer.onerror=()=>trailer.classList.remove('tuned-in')
+  loop.onerror=()=>loop.hidden=true
+  toggle.onclick=()=>{enabled=!enabled;play()}
+  const channels=buttons('#episodes', episodes.map(([name],i)=>'<small>'+number(i+1)+'</small>'+name),i=>{
+    const [name,text,slug,src,youtube,clip]=episodes[i]
+    channel=i
+    set.dataset.channel=i
+    set.style.setProperty('--channel',i)
     $('#still').src=src
-    $('#still').alt=name
-    $('#afterglow').style.backgroundImage='url('+src+')'
     $('#ep-title').textContent=name+(youtube?'':'  ·  Coming up')
     $('#ep-story').textContent=text
     $('#making').href=slug ? route(slug) : 'https://www.youtube.com/watch?v='+youtube
     $('#making').textContent=!slug?'Watch on YouTube':youtube?'How we made it':'Behind the scenes'
-    $('#watch').innerHTML=youtube?icon('play')+' Watch episode':'See the still'
-    $('#screen').setAttribute('aria-label',(youtube?'Watch ':'Enlarge still from ')+name)
-    $('#screen').innerHTML='<i>'+icon(youtube?'play':'out')+'</i>'
-    $('#screen').onclick=$('#watch').onclick=()=>{
+    const label=youtube?'Watch episode':i===3?'Enlarge preview':'See the still'
+    $('#watch').innerHTML=icon(youtube?'play':'out')+' '+label
+    screen.setAttribute('aria-label',label+' · '+name)
+    screen.innerHTML='<i>'+icon(youtube?'play':'out')+'</i>'
+    screen.onclick=$('#watch').onclick=()=>{
       if (youtube) frame('https://www.youtube-nocookie.com/embed/'+youtube+'?autoplay=1',name,'https://www.youtube.com/watch?v='+youtube,'Watch on YouTube')
-      else show('<img src="'+$('#still').src+'" alt="'+name+'"><p>'+name+' &nbsp; <a class="link" href="'+route(slug)+'">Read the story</a></p>','cinema')
+      else show('<img src="'+(i===3?clip:src)+'" alt="'+name+'"><p>'+name+' &nbsp; <a class="link" href="'+route(slug)+'">Read the story</a></p>','cinema')
     }
     trailer.pause()
-    trailer.classList.remove('playing')
+    trailer.classList.remove('tuned-in')
     trailer.removeAttribute('src')
-    if (clip && !navigator.connection?.saveData) {
-      trailer.src=clip
-      trailer.preload='auto'
-    }
     trailer.load()
-    // Warm foreground dust, drifting stars, rising steam, or a ticking pendulum.
-    $('#effects').innerHTML=Array.from({length:i===2?3:i===4?1:30},(_,j)=>'<i style="--x:'+((j*37+4)%100)+'%;--y:'+((j*73+4)%100)+'%;--d:-'+j*.47+'s;--z:'+(1+j%4)+'"></i>').join('')
+    loop.removeAttribute('src')
+    if (autoplay() && clip.endsWith('.mp4')) {
+      trailer.preload='auto'
+      trailer.src=clip
+    }
     play()
   })
+  $('#tv-channel').onclick=()=>channels[(channel+1)%channels.length].click()
 }
-const tracks = [
-  ['03', 'A Bainha do Dia', 'sewing machine.', 'At 1:06 a sewing machine takes over for eight bars. Hear the pianist hurry to keep up with the needle.'],
-  ['01', 'Fold the Sea', 'ocean.', 'A beach worker folds the sea into his pocket at closing time. Listen for the waves under the beat and the loudspeaker calling out over them.'],
-  ['08', 'Before the Birds Wake', 'wings.', 'When I tried to fit this voice into a DJ mix, I lost the breaths between the lines. Here’s the original, right down to the flutter behind the singer.'],
-  ['mix', 'All Six Lines Are Open', 'two tempos.', 'Six songs in one DJ set. At 4:57 the horn from Fold the Sea plays three beats for every four beats on the drums.']
+// The static tour has no build step. Keep these selections in sync with src/data/music.json.
+const songs = [
+  ["A Bainha do Dia", 138, "/labs/strange-signals/records/03/", "/labs/strange-signals/media/records/03-poster-v1.webp", "/labs/strange-signals/media/records/03-master-v1.mp3", "At 1:06 a sewing machine takes over for eight bars. Hear the pianist hurry to keep up with the needle."],
+  ["Fold the Sea", 135, "/labs/strange-signals/records/01/", "/labs/strange-signals/media/records/01-poster-v1.webp", "/labs/strange-signals/media/records/01-master-v1.mp3", "A beach worker folds the sea into his pocket at closing time. Listen for the waves under the beat and the loudspeaker calling out over them."],
+  ["Before the Birds Wake", 129, "/labs/strange-signals/records/08/", "/labs/strange-signals/media/records/08-poster-v1.webp", "/labs/strange-signals/media/records/08-master-v1.mp3", "Two painters cover the night sky before the birds wake. Pigeon wings play between the snares."],
+  ["Draw by Ear", 137, "/labs/draw-by-ear/", "/labs/strange-signals/media/draw-by-ear/jacket-248f75cc8096.webp", "/labs/strange-signals/media/draw-by-ear/draw-0b8c3d075157.mp3", "Three voices sing a drawing lesson. The eight shoes you draw get a tap solo in this extended mix."],
+  ["Normal Wear", 251, "/music/normal-wear/", "/labs/strange-signals/media/music/normal-wear/sleeve.webp", "/media/music/normal-wear/normal-wear.mp3", "He remembers every inch of the dance hall. The public address system remembers him too. A 176 BPM drum and bass interview."],
+  ["Room for Rain", 136, "/labs/strange-signals/records/05/", "/labs/strange-signals/media/records/05-poster-v1.webp", "/labs/strange-signals/media/records/05-master-v1.mp3", "A moth auditions for the last spot in a jazz club inside a raindrop."],
+  ["High Bid", 120, "/labs/strange-signals/play/10/", "/labs/strange-signals/media/gallery/10-v1.webp", "/media/music/gallery/high-bid.mp3", "A fish auctioneer counts the bids. Ice, crates and a steel weighing pan keep the beat."]
 ]
+const sets = [
+  ["Bless You in Advance", 1200, "/labs/bless-you-in-advance/", "/labs/bless-you-in-advance/cover.webp", "/media/music/bless-you-in-advance-v4.mp3", "A director asks for something he can walk to. The musician asks how long his legs are. Twenty minutes later, they’ve tried everything from samba to racing their own voices."],
+  ["The Professional Audience", 1200, "/labs/the-professional-audience/", "/labs/strange-signals/media/music/audience.webp", "/media/music/the-professional-audience.mp3", "A TV studio pays its audience one yen per clap. The man in seat eight won’t clap, but his feet can’t keep still."],
+  ["Please Take a Number", 1200, "/labs/please-take-a-number/", "/labs/please-take-a-number/cover.svg", "/media/music/please-take-a-number.mp3", "A director asks a musician to take out beat four. The ticket machine keeps it. They have twenty minutes to get it back."],
+  ["Hold That Floor", 1200, "/labs/hold-that-floor/", "/labs/hold-that-floor/cover.svg", "/media/music/hold-that-floor.mp3", "Two men test a musical elevator. They let the bass go up alone. When they press stop, the elevator stops them. Contains panic and screaming."]
+]
+let selectPart
+export function musicPart(part) { selectPart(part) }
 function music() {
   const seek = $('#seek'), play = $('#listen'), status = $('#audio-status')
   const time = n => Number.isFinite(n) ? Math.floor(n/60)+':'+number(Math.floor(n%60)) : '–:––'
@@ -127,6 +160,8 @@ function music() {
     const playing = !audio.paused
     $('.vinyl').classList.toggle('playing', playing)
     play.innerHTML = icon(playing ? 'pause' : 'play')
+    const selected = $('#tracks [aria-pressed=true] use')
+    if (selected) selected.setAttribute('href',playing?'#pause':'#play')
     play.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ')+audio.title)
   }
   let duration
@@ -141,7 +176,7 @@ function music() {
   function start() {
     status.textContent = 'Loading recording…'
     audio.play().catch(error => {
-      if (error.name !== 'AbortError') status.textContent = 'Couldn’t play this track. Try the player below.'
+      if (error.name !== 'AbortError') status.textContent = 'Couldn’t play this track. Open the record to try again.'
       paint()
     })
   }
@@ -150,23 +185,45 @@ function music() {
   audio.onplaying = () => status.textContent = ''
   audio.ontimeupdate = audio.ondurationchange = update
   seek.oninput = () => audio.currentTime = Number(seek.value)
-  buttons('#tracks', tracks.map(([,title],i) => '<small>'+number(i+1)+'</small>'+title+icon('play')), i => {
-    const [key, title, sound, note] = tracks[i], mix = key === 'mix'
-    const url = '/labs/strange-signals/media/records/'+key
-    status.textContent = ''
-    duration=[138,135,128,463][i]
-    audio.title = title
-    audio.src = mix ? '/media/astra-as-a-dj/all-six-lines-are-open.mp3' : url+'-master-v1.mp3'
-    $('#cover').src = mix ? '/labs/strange-signals/media/music/six.webp' : url+'-poster-v1.webp'
-    $('#cover').alt = title+' cover'
-    $('#sound').textContent = sound
-    $('.listening').textContent = note
-    $('#record').href = mix ? '/labs/all-six-lines/' : '/labs/strange-signals/records/'+key+'/'
-    $('#record').innerHTML = (mix ? 'Play the samples yourself' : 'Open the illustrated record')+' '+icon('out')
-    paint()
-    update()
-    if (initialized) start()
-  })
+  const choices=[0,0,0]
+  let previous
+  selectPart=part=>{
+    if (previous===part) return
+    previous=part
+    const mix=part===2, tracks=mix?sets:songs
+    $('#music').dataset.part=part
+    $('#music-intro').hidden=!!part
+    $('#record-shelf').hidden=!part
+    $('#set-note').hidden=!mix
+    $('#music-shelf').textContent=mix?'DJ sets  /  Twenty minutes each':'Songs  /  The listening room'
+    $('.transport').hidden=!part
+    if (!part) {
+      $('#cover').src=songs[0][3]
+      $('#cover').alt='A Bainha do Dia'
+      return
+    }
+    let ready=false
+    buttons('#tracks', tracks.map(([title,length],i) => '<small>'+number(i+1)+'</small>'+title+'<span>'+time(length)+'</span>'+icon('play')), i => {
+      const [title,length,page,cover,src,note]=tracks[i]
+      const same=audio.getAttribute('src')===src
+      choices[part]=i
+      status.textContent=''
+      duration=length
+      audio.title=title
+      if (!same) audio.src=src
+      $('#cover').src=cover
+      $('#cover').alt=title+' cover'
+      $('#album-name').textContent=title
+      $('.listening').textContent=note
+      $('#record').href=page
+      $('#record').innerHTML=(mix?'Open the interactive set':'Open the record')+' '+icon('out')
+      paint()
+      update()
+      if (ready) same && !audio.paused ? audio.pause() : start()
+    },choices[part])
+    ready=true
+  }
+  selectPart(0)
 }
 function projects() {
   const groups = [['play','Games'],['watch','Films'],['download','Tools'],['read','Experiments']]
@@ -189,24 +246,43 @@ function projects() {
   })
 }
 
-const wall='wallpapers-nobody-saw'
-const tile = (p,i) => '<button data-art="'+i+'" title="'+p.title+'"><img loading="lazy" src="'+(p.thumb||p.src)+'" alt="'+p.title+'"></button>'
+const tile = (p,i) => '<button data-art="'+i+'" title="'+p.title+(p.panorama?' · 360°':p.motion?' · Wallpaper':p.relight?' · Move the light':p.clip?' · Film':'')+'"><img loading="lazy" src="'+(p.thumb||p.src)+'" alt="'+p.title+'"></button>'
 let index = 0
 export function enlarge(i) {
   index = (i + pictures.length) % pictures.length
   const p = pictures[index]
   show('<img src="'+p.src+'" alt="'+p.title+'"><nav><button class="circle" aria-label="Previous artwork" id="prev-art">'+icon('right')+'</button><div><h3>'+p.title+'</h3><small>'+number(index+1)+' / '+pictures.length+'</small> &nbsp; '+(p.slug ? '<a href="'+route(p.slug)+'">How I made it</a> &nbsp; ' : '')+'<button id="all-art" class="link">All art</button></div><button id="next-art" aria-label="Next artwork" class="circle">'+icon('right')+'</button></nav>', 'lightbox')
-  if (p.weather || p.clip) {
+  if (p.experiment) {
+    const story=document.createElement('p')
+    story.className='candy-note'
+    story.textContent=(p.panorama?'Drag to look around. ':'')+p.story
+    inside.insertBefore(story,inside.querySelector('nav'))
+    if (p.loop && !document.documentElement.classList.contains('still')) inside.querySelector('img').src=p.loop
+    inside.querySelector('nav a').textContent='The Candy Machine'
+  }
+  if (p.relight || p.panorama) {
+    const img=inside.querySelector('img')
+    const host=document.createElement('div')
+    host.className=p.relight?'light-study':'living panorama'
+    img.replaceWith(host)
+    host.append(img)
+    const interactive=p.relight
+      ? import('./art/relight.js').then(m=>m.relight)
+      : import('./art/panorama.js').then(m=>m.mountPanorama)
+    interactive.then(mount=>{
+      if (host.isConnected) releaseArt=mount(host,p)
+    }).catch(()=>{host.replaceWith(img)})
+  } else if (p.motion || p.clip) {
     const img=inside.querySelector('img')
     const stage=document.createElement('div')
-    stage.className='living '+(p.weather||'reel')
+    stage.className='living '+(p.motion?'wallpaper':'reel')
     img.replaceWith(stage)
     stage.append(img)
-    stage.style.setProperty('--ratio',(img.naturalWidth/img.naturalHeight)||16/9)
     const controls=document.createElement('div')
     controls.className='art-actions'
     inside.insertBefore(controls,inside.querySelector('nav'))
     if (p.clip) {
+      controls.remove()
       const video=document.createElement('video')
       video.src='/media/'+p.clip+'.mp4'
       video.poster=p.src
@@ -216,9 +292,15 @@ export function enlarge(i) {
       if (!document.documentElement.classList.contains('still')) video.play().catch(()=>{})
     } else {
       const calm=document.documentElement.classList.contains('still')
-      if (p.weather==='cage') stage.insertAdjacentHTML('beforeend','<img class="bars" src="/media/'+wall+'/aaron-cage-front.webp" alt="">')
-      if (!calm) stage.insertAdjacentHTML('beforeend',Array.from({length:72},(_,i)=>'<i style="--x:'+i*137%103+'%;--d:-'+(i*.143)+'s;--z:'+(1+i%4)+'"></i>').join(''))
-      controls.textContent=calm?'':(p.weather==='cage'?'Move your mouse to look through the bars.':'Move your mouse to look around.')
+      controls.textContent=calm?'':'Move your mouse to look around.'
+      const mount=document.createElement('div')
+      mount.className='paper-layers'
+      stage.append(mount)
+      let clearWallpaper,clearCast
+      releaseArt=()=>{clearWallpaper?.();clearCast?.()}
+      import('./art/wallpapers.js').then(({mountWallpaper})=>{
+        if (mount.isConnected) clearWallpaper=mountWallpaper(mount,p.motion)
+      }).catch(()=>{controls.firstChild?.remove()})
       stage.onpointermove=e=>{
         if (calm) return
         const r=stage.getBoundingClientRect()
@@ -231,7 +313,7 @@ export function enlarge(i) {
         enter.className='link'
         enter.textContent='Bring the models on stage'
         enter.onclick=async()=>{
-          if (releaseArt) {enlarge(index);return}
+          if (clearCast) {enlarge(index);return}
           enter.disabled=true
           enter.textContent='Setting the stage…'
           try {
@@ -239,7 +321,7 @@ export function enlarge(i) {
             if (!stage.isConnected) return
             const release=await stageCast(stage,controls,calm)
             if (!stage.isConnected) {release();return}
-            releaseArt=release
+            clearCast=release
             enter.textContent='Back to the painting'
           } catch {enter.textContent='3D unavailable on this device'}
           enter.disabled=false
@@ -255,7 +337,32 @@ function gallery() {
   show('<h2>The gallery</h2><div class="grid">'+pictures.map(tile).join('')+'</div>', 'collection')
 }
 function art() {
-  $('#constellation').innerHTML=pictures.slice(3).map((p,i)=>tile(p,i+3)).join('')
+  const groups=[...$('#sky-groups').children]
+  const sky=$('#constellation')
+  const pages=[0,0]
+  let currentGroup=0
+  function fillSky(group,step=0) {
+    const {start,count,pages:total}=skyGroups[group]
+    currentGroup=group
+    const page=pages[group]=(pages[group]+step+total)%total
+    const first=start+Math.ceil(count*page/total)
+    const last=start+Math.ceil(count*(page+1)/total)
+    sky.innerHTML=pictures.slice(first,last).map((p,i)=>tile(p,i+first)).join('')
+    groups.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
+    $('#sky-page').textContent=(page+1)+' / '+total
+    $('#sky-note').textContent=group
+      ? 'I call my little AI experiments Candy. Pick one to see what I was testing.'
+      : 'A few favourites from my sketchbook, films and character studies.'
+    sky.dispatchEvent(new Event('rearrange'))
+  }
+  groups.forEach((b,i)=>b.onclick=()=>fillSky(i))
+  $('#sky-before').onclick=()=>fillSky(currentGroup,-1)
+  $('#sky-after').onclick=()=>fillSky(currentGroup,1)
+  $('#shuffle').onclick=()=>{
+    shuffleSky(skyGroups[currentGroup])
+    fillSky(currentGroup)
+  }
+  fillSky(0)
   $('#gallery').onclick = gallery
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-art]')
@@ -267,19 +374,29 @@ function art() {
     if (e.key === 'ArrowLeft') enlarge(index-1)
   })
 }
-let initialized = false
 export function collections() {
   television()
   music()
   projects()
   art()
-  $('#films').onclick = async () => {
-    const { REEL } = await import('scenes/film-reel.js')
-    show('<h2>On the reel</h2><div class="grid">'+REEL.clips.map(c => '<button><img src="'+images+'film/poster/'+c.file+'.webp" alt=""><strong>'+c.title+'</strong><span>'+c.what+'</span></button>').join('')+'</div>', 'collection')
-    inside.querySelectorAll('button').forEach((b,i) => b.onclick = () => {
-      const c = REEL.clips[i]
-      film('/media/tea/film/'+c.file+'.mp4',c.title,c.href)
-    })
+  function watchFilm(c) {
+    if (c.youtube) {
+      frame('https://www.youtube-nocookie.com/embed/'+c.youtube+'?autoplay=1', c.title,
+        'https://www.youtube.com/watch?v='+c.youtube,'Watch on YouTube')
+    } else {
+      film(c.full,c.title+(c.excerpt?' · 30-second excerpt':''),c.href)
+      const player=$('#inside video')
+      player.poster=images+'film/poster/'+c.file+'.webp'
+      player.style.aspectRatio='16 / 9'
+      player.setAttribute('aria-label',c.title)
+    }
   }
-  initialized = true
+  $('#film').addEventListener('watch-film', e => watchFilm(e.detail))
+  $('#films').onclick = async () => {
+    const { films } = await import('scenes/film-selection.js')
+    show('<h2>Garden cinema</h2><div class="grid">'+films.map(c =>
+      '<button><img src="'+images+'film/poster/'+c.file+'.webp" alt=""><strong>'+c.title+
+      (c.excerpt?' · Excerpt':'')+'</strong><span>'+c.what+'</span></button>').join('')+'</div>', 'collection')
+    inside.querySelectorAll('button').forEach((b,i) => b.onclick = () => watchFilm(films[i]))
+  }
 }

@@ -8,8 +8,6 @@ main>section.moving {visibility:visible;pointer-events:none;will-change:opacity,
 #home::before {opacity:var(--copy,1)}
 #now canvas,#about canvas {position:absolute;inset:0}
 #home .door {background:none}
-#parlor,#afterglow {position:absolute;inset:0;overflow:hidden}
-#parlor img {position:absolute;left:50%;top:50%;max-width:none}
 .signature {display:flex;align-items:center;gap:.68em}
 .signature a {text-decoration:none}
 #coin {width:clamp(43px,6.7vh,75px);height:clamp(43px,6.7vh,75px);perspective:500px;padding:0}
@@ -49,17 +47,10 @@ main>section.moving {visibility:visible;pointer-events:none;will-change:opacity,
 :is(#vehicles,#xray) button[aria-pressed=true] {color:var(--ink);background:var(--gold)}
 #xray button:disabled {opacity:.6}
 #lab-hint {margin-bottom:1em;font-size:var(--ui)}
-#fieldnote {position:absolute;left:50%;bottom:100%;width:min(24em,90vw);padding:1.2em 1.35em;text-align:left;background:#1b1b29f7;border:1px solid #e4ad6280;box-shadow:0 12px 22px #0005;opacity:0;transform:translate(-50%,7px);transition:transform .25s,opacity .25s;pointer-events:none;border-radius:.45em}
-#fieldnote strong {display:block;color:var(--gold);font-family:Georgia,serif;font-size:1.25em;margin-bottom:.4em}
-.agent-caption a:is(:focus-visible,:hover)~#fieldnote {opacity:1;transform:translate(-50%,0)}
 #learning .lb-in {padding:1.32em 1.35em 1.2em}
 #learning .lb-takeaway {margin-top:.57em!important;line-height:1.32}
-#learning .lb-points {margin-top:.72em!important;padding-top:.64em!important}
-#learning .lb-points li {line-height:1.31;margin-bottom:.45em;font-size:1em}
 #learning .lb-go {padding-top:.25em}
 #learning .lb-btn {padding:.48em 1em}
-#learning .book-caption {text-shadow:0 1px 4px #120810}
-#learning .book-caption::before {background:linear-gradient(90deg,#190f15ef 70%,transparent)}
 #site .site-caption {font-size:clamp(16px,1.32vw,28px)}
 #site .site-caption .actions {gap:.65em 1.2em}
 #site .site-caption h2 {max-width:100%}
@@ -99,32 +90,10 @@ main>section.moving {visibility:visible;pointer-events:none;will-change:opacity,
   .simulator {mask-image:linear-gradient(#000 43%,transparent 67%)}
 }
 #about .lb-gl,#now .lb-gl {opacity:1}
-#tv .spread {z-index:1}
-#afterglow {background:center/cover;filter:blur(14px) saturate(1.4);transform:scale(1.18) translate(calc(-2vw * var(--lean,0)),calc(-2vh * var(--pitch,0)));opacity:.44;mix-blend-mode:screen;mask-image:linear-gradient(95deg,#000 4%,transparent 66%)}
-#tv .telecast {transform:perspective(1300px) rotateY(calc(5deg + 5deg * var(--lean,0))) rotateX(calc(-4deg * var(--pitch,0)));transition:transform .17s linear}
-.broadcast {position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:4% / 7%}
-.broadcast img,.broadcast video {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transform:scale(1.075) translate(calc(var(--lean,0)*-1.8%),calc(var(--pitch,0)*-1.7%));transition:transform .2s,opacity .7s}
-.broadcast video:not(.playing),.still .broadcast video {opacity:0}
-#effects {position:absolute;inset:0;transform:translate(calc(var(--lean,0)*3%),calc(var(--pitch,0)*2%))}
-#screen {position:absolute;background:none;border:none;inset:0;display:flex;justify-content:flex-start;align-items:flex-end;translate:none;padding:5%;width:100%;height:100%}
-#screen i {display:grid;place-items:center;border:1px solid #ffedc8;padding:.65em;border-radius:50%;background:#100e19be;transition:scale .24s}
-#screen:hover {background:#080c1b1a}
-#screen:hover i {scale:1.16;background:#692c26}
-#effects i,.living i {position:absolute;top:var(--y);left:var(--x);width:calc(var(--z)*1px);aspect-ratio:1;background:#fdd491;border-radius:50%;box-shadow:0 0 7px #fb8b37;animation:mote 5s var(--d) infinite ease-in-out}
-#tv[data-show="1"] #effects i {background:#a0dcff;box-shadow:0 0 6px #c1e6ff;top:calc(var(--y)*.54)}
-#tv[data-show="2"] #effects i {left:15%;top:7%;height:18%;width:3%;border-radius:50%;background:#fff8de99;filter:blur(7px);box-shadow:none;animation:steam 3.8s var(--d) infinite}
-#tv[data-show="2"] #effects i:nth-child(2) {left:87%;top:63%}
-#tv[data-show="2"] #effects i:nth-child(3) {left:18%;top:80%}
-#tv[data-show="3"] #effects i {border-radius:0;background:#acf683;box-shadow:0 0 7px #97f878}
-#tv[data-show="4"] #effects i {display:none}
-@keyframes mote {0%,100% {opacity:.1;translate:0 0} 55% {opacity:.9;translate:5px -20px}}
-@keyframes steam {0% {opacity:0;transform:translateY(45%)}35% {opacity:.85}100% {opacity:0;transform:translate(60%,-105%) scale(2)}}
 @media (min-width:901px) {
   #art.caption-right .art-caption {left:auto;right:var(--pad)}
   #art.caption-right .art-caption::before {transform:scaleX(-1)}
 }
-#games.moving:has(~ #art.moving) #mod {display:block}
-#games.moving:has(~ #art.moving) #fighter {display:none}
 #constellation {position:absolute;inset:calc(var(--bar) + 4em) 3vw calc(var(--bar) + 1.5vh);pointer-events:none}
 #art #constellation button {position:absolute;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);translate:calc(-50% - var(--lean,0)*13px*var(--dist)) calc(-50% - var(--pitch,0)*9px*var(--dist));transform:rotate(var(--roll)) scale(var(--dist));transition:transform .35s}
 #art.looking-up #constellation button {pointer-events:auto}
@@ -137,20 +106,12 @@ main>section.moving {visibility:visible;pointer-events:none;will-change:opacity,
 @keyframes drift {from {top:-3%;rotate:-1.5deg} to {top:3%;rotate:1.5deg}}
 .living {width:min(100%,106vh);aspect-ratio:16/9;margin:auto;overflow:hidden;position:relative;background:#101219}
 .living img,.living video,.living canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.living:not(.reel) img {transform:translate(calc(-1.5% * var(--mx,0)),calc(-1.4% * var(--my,0))) scale(1.06);transition:transform .45s}
-.living img.bars {mix-blend-mode:screen;filter:brightness(.64) contrast(1.2);transform:translate(calc(1% * var(--mx,0)),calc(1% * var(--my,0))) scale(1.11)}
-.living i {background:white;width:1px;height:11%;box-shadow:none;opacity:.45;top:-16%;animation:showers calc(.54s + var(--z)*.086s) var(--d) linear infinite;pointer-events:none}
-.living.snow i {height:calc(1px * var(--z));width:calc(1px * var(--z));opacity:.8;animation-duration:calc(6s + var(--z)*1s)}
-.living.cage::before {content:"";position:absolute;inset:0;background:#e0edff;mix-blend-mode:screen;z-index:2;opacity:0;animation:thunder 9s infinite}
-@keyframes thunder {42%,44%,47% {opacity:0}43% {opacity:.48}45% {opacity:.18}}
-@keyframes showers {to {top:105%;translate:calc(-4vw + var(--mx,0)*3vw) 0}}
 .art-actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.4em;font-size:var(--ui);margin:.6em 0}
 #viewer.lightbox {padding-top:1em}
 #viewer .art-actions button {font-size:inherit}
 @media(max-width:900px),(max-aspect-ratio:10/11) {
   #constellation {inset:calc(var(--bar) + 6.5em) 4vw calc(var(--bar) + 2vh)}
   .art-actions {gap:.5em}
-  .broadcast {aspect-ratio:16/8}
 }
 .still *,.still *::after,.still *::before {animation:none!important;transition:none!important}
 #projects .chapter-stage {background:#201820}
@@ -180,3 +141,66 @@ main>section.moving {visibility:visible;pointer-events:none;will-change:opacity,
   #projects .workshop .eyebrow {margin-bottom:.3em}
   #projects #sample h3 {font-size:1.4em}
 }
+
+/* The night wall meets the television at the same scale and position. */
+#music .music-bg {background:linear-gradient(90deg,#160c2052 5%,#100e1ab5 48%,#0f0d1bec 80%),url(/labs/tea-room/working/assets/img/room-tv.webp) center/cover;transform:none}
+#music .turntable {isolation:isolate}
+#music[data-part="0"] .turntable {transform:perspective(95vw) rotateY(calc(-7deg + 7deg * var(--lean,0))) rotateX(calc(-6deg * var(--pitch,0))) rotate(-6deg);width:min(26vw,48vh)}
+#sleeves {position:absolute;inset:0;z-index:-1;display:none}
+#music[data-part="0"] #sleeves {display:block}
+#sleeves img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:4px solid #ffeccd;box-shadow:0 0 16px #0008;transform:translate(13%,-9%) rotate(13deg)}
+#sleeves img+img {transform:translate(26%,-12%) rotate(23deg)}
+#music[data-part="0"] .vinyl {top:11%;left:49%}
+#record-shelf h2 {font-size:clamp(30px,min(3.4vw,5.6vh),74px)}
+#record-shelf .eyebrow {margin-bottom:.7em}
+#record-shelf p:not(.eyebrow) {margin-top:.6em;font-size:.97em}
+#record-shelf #tracks {margin:1em 0 .65em}
+#tracks button {gap:.85em;padding:.5em .54em;text-align:left}
+#tracks span {margin-left:auto;opacity:.8;font:400 .81em 'JetBrains Mono',monospace}
+#tracks svg {margin-left:0}
+#tracks button:hover {background:#fff1d80d}
+#music .record-links {gap:1.2em}
+#music .transport {padding:.45em 1.1em .45em .5em;border-radius:99px;background:#0e0c18ce;border:1px solid #ffda9b47}
+@media(max-width:900px),(max-aspect-ratio:10/11) {
+  #music[data-part="0"] .turntable {width:min(46vw,24vh);margin-top:4vh}
+  #music .music-bg {background-image:linear-gradient(#0c0b1970,#0c0c1cf5 47%),url(/labs/tea-room/working/assets/img/room-tv.webp)}
+  #music .turntable {width:min(42vw,17vh)}
+  #music .spread {gap:2vh}
+  #music .transport {width:100%;margin-top:.65em}
+  #tracks button {padding:.34em .25em}
+  #record-shelf h2 {font-size:1.92em}
+}
+
+#art .tvset,#toybox .tvset {display:none}
+.paper-layers {position:absolute;inset:0;overflow:hidden}
+.paper-layers:empty {display:none}
+#art .sky-caption {display:grid;grid-template-columns:auto auto auto;gap:.3em 1.55em;justify-items:center}
+.sky-tools {display:flex;align-items:center;justify-content:center;gap:.52em}
+#sky-page {font-size:var(--ui);white-space:nowrap}
+.sky-tools .circle {width:2.46em}
+#sky-groups {display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:#0a0d20b5;border:1px solid #edcc8859}
+#sky-groups button {font:600 var(--ui)/1 Karla,sans-serif;padding:.65em 1.1em;border-radius:99px}
+#sky-groups [aria-pressed=true] {color:var(--ink);background:var(--gold)}
+#sky-note {grid-column:1/-1;font-size:var(--ui);text-shadow:0 2px 4px #0009;text-align:center}
+#art #constellation {top:calc(var(--bar) + 5.5em)}
+.candy-note {margin:.7em auto;max-width:55em;font-size:var(--ui)}
+#viewer:has(.candy-note) #inside>img {max-height:59dvh}
+#viewer .reel video {object-fit:contain;background:#080913}
+#viewer .reel {width:min(100%,96vh)}
+@media(max-width:900px),(max-aspect-ratio:10/11){
+  #art .sky-caption {grid-template-columns:auto auto;gap:.48em .85em;padding:0 var(--pad)}
+  #art .sky-tools {grid-row:2;grid-column:1/-1;gap:clamp(3px,1.5vw,9px)}
+  .sky-tools .circle {width:2.13em}
+  #sky-groups button {padding:.65em clamp(6px,2.4vw,15px)}
+  #sky-page {font-size:13px}
+  #art #constellation {top:calc(var(--bar) + 9.25em)}
+  #sky-note {font-size:14px}
+}
+@media (min-width:901px) {
+  #art .art-caption::before {inset:-60vh -9vw -60vh -5vw;background:linear-gradient(90deg,#0c0c19f7 0%,#0b0c1aeb 65%,#0b0c1aa6 78%,transparent)}
+}
+.light-study {position:relative;width:min(100%,40vh);aspect-ratio:2/3;margin:auto}
+.light-study :is(img,canvas) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.light-study canvas {cursor:crosshair;touch-action:none}
+#viewer .panorama {cursor:grab;touch-action:none}
+#viewer .panorama:active {cursor:grabbing}

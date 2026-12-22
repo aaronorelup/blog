@@ -6,10 +6,20 @@ the production tour can still load the original art, models, fonts and scene mod
 from `public/labs/tea-room/working/assets/`. Keep those assets and the garden gallery pictures.
 
 In `public/tea-room/`, edit room text and the dated Now entry in `index.html`.
-`collections.js` holds the music, five episodes and artwork viewer. The three character
-lanterns and sky selections live in `art/selection.js`. Each numbered image has a small
-`-sm.webp` for the sky and a full-size WebP for the viewer. `gallery.js` connects the
-original forest to the toy room using the garden layers and the shared sky height.
+`tv.js` projects one TV from the doorway into the viewing position. The live controls
+and episode previews belong to `collections.js`, along with songs (`#music-2`), DJ sets
+(`#music-3`) and the gallery. Keep both record lists in sync with `src/data/music.json`.
+The projector playlist and its controls live in `film-selection.js` beside the film scene.
+
+The forest starts at `#art`. Three character lanterns lead to `#sky`. Keep full size
+art and small `-sm.webp` thumbnails separate. `art/selection.js` defines the sky groups
+and `art/candy.js` describes individual experiments. The 64 pictures are shuffled
+once per visit, then split across three skies without repeats. The two Candy skies
+hold 39 experiments. Shuffle changes only the selected group. The two wallpaper rigs use the
+original Quiet Rain v017 and Fence Vault v025 layers. Panoramas, the light study and
+video clips mount only while their respective viewers are open. `gallery.js` begins
+the walk to the tea house during the tilt down, handing the same view to the toy room.
+
 `tour.js` handles navigation and preloading. A wheel gesture or swipe starts
 one timed camera move in `journey.js`. The native scrollbar follows at the end. Reduced motion
 and direct entry links such as `#music`, `#sky` and `#learning-2` settle directly on a pose.
@@ -17,7 +27,8 @@ The 13 rooms share a route with an interactive lunar interlude (`moon.js`) betwe
 the toy box and agents. It runs one of six original simulators at a time.
 `workshop.js` builds the basement and `homeward.js` uses the book's
 house for Now and the return to the garden. The old courses link opens the last
-spread of the book.
+spread of the book. The book itself presents the journal entries and links.
+
 `evening.jpg` is the sharing image. Check the built page with
 `npm run e2e -- --project=desktop room-tour.spec.mjs`. Use the deployed site to check streaming
 media and the two aliases. The local static preview has no Worker redirects.

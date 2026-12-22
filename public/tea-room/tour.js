@@ -1,7 +1,7 @@
 import { createJourney, glideLength, travel } from './journey.js'
 import { POSTS, MORE } from 'scenes/learning/posts.js'
 import { makeGarden } from 'scenes/toybox-garden.js'
-import { collections, images, setupDialogs, number, enlarge, pictures } from './collections.js'
+import { collections, musicPart, images, setupDialogs, number, enlarge, pictures } from './collections.js'
 
 const $ = selector => document.querySelector(selector)
 const root = document.documentElement
@@ -16,10 +16,10 @@ $('#reduce').checked = reduced
 root.classList.toggle('still',reduced)
 
 const agents = [
-  ['One helper', 'An agent is an AI that can use tools and check its own work. I can ask one to change my site, open the result and tell me what broke.', 'What a session costs', 'what-drives-claude-code-cost'],
+  ['Working with AI agents', 'I write about what it’s like to work with AI agents. An agent can use tools, try an idea and check the result. Once I could ask one to build a game, I wanted to know what a whole team could do.', 'What a session costs', 'what-drives-claude-code-cost'],
   ['Split the job', 'When the jobs are independent I can send them all out at once. Five critics went looking for bugs in my fighting game. One found stray flashes of colour that all 40 automated tests had missed.', 'See what the critics caught', 'storm-bell-fighter'],
   ['Pass it along', 'For a course, the writer hands a script to a fact-checker and then to a narrator. I also had an agent read as a beginner. It caught a line that was technically right but easy to learn wrong.', 'Meet the course crew', 'the-missing-map'],
-  ['Give one the plan', 'One agent can decide who does what. I found the planner could keep dozens of jobs moving and still get something as simple as the time wrong by 22 minutes.', 'The clock nobody checked', 'the-clock-nobody-checked'],
+  ['Give one the plan', 'I put one agent on my laptop in charge of six cloud sessions. The agents in each session shared four CPU cores, so I ran four agents per session. In fifteen minutes I had 24 first drafts.', 'How I split the work', 'the-vocabulary-i-use-to-direct-ai'],
   ['The writers’ room', 'If one AI writer makes something up, will the others repeat it? I planted a false fact in a shared story. All five other writers spotted it within 17 minutes.', 'Read the planted lie', 'the-planted-lie'],
   ['One job, ten takes', 'I gave two models five levels of effort each and asked for a music video. Pick a screen to compare what each one made.', 'Compare the costs', 'sonnet-vs-opus-gauntlet'],
   ['Just watch', 'Sometimes I give one agent no work except to watch the others. That’s how I can compare what a team says it did with the record of its actual tool calls.', 'How I read the records', 'reading-my-own-agents']
@@ -27,15 +27,16 @@ const agents = [
 // These values are camera positions on the original scenes' timelines.
 // Only the selected poses take up space on the page.
 const shots = {
-  film:[1.9], games:[2.4,4.55], art:[0,1,2,3], toybox:[3.75], machines:[0], projects:[1], now:[0], about:[1],
+  music:[0,1,2], film:[1.9], games:[0,2.4,4.55], art:[-1,0,1,2,3], toybox:[3.75], machines:[0], projects:[1], now:[0], about:[1],
   agents:[.1255,.3,.43,.55,.67,.818,.96].map(q=>q*11.5-1),
   learning:[.265,.435,.605,.775,.945].map(q=>q*8),
   site:[.78,3.1,5.36]
 }
 const names = {
-  games:['Storm Bell Fighter','Jefrie in Megabonk'],
-  art:['Jefrie','BloodTailor','Echo','Sky gallery'],
-  learning:['First projects','Monster game','A missing lesson','An AI’s log','More lessons'],
+  music:['The listening room','Songs','DJ sets'],
+  games:['Making games','Storm Bell Fighter','Jefrie in Megabonk'],
+  art:['Making pictures','Jefrie','BloodTailor','Echo','Sky gallery'],
+  learning:[...POSTS,MORE].map(page=>page.title),
   agents:agents.map(a=>a[0]),site:['The house','Take off the roof','Inside the rooms']
 }
 const sections = [...document.querySelectorAll('main > section')].map(section => ({
@@ -48,7 +49,7 @@ for (const c of sections) {
   c.poses = shots[c.id] || [0]
   c.poses.forEach((pose,i)=>{
     const el = document.createElement('div')
-    const slug = c.id==='art' && i===3 ? 'sky' : c.id+(i ? '-'+(i+1) : '')
+    const slug = c.id==='art' && pose===3 ? 'sky' : c.id+(i ? '-'+(i+1) : '')
     el.dataset.stop = slug
     $('#timeline').append(el)
     stops.push({c,i,pose,slug,el})
@@ -154,7 +155,7 @@ function go(index, instant=false) {
   const m=motion={from,to:index,a,b,adjacent,forward:index>from,start:0,elapsed:0,
     duration:adjacent || a.c===b.c ? glideLength(index>from?a:b,index>from?b:a) : 490}
   clearTimeout(warmTimer)
-  if (b.c.id==='art' && a.c!==b.c) artStop(b)
+  if (a.c!==b.c) preparePart(b)
   prime(b.c)
   if (a.c.id==='music') $('#audio').pause()
   draw()
@@ -214,10 +215,10 @@ const styles = new Map()
 const custom={machines:'./moon.js',projects:'./workshop.js',now:'./homeward.js',about:'./homeward.js'}
 const moduleFor=id=>import(id==='art'?'./gallery.js':custom[id] || 'scenes/'+id+'.js')
 function prime(c) {
-  if (c && shots[c.id] && !c.pending && !c.scene && !c.failed) mount(c)
+  if (c && c.id!=='music' && shots[c.id] && !c.pending && !c.scene && !c.failed) mount(c)
 }
 function sheet(id) {
-  if (custom[id]) return Promise.resolve()
+  if (custom[id] || id==='music') return Promise.resolve()
   if (!styles.has(id)) styles.set(id,new Promise((resolve,reject)=>{
     const link = document.createElement('link')
     link.rel='stylesheet'
@@ -292,15 +293,26 @@ function pauseScenes() {
   if (document.hidden) $('#audio').pause()
   draw()
 }
-function artStop({c,i}) {
-  if (i<3) {
-    $('.art-caption h2').textContent=pictures[i].character
-    $('.art-caption p').textContent=pictures[i].story
-    $('#enlarge').textContent=pictures[i].weather?'Step into the picture':'View artwork'
+function preparePart({c,i,pose}) {
+  if (c.id==='games') c.section.dataset.part=i
+  if (c.id==='music') musicPart(i)
+  if (c.id!=='art') return
+  const intro=pose<0
+  $('#art-kicker').hidden=!intro
+  if (intro) {
+    $('.art-caption h2').textContent='It started with DALL·E 2.'
+    $('.art-caption p:not(.eyebrow)').textContent='I fell in love with making pictures with AI, then got obsessed with ComfyUI. I’d spend hours wiring up the steps for one image. Now AI downloads the models and builds those workflows. I get to invent the characters and direct each scene.'
+    $('#enlarge').textContent='Meet Jefrie'
+    $('#enlarge').onclick=()=>go(c.first+1)
+  } else if (pose<3) {
+    const pic=pictures[pose]
+    $('.art-caption h2').textContent=pic.character
+    $('.art-caption p:not(.eyebrow)').textContent=pic.story
+    $('#enlarge').textContent=pic.motion?'Open the wallpaper':'View artwork'
+    $('#enlarge').onclick=()=>enlarge(pose)
   }
-  c.section.classList.toggle('looking-up',i===3)
-  c.section.classList.toggle('caption-right',i===1)
-  if (i<3) $('#enlarge').onclick=()=>enlarge(i)
+  c.section.classList.toggle('looking-up',pose===3)
+  c.section.classList.toggle('caption-right',pose===1)
 }
 function activate(index) {
   const prev = stops[current]?.c
@@ -350,7 +362,10 @@ function activate(index) {
   back.hidden = !index
   if (c.id==='learning') {
     const page = POSTS[i] || MORE
-    $('#flat-book').innerHTML='<h2>'+page.title+'</h2><p>'+(page.takeaway||page.line)+'</p><a class="link" href="'+(page.href||'/ledger/'+page.slug+'/')+'">Read in The Ledger</a>'
+    $('#flat-book h2').textContent=page.title
+    $('#flat-book p').textContent=page.takeaway
+    $('#flat-book a').textContent=page.button
+    $('#flat-book a').href=page.href
   }
   if (c.id==='agents') {
     const [title,description,label,slug] = agents[i]
@@ -358,18 +373,8 @@ function activate(index) {
     $('.agent-caption p').textContent=description
     $('.agent-caption a').textContent=label
     $('.agent-caption a').href='/ledger/'+slug+'/'
-    $('.agent-caption a').setAttribute('aria-describedby','fieldnote')
-    $('#fieldnote').innerHTML='<strong>'+['One session, many tools','Five pairs of eyes','The reader goes first','A planner needs a clock','A room with a false fact','Two models, five budgets','An independent record'][i]+'</strong>'+[
-      'One question can start dozens of searches and edits. I kept a record of where the money went.',
-      'The tests could tell me who won. They couldn’t tell me what the audience saw between two frames.',
-      'I asked a beginner to explain the lesson back to me. The answer showed me which step I’d skipped.',
-      'A group of agents can agree on the wrong time if none of them checks a clock.',
-      'What happens to a lie when the writers can all talk to one another?',
-      'Hover over a screen to pick a video. Turn on sound to hear just that one.',
-      'I built a tool to read my sessions back, one action at a time.'
-    ][i]
   }
-  if (c.id==='art') artStop(s)
+  preparePart(s)
   if (c.id==='site') {
     const [title,story,slug,label,href,extra]=[
       ['Inside this website','I write about the site itself, right down to the bills. Nearly all the code came from AI. What does it actually take to keep the whole thing running?', 'what-my-website-runs-on','What it costs','/ledger/','Read The Ledger'],
@@ -416,7 +421,8 @@ function chest(scene,ms) {
 }
 function picture(s,pose,ms,raw=false) {
   const {c}=s, t=reduced?7:ms/1000
-  if (c.id==='home') {porch.frame(pose,t);return}
+  if (c.id==='home') {porch.frame(pose,t,point);return}
+  if (c.id==='tv') {porch.frame(pose||1,t,point);return}
   if (!c.scene) return
   try {
     const scene=c.scene
@@ -465,7 +471,7 @@ function render(ms) {
     if (t>=1) finish()
   }
   const active=stops[current].c
-  if (motion || (!reduced && (active.id==='home'||active.scene)) ||
+  if (motion || (!reduced && (active.id==='home'||active.id==='tv'||active.scene)) ||
       (active.id==='toybox' && !active.scene?.play?.()?.loaded && !active.failed)) draw()
 }
 $('#again').onclick=()=>{
@@ -520,7 +526,7 @@ function preload(index) {
     // asleep until the camera moves towards it.
     prime(following)
     const later=sections[n+2]
-    if (later && shots[later.id]) {
+    if (later && later.id!=='music' && shots[later.id]) {
       moduleFor(later.id).catch(()=>{})
       sheet(later.id).catch(()=>{})
     }

@@ -15,7 +15,6 @@
    the pointer's lean follow the time). Motion off: four stills (inside, the whole house, half apart, apart), as the
    test has them. */
 import { acquire, release } from './learning/house.js';
-import { DESK } from './learning/world/interior.js';
 import { OUTLINE } from './learning/world/kit.js';
 import { ACT, cameraAt } from './site/camera.js';
 import { plan, pose } from './site/plan.js';
@@ -99,38 +98,13 @@ export function mount(host, options) {
 
   var railRect = function () { var rr = document.getElementById('rail'), rb = rr ? rr.getBoundingClientRect() : null; return rb && rb.width ? { right: rb.right, bottom: rb.bottom } : null; };
 
-  // The shut ledger on the desk, as the learning chapter leaves it (its measures reckoned the way learning/scene.js
-  // reckons them, from the window alone): drawn with the room from here on (house.js coverGL).
-  function deskBook() {
-    var M = book.M, PW, PH, sx0, px, t2;
-    if (!tall) {
-      PW = 0.54; PH = 0.63; sx0 = -0.07; t2 = 2 * Math.tan(rad(24) / 2);
-      var el = rad(58), w = 2 * (PW + M), h = (PH + 2 * M) * Math.sin(el), WI = W - IN;
-      var fw = clamp(0.92 - 0.29 * (WI / H - 0.9) / 0.7, 0.63, 0.92) * (IN > 0 ? 0.95 : 1), fh = 0.64 * (IN > 0 ? 0.95 : 1);
-      var d = Math.max(w / (fw * t2 * WI / H), h / (fh * t2));
-      px = H / (d * t2);
-      HS.lantern.position.set(-0.81, DESK.top, -0.16);
-    } else {
-      var mt = Math.max(80, H * 0.12), mb = Math.max(48, H * 0.08), mx = Math.max(12, W * 0.034), ah = H - mt - mb, aw = W - 2 * mx;
-      PH = 0.76; PW = (clamp(ah / aw, 1.68, 1.86) * (PH + 2 * M) - 2 * M) / 2; sx0 = 0;
-      px = Math.min(aw / (PH + 2 * M), ah / (2 * (PW + M)));
-      HS.lantern.position.set(-(PW + M) - 0.092, DESK.top, -0.25);
-    }
-    HS.petalsWide.visible = !tall; HS.petalsTall.visible = tall;
-    book.layout({ tall: tall, PW: PW, PH: PH, sx: sx0, top: DESK.top, px: px, ink: Math.min(OUTLINE, 4 / px) });
-    book.shut(1);
-    var f = book.faces[0];
-    HS.coverGL.userData.paint(f.w, f.h, parseFloat(f.el.style.fontSize) || 10, tall);
-    HS.coverGL.visible = true;
-  }
-
   // the learning chapter drew last: everything this chapter depends on is put back the way it wants it
   function takeOver() {
     pace.scale = 1; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.near = 0.1;
     HS.sky.stars.material.size = 2.3 * dpr;
     pl = plan(pieces, tall);
-    deskBook();
+    HS.closeLedger(W, H, tall, IN);
     lastU = -1; lastGaps = -1; dirty = true; lastKey = '';
   }
 

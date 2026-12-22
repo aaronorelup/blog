@@ -16,6 +16,7 @@ export function mount(host) {
         piece.k=piece.c=-1
       }
       for(const lamp of world.lamps.lights) if (lamp.home) lamp.light.position.copy(lamp.home)
+      world.closeLedger(innerWidth,innerHeight,innerWidth/innerHeight < .8)
       world.look(1,0)
       world.moon(1,0)
       world.petals.mesh.visible=true

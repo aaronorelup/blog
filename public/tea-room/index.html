@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="/labs/tea-room/working/assets/css/diorama.css">
 <link rel="stylesheet" href="room.css">
 <link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="tv.css">
+<link rel="stylesheet" href="cinema.css">
 <link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-ground.webp">
 <link rel="preload" as="image" href="/labs/tea-room/working/assets/img/room.webp">
 <link rel="modulepreload" href="/labs/tea-room/working/assets/lib/three.module.min.js">
@@ -53,28 +55,48 @@
 </header>
 <main>
   <section id="home" data-title="The garden" data-guide="Start at the front door">
-    <div class="garden scenery" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="door"><div id="parlor"></div></div><div class="lawn"></div></div>
-    <a href="#tv" class="garden-tv" aria-label="Watch Evening Television"></a>
+    <div class="garden scenery" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="door"></div><div class="lawn"></div></div>
     <div class="intro">
       <p class="eyebrow ornament">Welcome to</p>
       <h1>The Tea <em>Room</em></h1>
-      <p class="lead">I’m Aaron. I make films, games and music with AI, then write about what worked and what went wonderfully wrong.</p>
-      <p class="prompt">First up, can a crew of AIs make a half-hour TV show from a single prompt?</p>
+      <p class="lead">I’m Aaron. I want anyone with a story in their head to be able to make a film, a game or a song. AI let me try all three.</p>
+      <p class="prompt">I shape each project around what AI does well. Where would a little direction from me change everything?</p>
       <div class="actions"><a href="#tv" class="primary">Step inside <svg><use href="#right"/></svg></a>
       <button class="link" data-rooms>Choose a room</button></div>
     </div>
   </section>
   <section id="tv" data-title="Evening television" data-guide="Painting, moonlight and a café full of maths">
-    <div class="scenery room-blue"></div><div id="afterglow" aria-hidden="true"></div>
-    <div class="spread">
-      <div class="screening">
-        <div class="telecast"><div class="broadcast"><img alt="" id="still"><video muted loop playsinline id="trailer" aria-hidden="true"></video><div id="effects" aria-hidden="true"></div></div><span></span><button id="screen"><i></i></button></div>
-        <div id="episodes" class="choices" role="group" aria-label="Episodes"></div>
+    <div id="parlor">
+      <div id="tv-set">
+        <div class="tv-stand" aria-hidden="true">
+          <div class="tv-shelf"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="tv-case">
+          <div class="tv-lid" aria-hidden="true"></div><div class="tv-side" aria-hidden="true"></div>
+          <div class="tv-face">
+            <div class="tv-bezel">
+              <div class="tv-glass">
+                <div class="tv-picture" aria-hidden="true">
+                  <img id="still" alt=""><video muted loop playsinline id="trailer"></video><img id="tv-loop" alt="" hidden>
+                </div>
+                <button id="screen"></button>
+              </div>
+            </div>
+            <div class="tv-panel">
+              <button id="tv-channel" aria-label="Next episode" title="Next episode"></button>
+              <button id="tv-toggle"></button>
+              <div class="tv-speaker" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+    <div class="spread">
+      <div id="episodes" class="choices" role="group" aria-label="Episodes"></div>
       <div class="copy">
         <p class="eyebrow">I Love My Evening Television</p>
         <h2>A quiet show.<br><em>Then a twist.</em></h2>
-        <p>I wanted to see how much of a TV show AI could make from one prompt. I gave a crew of agents the writing, art and sound. For the first two, I asked for twenty calm minutes before anything went wrong. Then I tried a café full of mathematicians.</p>
+        <p>How much of a TV show could I direct with one prompt? I gave a crew of AI agents the writing, art and sound. My one rule for the first two episodes was to give you twenty quiet minutes before anything went wrong.</p>
         <div class="note" aria-live="polite"><h3 id="ep-title"></h3><p id="ep-story"></p></div>
         <div class="actions"><button id="watch" class="primary"></button><a id="making" class="link">How we made it</a></div>
       </div>
@@ -84,7 +106,7 @@
     <div class="scenery music-bg"></div>
     <div class="spread">
       <div class="player">
-        <div class="turntable"><div class="vinyl"></div><img alt="" id="cover"></div>
+        <div class="turntable"><div id="sleeves" aria-hidden="true"><img src="/labs/strange-signals/media/records/01-poster-v1.webp" alt=""><img src="/labs/strange-signals/media/gallery/10-v1.webp" alt=""></div><div class="vinyl"></div><img alt="" id="cover"></div>
         <div class="transport">
           <button class="circle" id="listen" aria-label="Play"></button>
           <output id="elapsed">0:00</output><input type="range" id="seek" aria-label="Track position" min="0" value="0" step=".1"><output id="duration"></output>
@@ -92,10 +114,17 @@
         </div>
         <p id="audio-status" role="status"></p>
       </div>
-      <div class="copy">
+      <div class="copy" id="music-intro">
         <p class="eyebrow">Music &nbsp; / &nbsp; The listening room</p>
-        <h2>Listen for the<br><em id="sound"></em></h2>
-        <p>I play fingerstyle guitar. Lately I’ve been asking an AI called Astra to write music in code, then work voices and everyday noises into the band.</p>
+        <h2>What if a sewing machine <em>played samba?</em></h2>
+        <p>I play fingerstyle guitar. When I started making music with an AI called Astra, I wanted to know what else could play in the band. Our first guests included a sewing machine and a flock of pigeons.</p>
+        <p>We write the music in code. If the needle lands a shade too early, I can move just that one note. Now I can tell a story with every sound in a twenty-minute set.</p>
+        <div class="actions"><a class="primary" href="#music-2">Choose a song <svg><use href="#right"/></svg></a><a class="link" href="#music-3">Go to the DJ sets</a></div>
+      </div>
+      <div class="copy" id="record-shelf" hidden>
+        <p class="eyebrow" id="music-shelf"></p>
+        <h2 id="album-name"></h2>
+        <p id="set-note">I love what happens when a song gets twenty minutes to tell a story. Between scenes I can change a single drum hit or give a character one more breath.</p>
         <p class="listening" aria-live="polite"></p>
         <div id="tracks" role="group" aria-label="Choose a recording"></div>
         <div class="record-links"><a class="link" id="record"></a><a href="/music/" class="link">All music <svg><use href="#out"/></svg></a></div>
@@ -103,11 +132,21 @@
     </div>
   </section>
   <section id="film" data-title="Film" data-guide="Watch the garden cinema reel">
-    <div class="caption film-caption"><h2>The garden cinema</h2>
-    <p>I gave ten AI sessions the same job. Make a 30-second music video, any way you like. The paper lanterns came from one of them. I cut those experiments together with my other films here.</p>
-    <button class="link" id="films">Pick a film</button></div>
+    <div class="caption film-caption">
+      <h2>Directing with AI</h2>
+      <p>With AI, anyone can make an animated film. Getting a character to hesitate just long enough to break your heart is harder.</p>
+      <p>I’m testing how much of the work I can give AI so I can spend more time on the choices that make a story feel like mine.</p>
+      <button class="link" id="films"><svg aria-hidden="true"><use href="#menu"/></svg> Browse films</button>
+    </div>
   </section>
   <section id="games" data-title="Games" data-guide="Meet the cast in a fighting arena">
+    <div class="caption game-caption" id="games-intro">
+      <p class="eyebrow">Making games with AI</p>
+      <h2>I wanted to make games.</h2>
+      <p>Like a lot of kids, I dreamed of becoming a game developer. Somewhere along the way, I let myself get talked out of it.</p>
+      <p>Now a single prompt can give me a whole playable game. How far can AI take it? How do I get a fight to feel the way I imagined it? Finding out brought back the joy of making games.</p>
+      <div class="actions"><a class="primary" href="#games-2">Meet the fighters <svg><use href="#right"/></svg></a></div>
+    </div>
     <div class="caption game-caption" id="fighter"><p class="eyebrow">Games</p>
       <h2>Storm Bell Fighter</h2>
       <p>Claude got two stand-in shapes fighting in 69 minutes. Turning them into Jefrie and BloodTailor took another day. After 42 hours and 400 test matches, Jefrie won 51% of the time.</p>
@@ -123,18 +162,30 @@
   </section>
   <section id="art" data-title="Art" data-guide="Meet my characters under the lanterns">
     <div class="caption art-caption">
+      <p class="eyebrow" id="art-kicker">Making pictures with AI</p>
       <h2>Lantern gallery</h2>
       <p>I keep coming back to the same characters. Can I change the light, the setting, even the medium, and still recognise them?</p>
       <div class="actions"><button class="primary" id="enlarge">View artwork</button><a class="link" href="#sky">Look up</a></div>
     </div>
-    <div class="sky-caption"><h2>Pick a lantern in the sky</h2><button id="gallery" class="link">See the whole collection</button></div>
+    <div class="sky-caption">
+      <h2>Pick a lantern</h2>
+      <div class="sky-tools">
+        <div role="group" id="sky-groups" aria-label="Pictures in the sky"><button aria-pressed="true">Artwork</button><button aria-pressed="false">Candy</button></div>
+        <button class="circle" id="sky-before" aria-label="Previous sky page"><svg class="reverse"><use href="#right"/></svg></button>
+        <output id="sky-page" aria-label="Sky page"></output>
+        <button class="circle" id="sky-after" aria-label="Next sky page"><svg><use href="#right"/></svg></button>
+        <button class="circle" id="shuffle" aria-label="Shuffle pictures" title="Shuffle pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg></button>
+      </div>
+      <button id="gallery" class="link">All artwork</button>
+      <p id="sky-note">A few favourites from my sketchbook, films and character studies.</p>
+    </div>
     <div id="constellation" hidden aria-label="Pictures in the sky"></div>
   </section>
   <section id="toybox" data-title="3D & animation" data-guide="Open a box of different Jefries">
     <div class="caption toy-caption">
-      <p class="eyebrow">3D &amp; animation</p><h2>Why so many Jefries?</h2>
-      <p>They’re all attempts at the same character. I want a cheaper, faster way to get exactly the model I picture. So I gave AI agents tools to build her shape by shape, then tried generating her from a single image.</p>
-      <p>Some versions could walk. The one that looked most like her couldn’t bend. <a class="link" href="/ledger/jefrie-in-3d/">Compare the methods</a></p>
+      <p class="eyebrow">3D &amp; animation</p><h2>Can I bring her to life?</h2>
+      <p>I love 3D modelling because I can take a character out of a drawing, turn her around and teach her to walk. I want enough control to get her face just right, without spending a fortune on every try.</p>
+      <p>So I asked AI to build Jefrie piece by piece, then tried starting from one image. The closest likeness couldn’t bend. <a class="link" href="/ledger/jefrie-in-3d/">Compare the methods</a></p>
       <button class="primary" id="again" disabled>Open the box</button>
       <p class="hint" id="toy-hint" aria-live="polite">Click the chest to let them out.</p>
     </div>
@@ -152,11 +203,10 @@
     </div>
   </section>
   <section id="agents" data-title="Working with AI agents" data-guide="Follow one job through a team of AIs">
-    <div class="caption agent-caption" aria-live="polite"><h2></h2><p></p><a class="link"></a><div id="fieldnote" role="tooltip"></div></div>
+    <div class="caption agent-caption" aria-live="polite"><h2></h2><p></p><a class="link"></a></div>
   </section>
-  <section id="learning" data-title="Learning to build with AI" data-guide="Turn the pages of my first experiments">
-    <article id="flat-book"></article>
-    <div class="caption book-caption"><h2>Learning to build with AI</h2><p>I could get an AI to write a game before I knew where to put the files. These are the gaps I ran into along the way.</p></div>
+  <section id="learning" data-title="The Ledger" data-guide="Why I write about making things with AI">
+    <article id="flat-book" aria-live="polite"><h2></h2><p></p><a class="link"></a></article>
   </section>
   <section id="site" data-title="This website" data-guide="Take the tea house apart, layer by layer">
     <div class="site-card"></div>
@@ -178,12 +228,12 @@
   </section>
   <section id="now" data-title="Now" data-guide="My latest mix and the tools on my desk">
     <div class="spread">
-      <a class="latest" href="/labs/all-six-lines/"><img loading="lazy" src="/media/previews/astra-as-a-dj.webp" alt="Play the All Six Lines Are Open DJ set"><span>All Six Lines Are Open</span></a>
+      <a class="latest" href="/labs/bless-you-in-advance/"><img loading="lazy" src="/labs/bless-you-in-advance/cover.webp" alt="Play the Bless You in Advance DJ set"><span>Bless You in Advance</span></a>
       <div class="copy"><p class="eyebrow">On my desk &nbsp; / &nbsp; December 2026</p>
-      <h2>Now I’m trying<br><em>to be a DJ.</em></h2>
-      <p>I picked six of my favourite tracks and asked Astra to mix them. We nearly cut a song because the singer sounded wrong. He needed nine bars to finish a line. We’d given him eight.</p>
-      <p>On take three, we changed the band instead. Listen at 3:06 for the two breaths he finally gets to take.</p>
-      <div class="actions"><a href="/labs/all-six-lines/" class="primary">Play the set <svg><use href="#right"/></svg></a><a href="/ledger/astra-as-a-dj/" class="link">How it came together</a></div>
+      <h2>Bless You<br><em>in Advance</em></h2>
+      <p>I’m trying to tell a story over a whole DJ set. A director asks for music he can walk to. The musician wants to know how long his legs are.</p>
+      <p>That little misunderstanding turns into twenty minutes of samba, arguments and two voices racing each other. You can play with the samples yourself.</p>
+      <div class="actions"><a href="/labs/bless-you-in-advance/" class="primary">Play the set <svg><use href="#right"/></svg></a><a href="#music-3" class="link">All four sets</a></div>
       <p class="tools"><b>On my desk</b> I’m mainly working with Codex right now. I also use Claude Code, and I test how far I can get running models on my laptop.</p>
       <a href="/now/" class="link">More of what I’m doing</a></div>
     </div>

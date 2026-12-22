@@ -16,7 +16,7 @@ export var DOOR = [8, -44], DELTA = 0.5, D_PASS = 0.07, M_IN = D_PASS / DELTA;
 export function rLook(portrait) { return portrait ? [330, 60] : [110, 10]; }
 export function roomS0(W, H) { return Math.max(W / 2752, H / 1536) * 1.2; }
 
-export function makeGarden(skyEl, el, IMG) {
+export function makeGarden(skyEl, el, IMG, centered = false) {
   // (two layers, as look B's stage has them: the sky under the room, the house and the lawn over it: the doorway is
   // a hole in the house, and the room is seen through it)
   skyEl.innerHTML =
@@ -77,6 +77,12 @@ export function makeGarden(skyEl, el, IMG) {
 
   function gCam(p) {
     var m0 = portrait ? -0.9 : -0.28, L0 = portrait ? [0, 185] : [175, -24];
+    // Keep the returning camera locked to the doorway. Its centre has the
+    // same world coordinate on every plane, even as the near flats pass.
+    if (centered) {
+      var depth = (1 - m0) * Math.exp(-3.05 * p) * (1 - ss(0.84, 1, p));
+      return {m: 1-depth, C: [DOOR[0], DOOR[1]], o: [0, portrait ? 80*(1-p) : 0]};
+    }
     var t = clamp((p - 0.05) / 0.88), e = lerp(t, t * t * (3 - 2 * t), 0.35), k = io(ss(0.05, 0.6, p));
     var d = (1 - m0) * Math.exp(-3.15 * e) * (1 - ss(0.9, 1, p));
     var m = 1 - d;

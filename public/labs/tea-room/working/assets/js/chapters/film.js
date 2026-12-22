@@ -9,10 +9,10 @@
    Everything drawn is a function of three things: q (the chapter's progress, which is the camera), the time (what
    moves by itself) and which moment of the reel is on (the light). ?m=3 picks the moment a held frame shows. */
 import { REEL } from './film-reel.js';
+import { films, drawingOn, projectorControls } from './film-selection.js';
 import { PW, PH, FOCUS, FILM_UV, GLOW, homography, carry, clothH, FILMQ, FILM_MID, FILM_HGT, JOIN, diveEnd, arenaAt } from './join.js';
 
 var IMG = new URL('../../img/', import.meta.url).href;
-var CLIPS = REEL.clips, N = CLIPS.length;
 var SITE = 'https://aaronorelup.com';
 
 var clamp = function (x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return x < a ? a : x > b ? b : x; };
@@ -51,9 +51,10 @@ var petals = [], bDust = [], flies = [], dust = [], stars = [];
   for (i = 0; i < 34; i++) dust.push({ u: r(), v: r(), w: r(), ph: r() * 6.283, sp: 0.015 + r() * 0.04 });
   for (i = 0; i < 90; i++) stars.push({ x: -400 + r() * 3600, y: -1500 + r() * 1640, s: 0.5 + r() * 1.1, ph: r() * 6.283, sp: 0.4 + r() * 1.2 });
 })();
-var tracks = CLIPS.map(function (c) { var s = atob(c.light), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; });
-
 export function mount(host, options) {
+  var CLIPS = options.manual ? films : REEL.clips, N = CLIPS.length;
+  var tracks = CLIPS.map(function (c) { var s = atob(c.light), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; });
+
   var qs = new URLSearchParams(location.search);
   var RM = options.reduced, HELD = options.held, STILL = HELD && !RM;
   var root = document.documentElement, section = options.section, marks = options.marks;
@@ -176,12 +177,25 @@ export function mount(host, options) {
       // (K2 and K3 on a tall screen: below, with the projector's place, which the cloth is fitted around)
     }
 
+    // Leave a reading margin beside the projector screen in the guided tour.
+    if (options.manual) {
+      if (W > 900) K1 = camOf(Math.min(0.61 * W / 752, 0.721 * H / 546), 0.645 * W, 0.385 * H);
+      else K1 = camOf(Math.min(0.98 * W / 690, 0.51 * H / 390), 0.5 * W, 0.505 * H);
+      K1b = K1;
+    }
     // the flats that stand nearer than the plate. At the title shot they are where look B has them; before the cloth
     // the projector is low in the left corner, seen from behind its shoulder, and the leaves are out of the frame.
     var pw0 = tall ? W * 0.5 : clamp(W * 0.2, 190, 400);
     PJ0 = { x: tall ? W * 0.24 : leftEdge + pw0 * 0.75, y: H * 1.1, w: pw0 };
     var pw1 = tall ? Math.min(W * 0.42, H * 0.2) : clamp(W * 0.235, 210, 470);
     PJ1 = tall ? { x: W * 0.2, y: H * 0.83, w: pw1 } : { x: W * 0.1 + rail * 0.5, y: H * 1.19, w: pw1 };
+    if (options.manual) {
+      if (W > 900) PJ1 = { x: W * 0.162, y: H * 1.12, w: Math.min(W * 0.245, H * 0.32) };
+      else {
+        var phoneWidth = Math.min(W * 0.28, H * 0.12);
+        PJ1 = { x: W * 0.14, y: H * 0.50 + scaleOf(K1) * 210 + phoneWidth * 1009 / 618, w: phoneWidth };
+      }
+    }
     wordPx = clamp(W * (tall ? 0.15 : 0.115), 52, 190 * TEA.s());
     // 2: once the camera has stepped back, the projector stands in the foreground where nothing read passes over
     // it. A wide screen: in the lane between the posts' column and the cards at the foot, its beam fanning up to the
@@ -220,6 +234,8 @@ export function mount(host, options) {
     var de = diveEnd(W, H);
     KD = camOf(de.s, de.o[0] + FOCUS[0] * de.s, de.o[1] + FOCUS[1] * de.s);
     PJD = { x: PJ2.x - (tall ? W * 0.5 : W * 0.32), y: PJ2.y + H * 0.95, w: PJ2.w * 2.2 };
+
+    if (options.manual) PJD = { x: PJ1.x - W * 0.5, y: PJ1.y + H * 0.98, w: PJ1.w * 2.3 };
 
     // the chapter's name and its one line, sized and placed by look B's rule
     wordPx = clamp(W * (tall ? 0.15 : 0.115), 52, 190 * TEA.s()); sayPx = clamp(W * 0.0175, 17, 27 * TEA.s()) * 0.8;
@@ -300,10 +316,42 @@ export function mount(host, options) {
   // i: the moment the reel is on. shown, vis: the moment whose picture is on the cloth, and the player showing it
   // seen: the cloth shows the film (not look B's white light). active: this chapter holds the screen
   var reel = { i: start, shown: -1, vis: null, started: false, soundOn: false, active: false, seen: false, rmPlaying: false, fails: 0 };
-  function clipUrl(i) { return '/media/tea/film/' + CLIPS[i].file + '.mp4'; }
+  var controls, sketch, draw, paused = false;
+  if (options.manual) {
+    controls = projectorControls(nowCard, soundCard.querySelector('.fm-switch'), section, {
+      reducedMotion: RM,
+      step: function (delta) {
+        paused = false;
+        advance((reel.i + N + delta) % N);
+        if (RM) setPlaying(true);
+      },
+      pause: function () {
+        if (RM) { setPlaying(!reel.rmPlaying); return !reel.rmPlaying; }
+        paused = !paused;
+        sync();
+        return paused;
+      }
+    });
+  }
+  function clipUrl(i) { return CLIPS[i].preview || '/media/tea/film/' + CLIPS[i].file + '.mp4'; }
   function posterUrl(i) { return IMG + 'film/poster/' + CLIPS[i].file + '.webp'; }
-  function load(v, i) { v.dataset.i = String(i); v.muted = !reel.soundOn; v.preload = 'auto'; v.src = clipUrl(i); v.load(); }
-  function wantsPlay() { return alive && reel.started && reel.active && reel.seen && !reel.covered && !document.hidden && !STILL && (!RM || reel.rmPlaying); }
+  function load(v, i) {
+    var c = CLIPS[i];
+    if (c.drawing && !sketch) {
+      sketch = document.createElement('canvas');
+      sketch.width = 960; sketch.height = 540; sketch.className = 'fm-shot'; sketch.hidden = true;
+      film.append(sketch);
+      drawingOn(sketch).then(function (fn) { if (alive) draw = fn; }).catch(function () { /* keep the still */ });
+    }
+    v.dataset.i = String(i);
+    v.muted = !reel.soundOn;
+    v.preload = c.preload || (c.preview ? 'metadata' : 'auto');
+    v.poster = posterUrl(i);
+    v.src = clipUrl(i);
+    v.load();
+    if (c.start) v.currentTime = c.start;
+  }
+  function wantsPlay() { return alive && !paused && reel.started && reel.active && reel.seen && !reel.covered && !document.hidden && !STILL && (!RM || reel.rmPlaying); }
   function tryPlay(v) {
     var pr = v.play();
     if (pr && pr.catch) pr.catch(function (err) {
@@ -322,7 +370,10 @@ export function mount(host, options) {
   function onPlaying(e) {
     var v = e.target;
     if (v !== P || (reel.vis === P && reel.shown === reel.i)) return;
-    if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(function () { showClip(v); }); setTimeout(function () { showClip(v); }, 260); } else showClip(v);
+    if (CLIPS[reel.i].drawing) { showClip(v); return; }
+    var index = reel.i;
+    function ready() { if (index === reel.i) showClip(v); }
+    if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(ready); setTimeout(ready, 260); } else ready();
   }
   function advance(to) {
     // the players change places. The one that has just ended keeps its last frame on the cloth until the new one has
@@ -331,6 +382,13 @@ export function mount(host, options) {
     if (Q.dataset.i !== String(n)) load(Q, n);
     var old = P; P = Q; Q = old; reel.i = n;
     if (!old.paused) old.pause();
+    if (options.manual && to !== undefined) {
+      // An explicit skip updates the label and the watch button immediately,
+      // even on a connection that needs a second to deliver the first frame.
+      reel.vis = null; reel.shown = -1;
+      P.classList.remove('on'); Q.classList.remove('on');
+      setCard(n);
+    }
     P.muted = !reel.soundOn;
     sync();
   }
@@ -357,14 +415,17 @@ export function mount(host, options) {
       if (reel.active && !HELD && !document.hidden && P.dataset.i !== String(reel.i)) load(P, reel.i);
     }
   }
-  function clipTime() { return reel.vis ? reel.vis.currentTime : 0; }
+  function clipTime() {
+    return reel.vis ? Math.max(0, reel.vis.currentTime - (CLIPS[reel.shown].start || 0)) : 0;
+  }
 
   // ------------------------------------------------------------------ the card that names what is on, and the sound
   function setCard(i) {
     if (cardFor === i) return;
     cardFor = i;
     var c = CLIPS[i];
-    nowCount.textContent = (i + 1) + ' of ' + N; nowId.textContent = c.id;
+    nowCount.textContent = (i + 1) + ' of ' + N; nowId.textContent = c.id || '';
+    if (controls) controls.select(c);
     nowTitle.textContent = c.title; nowWhat.textContent = c.what;
     if (c.href) { nowGo.hidden = false; nowNone.hidden = true; nowGo.href = SITE + c.href; nowGo.setAttribute('aria-label', 'Read the post about ' + c.title); } else { nowGo.hidden = true; nowNone.hidden = false; }
     for (var j = 0; j < N; j++) { ticks[j].li.className = j < i ? 'done' : ''; if (j !== i) { ticks[j].bar.style.transform = ''; ticks[j].last = ''; } }
@@ -392,6 +453,7 @@ export function mount(host, options) {
   function rmLoop() { rmRaf = 0; if (!alive || !reel.rmPlaying) return; options.redraw(); rmRaf = requestAnimationFrame(rmLoop); }
   function setPlaying(on) {
     reel.rmPlaying = on;
+    if (controls) controls.playState(!on);
     playBtn.classList.toggle('is-playing', on); playWord.textContent = on ? 'Pause' : 'Play the reel';
     if (on) { reel.started = true; if (!rmRaf) rmRaf = requestAnimationFrame(rmLoop); }
     sync(); options.redraw();
@@ -409,7 +471,7 @@ export function mount(host, options) {
   }
   function onStill(e) { var b = e.target.closest('button[data-m]'); if (b) pickStill(parseInt(b.dataset.m, 10) || 0); }
   var stillsEl = section.querySelector('.film-stills');
-  if (RM) {
+  if (RM && !options.manual) {
     playBtn.hidden = false;
     playBtn.addEventListener('click', function () { setPlaying(!reel.rmPlaying); });
     if (stillsEl) stillsEl.addEventListener('click', onStill);
@@ -571,12 +633,19 @@ export function mount(host, options) {
     if (!laid) { layout(); laid = true; setCard(reel.i); }
     var now = performance.now(), dt = Math.min(0.1, (now - lastNow) / 1000 || 0.016); lastNow = now;
     var p = q * span, e1, e2, e3, pd = diveLen > 0 ? clamp((p - spanOld) / diveLen) : 0, ed;
+    // The tour departs from its seated view. Skip the lab's pullback
+    // (space for passing articles) and travel straight into the picture.
+    if (options.manual) {
+      pd = clamp((p - 1.9) / (span - 1.9));
+      p = Math.min(p, 1.9);
+    }
     if (RM) { e1 = p < T.rm1 ? 0 : 1; e2 = p < T.rm2 ? 0 : 1; e3 = e2; }            // nothing glides: three stills, changed by a cut
     else { e1 = io(ss(T.a0, T.a1, p)); e2 = io(ss(T.b0, T.b1, p)); e3 = ss(T.b1, Math.max(T.b1 + 0.5, spanOld), p); }
     ed = RM ? (pd < 0.5 ? 0 : 1) : io(pd);
     // (before the cloth the camera never quite stands still: it creeps in while the reel is watched, as look B's does)
     var creep = RM ? 0 : ss(T.a1, T.b0 + 0.1, p), K1c = creep > 0 ? between(K1, K1b, creep) : K1;
     var cam = e2 <= 0 ? (e1 < 1 ? between(K0, K1, e1) : K1c) : e3 <= 0 ? between(K1c, K2, e2) : ed <= 0 ? between(K2, K3, e3) : between(K3, KD, ed);
+    if (options.manual && ed > 0) cam = between(K1c, KD, ed);
     // what the games chapter needs to throw its arena onto the cloth in this same frame (join.js)
     JOIN.k = pd; JOIN.quad = FILMQ.map(function (c) { return plateXY(c, cam); }); JOIN.mid = plateXY(FILM_MID, cam); JOIN.h = FILM_HGT * scaleOf(cam);
     var cover = JOIN.ready ? arenaAt(pd, RM) : 0;  // how much of the cloth the arena covers (0 until the games chapter is ready)
@@ -601,12 +670,18 @@ export function mount(host, options) {
       // the light: what the film is showing now
       var pulse = HELD ? 0 : Math.exp(-(now / 1000 - cutAt) * 9);          // a splice passing the gate: the lamp dips for a blink
       var cur = reel.shown >= 0 ? reel.shown : reel.i;
-      sample(cur, clipTime()); readLight();
+      var elapsed = clipTime(), clip = CLIPS[cur];
+      if (sketch) {
+        sketch.hidden = !draw || !clip.drawing || !reel.vis;
+        if (!sketch.hidden) draw(elapsed + clip.start);
+      }
+      sample(cur, elapsed); readLight();
       if (cover > 0) for (var ac = 0; ac < 3; ac++) { want[ac] = lerp(want[ac], ARENA_LIGHT[ac], cover); beamCol[ac] = Math.round(lerp(beamCol[ac], ARENA_BEAM[ac], cover)); }
       var rate = HELD ? 1 : 1 - Math.exp(-dt * 9);
       for (var c = 0; c < 3; c++) kNow[c] += (want[c] * (1 - 0.3 * pulse) - kNow[c]) * rate;
       paintGlow(now);
-      setTick(cur, reel.vis && reel.vis.duration ? reel.vis.currentTime / reel.vis.duration : (HELD ? 0.4 : 0));
+      setTick(cur, reel.vis && reel.vis.duration ? elapsed / (clip.length || reel.vis.duration) : (HELD ? 0.4 : 0));
+      if (clip.length && elapsed >= clip.length && reel.vis === P && wantsPlay()) advance();
     }
 
     // the name leaves as look B's words do: whole, to the left wing, as the camera sets off
@@ -620,6 +695,7 @@ export function mount(host, options) {
 
     // the projector and the near leaves
     var pjP = e2 <= 0 ? mixP(PJ0, PJ1, io(e1)) : ed <= 0 ? mixP(PJ1, PJ2, io(e2)) : mixP(PJ2, PJD, ed);
+    if (options.manual && ed > 0) pjP = mixP(PJ1, PJD, ed);
     var pj = { x: pjP.x - pjP.w / 2, y: pjP.y - pjP.w * 1009 / 618, w: pjP.w, h: pjP.w * 1009 / 618 };
     setT(projEl, box(pj.x, pj.y, pj.w, 618));
     var bk = clamp(e2 <= 0 ? e1 : 1 - e2), bw2 = BU0.w * (1 + 1.4 * bk), bxp = BU0.x + bk * W * 0.5, byp = BU0.y + bk * H * 0.42;
@@ -671,7 +747,7 @@ export function mount(host, options) {
       // never from behind a hard edge
       setO(fog, nk);
     }
-    if (RM) {                                          // the play button stands on the bare cloth under the picture, not on the picture
+    if (RM && !options.manual) {                       // the play button stands on the bare cloth under the picture, not on the picture
       var show = e1 > 0 && pd <= 0 && !(tall && e2 > 0 && p < spanOld - 0.3);      // (on a tall screen the posts pass over the cloth: not then)
       if (playBtn.hidden === show) playBtn.hidden = !show;
       if (show) {

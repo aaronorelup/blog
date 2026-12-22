@@ -65,7 +65,7 @@ export function mount(host, options) {
   var word = pick(host, '.word'), say = pick(host, '.say');
   (section.dataset.word || '').split('|').forEach(function (line) { var l = document.createElement('span'); l.className = 'l'; l.textContent = line; word.appendChild(l); });
   say.textContent = section.dataset.say || '';
-  var garden = makeGarden(skyEl, gardenEl, IMG);
+  var garden = makeGarden(skyEl, gardenEl, IMG, options.manual);
   var gardenLaid = false;
   garden.imgs.forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { gardenLaid = false; options.redraw(); }, { once: true }); });
 
@@ -252,15 +252,19 @@ export function mount(host, options) {
       }
     }
     // (once the camera turns to the bench the toys are let be: no hand, no tag, no count over the bench's tabs)
-    // Keep the lid and the latch clear of the desktop caption, then
-    // ease back to the wide view as the cast lands on the floor.
-    if (options.manual && rect && hp >= 1 && W > 900) {
-      rect.x -= Math.min(rect.x, rect.w * 0.15) * ss(0, 0.8, rr) * (1 - ss(0.30, 0.48, prog));
-    }
-    if (options.manual && rect && hp >= 1 && play && play.phone) {
+    // During the guided entry use a single destination for the zoom and
+    // the horizontal framing. Offset the destination before interpolation,
+    // so the box never passes its resting position and moves back.
+    if (options.manual && rect && play) {
       var close = play.rectAt(0.30);
-      close.y = PH - close.h;
-      rect = mixRect(rect, close, ss(0, 0.88, rr) * (1 - ss(0.30, 0.48, prog)));
+      if (W > 900) close.x -= Math.min(close.x, close.w * 0.15);
+      if (play.phone) close.y = PH - close.h;
+      if (p <= 3.75) {
+        var entrance = rectOfCam(garden.roomCam(gcam));
+        rect = mixRect(entrance, close, RM ? 1 : ss(2.09, 3.75, p));
+      } else {
+        rect = mixRect(close, rect, ss(0.30, 0.48, prog));
+      }
     }
     var hand = roomOn && hp >= 1 && active && turned <= 0 && !packed;
     if (play && roomOn) play.frame(rect, packed ? 0 : prog, active ? dt : 0, hand);

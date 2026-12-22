@@ -15,16 +15,32 @@ test('A new visitor can reach a show, choose a room and play a song', async ({ p
   await page.locator('#episodes button').nth(2).click();
   await expect(page.locator('#ep-title')).toHaveText('Sorry');
   await expect(page.locator('#making')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=L65w-qpeqtM');
+  await expect(page.locator('#tv-loop')).toHaveAttribute('src','tv-sorry.webp');
+  await page.locator('#tv-channel').click();
+  await expect(page.locator('#ep-title')).toContainText('Context Window');
+  await expect(page.locator('#tv-loop')).toHaveAttribute('src','tv-context.webp');
+  await page.locator('#tv-toggle').click();
+  await expect(page.locator('#tv-loop')).toBeHidden();
   await page.locator('#episodes button').last().click();
   await page.locator('#watch').click();
   await expect(page.locator('#viewer img')).toHaveAttribute('alt', 'Touch Move');
   await page.keyboard.press('Escape');
   await page.locator('#mast [data-rooms]').click();
   await page.locator('#directory [href="#music"]').click();
+  await expect(page.locator('#music-intro')).toBeVisible();
+  await page.locator('#music-intro a[href="#music-2"]').click();
+  await expect(page.locator('#tracks button')).toHaveCount(7);
+  await expect(page.locator('#tracks')).toContainText('Draw by Ear');
+  await expect(page.locator('#tracks')).toContainText('High Bid');
   await page.locator('#listen').click();
   await expect.poll(() => page.locator('audio').evaluate(a => a.currentTime)).toBeGreaterThan(0);
   await page.locator('#next').click();
-  await expect(page.locator('#film')).toHaveClass(/active/);
+  await expect(page.locator('#record')).toHaveAttribute('href','/labs/bless-you-in-advance/');
+  await expect(page.locator('#tracks button')).toHaveText([
+    /Bless You in Advance/, /The Professional Audience/, /Please Take a Number/, /Hold That Floor/
+  ]);
+  await page.locator('#next').click();
+  await expect(page.locator('#film')).toHaveClass(/active/, { timeout: 25_000 });
   expect(await page.locator('audio').evaluate(a => a.paused)).toBe(true);
 });
 
@@ -32,7 +48,7 @@ test('The sky opens a picture, keeps the chosen spot and offers the full gallery
   await page.goto(url + '#sky');
   const sky = page.locator('#constellation button');
   const count = await sky.count();
-  expect(count).toBeGreaterThanOrEqual(12);
+  expect(count).toBe(22);
   await expect(page.locator('#art')).toHaveClass(/painted/);
   await expect(sky.first()).toBeInViewport();
   await expect.poll(() => sky.locator('img').evaluateAll(images =>
@@ -43,10 +59,36 @@ test('The sky opens a picture, keeps the chosen spot and offers the full gallery
   await page.keyboard.press('ArrowRight');
   await expect(picture).not.toHaveAttribute('src', first);
   await page.locator('#all-art').click();
-  await expect(page.locator('#inside [data-art]')).toHaveCount(count + 3);
+  await expect(page.locator('#inside [data-art]')).toHaveCount(107);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/#sky$/);
   await expect(sky.first()).toBeVisible();
+  const lanterns = () => sky.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')));
+  const firstPage = await lanterns();
+  const seen = [...firstPage];
+  for (let i = 0; i < 2; i++) {
+    await page.locator('#sky-after').click();
+    seen.push(...await lanterns());
+  }
+  expect(seen).toHaveLength(64);
+  expect(new Set(seen).size).toBe(64);
+  await page.locator('#sky-after').click();
+  expect(await lanterns()).toEqual(firstPage);
+  await page.locator('#shuffle').click();
+  expect(await lanterns()).not.toEqual(firstPage);
+  const candy = page.locator('#sky-groups button');
+  await candy.nth(1).click();
+  await expect(sky).toHaveCount(20);
+  await sky.first().click();
+  await expect(page.locator('#inside h3')).toHaveText('Four seasons in the garden');
+  await page.keyboard.press('Escape');
+  await sky.nth(1).click();
+  await expect(page.locator('.light-study img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('#sky-after').click();
+  await expect(sky).toHaveCount(19);
+  await sky.first().click();
+  await expect(page.locator('.candy-note')).not.toBeEmpty();
 });
 
 test('The basement has selectable projects and a way back without scrolling', async ({ page }) => {
@@ -102,7 +144,7 @@ test('Megabonk stays on the lobby image and loads neither movie', async ({ page 
   page.on('request', request => {
     if (/megabonk-.*\.mp4/.test(request.url())) movies.push(request.url());
   });
-  await page.goto(url + '#games-2');
+  await page.goto(url + '#games-3');
   await expect(page.locator('#games .gm-bonk-still').first()).toHaveAttribute('src', /bonk-lobby\.webp/);
   await expect(page.locator('#games')).toHaveClass(/painted/);
   expect(movies).toEqual([]);
@@ -111,7 +153,7 @@ test('Megabonk stays on the lobby image and loads neither movie', async ({ page 
 test('Megabonk and the first lantern share a scrolling edge', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Desktop motion');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto(url + '#games-2');
+  await page.goto(url + '#games-3');
   await expect(page.locator('#games')).toHaveClass(/painted/);
   await page.locator('#next').click();
   await page.waitForFunction(() => {
@@ -122,12 +164,17 @@ test('Megabonk and the first lantern share a scrolling edge', async ({ page, isM
       getComputedStyle(art).opacity === '1' && getComputedStyle(game).opacity === '1';
   });
   await expect(page).toHaveURL(/#art$/, { timeout: 15_000 });
-  await expect(page.locator('.art-caption h2')).toHaveText('Jefrie');
+  await expect(page.locator('.art-caption h2')).toContainText('DALL·E 2');
   await expect(page.locator('#passage')).toHaveCount(0);
   await expect(page.locator('#art .gg-pic')).toHaveCount(3);
-  await expect(page.locator('#steps button')).toHaveCount(4);
-  await expect(page.locator('#steps button').nth(1)).toHaveAttribute('aria-label', 'BloodTailor');
-  await expect(page.locator('#steps button').nth(2)).toHaveAttribute('aria-label', 'Echo');
+  await expect(page.locator('#steps button')).toHaveCount(5);
+  await expect(page.locator('#steps button').nth(2)).toHaveAttribute('aria-label', 'BloodTailor');
+  await expect(page.locator('#steps button').nth(3)).toHaveAttribute('aria-label', 'Echo');
+  await page.locator('#enlarge').click();
+  await expect(page.locator('.art-caption h2')).toHaveText('Jefrie');
+  await expect(page.locator('.gg-frame .paper-layers > div').first()).toBeVisible();
+  await page.locator('#enlarge').click();
+  await expect(page.locator('#inside .wallpaper')).toBeVisible();
 });
 
 test('Each lunar machine has a motion-free view and description', async ({ page }) => {
@@ -142,4 +189,37 @@ test('Each lunar machine has a motion-free view and description', async ({ page 
     await expect.poll(() => page.locator('.simulator img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   }
   await expect(page.locator('.simulator iframe')).toHaveCount(0);
+});
+
+test('The projector can pause, change films and open a full film', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url + '#film');
+  const dock = page.locator('#film .fm-controls');
+  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Jefrie/);
+  await dock.locator('[aria-label="Next film"]').click();
+  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Echo/);
+  await dock.locator('[aria-label="Pause preview"]').click();
+  await expect(dock.locator('[aria-label="Play preview"]')).toBeVisible();
+  await page.locator('#films').click();
+  await expect(page.locator('#inside button')).toHaveCount(11);
+  await expect(page.locator('#inside')).not.toContainText('Paper Lanterns');
+  await page.locator('#inside button').filter({ hasText:'Draw by Ear' }).click();
+  await expect(page.locator('#viewer iframe')).toHaveAttribute('src', /kEkIAYg29kY/);
+});
+
+test('The tour explains the work in one place and opens the relevant entries', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url+'#games');
+  await expect(page.locator('#games-intro')).toContainText('game developer');
+  await page.locator('#next').click();
+  await expect(page.locator('#fighter')).toBeVisible();
+  await page.goto(url+'#agents');
+  await expect(page.locator('.agent-caption p')).toContainText('I write about');
+  await page.locator('#steps button').nth(3).click();
+  await expect(page.locator('.agent-caption a')).toHaveAttribute('href', '/ledger/the-vocabulary-i-use-to-direct-ai/');
+  await expect(page.locator('#fieldnote')).toHaveCount(0);
+  await page.goto(url+'#learning');
+  await expect(page.locator('.book-caption')).toHaveCount(0);
+  await page.goto(url+'#now');
+  await expect(page.locator('#now .latest')).toHaveAttribute('href', '/labs/bless-you-in-advance/');
 });

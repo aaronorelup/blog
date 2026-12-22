@@ -604,7 +604,7 @@ export function mount(host, options = {}) {
       p.lOp = op;
       gO = Math.round(gO * 40) / 40;
       const gs = 2.5 * Math.sqrt(wpx * wpx + hpx * hpx);
-      if (i === openIdx && fwd > 0) {
+      if ((i === openIdx && fwd > 0) || (options.shortWalk && p.d.motion && Math.abs(kr) < 0.53)) {
         // (forward: its own element draws it, over the night that closes in)
         if (!p.dom) { p.el.style.visibility = ''; p.dom = true; }
         const tr = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(5) + ') rotate(' + ang.toFixed(3) + 'deg)';

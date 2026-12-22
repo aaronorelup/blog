@@ -39,7 +39,6 @@ export const stopOf = (s) => (s <= 0 ? 0 : ARRIVE + OPEN + HOLD / 2 + (s - 1) * 
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -66,36 +65,29 @@ function leftPage(p, n, of) {
   meta.append(id, when);
   const h = el('h3', 'lb-title', p.title);
   const foot = el('p', 'lb-foot');
-  if (p.icon) foot.append(img('lb-icon', p.icon, '', 256, 256));
-  foot.append(el('span', 'lb-topic', cap(p.topic)), el('span', 'lb-folio', `${n} / ${of}`));
+  foot.append(img('lb-icon', `/media/icons/${p.id}.webp`, '', 256, 256));
+  foot.append(el('span', 'lb-topic', p.topic), el('span', 'lb-folio', `${n} / ${of}`));
   b.append(fig, meta, h, foot);
   f.append(b);
   return f;
 }
-// A right page: what the post found, as its own card has it (verdict, takeaway, points), and the way in.
+// The note and its link live on the page, including on the final spread.
 function rightPage(p) {
   const f = el('section', 'lb-face lb-page lb-front');
   const b = el('div', 'lb-in lb-right');
-  if (p.verdict) b.append(el('p', 'lb-stamp', p.verdict));
-  b.append(el('p', 'lb-takeaway', p.takeaway));
-  if (!p.points.length) b.classList.add('lb-solo');      // no points on its card: the takeaway carries the page
-  if (p.points.length) {
-    const ul = el('ul', 'lb-points');
-    p.points.forEach(t => ul.append(el('li', '', t)));
-    b.append(ul);
-  }
   const go = el('p', 'lb-go');
-  const a = el('a', 'lb-btn');
-  a.href = `/ledger/${p.slug}/`;
-  a.append('Read the full post', el('span', 'lb-vh', `: ${p.title}`), el('span', 'lb-arrow', ' →'));
-  a.lastChild.setAttribute('aria-hidden', 'true');
+  const a = el('a', 'lb-btn', p.button);
+  a.href = p.href;
+  const arrow = el('span', 'lb-arrow', ' →');
+  arrow.setAttribute('aria-hidden', 'true');
+  a.append(arrow);
   go.append(a);
+  b.append(el('p', 'lb-stamp', p.stamp));
+  p.takeaway.split('\n').forEach(line => b.append(el('p', 'lb-takeaway', line)));
   b.append(go);
   f.append(b);
   return f;
 }
-// The last spread: there is more. (Its few words are a plain stand-in, the owner's to rewrite; the sentence about
-// the ledger is his own, from the homepage's card.)
 function moreLeft(more) {
   const f = el('section', 'lb-face lb-page lb-back');
   const b = el('div', 'lb-in lb-left lb-more');
@@ -103,20 +95,6 @@ function moreLeft(more) {
   wall.setAttribute('aria-hidden', 'true');
   more.icons.forEach(src => wall.append(img('', src, '', 96, 96)));
   b.append(wall, el('h3', 'lb-title', more.title));
-  f.append(b);
-  return f;
-}
-function moreRight(more) {
-  const f = el('section', 'lb-face lb-page lb-front');
-  const b = el('div', 'lb-in lb-right lb-more lb-solo');
-  b.append(el('p', 'lb-stamp', more.stamp), el('p', 'lb-takeaway', more.line));
-  const go = el('p', 'lb-go');
-  const a = el('a', 'lb-btn');
-  a.href = more.href;
-  a.append(more.button, el('span', 'lb-arrow', ' →'));
-  a.lastChild.setAttribute('aria-hidden', 'true');
-  go.append(a);
-  b.append(go);
   f.append(b);
   return f;
 }
@@ -181,8 +159,8 @@ export function buildBook({ posts, more, part, onSeek }) {
   // What is laid over the room: the turners and their faces.
   const css = new Group();
   const n = posts.length;
-  const pagesL = posts.map((p, i) => leftPage(p, i + 1, n)), pagesR = posts.map(p => rightPage(p));
-  pagesL.push(moreLeft(more)); pagesR.push(moreRight(more));
+  const pagesL = posts.map((p, i) => leftPage(p, i + 1, n + 1)), pagesR = posts.map(p => rightPage(p));
+  pagesL.push(moreLeft(more)); pagesR.push(rightPage(more));
   const turners = [];
   const faces = [];
   const face = (elm, turner, side, isBoard, spread) => {
