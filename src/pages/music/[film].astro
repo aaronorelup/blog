@@ -4,7 +4,8 @@ import PanelPage from '../../layouts/PanelPage.astro';
 import { films } from '../../data/music.json';
 import '../../styles/music.css';
 export function getStaticPaths() {
-  return films.map(film => ({ params: { film:film.name }, props: { film } }));
+  // Standalone films ship their own player at public/music/<name>/index.html.
+  return films.filter(film => !film.standalone).map(film => ({ params: { film:film.name }, props: { film } }));
 }
 const { film }=Astro.props;
 const group=films.filter(f=>f.song===film.song);

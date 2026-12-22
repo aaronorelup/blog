@@ -63,7 +63,8 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
   }));
   await page.goto('/music/');
   const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
-  expect(queue).toHaveLength(43);
+  expect(queue).toHaveLength(44);
+  expect(queue[5]).toBe('/media/music/normal-wear/normal-wear.mp3');
   await page.locator('.mu-sets .mu-play').last().click();
   await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
   await page.locator('[data-nav=about]').click();

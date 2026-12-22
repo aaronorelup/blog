@@ -6,7 +6,8 @@
     {"title": "All Six Lines Are Open", "page": "/labs/all-six-lines/", "audio": "/media/astra-as-a-dj/all-six-lines-are-open.mp3", "duration": 463.713, "art": "/labs/strange-signals/media/music/six.webp", "edition": "Take 03", "action": "Play the pads", "context": "A folding chair calls the station. Five more callers join the mix. Play the voices and DJ effects on six pads."}
   ],
   "singles": [
-    {"title": "Draw by Ear", "page": "/labs/draw-by-ear/", "audio": "/labs/strange-signals/media/draw-by-ear/draw-0b8c3d075157.mp3", "duration": 137.14, "art": "/labs/strange-signals/media/draw-by-ear/jacket-248f75cc8096.webp", "context": "Three voices sing a drawing lesson. The eight shoes you draw get a tap solo in this extended mix."}
+    {"title": "Draw by Ear", "page": "/labs/draw-by-ear/", "audio": "/labs/strange-signals/media/draw-by-ear/draw-0b8c3d075157.mp3", "duration": 137.14, "art": "/labs/strange-signals/media/draw-by-ear/jacket-248f75cc8096.webp", "context": "Three voices sing a drawing lesson. The eight shoes you draw get a tap solo in this extended mix."},
+    {"title": "Normal Wear", "page": "/music/normal-wear/", "audio": "/media/music/normal-wear/normal-wear.mp3", "duration": 250.909, "art": "/labs/strange-signals/media/music/normal-wear/sleeve.webp", "context": "He remembers every inch of the dance hall. The public address system remembers him too. A 176 BPM drum and bass interview."}
   ],
   "night": [
     {"title": "Fold the Sea", "page": "/labs/strange-signals/records/01/", "audio": "/labs/strange-signals/media/records/01-master-v1.mp3", "duration": 135.254, "art": "/labs/strange-signals/media/records/01-poster-v1.webp", "context": "A beach worker folds the sea into a pocket while a loudspeaker orders the waves to stop."},
@@ -56,6 +57,7 @@
     {"title": "Race Music", "duration": 150.07, "audio": "/media/music/jet-brigade/race-music.mp3", "style": "Original race theme"}
   ],
   "films": [
+    {"name": "normal-wear", "title": "Street level", "song": "Normal Wear", "description": "Fly under a giant chair and through a city that folds over your head. Switch to the isolated voices to hear the interview come apart.", "duration": 250.909, "animatic": false, "standalone": true, "video": "/media/music/normal-wear/normal-wear.mp4", "art": "/labs/strange-signals/media/music/normal-wear/poster.webp"},
     {"name": "moonlight-1", "title": "The first casting", "song": "Moonlight at the Waterline", "description": "A woman in a long coat waits on the jetty. This first cut took its story from an early draft of BLACKWATER.", "duration": 171, "animatic": false, "video": "/media/moonlight-two-cuts/v1.mp4", "art": "/labs/strange-signals/media/music/moonlight-1.webp"},
     {"name": "moonlight-2", "title": "The other way around", "song": "Moonlight at the Waterline", "description": "A man in a flat cap waits for the diver. This time, the ending stays open.", "duration": 171, "animatic": false, "video": "/media/moonlight-two-cuts/v2.mp4", "art": "/labs/strange-signals/media/music/moonlight-2.webp"},
     {"name": "moonlight-3", "title": "One shot per bar", "song": "Moonlight at the Waterline", "description": "MiniMax H3 repainted the jetty and the man waiting there, one bar of music at a time.", "duration": 171, "animatic": false, "video": "/media/moonlight-v4/h3_whole_song_720.mp4", "art": "/labs/strange-signals/media/music/moonlight-3.webp"},

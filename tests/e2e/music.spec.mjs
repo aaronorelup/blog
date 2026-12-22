@@ -15,7 +15,9 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to all
   await expect(page.locator('.mu-top a[href="#gallery"]')).toBeVisible();
   await expect(page.locator('#gallery .mu-play')).toHaveCount(3);
   await expect(page.locator('#tapes .mu-play')).toHaveCount(4);
-  await expect(page.locator('#films .mu-art')).toHaveCount(11);
+  await expect(page.locator('#films .mu-art')).toHaveCount(12);
+  await expect(page.locator('#normal-wear')).toHaveAttribute('href', '/music/normal-wear/');
+  await expect(page.locator('#songs .mu-play[href="/media/music/normal-wear/normal-wear.mp3"]')).toHaveCount(1);
   await expect(page.locator('#race .mu-play')).toHaveCount(21);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
