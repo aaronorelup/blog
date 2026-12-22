@@ -197,10 +197,16 @@ test('The projector can pause, change films and open a full film', async ({ page
   const dock = page.locator('#film .fm-controls');
   await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Jefrie/);
   await dock.locator('[aria-label="Next film"]').click();
-  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Echo/);
+  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Draw by Ear/);
   await dock.locator('[aria-label="Pause preview"]').click();
   await expect(dock.locator('[aria-label="Play preview"]')).toBeVisible();
   await dock.locator('[aria-label="Next film"]').click();
+  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Bad\. Very Bad\./);
+  const bad = '/media/bad-very-bad/making-of/a/final_720p.mp4';
+  await expect(page.locator(`#film video[src="${bad}"]`)).toHaveCount(1);
+  await dock.locator('.primary').click();
+  await expect(page.locator('#inside video')).toHaveAttribute('src', bad);
+  await page.locator('#viewer .close').click();
   await dock.locator('[aria-label="Next film"]').click();
   await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /The Quiet Hour/);
   await expect(page.locator('#film .fm-now-what')).toContainText('Opus 5.5');
@@ -210,8 +216,15 @@ test('The projector can pause, change films and open a full film', async ({ page
   await expect(page.locator('#viewer iframe')).toHaveAttribute('src', /9In-Oa7RA40/);
   await page.locator('#viewer .close').click();
   await page.locator('#films').click();
-  await expect(page.locator('#inside button')).toHaveCount(11);
-  await expect(page.locator('#inside')).not.toContainText('Paper Lanterns');
+  await expect(page.locator('#inside button strong')).toHaveText([
+    'Finding Jefrie’s voice', 'Draw by Ear (Extended Mix)', 'Bad. Very Bad.', 'The Quiet Hour',
+    'Inside a changing mind', 'Echo · Excerpt', 'Still on Shift', 'Moonlight at the Waterline'
+  ]);
+  await page.locator('#inside button').filter({ hasText:'Echo' }).click();
+  await expect(page.locator('#inside video')).toHaveAttribute('src', '/media/tea/film/echo.mp4');
+  await expect(page.locator('#inside')).toContainText('The Mother’s Voice');
+  await page.locator('#viewer .close').click();
+  await page.locator('#films').click();
   await page.locator('#inside button').filter({ hasText:'Draw by Ear' }).click();
   await expect(page.locator('#viewer iframe')).toHaveAttribute('src', /kEkIAYg29kY/);
 });

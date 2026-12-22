@@ -384,7 +384,14 @@ export function collections() {
       frame('https://www.youtube-nocookie.com/embed/'+c.youtube+'?autoplay=1', c.title,
         'https://www.youtube.com/watch?v='+c.youtube,'Watch on YouTube')
     } else {
-      film(c.full,c.title+(c.excerpt?' · 30-second excerpt':''),c.href)
+      film(c.full,c.title+(c.excerpt?' · '+c.excerpt:''),c.href)
+      if (c.related) {
+        const more=document.createElement('a')
+        more.className='link'
+        more.href=c.related.href
+        more.textContent=c.related.label
+        $('#inside p').append(' · ',more)
+      }
       const player=$('#inside video')
       player.poster=images+'film/poster/'+c.file+'.webp'
       player.style.aspectRatio='16 / 9'
