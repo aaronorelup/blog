@@ -63,7 +63,7 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
   }));
   await page.goto('/music/');
   const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
-  expect(queue).toHaveLength(42);
+  expect(queue).toHaveLength(43);
   await page.locator('.mu-sets .mu-play').last().click();
   await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
   await page.locator('[data-nav=about]').click();
@@ -76,7 +76,7 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
     input.dispatchEvent(new Event('input'));
   });
   await expect(deck.locator('#song')).toHaveText('Draw by Ear');
-  await expect.poll(async () => (await state())?.track).toBe(queue[3]);
+  await expect.poll(async () => (await state())?.track).toBe(queue[4]);
   await deck.locator('#run').click();
   await deck.locator('#speaker').click();
   await page.goBack();
@@ -117,7 +117,7 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
     headers: { 'accept-ranges': 'bytes', 'content-range': 'bytes 0-' + (body.length - 1) + '/' + body.length },
   }));
   await page.goto('/music/');
-  await page.locator('.mu-feature .mu-play').click();
+  await page.locator('.mu-set').filter({hasText:'Bless You in Advance'}).locator('.mu-play').click();
   const deck = page.locator('.mu-player audio');
   await expect(deck).toHaveJSProperty('paused', false);
   await page.locator('.mu-toggle').click();
@@ -125,7 +125,7 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
     input.value = '9';
     input.dispatchEvent(new Event('input'));
   });
-  await page.locator('.mu-feature .mu-more').click();
+  await page.locator('.mu-set').filter({hasText:'Bless You in Advance'}).locator('.mu-more').click();
   const audio = page.locator('#audio');
   await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(audio).toHaveJSProperty('paused', true);
@@ -136,7 +136,7 @@ test('tape-4 · the Bless You sampler takes over a paused or playing set without
   await page.locator('header a').click();
   await expect(page.locator('.mu-player strong')).toHaveText('Bless You in Advance');
   await expect.poll(() => deck.evaluate(a => a.currentTime)).toBeGreaterThan(9);
-  await page.locator('.mu-feature .mu-more').click();
+  await page.locator('.mu-set').filter({hasText:'Bless You in Advance'}).locator('.mu-more').click();
   await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(audio).toHaveJSProperty('paused', false);
   await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(9);

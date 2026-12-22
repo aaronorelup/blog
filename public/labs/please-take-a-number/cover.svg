@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="name">
+<title id="name">Please Take a Number • Counter 007</title>
+<defs>
+ <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+  <circle cx="4" cy="4" r="1.8" fill="#fff7d5" opacity=".55"/>
+ </pattern>
+ <pattern id="bars" width="47" height="40" patternUnits="userSpaceOnUse">
+  <path stroke="#171d37" stroke-width="3" d="M2 0v40m8 0V0m22 0v40m8 0V0"/>
+  <path stroke="#171d37" stroke-width="8" d="M20 0v40"/>
+ </pattern>
+ <path id="slip" d="M0 0h790v92a27 27 0 0 0 0 54v103H0V146a27 27 0 0 0 0-54z"/>
+ <path id="sun" d="M0 0l78-265 36 265 171-214-54 241 210-127-129 212 240-49-212 157 268 37-268 73 227 144-260-19 146 233-232-132 61 233-158-178z"/>
+</defs>
+<rect width="900" height="900" fill="#183db7"/>
+<path fill="url(#grid)" d="M0 0h900v900H0z"/>
+<use href="#sun" fill="#ff5928" transform="translate(107 532) rotate(-28) scale(1.65)"/>
+<g fill="#fffbdd" font-family="Arial, Helvetica, sans-serif" font-weight="1000" text-anchor="middle">
+ <path fill="#173aba" d="M0 0H900V431H0z"/>
+ <g font-size="46" letter-spacing="3"><text x="217" y="78">COUNTER</text><text x="715" y="78">20 MIN</text></g>
+ <path stroke="#fffbdc" stroke-width="7" d="M56 110h788M397 64h139m-27-25 27 25-27 25" fill="none"/>
+ <g font-size="168" letter-spacing="-8">
+  <text x="441" y="249" textLength="789" lengthAdjust="spacingAndGlyphs">PLEASE TAKE</text>
+  <text x="442" y="396" textLength="790" lengthAdjust="spacingAndGlyphs">A NUMBER</text>
+ </g>
+</g>
+<g transform="translate(27 571) rotate(-10)">
+ <use href="#slip" x="9" y="23" fill="#171d37"/>
+ <use href="#slip" fill="#fff8da"/>
+ <path stroke="#183db7" stroke-width="4" stroke-dasharray="9 8" d="M605 0v249"/>
+ <rect x="639" y="27" width="95" height="153" fill="url(#bars)"/>
+ <text x="639" y="221" fill="#171d37" font-family="monospace" font-size="27" font-weight="700">C-07</text>
+ <g transform="translate(55 31)" fill="#183db7" fill-rule="evenodd">
+  <path id="zero" d="M24 0H138L162 24V160L138 184H24L0 160V24ZM57 42L49 50V134L57 142H105L113 134V50L105 42Z"/>
+  <use href="#zero" x="176"/>
+  <path d="M352 0h158v42l-69 142h-62l77-138H352Z"/>
+ </g>
+</g>
+</svg>

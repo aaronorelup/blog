@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Please Take a Number · Aaron Orelup</title>
+<meta name="description" content="A ticket machine keeps beat four. A director and a musician try to get it back. Twenty minutes at counter seven.">
+<meta name="theme-color" content="#153bae">
+<meta property="og:image" content="https://aaronorelup.com/labs/please-take-a-number/cover.svg">
+<link rel="icon" href="./cover.svg">
+<link rel="stylesheet" href="./counter.css">
+<script src="./counter.js" defer data-tape-loader></script>
+</head>
+<body>
+<header>
+ <a href="/music/">← Music</a>
+ <span class="badge"><i></i> Counter 07</span>
+ <a href="/media/music/please-take-a-number.mp3" download>MP3 ↓</a>
+</header>
+<main>
+ <h1>Please Take a Number</h1>
+ <div class="hall">
+  <section class="left" aria-label="Player">
+   <div class="machine">
+    <div class="brand"><span>◢ ◢ ◢</span> Ticket dispenser <i></i><b>PTN–07</b></div>
+    <div class="glass">
+     <div class="display">
+      <div>
+       <div class="msg" id="status">Now serving</div>
+       <svg viewBox="0 0 309 140" aria-label="Number 007" role="img">
+       <defs>
+        <path id="a" d="M10 4h72L67 19H25z"/>
+        <path id="b" d="M6 8l15 15v34L13 66l-7-7Z"/>
+        <path id="c" d="M86 8L71 23v34l8 9 7-7Z"/>
+        <g id="n0"><use href="#a"/><use href="#b"/><use href="#c"/><g transform="translate(0 140) scale(1 -1)"><use href="#a"/><use href="#b"/><use href="#c"/></g></g>
+       </defs>
+       <g transform="translate(7 0) skewX(-4)">
+        <use href="#n0"/><use href="#n0" x="102"/>
+        <g transform="translate(204 0)"><use href="#a"/><use href="#c"/><use href="#c" transform="translate(0 140) scale(1 -1)"/></g>
+       </g>
+       </svg>
+      </div>
+      <div class="clock"><span id="elapsed">00:00</span><div id="meter" aria-hidden="true"></div><span>20:00</span></div>
+     </div>
+     <div class="readout" aria-live="polite"><span id="num">01</span><span id="title">Little Teeth</span></div>
+     <input type="range" id="seek" aria-label="Seek in the full set" min="0" max="1200" value="0" step=".1">
+    </div>
+    <div class="keys">
+     <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M3 4H6V20H3ZM7 12L20 4V20Z"/></svg></button>
+     <button id="toggle"><svg viewBox="0 0 24 24"><path id="symbol" d="M4 2L22 12 4 22Z"/></svg><span>Play set</span></button>
+     <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M21 4H18V20H21ZM17 12L4 4V20Z"/></svg></button>
+    </div>
+    <div class="utility">
+     <button id="volume" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="wave" fill="none" stroke="currentColor" stroke-width="2" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button>
+     <input type="range" id="gain" value="1" min="0" max="1" step=".01" aria-label="Volume">
+     <button id="sub" aria-pressed="false" aria-controls="words">Translations <span>Off</span></button>
+    </div>
+    <div class="slot"></div>
+    <i class="screw"></i><i class="screw"></i>
+   </div>
+   <div id="ticket">
+    <div class="stub"><span>Admit one<br>Keep this slip</span><b>№ 007</b></div>
+    <div id="words" hidden aria-live="polite"><p id="original"></p><p id="translation"></p></div>
+   </div>
+   <p id="problem" role="status"></p>
+   <audio id="audio" preload="none" src="/media/music/please-take-a-number.mp3"></audio>
+   <noscript><audio controls preload="none" src="/media/music/please-take-a-number.mp3"></audio></noscript>
+  </section>
+  <section class="roll" aria-label="Track list">
+   <div class="sheet">
+    <div class="dochead"><span>Service order</span><b>10 tracks</b></div>
+    <p>A director who can’t play, a musician who can play anything and a ticket machine that keeps beat four for itself.</p>
+    <ol id="tracks"></ol>
+    <div class="docfoot"><span>One continuous set</span><b>20:00</b></div>
+   </div>
+   <div class="tape"></div>
+  </section>
+ </div>
+ <details id="ledger" hidden>
+  <summary>All 30 sung lines and translations</summary>
+  <div id="rows"></div>
+ </details>
+</main>
+<footer><span lang="ja">整理券をお取りください</span><span>PTN · 007 · STEREO</span></footer>
+</body>
+</html>

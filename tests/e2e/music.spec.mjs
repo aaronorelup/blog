@@ -1,7 +1,7 @@
 // The music library works with an empty cache and never starts the secret tape deck.
 import { test, expect } from './fixtures.mjs';
 
-test('music-1 · a tab on every panel, no eager streams and a direct path to all three DJ sets', async ({ page }) => {
+test('music-1 · a tab on every panel, no eager streams and a direct path to all four DJ sets', async ({ page }) => {
   const requests = [];
   page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
@@ -19,8 +19,9 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to all
   await expect(page.locator('#race .mu-play')).toHaveCount(21);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
-  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/bless-you-in-advance/');
-  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/the-professional-audience/');
+  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/please-take-a-number/');
+  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/bless-you-in-advance/');
+  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/the-professional-audience/');
   await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
   expect(requests).toEqual([]);
 });
@@ -47,4 +48,20 @@ test('music-3 · the poster starts the selected animatic on the first click', as
   expect(requests).toEqual([]);
   await page.getByRole('button', { name: 'Play The first dive' }).click();
   await expect.poll(() => requests[0]).toBe('/media/still-on-shift/previs.mp4');
+});
+
+test('music-4 · the counter waits to play and keeps sung lines private until requested', async ({ page }) => {
+  const requests = [];
+  page.on('request', r => { if (r.url().endsWith('please-take-a-number.mp3')) requests.push(r.url()); });
+  await page.goto('/labs/please-take-a-number/');
+  await expect(page.locator('#tracks button')).toHaveCount(10);
+  await expect(page.locator('#words')).toBeHidden();
+  await expect(page.locator('#rows button')).toHaveCount(0);
+  await page.locator('#sub').press('Space');
+  await expect(page.locator('#rows button')).toHaveCount(30);
+  await expect(page.locator('#words')).toBeVisible();
+  await page.locator('#sub').press('Space');
+  await expect(page.locator('#ledger')).toBeHidden();
+  await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
+  expect(requests).toEqual([]);
 });
