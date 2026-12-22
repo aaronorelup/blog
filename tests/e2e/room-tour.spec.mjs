@@ -200,6 +200,15 @@ test('The projector can pause, change films and open a full film', async ({ page
   await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /Echo/);
   await dock.locator('[aria-label="Pause preview"]').click();
   await expect(dock.locator('[aria-label="Play preview"]')).toBeVisible();
+  await dock.locator('[aria-label="Next film"]').click();
+  await dock.locator('[aria-label="Next film"]').click();
+  await expect(dock.locator('.primary')).toHaveAttribute('aria-label', /The Quiet Hour/);
+  await expect(page.locator('#film .fm-now-what')).toContainText('Opus 5.5');
+  const quietHour = page.locator('#film video[src="/media/three-ai-experiments/fable-opus-quiet-hour.mp4"]');
+  await expect(quietHour).toHaveAttribute('poster', /\/fable-opus-quiet-hour\.webp$/);
+  await dock.locator('.primary').click();
+  await expect(page.locator('#viewer iframe')).toHaveAttribute('src', /9In-Oa7RA40/);
+  await page.locator('#viewer .close').click();
   await page.locator('#films').click();
   await expect(page.locator('#inside button')).toHaveCount(11);
   await expect(page.locator('#inside')).not.toContainText('Paper Lanterns');
