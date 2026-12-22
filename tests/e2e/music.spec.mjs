@@ -70,7 +70,7 @@ test('music-4 · the counter waits to play and keeps sung lines private until re
   expect(requests).toEqual([]);
 });
 
-test('music-5 · the elevator opens quietly and cues the selected movement', async ({ page }) => {
+test('music-5 · the elevator opens quietly and cues the selected movement', async ({ page, browserName }) => {
   const requested = [];
   await page.route('**/hold-that-floor.mp3', route => {
     requested.push(route.request().url());
@@ -82,8 +82,15 @@ test('music-5 · the elevator opens quietly and cues the selected movement', asy
   await expect(page.locator('.jacket')).toHaveJSProperty('complete', true);
   await expect.poll(() => page.locator('.jacket').evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
   expect(requested).toEqual([]);
+  // WebKit on Windows may pass media straight to the OS, outside page.route.
+  await page.locator('#audio').evaluate(a => {
+    a.addEventListener('play', () => { a.dataset.started = a.getAttribute('src'); }, {once:true});
+  });
   await page.locator('#deck li button').nth(7).click();
   await expect(page.locator('#indicator')).toHaveText('Floor 08');
   await expect(page.locator('#elapsed')).toHaveText('14:00');
-  await expect.poll(() => requested.length).toBeGreaterThan(0);
+  await expect(page.locator('#audio')).toHaveAttribute('data-started', '/media/music/hold-that-floor.mp3');
+  if (browserName !== 'webkit' || process.platform !== 'win32') {
+    await expect.poll(() => requested.length).toBeGreaterThan(0);
+  }
 });
