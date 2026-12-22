@@ -63,8 +63,8 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
   }));
   await page.goto('/music/');
   const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
-  expect(queue).toHaveLength(45);
-  expect(queue[6]).toBe('/media/music/normal-wear/normal-wear.mp3');
+  expect(queue).toHaveLength(46);
+  expect(queue[7]).toBe('/media/music/normal-wear/normal-wear.mp3');
   await page.locator('.mu-sets .mu-play').last().click();
   await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
   await page.locator('[data-nav=about]').click();
@@ -77,7 +77,7 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
     input.dispatchEvent(new Event('input'));
   });
   await expect(deck.locator('#song')).toHaveText('Draw by Ear');
-  await expect.poll(async () => (await state())?.track).toBe(queue[5]);
+  await expect.poll(async () => (await state())?.track).toBe(queue[6]);
   await deck.locator('#run').click();
   await deck.locator('#speaker').click();
   await page.goBack();

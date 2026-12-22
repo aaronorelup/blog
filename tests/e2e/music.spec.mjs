@@ -1,7 +1,7 @@
 // The music library works with an empty cache and never starts the secret tape deck.
 import { test, expect } from './fixtures.mjs';
 
-test('music-1 · a tab on every panel, no eager streams and a direct path to all five DJ sets', async ({ page }) => {
+test('music-1 · a tab on every panel, no eager streams and a direct path to all six DJ sets', async ({ page }) => {
   const requests = [];
   page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
@@ -21,11 +21,12 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to all
   await expect(page.locator('#race .mu-play')).toHaveCount(21);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
-  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/hold-that-floor/');
-  await expect(page.locator('.mu-feature .mu-play')).toHaveAttribute('href','/media/music/hold-that-floor.mp3');
-  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/please-take-a-number/');
-  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/bless-you-in-advance/');
-  await expect(page.locator('.mu-actions .mu-more').nth(3)).toHaveAttribute('href','/labs/the-professional-audience/');
+  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/keep-warm/');
+  await expect(page.locator('.mu-feature .mu-play')).toHaveAttribute('href','/media/music/keep-warm.mp3');
+  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/hold-that-floor/');
+  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/please-take-a-number/');
+  await expect(page.locator('.mu-actions .mu-more').nth(3)).toHaveAttribute('href','/labs/bless-you-in-advance/');
+  await expect(page.locator('.mu-actions .mu-more').nth(4)).toHaveAttribute('href','/labs/the-professional-audience/');
   await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
   expect(requests).toEqual([]);
 });
@@ -90,6 +91,28 @@ test('music-5 · the elevator opens quietly and cues the selected movement', asy
   await expect(page.locator('#indicator')).toHaveText('Floor 08');
   await expect(page.locator('#elapsed')).toHaveText('14:00');
   await expect(page.locator('#audio')).toHaveAttribute('data-started', '/media/music/hold-that-floor.mp3');
+  if (browserName !== 'webkit' || process.platform !== 'win32') {
+    await expect.poll(() => requested.length).toBeGreaterThan(0);
+  }
+});
+
+test('music-6 · the kitchen waits for the button and keeps sung lines private until revealed', async ({ page, browserName }) => {
+  const requested = [];
+  await page.route('**/keep-warm.mp3', route => {
+    requested.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/labs/keep-warm/');
+  await expect(page.locator('#a')).toHaveJSProperty('paused', true);
+  await expect(page.locator('.tracks button')).toHaveCount(10);
+  await expect(page.locator('.l .en').first()).toBeHidden();
+  expect(requested).toEqual([]);
+  // WebKit on Windows may pass media straight to the OS, outside page.route.
+  await page.locator('#a').evaluate(a => {
+    a.addEventListener('play', () => { a.dataset.started = a.getAttribute('src'); }, {once:true});
+  });
+  await page.locator('.tracks button').nth(6).click();
+  await expect(page.locator('#a')).toHaveAttribute('data-started', '/media/music/keep-warm.mp3');
   if (browserName !== 'webkit' || process.platform !== 'win32') {
     await expect.poll(() => requested.length).toBeGreaterThan(0);
   }

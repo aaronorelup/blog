@@ -18,7 +18,7 @@ export const PAGES = {
   },
   '/music/': {
     title: `Music · ${SITE}`,
-    description: 'Play five DJ sets, open illustrated songs, flip through four cassettes, compare music videos and listen to the Jet Brigade Racers soundtrack.',
+    description: 'Play six DJ sets, open illustrated songs, flip through four cassettes, compare music videos and listen to the Jet Brigade Racers soundtrack.',
   },
   '/about/': {
     title: `About · ${SITE}`,

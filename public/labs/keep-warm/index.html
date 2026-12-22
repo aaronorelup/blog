@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101220">
+<title>Keep Warm · Aaron Orelup</title>
+<script defer src="/joy/resume.js"></script>
+<meta name="description" content="Two people make music in a kitchen at two in the morning while the rice cooks. Ten songs in one twenty-minute set.">
+<link rel="canonical" href="https://aaronorelup.com/labs/keep-warm/">
+<meta property="og:title" content="Keep Warm">
+<meta property="og:type" content="music.album">
+<meta property="og:image" content="https://aaronorelup.com/labs/keep-warm/cover.webp">
+<meta property="og:description" content="Two people make music in a kitchen at two in the morning while the rice cooks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./cover.webp">
+<style>
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/karla-latin.3b1eb09a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Karla'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/karla-latin.3b1eb09a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Zen Maru Gothic'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/zen-maru-gothic-700-latin.9d65f92a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root{color-scheme:dark;--page:#101220;--tile:#1a1b2b;--hover:#222336;--head:#F0C06A;--strong:#F2E7D5;--body:#C9BCA9;--soft:#A89C89;--line:#302E3E;--line2:#4A445A;--accent:#E2795C;--amber:#ffb23e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 700px at 32% 8%,#2a2438 0,transparent 70%),var(--page);color:var(--body);font:400 16px/1.5 Karla,system-ui,"Hiragino Sans","Yu Gothic UI","Malgun Gothic",sans-serif;min-height:100svh}
+a{color:var(--accent)}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--head);outline-offset:3px;border-radius:6px}
+header,main,footer{width:min(1760px,100% - 64px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;height:72px;font-weight:600}
+header a{color:var(--strong);text-decoration:none;display:inline-flex;gap:10px;align-items:center;padding:10px 0}header a:hover{color:var(--head)}
+.top{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:center;min-height:min(1040px,calc(100svh - 96px));padding-bottom:28px}
+.cover{position:relative;justify-self:center;width:min(100%,calc(100svh - 130px),940px);aspect-ratio:1;container-type:inline-size}
+.cover img{width:100%;height:100%;display:block;border-radius:14px;box-shadow:0 34px 100px #0009}
+.painted{position:absolute;left:29.9%;top:36.2%;width:5.55%;height:2.55%;background:#2a2622;border-radius:.45cqw;display:grid;place-items:center;transform:rotate(.4deg)}
+.painted svg{width:86%;height:74%}
+h1{font:700 clamp(46px,5.2vw,112px)/1 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;letter-spacing:-.02em;color:var(--head);margin:0 0 14px}
+.lead{font:400 clamp(18px,1.05vw,22px)/1.6 Georgia,serif;color:var(--strong);max-width:34em;margin:0 0 20px}
+.deck{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:18px 20px}
+.play{width:68px;height:68px;border-radius:50%;background:var(--accent);color:#1b1016;display:grid;place-items:center;transition:transform .18s cubic-bezier(.4,0,.2,1)}.play:hover{transform:scale(1.05)}.play svg{width:28px;height:28px;fill:currentColor}
+.read{display:flex;align-items:center;gap:16px;min-width:0}.clock{background:#0b0a0d;border-radius:10px;padding:9px 12px;flex:none}.clock svg{display:block;height:34px;width:98px}
+.now{min-width:0}.now b{display:block;color:var(--strong);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now span{color:var(--soft);font-size:15px}
+.seek{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-variant-numeric:tabular-nums;font-size:15px;color:var(--soft)}
+input[type=range]{width:100%;height:28px;accent-color:var(--head);cursor:pointer;margin:0}
+.tracks{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:22px}
+.tracks li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.tracks button{width:100%;display:grid;grid-template-columns:26px 1fr auto;gap:8px;text-align:left;padding:9px 6px;min-height:44px;align-items:center;border-radius:8px}
+.tracks button:hover{background:var(--hover)}.tracks i{font-style:normal;color:var(--soft);font-size:14px}.tracks time{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.tracks [aria-current=true]{color:var(--head)}.tracks [aria-current=true] i{color:var(--head)}
+.said{padding:56px 0 30px;border-top:1px solid var(--line)}
+.said h2{font:700 clamp(28px,2.6vw,40px)/1.15 "Zen Maru Gothic",sans-serif;color:var(--head);letter-spacing:-.01em;margin:0 0 8px}.said>p{font:400 17px/1.6 Georgia,serif;margin:0 0 18px;max-width:38em}
+.pill{border:1px solid var(--line2);border-radius:999px;padding:10px 20px;min-height:44px;color:var(--strong);font-weight:600}.pill:hover{border-color:var(--head);color:var(--head)}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:12px;margin-top:22px}
+.l{background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;transition:border-color .18s}.l.on{border-color:var(--head)}
+.l p{margin:0;font-size:20px;line-height:1.4;color:var(--strong)}.l .en{font:italic 400 17px/1.5 Georgia,serif;color:var(--body)}
+.l div{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:14px;color:var(--soft)}.l div button{min-height:40px;padding:4px 2px;font-weight:600;color:var(--soft)}.l div button:hover{color:var(--head)}.l .show{color:var(--accent)}
+footer{padding:26px 0 44px;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:900px){header,main,footer{width:calc(100% - 28px)}header{height:58px}.top{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px}.cover{width:min(100%,520px)}.tracks{columns:1}.said{padding-top:36px}.now b{white-space:normal;font-size:17px;line-height:1.2}.now span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:1700px){body{font-size:18px}.tracks button{padding:12px 8px}.tracks i,.tracks time,.seek,.now span,.l div{font-size:16px}.now b{font-size:21px}.play{width:80px;height:80px}.clock svg{height:42px;width:121px}.l p{font-size:22px}.l .en{font-size:19px}}
+</style></head>
+<body>
+<header><a href="/music/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4 1 12l9 8v-5h13V9H10z"/></svg>Music</a><span>Aaron Orelup</span></header>
+<main>
+<section class="top" aria-label="Keep Warm">
+<div class="cover"><img src="./cover.webp" width="1200" height="1200" alt="A small kitchen at night. A rice cooker counts down on the counter. The fridge is open and there is a frosted saxophone and a trombone inside, between the milk and the leftovers."><div class="painted" aria-hidden="true"><svg id="c1" viewBox="0 0 98 34"></svg></div></div>
+<div>
+<h1>Keep Warm</h1>
+<p class="lead">Two people make music in a kitchen at two in the morning while the rice cooks. One of them hums what they want. The other one plays it. The kitchen has opinions.</p>
+<div class="deck">
+<button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pp" d="M6 2v20l16-10z"/></svg></button>
+<div class="read"><div class="clock"><svg id="c2" viewBox="0 0 98 34" role="img" aria-label="Rice cooker timer"></svg></div><div class="now"><b id="title">The Fridge Is in G</b><span id="sub">Rice cooker timer</span></div></div>
+<div class="seek"><time id="at">0:00</time><input id="seek" type="range" min="0" max="1233.04" step=".1" value="0" aria-label="Seek through the set"><time>20:33</time></div>
+</div>
+<ol class="tracks" id="tracks"></ol>
+</div></section>
+<section class="said" aria-labelledby="sh"><h2 id="sh">What the kitchen was singing</h2>
+<p>Short lines in eight languages, in the order you hear them. The meanings stay hidden until you ask for them.</p>
+<button class="pill" id="all" aria-pressed="false">Show every meaning</button>
+<div class="lines" id="lines"></div></section>
+</main>
+<footer>Best on headphones or real speakers. Start it when you start the rice.<br>Some of the saxophone, choir, strings and keys were built from recordings by MTG, VocalSet, Mattias Westlund (Sonatina Symphonic Orchestra) and Greg Sullivan.</footer>
+<audio id="a" preload="none" src="/media/music/keep-warm.mp3"></audio>
+<script>
+const TRACKS=[["The Fridge Is in G", 0], ["Toast", 156.24], ["Downstairs", 264.63], ["Two Appliances", 381.0], ["The Bath Is Ready", 484.78], ["Spin", 601.54], ["Don't Lift the Lid", 716.82], ["It Went Up", 835.06], ["Defrost", 956.96], ["Keep Warm", 1066.06]],LINES=[[76.2, "Japanese", "ja", "ドアしめて さむいから", "Shut the door. It's cold.", 2.2], [91.8, "Japanese", "ja", "さいごのおとは ひみつ", "The last note is a secret.", 1.8], [116.2, "Dutch", "nl", "De saxofoon was net begonnen!", "The saxophone had only just started!", 1.8], [201.7, "French", "fr", "Vous appelez ça une goutte ?", "You call that a drop?", 1.6], [232.0, "French", "fr", "C'est moi qui ai trouvé cet accord", "I'm the one who found that chord.", 3.6], [249.4, "Italian", "it", "Il tostapane è con me", "The toaster's with me.", 2.6], [293.7, "German", "de", "Er klopft. Ich zähle.", "He knocks. I count.", 1.8], [330.3, "Korean", "ko", "아래층 아저씨, 사랑해요", "Mister downstairs, I love you.", 5.5], [359.4, "Spanish", "es", "El bajo me mira a mí", "The bass is looking at ME.", 1.8], [415.9, "Spanish", "es", "¿Quién es ese microondas?", "Who is that microwave?", 2.4], [424.8, "German", "de", "Zwei Töne, und er glaubt, er singt", "Two notes, and he thinks he's singing.", 2.8], [470.2, "Japanese", "ja", "わたしのほうが おいしい", "I'm the tasty one.", 5.5], [505.0, "Portuguese", "pt", "Não fecha a porta, que eu esqueço a canção.<br>Fica mais um minuto. A água ainda não.", "Don't shut the door or I'll forget the song. Stay one more minute. The water's not ready yet.", 21.9], [544.0, "Portuguese", "pt", "Finge que o arroz demora.<br>Finge que não tem fim.", "Pretend the rice takes ages. Pretend there isn't an end.", 13.5], [560.2, "French", "fr", "Je ne chante pas. C'est la tuyauterie.", "I'm not singing. It's the plumbing.", 11.9], [585.5, "Portuguese", "pt", "Gosta de mim agora?", "Do you like me now?", 5.2], [630.9, "German", "de", "Ich laufe nicht. Ich tanze.", "I'm not walking. I'm dancing.", 1.5], [689.1, "Japanese", "ja", "めっちゃ ええやん！", "This is brilliant!", 1.2], [696.5, "Korean", "ko", "어지러워. 한 번 더!", "I'm dizzy. Again!", 1.3], [732.0, "Japanese", "ja", "はじめちょろちょろ なかぱっぱ あかごないても ふたとるな", "First a trickle, then whoosh whoosh, even if the baby cries, don't lift the lid.", 4], [789.7, "Italian", "it", "Questa voce mi sta meglio", "This voice looks better on me.", 1.5], [794.6, "Spanish", "es", "¿La quieres? Baila.", "You want it? Dance.", 1.0], [854.1, "Italian", "it", "Io? L'orologio? Mai toccato!", "Me? The clock? Never touched it!", 2.9], [888.6, "German", "de", "Elf Minuten. Wissenschaftlich.", "Eleven minutes. Scientifically.", 3.4], [924.3, "Korean", "ko", "다 내 노래야", "They're all MY songs.", 1.3], [1003.2, "Dutch", "nl", "Niet kijken. Ik ontdooi.", "Don't look. I'm thawing.", 2.0], [1035.4, "Portuguese", "pt", "E se acabar?", "And if it ends?", 2.3], [1053.4, "Japanese", "ja", "すき？", "Do you like it?", 1.1], [1066.1, "Japanese", "ja", "はじめちょろちょろ なかぱっぱ あかごないても ふたとる", "(the rhyme again, last syllable missing: now it says LIFT the lid)", 19.1], [1117.9, "Spanish", "es", "¡Más grande!", "Bigger!", 1.3], [1137.6, "French", "fr", "Dis-le encore", "Say it again.", 2.0], [1161.5, "Korean", "ko", "나 지금 울고 있어? 아니, 김이야.", "Am I crying? No. It's steam.", 2.7]],T0=4.0,UP=[762.42, 953.15, 11],DUR=1233.04;
+const $=i=>document.getElementById(i),a=$('a'),mmss=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg',' ':''};
+const P={a:'M3 1h12l-2.6 3H5.6z',b:'M16 2v13l-3-2V5z',c:'M16 18v13l-3-3V20z',d:'M3 33h12l-2.6-3H5.6z',e:'M2 18v13l3-3V20z',f:'M2 2v13l3-2V5z',g:'M5 15h8l2 1.8-2 1.8H5l-2-1.8z'};
+function seg(el,txt,blink){let x=0,h='';for(const ch of txt){if(ch===':'){h+=`<g fill="#ffb23e" opacity="${blink?.25:1}"><rect x="${x+2}" y="9" width="4" height="4"/><rect x="${x+2}" y="21" width="4" height="4"/></g>`;x+=10;continue}
+for(const k in P)h+=`<path transform="translate(${x} 0)" d="${P[k]}" fill="#ffb23e" opacity="${(SEG[ch]||'').includes(k)?1:.07}"/>`;x+=22}el.innerHTML=h}
+// iPhones ignore a jump made before the file's header is there: keep it until then
+let pend=null;const now=()=>pend??a.currentTime,start=()=>{if(a.error)a.load();a.play().catch(()=>{if(a.error){$('title').textContent='Could not load. Press play to try again.';last=-1}state()})};
+let shown='';
+function clock(t){let left=1200-(t-T0);if(t<T0)left=1200;if(t>=UP[0]&&t<UP[1])left=UP[2]*60-(t-UP[0]);left=Math.max(0,Math.ceil(left));const s=String(Math.floor(left/60)).padStart(2,' ')+':'+String(left%60).padStart(2,'0'),b=!a.paused&&t%1>.5,key=s+b;if(key===shown)return;shown=key;seg($('c1'),s,b);seg($('c2'),s,b)}
+const cur=t=>{let k=0;TRACKS.forEach((q,i)=>{if(t>=q[1]-.05)k=i});return k};
+$('tracks').innerHTML=TRACKS.map((q,i)=>`<li><button data-i="${i}"><i>${i+1}</i><span>${q[0]}</span><time>${mmss(q[1])}</time></button></li>`).join('');
+$('lines').innerHTML=LINES.map((q,i)=>`<article class="l" data-t="${q[0]}"><p lang="${q[2]}">${q[3]}</p><p class="en" hidden>${q[4]}</p><div><button class="go" data-t="${q[0]}" aria-label="Play this line at ${mmss(q[0])}">${mmss(q[0])} · ${q[1]}</button><button class="show" aria-expanded="false">What it means</button></div></article>`).join('');
+let last=-1;const cards=[...document.querySelectorAll('.l')];
+function tick(){const t=now(),k=cur(t);clock(t);$('at').textContent=mmss(t);if(!drag)$('seek').value=t;if(k!==last){last=k;$('title').textContent=TRACKS[k][0];document.querySelectorAll('#tracks button').forEach((b,i)=>b.setAttribute('aria-current',i===k))}
+cards.forEach((c,i)=>{const s=LINES[i];c.classList.toggle('on',!a.paused&&t>=s[0]-.1&&t<s[0]+s[5])})}
+function state(){$('pp').setAttribute('d',a.paused?'M6 2v20l16-10z':'M4 2h6v20H4zM14 2h6v20h-6z');$('play').setAttribute('aria-label',a.paused?'Play':'Pause')}
+let drag=false;const go=(t,p)=>{if(a.readyState>=1){pend=null;a.currentTime=t}else pend=t;if(p)start();tick()};
+a.addEventListener('loadedmetadata',()=>{if(pend!==null){a.currentTime=pend;pend=null}});
+$('play').onclick=()=>a.paused?start():a.pause();
+$('seek').oninput=e=>{drag=true;$('at').textContent=mmss(+e.target.value);clock(+e.target.value)};$('seek').onchange=e=>{drag=false;go(+e.target.value,false)};
+$('tracks').onclick=e=>{const b=e.target.closest('button');if(b)go(TRACKS[+b.dataset.i][1],true)};
+const open=(c,v)=>{c.querySelector('.en').hidden=!v;const b=c.querySelector('.show');b.textContent=v?'Hide':'What it means';b.setAttribute('aria-expanded',v)};
+$('lines').onclick=e=>{const g=e.target.closest('.go'),s=e.target.closest('.show');if(g)go(Math.max(0,+g.dataset.t-.6),true);if(s){const c=s.closest('.l');open(c,c.querySelector('.en').hidden)}};
+$('all').onclick=e=>{const v=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Hide every meaning':'Show every meaning';cards.forEach(c=>open(c,v))};
+for(const e of ['play','pause','ended'])a.addEventListener(e,()=>{state();tick()});for(const e of ['timeupdate','seeked','loadedmetadata'])a.addEventListener(e,tick);
+setInterval(()=>{if(!a.paused)clock(now())},120);
+addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')go(Math.min(DUR,now()+10));if(e.key==='ArrowLeft')go(Math.max(0,now()-10))});
+if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Keep Warm',artist:'Aaron Orelup',artwork:[{src:'./cover.webp',sizes:'1200x1200',type:'image/webp'}]})}
+function hash(){const m=location.hash.match(/^#track-0?([1-9]|10)$/);if(m)go(TRACKS[+m[1]-1][1],false)}addEventListener('hashchange',hash);
+// The site deck may already be playing this record: carry on from there. A different record stays with the deck.
+function acceptDeck(){if(location.protocol==='file:'||window!==top)return;const key='ao:tape:v1',src=a.getAttribute('src'),loader=document.currentScript,clamp=(v,hi=1)=>Math.max(0,Math.min(hi,v));let own=false,away=false,saved=0;
+const read=()=>{try{const s=JSON.parse(sessionStorage.getItem(key));if(s?.track===src&&Number.isFinite(s.t)&&Number.isFinite(s.v))return s}catch{}};
+const save=()=>{if(!own||away)return;const s=read();if(!s)return;s.t=a.ended?0:clamp(now(),DUR-.02);s.play=!a.paused&&!a.ended;s.v=a.muted?0:a.volume;try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}saved=performance.now()};
+const restore=back=>{if(window.aoOpenTape)return;const s=read();away=false;if(!s){own=false;delete loader.dataset.tapeLoader;return}own=true;loader.dataset.tapeLoader='performance';const explicit=!back&&/^#track-/.test(location.hash);if(!explicit)go(clamp(s.t,DUR-.02),false);try{a.muted=s.v===0;a.volume=clamp(s.v)}catch{}if(s.play&&!explicit)a.play().catch(()=>save())};
+restore(false);for(const e of ['pause','playing','ended','volumechange','seeked'])a.addEventListener(e,save);a.addEventListener('timeupdate',()=>{if(performance.now()-saved>950)save()});addEventListener('pagehide',()=>{save();away=true;if(own)a.pause()});addEventListener('pageshow',e=>{if(e.persisted)restore(true)},true)}
+acceptDeck();state();tick();hash();
+</script></body></html>
