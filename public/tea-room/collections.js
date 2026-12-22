@@ -2,6 +2,7 @@
 // keyboard focus stay with the thing that the visitor actually opened.
 import { PROJECTS } from 'scenes/projects/data.js'
 import { pictures, skyGroups, shuffleSky } from './art/selection.js'
+import { mountExperiment } from './art/experiment.js'
 export { pictures }
 
 const $ = selector => document.querySelector(selector)
@@ -246,86 +247,87 @@ function projects() {
   })
 }
 
-const tile = (p,i) => '<button data-art="'+i+'" title="'+p.title+(p.panorama?' · 360°':p.motion?' · Wallpaper':p.relight?' · Move the light':p.clip?' · Film':'')+'"><img loading="lazy" src="'+(p.thumb||p.src)+'" alt="'+p.title+'"></button>'
+const machineIntro = 'The Candy Machine is my autonomous experimenter. It runs 24/7 on my own GPU, testing new ways to make art with AI. I leave notes that steer its next experiment.'
+function tile(p,i) {
+  const label = p.experiment ? '<span>'+p.title+'</span>' : ''
+  const hint = p.kind || (p.motion ? 'Wallpaper' : '')
+  return '<button data-art="'+i+'" title="'+p.title+(hint?' · '+hint:'')+'"><img loading="lazy" src="'+(p.thumb||p.src)+'" alt="'+(label?'':p.title)+'">'+label+'</button>'
+}
 let index = 0
+function experiment(p) {
+  const {start,count} = skyGroups[1]
+  show(`<div class="experiment-media"></div>
+    <div class="experiment-details">
+      <p class="eyebrow">${p.kind}</p>
+      <h3 id="experiment-title" aria-live="polite">${p.title}</h3>
+      <p class="candy-note">${p.story}</p>
+      <p class="experiment-cue">${p.cue}</p>
+      <a href="/ledger/candy-machine/" class="link">How the machine works ${icon('out')}</a>
+      <nav aria-label="Candy experiments">
+        <button class="circle" aria-label="Previous experiment" id="prev-art">${icon('right')}</button>
+        <button class="link" id="all-art">${icon('menu')} All Candy</button>
+        <small>${number(index-start+1)} / ${count}</small>
+        <button class="circle" aria-label="Next experiment" id="next-art">${icon('right')}</button>
+      </nav>
+    </div>`, 'lightbox experiment')
+  releaseArt = mountExperiment($('.experiment-media'),p)
+  $('#prev-art').onclick = () => enlarge(start+(index-start+count-1)%count)
+  $('#next-art').onclick = () => enlarge(start+(index-start+1)%count)
+  $('#all-art').onclick = candyGallery
+}
+function candyGallery() {
+  const {start,count}=skyGroups[1]
+  show('<h2>The Candy Machine</h2><p class="machine-intro">'+machineIntro+'</p><div class="grid">'+
+    pictures.slice(start,start+count).map((p,i)=>tile(p,start+i)).join('')+'</div>', 'collection candy-list')
+}
 export function enlarge(i) {
   index = (i + pictures.length) % pictures.length
   const p = pictures[index]
+  if (p.experiment) return experiment(p)
   show('<img src="'+p.src+'" alt="'+p.title+'"><nav><button class="circle" aria-label="Previous artwork" id="prev-art">'+icon('right')+'</button><div><h3>'+p.title+'</h3><small>'+number(index+1)+' / '+pictures.length+'</small> &nbsp; '+(p.slug ? '<a href="'+route(p.slug)+'">How I made it</a> &nbsp; ' : '')+'<button id="all-art" class="link">All art</button></div><button id="next-art" aria-label="Next artwork" class="circle">'+icon('right')+'</button></nav>', 'lightbox')
-  if (p.experiment) {
-    const story=document.createElement('p')
-    story.className='candy-note'
-    story.textContent=(p.panorama?'Drag to look around. ':'')+p.story
-    inside.insertBefore(story,inside.querySelector('nav'))
-    if (p.loop && !document.documentElement.classList.contains('still')) inside.querySelector('img').src=p.loop
-    inside.querySelector('nav a').textContent='The Candy Machine'
-  }
-  if (p.relight || p.panorama) {
-    const img=inside.querySelector('img')
-    const host=document.createElement('div')
-    host.className=p.relight?'light-study':'living panorama'
-    img.replaceWith(host)
-    host.append(img)
-    const interactive=p.relight
-      ? import('./art/relight.js').then(m=>m.relight)
-      : import('./art/panorama.js').then(m=>m.mountPanorama)
-    interactive.then(mount=>{
-      if (host.isConnected) releaseArt=mount(host,p)
-    }).catch(()=>{host.replaceWith(img)})
-  } else if (p.motion || p.clip) {
+  if (p.motion) {
     const img=inside.querySelector('img')
     const stage=document.createElement('div')
-    stage.className='living '+(p.motion?'wallpaper':'reel')
+    stage.className='living wallpaper'
     img.replaceWith(stage)
     stage.append(img)
     const controls=document.createElement('div')
     controls.className='art-actions'
     inside.insertBefore(controls,inside.querySelector('nav'))
-    if (p.clip) {
-      controls.remove()
-      const video=document.createElement('video')
-      video.src='/media/'+p.clip+'.mp4'
-      video.poster=p.src
-      video.playsInline=video.controls=true
-      video.muted=video.loop=true
-      stage.append(video)
-      if (!document.documentElement.classList.contains('still')) video.play().catch(()=>{})
-    } else {
-      const calm=document.documentElement.classList.contains('still')
-      controls.textContent=calm?'':'Move your mouse to look around.'
-      const mount=document.createElement('div')
-      mount.className='paper-layers'
-      stage.append(mount)
-      let clearWallpaper,clearCast
-      releaseArt=()=>{clearWallpaper?.();clearCast?.()}
-      import('./art/wallpapers.js').then(({mountWallpaper})=>{
-        if (mount.isConnected) clearWallpaper=mountWallpaper(mount,p.motion)
-      }).catch(()=>{controls.firstChild?.remove()})
-      stage.onpointermove=e=>{
-        if (calm) return
-        const r=stage.getBoundingClientRect()
-        stage.style.setProperty('--mx',2*(e.clientX-r.left)/r.width-1)
-        stage.style.setProperty('--my',2*(e.clientY-r.top)/r.height-1)
-      }
-      if (p.cast) {
-        const enter=document.createElement('button')
-        controls.append(enter)
-        enter.className='link'
-        enter.textContent='Bring the models on stage'
-        enter.onclick=async()=>{
-          if (clearCast) {enlarge(index);return}
-          enter.disabled=true
-          enter.textContent='Setting the stage…'
-          try {
-            const {stageCast}=await import('./cast.js')
-            if (!stage.isConnected) return
-            const release=await stageCast(stage,controls,calm)
-            if (!stage.isConnected) {release();return}
-            clearCast=release
-            enter.textContent='Back to the painting'
-          } catch {enter.textContent='3D unavailable on this device'}
-          enter.disabled=false
-        }
+    const calm=document.documentElement.classList.contains('still')
+    controls.textContent=calm?'':'Move your mouse to look around.'
+    const mount=document.createElement('div')
+    mount.className='paper-layers'
+    stage.append(mount)
+    let clearWallpaper,clearCast
+    releaseArt=()=>{clearWallpaper?.();clearCast?.()}
+    import('./art/wallpapers.js').then(({mountWallpaper})=>{
+      if (mount.isConnected) clearWallpaper=mountWallpaper(mount,p.motion)
+    }).catch(()=>{controls.firstChild?.remove()})
+    stage.onpointermove=e=>{
+      if (calm) return
+      const r=stage.getBoundingClientRect()
+      stage.style.setProperty('--mx',2*(e.clientX-r.left)/r.width-1)
+      stage.style.setProperty('--my',2*(e.clientY-r.top)/r.height-1)
+    }
+    if (p.cast) {
+      const enter=document.createElement('button')
+      controls.append(enter)
+      enter.className='link'
+      enter.textContent='Bring the models on stage'
+      enter.onclick=async()=>{
+        if (clearCast) {enlarge(index);return}
+        enter.disabled=true
+        enter.textContent='Setting the stage…'
+        try {
+          const {stageCast}=await import('./cast.js')
+          if (!stage.isConnected) return
+          const release=await stageCast(stage,controls,calm)
+          if (!stage.isConnected) {release();return}
+          clearCast=release
+          enter.textContent='Back to the painting'
+        } catch {enter.textContent='3D unavailable on this device'}
+        enter.disabled=false
       }
     }
   }
@@ -349,10 +351,12 @@ function art() {
     const last=start+Math.ceil(count*(page+1)/total)
     sky.innerHTML=pictures.slice(first,last).map((p,i)=>tile(p,i+first)).join('')
     groups.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
+    $('#art').classList.toggle('candy-sky',!!group)
+    for (const id of ['#sky-before','#sky-after','#sky-page']) $(id).hidden = total===1
     $('#sky-page').textContent=(page+1)+' / '+total
-    $('#sky-note').textContent=group
-      ? 'I call my little AI experiments Candy. Pick one to see what I was testing.'
-      : 'A few favourites from my sketchbook, films and character studies.'
+    $('#art .sky-caption h2').textContent=group ? 'The Candy Machine' : 'Pick a lantern'
+    $('#gallery').textContent=group ? 'All Candy' : 'All artwork'
+    $('#sky-note').textContent=group ? machineIntro : 'A few favourites from my sketchbook, films and character studies.'
     sky.dispatchEvent(new Event('rearrange'))
   }
   groups.forEach((b,i)=>b.onclick=()=>fillSky(i))
@@ -362,16 +366,16 @@ function art() {
     shuffleSky(skyGroups[currentGroup])
     fillSky(currentGroup)
   }
-  fillSky(0)
-  $('#gallery').onclick = gallery
+  fillSky(new URLSearchParams(location.search).get('gallery')==='candy'?1:0)
+  $('#gallery').onclick = () => currentGroup ? candyGallery() : gallery()
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-art]')
     if (b) enlarge(Number(b.dataset.art))
   })
   viewer.addEventListener('keydown', e => {
-    if (!viewer.classList.contains('lightbox')) return
-    if (e.key === 'ArrowRight') enlarge(index+1)
-    if (e.key === 'ArrowLeft') enlarge(index-1)
+    if (!viewer.classList.contains('lightbox') || e.defaultPrevented || e.target.closest('video,input,select,canvas')) return
+    if (e.key === 'ArrowRight') $('#next-art').click()
+    if (e.key === 'ArrowLeft') $('#prev-art').click()
   })
 }
 export function collections() {

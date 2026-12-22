@@ -1,105 +1,86 @@
-// A single clean frame for the sky. The viewer loads a film only when opened.
-// Starting views are [yaw, pitch, vertical field of view] in degrees.
-const views = {
-  '035': [170,-4,72],
-  '049': [0,-8,75],
-  '052': [0,4,86],
-  '094': [18,-21,79],
-  '095': [-9,1,84]
-}
-function piece(id, h, title, story, clip) {
-  const path = '/tea-room/art/candy/' + id
-  const picture = { id, title, story, w: 1280, h, src: path + '.webp', thumb: path + '-sm.webp', clip }
-  if (views[id]) {
-    picture.panorama = path + '-pano.webp'
-    picture.view = views[id]
-    if (id === '049') picture.motionSphere = path + '-motion.webp'
+// The sky only needs thumbnails. Each experiment creates its own player or
+// interactive scene once opened, and releases it before the next one mounts.
+const root = '/tea-room/art/candy/'
+const film = (name) => ({clip: 'candy-machine/' + name})
+function sphere(id, view, moving = false) {
+  return {
+    panorama: root + id + '-pano.webp', view,
+    motionSphere: moving ? root + id + '-motion.webp' : undefined
   }
-  return picture
+}
+function piece(id, title, kind, story, cue, media) {
+  const path = root + id
+  return {id, title, kind, story, cue, src:path+'.webp', thumb:path+'-sm.webp', ...media}
 }
 
 export const candy = [
-  piece('029', 720, 'A town in gold leaf',
-    'Look closely at this six-panel folding screen and you’ll find tabby cats acting out my earlier experiments.',
-    'candy-machine/folding-screen-tour'),
-  piece('032', 632, 'Eight lives of a tabby',
-    'I kept the same cat and the same opening shot to see how much one special-effects command could change.',
-    'candy-machine/tabby-eight-effects'),
-  piece('033', 720, 'One leaf in Ohori Park',
-    'I started with a maple leaf on the water and had AI paint beyond the edge twelve times, all the way out to the park.',
-    'candy-machine/leaf-to-park-zoom'),
-  piece('034', 724, 'Neon Koi',
-    'I fed the song itself into a video model and the cat sang it back, opening its mouth for each line.',
-    'candy-machine/cat-sings-neon-koi'),
-  piece('035', 720, 'Beyond the shoji',
-    'A single painting wraps all the way around you here, right down to the tatami under your feet.',
-    'candy-machine/tea-room-tour'),
-  piece('036', 704, 'Ichigo and the snail',
-    'I wanted to see how long the AI could hold one shot, and this poor snail waited 25 seconds for Ichigo to notice it.',
-    'candy-machine/ichigo-snail-25s'),
-  piece('038', 1250, 'A pose for Jefrie',
-    'I could get much closer to the pose I pictured by giving the AI a stick figure alongside my description.'),
-  piece('039', 666, 'Around BloodTailor',
-    'A painting of BloodTailor’s back gave the camera a place to land after half a turn around him.',
-    'candy-machine/orbit-previs-vs-result'),
-  piece('040', 662, 'A skeleton for a tail',
-    'I gave the stick figure a jointed tail so I could direct the curve of Jefrie’s leap with a single drawing.',
-    'stick-figure-poses/keyframe-jump'),
-  piece('041', 704, 'The clash',
-    'I picked the three poses I wanted Jefrie and BloodTailor to hit and let the AI choreograph the rest of the fight.',
-    'candy-machine/fight-keyframes'),
-  piece('046', 700, 'Atop the cage',
-    'I gave the model a list of things for Jefrie to do and when to do them, enough to fill one 40-second shot.'),
-  piece('047', 720, 'A step to the side',
-    'By estimating the distance to every point in a panorama, I could step sideways and see the tea table from a second angle.'),
-  piece('048', 710, 'The chase',
-    'I kept this cat running for a minute on a laptop by letting each stretch of video share frames with the one before it.'),
-  piece('049', 666, 'Walking into a painting',
-    'I gave a flat painting enough depth for a 3D character to walk behind the tea table.'),
-  piece('050', 654, 'A shadow on the workshop floor',
-    'The workshop is a picture, but a hidden 3D copy of it catches the little rover’s shadow.'),
-  piece('052', 720, 'At arm’s length',
-    'I wanted to know how it would feel to stand close enough to reach out and touch one of my characters in a panorama.'),
-  piece('057', 732, 'Just the monitor',
-    'I asked the model to change what was playing on the monitor without disturbing a frame of the performance beside it.'),
-  piece('058', 614, 'Pour a cup',
-    'To make the tea set respond to a click, I had AI repaint just the part of the room that needed to move.'),
-  piece('060', 732, 'Down the alley',
-    'A map of how far away everything is let me decide where to focus the camera after the shot was finished.'),
-  piece('062', 724, 'Right on cue',
-    'I tried directing a robot with a soundtrack, placing sound effects wherever I wanted an action to happen.'),
-  piece('068', 720, 'The reader in the window',
-    'Each time the camera moves deeper into this book, a new painting takes you closer to a light across the canal.'),
-  piece('070', 724, 'A coin for the cat',
-    'I made little scenes that start and end in a handful of familiar poses so the shopkeeper’s day can go on forever.'),
-  piece('073', 732, 'A rare strike',
-    'I wanted a character who could surprise you, so I gave Jefrie a few moves that almost never come up in her loop.'),
-  piece('074', 660, 'Land speed record',
-    'I drew the speed readout in code and slipped it behind an AI-animated tortoise as it tore down the track at 0.3 km/h.'),
-  piece('075', 1192, 'Six views of a street cart',
-    'I tried giving a 3D model a fresh coat of paint by asking AI to redraw it from six angles and wrapping those pictures back around it.'),
-  piece('076', 640, 'Fireworks on the river',
-    'To give the crowd on the bridge more detail, I had the model redraw the figures a few at a time and put them back into the painting.'),
-  piece('078', 628, 'The watchmaker',
-    'I picked a pocket watch to see what detail I could gain by giving the model twenty passes at a shot instead of four.'),
-  piece('079', 720, 'A route across the Moon',
-    'I made the map as its own 16-megapixel painting, then fitted it to the table and matched the light in the room.'),
-  piece('082', 650, 'Story time',
-    'I used the narrator’s voice to decide when the camera should cross the paper cutouts and settle on the next character.'),
-  piece('084', 724, 'A kite at dusk',
-    'I cut the panels of a comic from one continuous take so the characters and the light would carry across the page.'),
-  piece('089', 696, 'Seventeen cues',
-    'I gave the video model seventeen prompts at different moments in a single minute to see if I could time the dog’s reactions.'),
-  piece('090', 660, 'Lanterns on the river',
-    'I pinned sounds to their sources in a painted festival so you could follow them by ear as you turned around.'),
-  piece('091', 656, 'In the doorway',
-    'I turned the painted lamps into real light sources to see how they would catch a character coming in from the garden.'),
-  piece('094', 1000, 'Unlock the hatch',
-    'I built a point-and-click puzzle inside one panoramic painting by swapping in tiny edits as you solved each step.'),
-  piece('095', 930, 'A light on the road',
-    'At this distance every feature matters, so I had the AI repaint the face using a character reference.'),
-  piece('097', 732, 'Three endings',
-    'I cut into the middle of Jefrie’s swing to see if the same windup could lead to three different endings.'),
-  piece('099', 592, 'Wind for the kite',
-    'I simulated the wind in Blender to show the video model exactly where I wanted the kite to go.')
+  piece('036', 'Ichigo and the snail', 'One continuous take',
+    'How long can a video model tell one story before it starts repeating itself? I gave it a single opening picture. It made all 600 frames in one pass on my laptop’s 8 GB graphics card. At 30 seconds the same joke started happening twice.',
+    'Watch the snail wait for Ichigo to notice it. The payoff takes almost the full 25 seconds.',
+    film('ichigo-snail-25s')),
+
+  piece('029', 'A town in gold leaf', '16 megapixels',
+    'I wanted to know whether generating a huge picture would give me more to discover up close. The machine painted this six-panel Japanese folding screen at full size in 75 seconds. The tabby cats are acting out earlier Candy experiments.',
+    'Follow the camera into the town. Look for the cat climbing a ladder to a black lantern.',
+    film('folding-screen-tour')),
+
+  piece('seasons', 'Four seasons in the garden', 'A year in one shot',
+    'Could I change the season without changing the garden? I started with one grey scene. The machine painted 96 variations, shifting the trees a little further through the year each time, then joined them into a loop.',
+    'Keep an eye on the same tree as the colours change and the year comes back around.',
+    {src:'/tea-room/art/seasons.webp',thumb:'/tea-room/art/seasons-sm.webp',loop:'/tea-room/art/seasons-loop.webp'}),
+
+  piece('099', 'Wind for the kite', 'Motion control',
+    'I wanted to direct exactly when the kite lifts and where it flies. Both clips start with the same picture, words and random seed. On the left, I also gave the video model a simulation of wind pulling a kite and string in Blender.',
+    'Compare the first second on both sides. The guided kite catches the gust on cue. Watch how closely it holds that path as the shot goes on.',
+    {study:true}),
+
+  piece('068', 'The reader in the window', '256× zoom',
+    'There’s a book in this room, a canal in the book and a reader across the water. In the first picture that window is only a few yellow pixels. At each step, AI repainted a smaller patch and invented the detail you’d see up close.',
+    'Zoom into the book. Switch to the original pixels at the same magnification to see what the eight new paintings added.',
+    {study:true}),
+
+  piece('073', 'A rare strike', 'Branching animation',
+    'I wanted Jefrie to surprise me even after I’d seen every move. Thirteen short clips share three poses. As each move ends, the player rolls the dice among clips that begin in that pose. I weighted the lightning strike to appear about once an hour.',
+    'Let it choose a path, or take over and call down the lightning yourself.',
+    {strike:true}),
+
+  piece('049', 'Walking into a painting', 'Depth and motion',
+    'How do you make Jefrie belong in a room that’s just a painting? AI estimated the distance to every surface. For every frame, the machine compared that map with Jefrie’s distance from the camera to work out which parts of her 3D model to hide.',
+    'Drag to follow Jefrie. Watch her feet meet the floor and her legs disappear behind the table.',
+    sphere('049',[0,-8,75],true)),
+
+  piece('033', 'One leaf in Ohori Park', '4,096× zoom',
+    'This started with a single maple leaf on a pond. Twelve times, AI painted beyond the edges of the previous picture, doubling the view each time. I lined them up to see how far the camera could travel without a cut.',
+    'Watch the leaf shrink to a speck. Can you spot where one painting gives way to the next?',
+    film('leaf-to-park-zoom')),
+
+  piece('052', 'At arm’s length', '360° portrait',
+    'Most panoramas put the interesting things in the distance. I wanted to meet Ichigo at the bow of a boat. The machine painted the whole world around her, then used a character reference to repaint her face in a flat view and fit it back into the sphere.',
+    'Drag to turn away and back. Watch what happens to her face as it moves to the edge of your view.',
+    sphere('052',[0,4,86])),
+
+  piece('087', 'A light for Nettle Pye', 'Interactive lighting',
+    'Nettle is a flat painting. I asked AI to take the light out of it, then estimate which way each tiny surface faces. The browser uses that second image, called a normal map, to light every quill as if it were sculpted in clay.',
+    'Move your pointer over Nettle or use the arrow keys. Watch the quills facing the light brighten while the others fall into shadow.',
+    {relight:true,src:root+'nettle.webp',thumb:root+'nettle-sm.webp'}),
+
+  piece('074', 'Land speed record', 'Motion graphics',
+    'I wanted perfectly legible numbers that still felt like part of an AI film. I drew the speed in code, matched the pink and teal inks, then tracked the tortoise frame by frame to cut its moving silhouette out of the lettering.',
+    'Watch the 0.3 km/h readout slip behind the shell. That tiny overlap puts the type on the road.',
+    {clip:'tea/candy/land-speed-record'}),
+
+  piece('050', 'A shadow on the workshop floor', 'Light and shadow',
+    'A rover can look pasted on even with its wheels in exactly the right place. I turned the painted workshop’s depth map into an invisible 3D room. In Blender, the painting lights PAWN and a copy of the floor catches the rover’s moving shadow.',
+    'Drag to follow PAWN and look just under the wheels. The shadow changes shape as the rover moves across the floor.',
+    sphere('050',[64,-40,64],true)),
+
+  piece('090', 'Lanterns on the river', 'Spatial sound',
+    'Can you find your way around a painting by ear? I gave the grill, handbell, wind chimes and boat engine their own sound and a position in the market. The browser moves each sound around your head as you turn.',
+    'Turn on audio, ideally with headphones. Drag until the bell sounds straight ahead, then turn away and listen to it pass behind you.',
+    sphere('090',[114,-12,73])),
+
+  piece('082', 'Story time', 'Narration and camera',
+    'I wanted the camera to follow the storyteller’s voice. The machine painted two 16-megapixel pages, then matched the timing of individual words to places in the scene. Each camera move lands just as the narrator names the next detail.',
+    'Listen for the badger, the round window and Ottoline on her ladder. Each gets a turn in the frame.',
+    {clip:'tea/candy/story-time',narrated:true})
 ]

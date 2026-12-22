@@ -30,7 +30,8 @@ export function mount(host,options) {
     // Stagger the lanterns on arcs at different depths. Leave a break in
     // the upper arc for the moon. Their shared origin follows the horizon.
     const tall=w<=900
-    const rows=Math.max(2,Math.ceil(lanterns.length/(tall?4:7)))
+    const candy=options.section.classList.contains('candy-sky')
+    const rows=candy ? (tall?5:3) : Math.max(2,Math.ceil(lanterns.length/(tall?4:7)))
     let index=0
     for (let r=0;r<rows;r++) {
       const count=Math.round((lanterns.length-index)/(rows-r))
@@ -45,7 +46,7 @@ export function mount(host,options) {
         const depth=.81+.16*r/(rows-1)+.085*Math.cos(2.4*index)
         b.style.cssText=[
           'left:'+(100*x+roll*3/columns)+'%',
-          'top:'+(100*(r+.5+.14*Math.cos(x*7+r*2.65))/rows)+'%',
+          'top:'+(100*(r+.5+(candy ? .075 : .14)*Math.cos(x*7+r*2.65))/rows)+'%',
           'width:'+(89/columns)+'%', 'height:'+(78/rows)+'%',
           '--dist:'+depth,'--roll:'+roll*7+'deg','--speed:'+(5+index%5)+'s','--when:'+(-index*1.36)+'s'
         ].join(';')

@@ -59,7 +59,7 @@ test('The sky opens a picture, keeps the chosen spot and offers the full gallery
   await page.keyboard.press('ArrowRight');
   await expect(picture).not.toHaveAttribute('src', first);
   await page.locator('#all-art').click();
-  await expect(page.locator('#inside [data-art]')).toHaveCount(107);
+  await expect(page.locator('#inside [data-art]')).toHaveCount(82);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/#sky$/);
   await expect(sky.first()).toBeVisible();
@@ -78,17 +78,73 @@ test('The sky opens a picture, keeps the chosen spot and offers the full gallery
   expect(await lanterns()).not.toEqual(firstPage);
   const candy = page.locator('#sky-groups button');
   await candy.nth(1).click();
-  await expect(sky).toHaveCount(20);
-  await sky.first().click();
+  await expect(sky).toHaveText([
+    'Ichigo and the snail', 'A town in gold leaf', 'Four seasons in the garden', 'Wind for the kite',
+    'The reader in the window', 'A rare strike', 'Walking into a painting', 'One leaf in Ohori Park',
+    'At arm’s length', 'A light for Nettle Pye', 'Land speed record', 'A shadow on the workshop floor',
+    'Lanterns on the river', 'Story time'
+  ]);
+  await expect(page.locator('#sky-note')).toContainText('24/7 on my own GPU');
+  await expect(page.locator('#sky-after')).toBeHidden();
+  await sky.nth(2).click();
   await expect(page.locator('#inside h3')).toHaveText('Four seasons in the garden');
+  await expect(page.locator('.season-switch')).toBeVisible();
   await page.keyboard.press('Escape');
-  await sky.nth(1).click();
+  await sky.nth(9).click();
   await expect(page.locator('.light-study img')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await page.locator('#sky-after').click();
-  await expect(sky).toHaveCount(19);
-  await sky.first().click();
-  await expect(page.locator('.candy-note')).not.toBeEmpty();
+  await expect(page.locator('.candy-note')).toContainText('normal map');
+  await page.locator('#all-art').click();
+  await expect(page.locator('#inside [data-art]')).toHaveCount(14);
+});
+
+test('Candy lets visitors compare motion, zoom to the reader and direct Jefrie', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url + '?gallery=candy#sky');
+  await page.locator('#constellation button').filter({ hasText:'Wind for the kite' }).click();
+  await expect(page.locator('.study-pair-labels span')).toHaveText(['With Blender motion','Words alone']);
+  await page.locator('[data-trial="apples"]').click();
+  await expect(page.locator('.study-strip img')).toHaveAttribute('alt', /Apples/);
+  await page.locator('#next-art').click();
+  const zoom=page.getByRole('slider',{name:'Zoom into the window'});
+  await zoom.press('End');
+  await expect(zoom).toHaveAttribute('aria-valuetext','256×');
+  await zoom.press('ArrowLeft');
+  await expect(zoom).not.toHaveAttribute('aria-valuetext','256×');
+  await page.locator('.study-original').click();
+  await expect(page.locator('.study-original')).toHaveAttribute('aria-pressed','true');
+  await page.locator('#next-art').click();
+  await page.locator('.strike-explore').click();
+  await expect(page.locator('#strike-menu [data-move]')).toHaveCount(13);
+  await page.locator('[data-move="AAL"]').click();
+  await expect(page.locator('.strike-label')).toContainText('Lightning');
+  await page.locator('#prev-art').click();
+  await expect(page.locator('#inside h3')).toHaveText('The reader in the window');
+  await expect(page.locator('.strike')).toHaveCount(0);
+});
+
+test('Candy videos, the workshop and the river are playable from the same viewer', async ({ page }) => {
+  await page.goto(url + '?gallery=candy#sky');
+  await page.locator('#constellation button').filter({hasText:'Land speed record'}).click();
+  const film=page.locator('.experiment-media video');
+  await expect(film).toHaveAttribute('src','/media/tea/candy/land-speed-record.mp4');
+  await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(.05);
+  await page.locator('#next-art').click();
+  await expect(page.locator('.panorama canvas')).toBeVisible();
+  await expect(page.locator('.panorama img')).toHaveAttribute('src',/050\.webp$/);
+  await page.locator('#next-art').click();
+  const sound=page.locator('.panorama button');
+  await expect(sound).toHaveAttribute('aria-pressed','false');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed','true');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed','false');
+  await page.locator('#next-art').click();
+  await expect(film).toHaveAttribute('src','/media/tea/candy/story-time.mp4');
+  await expect(film).toHaveJSProperty('muted',false);
+  await page.locator('.story-start').click();
+  await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(.05);
+  await page.locator('#next-art').click();
+  await expect(page.locator('#inside h3')).toHaveText('Ichigo and the snail');
 });
 
 test('The basement has selectable projects and a way back without scrolling', async ({ page }) => {

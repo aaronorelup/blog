@@ -94,22 +94,13 @@ const sky=[
   artwork(66,'A gentle touch',1920,1920),
   artwork(2,'BloodTailor leaps the fence · Original',1920,1073)
 ]
-const experiments=[{
-  title:'Four seasons in the garden',src:'/tea-room/art/seasons.webp',thumb:'/tea-room/art/seasons-sm.webp',
-  story:'I started with one grey garden and asked AI to paint it 96 times. Each frame takes the trees a little further into the next season.',w:1344,h:768,
-  loop:'/tea-room/art/seasons-loop.webp'
-},{
-  id:'087',title:'A light for Nettle Pye', w:1024,h:1536,relight:true,
-  src:'/tea-room/art/candy/nettle.webp',thumb:'/tea-room/art/candy/nettle-sm.webp',
-  story:'Move the light over Nettle’s quills. This is one flat painting. A second image tells the light which way each little surface faces.'
-},...candy]
 export const pictures=[
   ...highlights.map((p,i)=>({...p,...characters[i]})),...sky,
-  ...experiments.map(p=>({...p,slug:'candy-machine',experiment:true})),
+  ...candy.map(p=>({...p,slug:'candy-machine',experiment:true})),
   artwork(1,'Serpentine Reaper in the Ruins',1920,1288)
 ]
 const group=(start,count)=>({start,count,pages:Math.ceil(count/23)})
-export const skyGroups=[group(highlights.length,sky.length),group(highlights.length+sky.length,experiments.length)]
+export const skyGroups=[group(highlights.length,sky.length),group(highlights.length+sky.length,candy.length)]
 
 // Shuffle without replacement. The order lasts for the visit, so paging
 // back, changing rooms or closing a lantern never loses the chosen picture.
