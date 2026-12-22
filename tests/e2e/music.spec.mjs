@@ -1,7 +1,7 @@
 // The music library works with an empty cache and never starts the secret tape deck.
 import { test, expect } from './fixtures.mjs';
 
-test('music-1 · a tab on every panel, no eager streams and a direct path to all four DJ sets', async ({ page }) => {
+test('music-1 · a tab on every panel, no eager streams and a direct path to all five DJ sets', async ({ page }) => {
   const requests = [];
   page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
@@ -21,9 +21,11 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to all
   await expect(page.locator('#race .mu-play')).toHaveCount(21);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
-  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/please-take-a-number/');
-  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/bless-you-in-advance/');
-  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/the-professional-audience/');
+  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/hold-that-floor/');
+  await expect(page.locator('.mu-feature .mu-play')).toHaveAttribute('href','/media/music/hold-that-floor.mp3');
+  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/please-take-a-number/');
+  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/bless-you-in-advance/');
+  await expect(page.locator('.mu-actions .mu-more').nth(3)).toHaveAttribute('href','/labs/the-professional-audience/');
   await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
   expect(requests).toEqual([]);
 });
@@ -66,4 +68,22 @@ test('music-4 · the counter waits to play and keeps sung lines private until re
   await expect(page.locator('#ledger')).toBeHidden();
   await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
   expect(requests).toEqual([]);
+});
+
+test('music-5 · the elevator opens quietly and cues the selected movement', async ({ page }) => {
+  const requested = [];
+  await page.route('**/hold-that-floor.mp3', route => {
+    requested.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/labs/hold-that-floor/');
+  await expect(page.locator('#audio')).toHaveJSProperty('paused', true);
+  await expect(page.locator('#deck li button')).toHaveCount(10);
+  await expect(page.locator('.jacket')).toHaveJSProperty('complete', true);
+  await expect.poll(() => page.locator('.jacket').evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+  expect(requested).toEqual([]);
+  await page.locator('#deck li button').nth(7).click();
+  await expect(page.locator('#indicator')).toHaveText('Floor 08');
+  await expect(page.locator('#elapsed')).toHaveText('14:00');
+  await expect.poll(() => requested.length).toBeGreaterThan(0);
 });

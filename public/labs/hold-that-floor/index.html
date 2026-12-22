@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold That Floor · Aaron Orelup</title>
+  <meta name="description" content="Two passengers test a musical elevator. The elevator counts three. A continuous, twenty-minute dance record in ten movements.">
+  <link rel="canonical" href="https://aaronorelup.com/labs/hold-that-floor/">
+  <meta name="theme-color" content="#f6eedc">
+  <meta property="og:title" content="Hold That Floor">
+  <meta property="og:description" content="Two passengers test a musical elevator. The elevator counts three.">
+  <meta property="og:image" content="https://aaronorelup.com/labs/hold-that-floor/cover.svg">
+  <meta property="og:url" content="https://aaronorelup.com/labs/hold-that-floor/">
+  <meta property="og:type" content="music.song">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6eedc;
+      --ink: #122323;
+      --orange: #f45331;
+      --teal: #006061;
+      --line: #b7b39e;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1190px, 91%); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(14px, 3.6vh, 36px) 0 12px;
+      border-bottom: 2px solid;
+    }
+    header a {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      padding: 7px 0;
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+    header a:hover { text-decoration: underline; }
+    header svg { width: 24px; height: 17px; }
+    .mark {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      font: bold .84rem/1.1 var(--mono);
+      letter-spacing: .09em;
+    }
+    .mark svg { width: 37px; height: 21px; color: var(--teal); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.055fr);
+      gap: clamp(34px, 5vw, 79px);
+      align-items: center;
+      margin: clamp(30px, 6vh, 80px) 0 50px;
+    }
+    .jacket {
+      display: block;
+      height: auto;
+      width: 100%;
+      box-shadow: 0 1px 1px #2115034d, 2px 4px 4px #2115032b, 5px 14px 25px #4b351329;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.38rem);
+      line-height: 1;
+      letter-spacing: -.065em;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+    p { margin: 0; }
+    .intro { font-size: clamp(1rem, 1.34vw, 1.12rem); line-height: 1.42; }
+    .warning {
+      display: flex;
+      align-items: center;
+      font-size: .924rem;
+      line-height: 1.42;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .warning svg { color: #97321c; width: 18px; height: 18px; flex-shrink: 0; }
+    audio { width: 100%; margin-top: 20px; }
+    .transport {
+      padding: 20px 23px 14px;
+      margin-top: 22px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .transport :focus-visible { outline-color: var(--paper); }
+    .now { display: flex; align-items: center; gap: 18px; }
+    #toggle {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      background: var(--orange);
+      color: var(--ink);
+      border-radius: 50%;
+      padding: 0;
+      border: 0;
+    }
+    #toggle:hover { background: #ff795b; }
+    #toggle:active { transform: translateY(1px); }
+    #toggle svg { width: 27px; height: 27px; }
+    #toggle .pause, #toggle[data-playing] .play { display: none; }
+    #toggle[data-playing] .pause { display: block; }
+    #indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: .6em;
+      font: bold .82rem var(--mono);
+      color: #ff9375;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+    }
+    #indicator::before {
+      content: "";
+      border-bottom: .73em solid currentColor;
+      border-left: .49em solid transparent;
+      border-right: .49em solid transparent;
+    }
+    #chapter {
+      margin-top: 3px;
+      font-size: clamp(1.28rem, 2vw, 1.67rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -.034em;
+    }
+    .timeline { position: relative; margin-top: 8px; }
+    .rail {
+      position: absolute;
+      pointer-events: none;
+      left: 8px;
+      right: 8px;
+      top: calc(50% - 3px);
+      height: 6px;
+      background: linear-gradient(to right, var(--orange) var(--done, 0%), #85918b var(--done, 0%));
+    }
+    .rail::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--ink) calc(10% - 2px) 10%);
+    }
+    #seek {
+      display: block;
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      height: 39px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    #seek::-webkit-slider-runnable-track { background: transparent; }
+    #seek::-moz-range-track { background: transparent; }
+    #seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 22px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    #seek::-moz-range-thumb {
+      width: 12px;
+      height: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper);
+    }
+    .clock { display: flex; justify-content: space-between; font: .88rem var(--mono); }
+    #error { margin-top: 12px; line-height: 1.5; }
+    nav { margin-top: 23px; }
+    h2 {
+      font: 700 .83rem/1.4 var(--mono);
+      letter-spacing: .13em;
+      margin: 0;
+      text-transform: uppercase;
+      padding-bottom: 9px;
+      border-bottom: 2px solid;
+    }
+    ol {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      grid-template-rows: repeat(5,auto);
+      grid-auto-flow: column;
+      column-gap: clamp(16px,2vw,28px);
+    }
+    li { border-bottom: 1px solid var(--line); }
+    li button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-height: 53px;
+      padding: 7px 0;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      font-size: clamp(.935rem,1.25vw,1.03rem);
+      line-height: 1.18;
+      letter-spacing: -.017em;
+    }
+    li button:focus-visible { outline-offset: 0; }
+    li button:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    li span {
+      flex: 0 0 33px;
+      display: grid;
+      place-items: center;
+      height: 33px;
+      font: 700 .96rem var(--mono);
+      border: 1.75px solid;
+      border-radius: 50%;
+    }
+    li button[aria-current] { font-weight: 700; }
+    li button[aria-current] span {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--ink);
+    }
+    @media (min-width: 851px) and (max-height: 820px) {
+      header { padding: 13px 0 10px; }
+      main { margin-top: 27px; }
+      nav { margin-top: 18px; }
+      li button { min-height: 48px; }
+      .transport { margin-top: 17px; padding: 17px 20px 13px; }
+    }
+    @media (max-width: 850px) {
+      .wrap { width: min(91%,600px); }
+      header { padding: 11px 0 8px; }
+      main { display: block; margin-top: 24px; }
+      .jacket { width: min(77%, 40vh, 390px); margin: 0 auto 25px; }
+      h1 { font-size: clamp(2.1rem,9.5vw,3.5rem); }
+      .transport { margin-top: 17px; padding: 16px 17px 13px; }
+      #toggle { width: 53px; height: 53px; }
+      #toggle svg { width: 23px; height: 23px; }
+      .now { gap: 14px; }
+      .timeline { margin-top: 3px; }
+      nav { margin-top: 19px; }
+      li button { min-height: 51px; }
+    }
+    @media (max-width: 540px) {
+      ol { display: block; }
+      li button { gap: 13px; font-size: 1rem; }
+      li button::after {
+        content: attr(data-time);
+        margin-left: auto;
+        font: .85rem var(--mono);
+        color: var(--teal);
+      }
+    }
+    @media (forced-colors: active) {
+      #toggle { border: 2px solid ButtonText; }
+      #seek { appearance: auto; }
+      li button[aria-current] { text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/music/">
+        <svg viewBox="0 0 24 17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M23 8.5H2M10 1L2 8.5 10 16"/>
+        </svg>
+        Music
+      </a>
+      <div class="mark">
+        <svg aria-hidden="true" viewBox="0 0 37 21" stroke="currentColor" stroke-width="2.5" fill="none">
+          <circle cx="12" cy="10.5" r="9"/><circle cx="24" cy="10.5" r="9"/>
+        </svg>
+        STEREO &nbsp; 20:00
+      </div>
+    </header>
+    <main>
+      <img class="jacket" width="1000" height="1000" src="/labs/hold-that-floor/cover.svg"
+        alt="A red and cream record sleeve. Two passengers dance inside a grinning elevator that opens onto a piano keyboard.">
+      <section aria-labelledby="record">
+        <h1 id="record">Hold That Floor</h1>
+        <p class="intro">Two passengers test a musical elevator. The elevator counts three.</p>
+        <p class="warning" id="warning">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="10" cy="10" r="8.5"/><path d="M10 5V11M10 13V15"/>
+          </svg>
+          Contains scenes of panic and sustained screaming.
+        </p>
+        <audio id="audio" controls preload="none" src="/media/music/hold-that-floor.mp3">
+          <a href="/media/music/hold-that-floor.mp3">Listen to Hold That Floor</a>
+        </audio>
+        <div id="deck" hidden>
+          <div class="transport">
+            <div class="now">
+              <button id="toggle" type="button" aria-label="Play" aria-describedby="warning" aria-controls="audio">
+                <svg class="play" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+                  <path d="M6 2L28 15 6 28Z"/>
+                </svg>
+                <svg class="pause" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+                  <path d="M5 3H12V27H5ZM18 3H25V27H18Z"/>
+                </svg>
+              </button>
+              <div aria-live="polite" aria-atomic="true">
+                <div id="indicator">Floor 01</div>
+                <div id="chapter">You Count the Piano?</div>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="rail"></div>
+              <input id="seek" type="range" min="0" max="1200" step="1" value="0" aria-label="Seek within Hold That Floor">
+            </div>
+            <div class="clock"><span id="elapsed">0:00</span><span>20:00</span></div>
+            <p id="error" role="alert" hidden>Playback interrupted. <a href="/media/music/hold-that-floor.mp3">Open the audio directly</a>.</p>
+          </div>
+          <nav aria-labelledby="floors">
+            <h2 id="floors">Floors</h2>
+            <ol>
+              <li><button type="button"><span>01</span>You Count the Piano?</button></li>
+              <li><button type="button"><span>02</span>Something in a Cup</button></li>
+              <li><button type="button"><span>03</span>I Heard It Tomorrow</button></li>
+              <li><button type="button"><span>04</span>Between My Teeth</button></li>
+              <li><button type="button"><span>05</span>That’s Not My Wrist</button></li>
+              <li><button type="button"><span>06</span>My Turn to Point</button></li>
+              <li><button type="button"><span>07</span>Turn Sideways</button></li>
+              <li><button type="button"><span>08</span>Use Your Teeth</button></li>
+              <li><button type="button"><span>09</span>Both Hands</button></li>
+              <li><button type="button"><span>10</span>Room for One More</button></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const audio = byId('audio');
+      const toggle = byId('toggle');
+      const seek = byId('seek');
+      const deck = byId('deck');
+      const error = byId('error');
+      const stops = Array.from(deck.querySelectorAll('li button'));
+      const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+      const duration = Number(seek.max);
+      const interval = duration / stops.length;
+      let current = -1;
+      let pending = null;
+      let dragging = false;
+      const tapeKey = 'ao:tape:v1';
+      const track = audio.getAttribute('src');
+      let owned = false, leaving = false;
+      function save() {
+        if (leaving || !owned) return;
+        const data = {track, view:'slim', side:'right', v:audio.volume,
+          t:audio.ended ? 0 : pending ?? audio.currentTime, play:!audio.paused && !audio.ended};
+        try { sessionStorage.setItem(tapeKey, JSON.stringify(data)); } catch {}
+      }
+      function resume() {
+        leaving = false;
+        let data;
+        try { data = JSON.parse(sessionStorage.getItem(tapeKey)); } catch {}
+        owned = data?.track === track && Number.isFinite(data.t);
+        if (!owned) return;
+        if (data.v > 0 && data.v <= 1) audio.volume = data.v;
+        position(Math.max(0, Math.min(data.t, duration - .01)));
+        if (data.play) play();
+      }
+
+      function update(time) {
+        const t = Math.max(0, Math.min(duration, time));
+        const index = Math.min(stops.length - 1, Math.floor(t / interval));
+        if (index !== current) {
+          if (current >= 0) stops[current].removeAttribute('aria-current');
+          stops[index].setAttribute('aria-current', 'step');
+          byId('indicator').textContent = 'Floor ' + stops[index].firstElementChild.textContent;
+          byId('chapter').textContent = stops[index].lastChild.textContent;
+          current = index;
+        }
+        if (!dragging) seek.value = Math.floor(t);
+        seek.setAttribute('aria-valuetext', clock(t) + ' of 20:00');
+        byId('elapsed').textContent = clock(t);
+        deck.style.setProperty('--done', (t / duration * 100) + '%');
+      }
+
+      function position(t) {
+        pending = t;
+        update(t);
+        if (audio.readyState >= 1) {
+          audio.currentTime = t;
+          pending = null;
+        } else if (audio.networkState === 0 || audio.networkState === 1) {
+          audio.load();
+        }
+      }
+
+      function state() {
+        const playing = !audio.paused && !audio.ended;
+        toggle.toggleAttribute('data-playing', playing);
+        toggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      }
+
+      async function play() {
+        error.hidden = true;
+        if (audio.error) audio.load();
+        try {
+          await audio.play();
+        } catch (reason) {
+          if (!['AbortError','NotAllowedError'].includes(reason.name)) error.hidden = false;
+        }
+        state();
+      }
+
+      stops.forEach((button, i) => {
+        button.dataset.time = clock(interval * i);
+        button.setAttribute('aria-label', 'Play floor ' + (i + 1) + ', ' + button.lastChild.textContent + ', ' + button.dataset.time);
+        button.setAttribute('aria-controls', 'audio');
+        button.addEventListener('click', () => {
+          dragging = false;
+          position(interval * i);
+          play();
+        });
+      });
+      toggle.addEventListener('click', () => {
+        if (audio.paused || audio.ended) {
+          if (audio.ended) position(0);
+          play();
+        } else {
+          audio.pause();
+        }
+      });
+      seek.addEventListener('input', () => {
+        dragging = true;
+        update(seek.valueAsNumber);
+      });
+      seek.addEventListener('change', () => {
+        dragging = false;
+        position(seek.valueAsNumber);
+      });
+      seek.addEventListener('pointercancel', () => {
+        dragging = false;
+        update(pending ?? audio.currentTime);
+      });
+      audio.addEventListener('loadedmetadata', () => {
+        if (pending !== null) position(pending);
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (!dragging) update(pending ?? audio.currentTime);
+      });
+      audio.addEventListener('ended', () => { update(duration); state(); });
+      audio.addEventListener('play', state);
+      audio.addEventListener('pause', state);
+      audio.addEventListener('error', () => { error.hidden = false; state(); });
+      update(0);
+      state();
+      error.hidden = !audio.error;
+      audio.hidden = true;
+      deck.hidden = false;
+      audio.addEventListener('play', () => { owned = true; save(); });
+      for (const event of ['timeupdate','pause','seeked','ended']) audio.addEventListener(event, save);
+      window.addEventListener('pagehide', () => { save(); leaving = true; audio.pause(); });
+      window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
+      resume();
+    })();
+  </script>
+</body>
+</html>
