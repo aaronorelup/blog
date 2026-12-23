@@ -37,6 +37,4 @@ never deleted (a rolled-back deploy still finds its audio), not in the manifest.
 Commit the full-size picture only: the build makes the smaller copies (480, 800 or 1120 px wide, WebP) and the browser
 picks one. A post's pictures get them with no markup. An `.astro` component asks with `picture(src, sizes)`
 (`src/lib/picture.js`), a page built by hand in `public/` with `<img src="a/x.webp" data-copies="<sizes>">`. The viewer
-opens the original. `public/music/art/` holds the one set made by hand: 960 px copies of covers whose originals are in
-R2, named by path (`records/01-poster-v1.webp` is `records-01-poster-v1.webp`); a new R2 cover with no copy there shows at
-full size, so add one.
+opens the original.
