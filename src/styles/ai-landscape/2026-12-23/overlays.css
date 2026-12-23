@@ -1,0 +1,39 @@
+/* Two pieces of paper over the page: the sheet with every answer, and the slip that says where a sentence comes from. */
+.ail-answers { width: min(1180px, calc(100vw - 32px)); max-height: calc(100svh - 40px); margin: auto; padding: 0; border: 0; border-radius: var(--ail-r); background: #FFFFFF; box-shadow: 0 40px 120px rgba(12, 13, 16, .5); overscroll-behavior: contain; }
+.ail-answers::backdrop { background: rgba(12, 13, 16, .55); }
+.ail-answers[open] { animation: ail-slip 320ms var(--ail-ease); }
+@keyframes ail-slip { from { opacity: 0; transform: translateY(26px) rotate(.6deg); } to { opacity: 1; transform: none; } }
+.ail-answers__in { padding: clamp(18px, 2.4vw, 44px); }
+.ail-answers header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 4px 20px; }
+.ail-answers header .ail-btn { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 14px; }
+.ail-answers h2 { font: 400 calc(var(--ail-fs-h3) * 1.05)/1 var(--ail-display); }
+.ail-answers header p { color: var(--ail-fg-2); }
+.ail-answers table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+.ail-answers :is(th, td) { padding: .5em 1em .5em 0; text-align: left; vertical-align: top; border-top: 1px solid var(--ail-line); font-weight: 400; }
+.ail-answers thead th { border: 0; color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
+.ail-answers tbody th { width: 44%; }
+.ail-answers__k { display: none; }
+.ail-answers__note { color: var(--ail-fg-2); }
+.ail-answers td img, .ail-answers li img { display: inline-block; width: 24px; height: 24px; object-fit: contain; margin-right: .5em; vertical-align: -.32em; }
+.ail-answers h3 { margin-top: 34px; font: 400 calc(var(--ail-fs-h3) * .7)/1 var(--ail-display); }
+.ail-answers ul { display: grid; gap: .8em; margin-top: 14px; }
+.ail-answers li a { white-space: nowrap; }
+
+.ail-proof { position: fixed; z-index: 70; width: min(430px, calc(100vw - 24px)); max-height: min(70svh, 560px); overflow: auto; padding: 18px 20px 14px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(12, 13, 16, .08), 0 24px 70px -10px rgba(12, 13, 16, .45); border-radius: var(--ail-r); font: 400 max(16px, calc(var(--ail-fs-body) * .88))/1.4 var(--ail-ui); overscroll-behavior: contain; }
+.ail-proof.is-sheet { inset: auto 0 0 !important; width: auto; max-height: 70svh; border-radius: 12px 12px 0 0; }
+.ail-proof__claim + .ail-proof__claim { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--ail-mid); }
+.ail-proof__say { font-weight: 600; }
+.ail-proof__state { margin-top: 8px; color: var(--ail-fg-2); font-size: .92em; }
+.ail-proof__state b { color: var(--ail-fg); }
+.ail-proof ul { display: grid; gap: 8px; margin-top: 10px; }
+.ail-proof li span { color: var(--ail-fg-2); font-size: .92em; }
+.ail-proof__end { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--ail-line); }
+.ail-proof__end button { min-height: 36px; padding: 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ail-ink); font-weight: 600; }
+.ail-proof__end button:hover { background: var(--ail-ink); color: #FFFFFF; }
+@media (max-width: 899px) {
+  .ail-answers tr { display: block; padding: 10px 0; border-top: 1px solid var(--ail-line); }
+  .ail-answers :is(tbody th, td) { display: block; width: auto; padding: 1px 0; border: 0; }
+  .ail-answers thead { display: none; }
+  .ail-answers__k { display: inline; }
+  .ail-answers td:last-child { color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
+}

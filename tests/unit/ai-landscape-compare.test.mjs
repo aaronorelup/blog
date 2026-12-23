@@ -1,5 +1,5 @@
-// The four row sections of /ai-landscape (line-up, agents, links, best at) against the frozen data of every snapshot in
-// the registry: every one of the 45 cells draws its gap as the right state, the five keep the owner's order, every link
+// The four row sections of /ai-landscape (line-up, agents, links, best at) against the frozen data of the November
+// edition, the one that has them: every one of the 45 cells draws its gap as the right state, the five keep the owner's order, every link
 // across an owner's line is drawn once, and best at never shows more certainty than its cell holds. With a dist/, the
 // built HTML of each dated page agrees.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { SNAPSHOTS } from '../../src/data/ai-landscape.js';
 
 const decode = (s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 
-for (const { date } of SNAPSHOTS) {
+for (const { date } of SNAPSHOTS.filter((s) => s.date === '2026-11-10')) {
   const raw = JSON.parse(fs.readFileSync(`src/data/ai-landscape/${date}.json`, 'utf8'));
   const dir = `../../src/components/ai-landscape/${date}/data`;
   const { COPY } = await import(`${dir}/copy.js`);

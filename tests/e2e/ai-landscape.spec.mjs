@@ -19,10 +19,12 @@ import { chromium } from '@playwright/test';
 import { test, expect } from './fixtures.mjs';
 import { LISTED, SNAPSHOTS } from '../../src/data/ai-landscape.js';
 
-const NEWEST = SNAPSHOTS[0].date;
+// This file walks the November edition, whose sections are its own. The edition after it: ai-landscape-essay.spec.mjs.
+const EDITION = '2026-11-10';
+const HOME = `/ai-landscape/${EDITION}/`;
 const DATED = SNAPSHOTS.map((s) => `/ai-landscape/${s.date}/`);
-const PAGES = ['/ai-landscape/', ...DATED];
-const SOURCES = SNAPSHOTS.map((s) => `/ai-landscape/${s.date}/sources/`);
+const PAGES = [HOME];
+const SOURCES = [`${HOME}sources/`];
 const COMPANIES = ['anthropic', 'openai', 'google', 'meta', 'xai'];
 const WORDS_MAX = 60;
 const BOARD_MAX = 80;      // a board state: one table or one list of labels. Its stage carries data-board
@@ -31,7 +33,7 @@ const CALLS = { studio: 130, world: 120 };      // draw calls a frame (review ro
 // ?tier=low pins the cheap animated rung and turns the watchdog off, so software WebGL never drops the page to its
 // text version mid-test (the homepage precedent). The scene is up once window.__landscape says ready and it drew, and a
 // 3D row asserts that it really is 3D: a scene that failed to mount falls to the text version, which is also "ready".
-async function open(page, path = '/ai-landscape/', tier = 'low', more = '') {
+async function open(page, path = HOME, tier = 'low', more = '') {
   await page.goto(`${path}?tier=${tier}${more}`);
   await page.waitForFunction(() => window.__landscape && window.__landscape.ready && (window.__landscape.tier === 'static' || window.__landscape.frames > 1), null, { timeout: 60_000 });
   if (tier !== 'static') expect((await hook(page)).tier, 'the scene mounted').toBe(tier);
@@ -113,54 +115,31 @@ test('landscape-1 every page answers 200 with a clean console, fetches nothing f
   expect(away).toEqual([]);
 });
 
-test('landscape-2 /ai-landscape/ is the newest snapshot, each dated page is its own and links back, the editions list them all, and the sitemap, the projects page and noindex follow LISTED', async ({ page, request }) => {
-  // each page's share card is a real 1200x630 JPEG of this build, at its snapshot's fixed address
-  const card = async (date) => {
-    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(og).toBe(`https://aaronorelup.com/ai-landscape/${date}/og.jpg`);
-    const meta = await sharp(await (await request.get(new URL(og).pathname)).body()).metadata();
-    expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 1200, 630]);
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
-  };
-  await page.goto('/ai-landscape/?tier=static');
-  await expect(page.locator('html')).toHaveAttribute('data-snapshot', NEWEST);
-  expect(await page.locator('html').getAttribute('data-dated')).toBe(null);
-  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://aaronorelup.com/ai-landscape/');
-  await card(NEWEST);
+test('landscape-2 the November edition is its own page: its date, its share card, its editions, a way to the newest, and noindex as LISTED says', async ({ page, request }) => {
+  await page.goto(`${HOME}?tier=static`);
+  await expect(page.locator('html')).toHaveAttribute('data-snapshot', EDITION);
+  await expect(page.locator('html')).toHaveAttribute('data-dated', '');
+  await expect(page.locator('.ail-chrome time').first()).toHaveText(EDITION);
+  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(`https://aaronorelup.com${HOME}`);
+  // its share card is a real 1200x630 JPEG of this build, at its fixed address
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(og).toBe(`https://aaronorelup.com${HOME}og.jpg`);
+  const meta = await sharp(await (await request.get(new URL(og).pathname)).body()).metadata();
+  expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 1200, 630]);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  // "Newest" leads to the newest; the empty slot for the next snapshot stood only while this was it
+  await expect(page.locator('a.ail-shelf__newest[href="/ai-landscape/"], a.ail-eds__newest[href="/ai-landscape/"]')).toHaveCount(2);
+  await expect(page.locator('.ail-slab--next')).toHaveCount(0);
+  await expect(page.locator('.ail-eds__next')).toHaveCount(0);
+  await expect(page.locator('.ail-strip')).toHaveCount(0);
   const editions = (sel) => page.locator(sel).evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  for (const date of SNAPSHOTS.map((s) => s.date)) {
-    await page.goto(`/ai-landscape/${date}/?tier=static`);
-    await expect(page.locator('html')).toHaveAttribute('data-snapshot', date);
-    await expect(page.locator('html')).toHaveAttribute('data-dated', '');
-    await expect(page.locator('.ail-chrome time').first()).toHaveText(date);
-    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(`https://aaronorelup.com/ai-landscape/${date}/`);
-    await card(date);
-    // "Newest" leads from an older snapshot to the newest, never from the newest to itself; the empty slot for the
-    // next snapshot stands first, and only on the newest
-    const newest = date === NEWEST;
-    await expect(page.locator('a.ail-shelf__newest[href="/ai-landscape/"], a.ail-eds__newest[href="/ai-landscape/"]')).toHaveCount(newest ? 0 : 2);
-    await expect(page.locator('.ail-slab--next')).toHaveCount(newest ? 1 : 0);
-    await expect(page.locator('.ail-eds__next')).toHaveCount(newest ? 1 : 0);
-    if (newest) await expect(page.locator('.ail-shelf__row > li').first().locator('.ail-slab--next')).toHaveCount(1);
-    // the shelf and the edition list hold every snapshot, newest first, this one marked; no strip repeats them
-    await expect(page.locator('.ail-strip')).toHaveCount(0);
-    expect(await editions('.ail-shelf__row a')).toEqual(DATED);
-    expect(await editions('.ail-eds__list a')).toEqual(DATED);
-    await expect(page.locator(`.ail-shelf__row a[href="/ai-landscape/${date}/"]`)).toHaveAttribute('aria-current', 'page');
-  }
-  // LISTED off (a preview under review): every page and sources page says noindex, the sitemap and the projects page
-  // leave it out. On: none of that, and the sitemap lists every page.
+  expect(await editions('.ail-shelf__row a')).toEqual(DATED);
+  expect(await editions('.ail-eds__list a')).toEqual(DATED);
+  await expect(page.locator(`.ail-shelf__row a[href="${HOME}"]`)).toHaveAttribute('aria-current', 'page');
   for (const path of [...PAGES, ...SOURCES]) {
     await page.goto(path.endsWith('sources/') ? path : `${path}?tier=static`);
     await expect(page.locator('meta[name="robots"][content="noindex"]'), path).toHaveCount(LISTED ? 0 : 1);
   }
-  const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const path of PAGES) {
-    if (LISTED) expect(sitemap, path).toContain(`<loc>https://aaronorelup.com${path}</loc>`);
-    else expect(sitemap, path).not.toContain(`<loc>https://aaronorelup.com${path}</loc>`);
-  }
-  await page.goto('/projects/');
-  expect(await page.locator('a[href^="/ai-landscape/"]').count() > 0, 'the projects page links the AI landscape').toBe(LISTED);
 });
 
 // How much the canvas alone varies (the largest channel's standard deviation): 0 is one flat colour.
@@ -185,7 +164,7 @@ test('landscape-3 WebGL draws: frames rise and the canvas is not one flat colour
 test('landscape-4 scrolling moves the story forward and back: the wheel on a desktop, a scroll on a phone', async ({ page, isMobile }) => {
   test.setTimeout(180_000);
   // ?reduced: no idle sway, so the camera moves only because the story did (with the sway, it moves every frame)
-  await open(page, '/ai-landscape/', 'low', '&reduced');
+  await open(page, HOME, 'low', '&reduced');
   // (the scene says ready before its first section has arrived: the opening sets the camera when it mounts, some
   // tenths of a second later, which on a quick machine is more than three frames. The measure starts once it has)
   await page.waitForFunction(() => window.__landscape.opening && window.__landscape.opening.t > 0, null, { timeout: 60_000 });
@@ -260,7 +239,7 @@ test('landscape-6 without WebGL every section is still readable, as the text ver
   const page = await browser.newPage({ baseURL, viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/ai-landscape/');
+  await page.goto(HOME);
   await page.waitForFunction(() => window.__landscape && window.__landscape.ready, null, { timeout: 30_000 });
   await expect(page.locator('#ail-gl')).toBeHidden();
   await readable(page);
@@ -381,7 +360,7 @@ test('landscape-8 nothing runs off the side or stands out of reach, in any secti
     }
   }
   expect(bad).toEqual([]);
-  await open(page, '/ai-landscape/', 'static');
+  await open(page, HOME, 'static');
   for (const y of [0, 0.25, 0.5, 0.75, 1]) {
     await page.evaluate((y) => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * y), y);
     expect(await wide(), `text version at ${y}`).toBeLessThanOrEqual(0);
@@ -393,7 +372,8 @@ test('landscape-9 the five companies are reachable from the keyboard, and every 
   test.setTimeout(480_000);
   await open(page);
   for (const id of COMPANIES) {
-    await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    // from the top each time: after a jump Tab goes on from the world the reader landed in
+    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.ail-skip').focus(); });
     let k = 0;
     while (k++ < 30 && !(await page.evaluate((id) => document.activeElement.matches(`.ail-map__col[data-p="${id}"]`), id))) await page.keyboard.press('Tab');
     await expect(page.locator(`.ail-map__col[data-p="${id}"]`)).toBeFocused();
@@ -539,7 +519,7 @@ test('landscape-11 every string on the page is found in the view model or the co
     }
   };
   const misplaced = [];
-  for (const date of SNAPSHOTS.map((x) => x.date)) {
+  for (const date of [EDITION]) {
     const corpus = await corpusOf(date);
     for (const path of [`/ai-landscape/${date}/?tier=static`, `/ai-landscape/${date}/sources/`]) {
       await page.goto(path);
@@ -568,7 +548,7 @@ test('landscape-11 every string on the page is found in the view model or the co
   }
   expect(misplaced).toEqual([]);
   // the 3D page writes words of its own (the rail, the live region, callouts): read them at every section
-  const corpus = await corpusOf(NEWEST);
+  const corpus = await corpusOf(EDITION);
   await open(page);
   await light(page);
   for (const s of await sections(page)) {
@@ -620,10 +600,10 @@ test('landscape-12 one frame loop however often the tab is hidden and shown agai
 
 test('landscape-13 the skip link pressed before the scene arrives gives the whole text version, and the scene that arrives later stays out', async ({ page, isMobile }) => {
   test.setTimeout(180_000);
-  const names = chunkOf('scene');
-  expect(names.length).toBe(1);
+  const names = chunkOf('scene');                   // one for each edition: whichever this page asks for comes late
+  expect(names.length).toBeGreaterThan(0);
   await page.route('**/_astro/*.js', async (route) => { if (names.some((n) => route.request().url().endsWith(n))) await new Promise((r) => setTimeout(r, 4000)); await route.continue(); });
-  await page.goto('/ai-landscape/?tier=low');
+  await page.goto(`${HOME}?tier=low`);
   await page.waitForFunction(() => window.__landscape && window.__landscape.tier === 'low');
   if (isMobile) await page.locator('.ail-skip').focus(); else await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
@@ -696,7 +676,7 @@ test('landscape-15 a lost WebGL context keeps the reader in the same section, wi
   expect(await page.locator('.ail-live').textContent()).toMatch(/\S/);
   // no ?tier=: the watchdog hears real frame times and steps down to the text version
   const unpinned = await browser.newPage({ baseURL, viewport: { width: 1440, height: 900 } });
-  await unpinned.goto('/ai-landscape/');
+  await unpinned.goto(HOME);
   await unpinned.waitForFunction(() => window.__landscape && window.__landscape.ready && window.__landscape.frames > 0, null, { timeout: 60_000 });
   const t0 = Date.now();
   await unpinned.waitForFunction(() => window.__landscape.tier === 'static', null, { timeout: 30_000 });
@@ -799,7 +779,7 @@ test('landscape-17 a chunk lost to a deploy reloads the page once; with the relo
       await page.waitForTimeout(1200);
     }
   };
-  await page.goto('/ai-landscape/?tier=low');
+  await page.goto(`${HOME}?tier=low`);
   await page.evaluate(() => sessionStorage.removeItem('ao-reloaded'));
   await page.reload();
   await page.waitForFunction(() => window.__landscape && window.__landscape.ready && window.__landscape.frames > 1, null, { timeout: 60_000 });
@@ -1069,8 +1049,8 @@ test('landscape-23 a finger gets targets it can hit: a touch tablet held sideway
   expect(await sizes(tablet, '.ail-map__col'), 'the five company links wait behind their button').toEqual([]);
   for (const sel of ['.ail-map__open', '.ail-chrome__chip']) for (const [w, h] of await sizes(tablet, sel)) { expect(w, sel).toBeGreaterThanOrEqual(44); expect(h, sel).toBeGreaterThanOrEqual(44); }
   await tablet.locator('.ail-map__open').tap();
+  await expect.poll(async () => (await sizes(tablet, '.ail-map__col')).length, 'the list has faded in').toBe(5);
   const links = await sizes(tablet, '.ail-map__col');
-  expect(links.length).toBe(5);
   for (const [w, h] of links) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
   await go(tablet, 'best-at', 2.35, 600);
   const rows = await sizes(tablet, '#best-at .ail-bd__open');
@@ -1625,7 +1605,7 @@ test('landscape-29 the text version that follows the 3D page is the one a fresh 
   test.setTimeout(900_000);
   const fresh = await page.context().newPage();
   await fresh.setViewportSize(page.viewportSize());
-  await fresh.goto('/ai-landscape/?tier=static');
+  await fresh.goto(`${HOME}?tier=static`);
   await fresh.waitForFunction(() => window.__landscape && window.__landscape.ready);
   const clean = await markup(fresh);
   const his = await fresh.evaluate(() => ({ quote: document.querySelector('#my-stack .ail-ms__quote').textContent.trim(), router: document.querySelector('#my-stack .ail-ms__piece[data-swap="router"] .ail-ms__name').textContent.trim() }));
@@ -1731,10 +1711,10 @@ test('landscape-30 a visit to my stack, billing or the line-up and back leaves n
 });
 
 test('landscape-31 a fact opens its proof: the claim\'s own sentence, date and sources from facts.json, asked for once, and a fact the page made says its own', async ({ page }) => {
-  const { proofOf } = await import(`../../src/components/ai-landscape/${NEWEST}/data/view.js`);
+  const { proofOf } = await import(`../../src/components/ai-landscape/${EDITION}/data/view.js`);
   const asked = [];
   page.on('request', (r) => { if (r.url().endsWith('/facts.json')) asked.push(r.url()); });
-  await page.goto('/ai-landscape/?tier=static');
+  await page.goto(`${HOME}?tier=static`);
   const card = page.locator('#ail-proof');
   const said = () => card.evaluate((c) => ({ text: c.querySelector('.ail-proof__say').textContent, date: c.querySelector('.ail-proof__date time').textContent,
     src: [...c.querySelectorAll('.ail-proof__list b')].map((b) => b.textContent).join(' ') }));
@@ -1760,11 +1740,11 @@ test('landscape-31 a fact opens its proof: the claim\'s own sentence, date and s
 
 test('landscape-32 a proof opens at once, before facts.json: the button\'s words, the rest when the file comes, a hung line tried again, and Try again when nothing comes', async ({ page }) => {
   test.slow();
-  const { proofOf } = await import(`../../src/components/ai-landscape/${NEWEST}/data/view.js`);
+  const { proofOf } = await import(`../../src/components/ai-landscape/${EDITION}/data/view.js`);
   let answer = () => new Promise(() => {});        // hangs
   let asked = 0;
   await page.route('**/facts.json', (r) => { asked += 1; return answer(r); });
-  await page.goto('/ai-landscape/?tier=static');
+  await page.goto(`${HOME}?tier=static`);
   const card = page.locator('#ail-proof');
   const say = card.locator('.ail-proof__say');
   const fact = page.locator('main .ail-fact:not([data-src]):not([data-text]):visible').first();

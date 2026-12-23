@@ -1,0 +1,14 @@
+---
+// Where a sentence comes from: a small slip with the number of sources on it, and the word "reported" when nobody could
+// check it at the source. `full` spells it out ("2 sources"), so the first slip in view says what the numbers are. It is a link to those claims on the sources page, and with JavaScript it opens the proof card instead (ui/proof.js).
+import { CLAIMS, COPY, DATE, idOf } from './data/view.js';
+const { of, plain = false, full = false } = Astro.props;
+const claims = [of].flat().filter((c) => c && c.src && c.src.length);
+const list = claims.map(idOf);
+const n = new Set(claims.flatMap((c) => c.src)).size;
+const W = COPY.ref;
+const reported = claims.some((c) => c.sure !== 'confirmed');
+const until = claims.map((c) => c.until).filter(Boolean).sort()[0];
+if (claims.some((c) => !CLAIMS[idOf(c)])) throw new Error('ai-landscape: a claim with no id');
+---
+{claims.length > 0 && <Fragment>{' '}<a class:list={['ail-ref', plain && 'ail-ref--plain']} href={`/ai-landscape/${DATE}/sources/#${list[0]}`} data-fact={list.join(' ')} data-sure={reported ? 'reported' : undefined} title={n === 1 ? W.one : `${n} ${W.many}`}>{reported && <i>{W.reported}</i>}<b>{n}</b><span class={full ? undefined : 'ail-vh'}> {n === 1 ? W.one.slice(2) : W.many}</span></a>{until && <span class="ail-until" data-until={until}>{' '}{W.past}</span>}</Fragment>}

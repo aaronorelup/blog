@@ -1,0 +1,42 @@
+---
+// Prices: a paper receipt under each stack, turned over by the scroll. Free, about $20, $100 and up, the small print.
+import '../../../../styles/ai-landscape/2026-12-23/desk.css';
+import Ref from '../Ref.astro';
+import { COPY, CROSS, FIVE, money, planAt } from '../data/view.js';
+const P = COPY.pay;
+const row = (list, id) => list.find((x) => x.company === id);
+const said = (v) => (v === 'yes' ? P.said.yes : v === 'no' ? P.said.no : P.said.asks);
+const print = FIVE.map((c) => ({ c, chats: row(CROSS.privacy, c.id), ads: row(CROSS.ads, c.id) }));
+---
+<section id="prices" class="ail-sec ail-pay" data-sec="prices" data-screens="2.5" data-rail={P.chapter} data-land="0.45" aria-labelledby="prices-h">
+  <div class="ail-stage">
+    <header class="ail-deskhead">
+      <h2 id="prices-h">{P.title}</h2>
+      <div class="ail-tabs ail-tabs--big" role="tablist" aria-label={P.title}>
+        {P.steps.map((s, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-page={i}>{s}</button>)}
+      </div>
+    </header>
+    <ol class="ail-cols">
+      {print.map(({ c, chats, ads }) => (
+        <li class="ail-receipt" data-p={c.id}>
+          <h3>{c.brand}</h3>
+          {[0, 1, 2].map((s) => [s, planAt(c, s)]).map(([s, plan]) => (
+            <div class="ail-receipt__side" data-step={s} data-beat={`s${s}`}>
+              {!plan && <p>{P.none}</p>}
+              {plan && <p class="ail-receipt__plan">{plan.name}</p>}
+              {plan && <p class="ail-receipt__sum"><b>{money(plan.usdPerMonth)}</b>{plan.usdPerMonth > 0 && <span>{P.month}</span>}</p>}
+              {plan && <p>{plan.gets}<Ref of={plan.claim} /></p>}
+            </div>
+          ))}
+          <div class="ail-receipt__side" data-step="3" data-beat="s3">
+            <p class="ail-receipt__plan">{P.train}</p>
+            <p class="ail-receipt__sum ail-receipt__sum--word"><b>{said(chats.trainsOnChats)}</b></p>
+            <p>{chats.say}<Ref of={chats.claim} /></p>
+            <p><b>{P.off}:</b> {chats.optOut}</p>
+            <p><b>{P.ads}: {ads.has === 'yes' ? P.adsYes : P.adsNo}.</b> {ads.say}<Ref of={ads.claim} /></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

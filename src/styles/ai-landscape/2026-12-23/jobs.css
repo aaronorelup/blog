@@ -1,0 +1,62 @@
+/* Pick a job: the question, one answer at a time on the left, the five stacks on plinths as tall as their place on the
+   right, and twelve paper folders along the foot, one a job. */
+.ail-folders { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 40px; }
+.ail-folders a { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 14px; border-radius: 9px 9px 0 0; background: #DDE0E7; color: var(--ail-ink-2); font: 600 var(--ail-fs-small)/1.05 var(--ail-ui); text-align: center; text-decoration: none; transition: translate 200ms var(--ail-ease), background-color 160ms, color 160ms; }
+.ail-folders a:hover { background: #F1F3F6; color: var(--ail-ink); }
+.ail-folders a[aria-current='true'] { background: #FFFFFF; color: var(--ail-ink); }
+
+.ail-job { display: grid; gap: .55em; align-content: start; scroll-margin-top: 90px; }
+.ail:not(.ail-gl) .ail-job { padding: 34px 0; border-top: 1px solid var(--ail-line); }
+.ail-job h3 { font: 400 var(--ail-fs-h3)/.94 var(--ail-display); letter-spacing: .006em; text-wrap: balance; }
+.ail-job__open { display: flex; flex-wrap: wrap; align-items: center; gap: .15em .45em; margin-top: .2em; font-size: calc(var(--ail-fs-body) * 1.42); line-height: 1.12; }
+.ail-job__open img { width: 1.55em; height: 1.55em; object-fit: contain; border-radius: 7px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(12, 13, 16, .18); }
+.ail-job__say { font-size: calc(var(--ail-fs-body) * 1.08); }
+.ail-job__else { display: grid; gap: .6em; margin-top: .3em; }
+.ail-job__else > div { padding-left: .8em; border-left: 3px solid var(--ail-line); }
+.ail-job__else dt b { font-weight: 700; }
+.ail-job__else dd { color: var(--ail-fg-2); }
+.ail-job__test { color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
+.ail-job__test a { color: var(--ail-fg); }
+.ail:not(.ail-gl) .ail-if3d, .ail-gl .ail-iftext { display: none; }
+.ail-job__test ol { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; }
+.ail-more summary { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; text-decoration: underline 1px; text-underline-offset: .25em; }
+.ail-more summary::before { content: '+'; font-weight: 700; }
+.ail-more[open] summary::before { content: '\2212'; }
+.ail-more__in { margin-top: 10px; }
+.ail-more__in ul { display: grid; gap: .5em; margin-top: .6em; }
+.ail-more__in li { padding-left: 1em; text-indent: -1em; }
+.ail-more__in li::before { content: '\2022'; display: inline-block; width: 1em; text-indent: 0; color: var(--ail-mid); }
+
+/* ---- the 3D page */
+.ail-gl .ail-jobs .ail-jobs__h { position: absolute; left: var(--ail-margin); top: var(--ail-top); font: 700 calc(var(--ail-fs-body) * 1.12)/1.1 var(--ail-ui); letter-spacing: 0; color: var(--ail-fg-2); }
+.ail-gl .ail-jobs__all { position: absolute; left: var(--ail-margin); top: calc(var(--ail-top) + 2.1em); bottom: 92px; width: clamp(340px, 31vw, 700px); }
+.ail-gl .ail-job { position: absolute; inset: 0; }
+.ail-gl .ail-job__test ol { display: none; }
+.ail-gl .ail-job__test { position: fixed; left: 36vw; right: var(--ail-margin); bottom: clamp(74px, 8.4svh, 98px); text-align: center; line-height: 1.35; text-wrap: balance; }
+.ail-gl .ail-more__in { position: absolute; z-index: 5; left: 0; right: -2vw; bottom: 100%; max-height: 56svh; overflow: auto; margin: 0; padding: 20px 24px 22px; border-radius: var(--ail-r); background: #FFFFFF; box-shadow: var(--ail-lift); pointer-events: auto; overscroll-behavior: contain; }
+.ail-gl .ail-more { position: relative; margin-top: .3em; }
+.ail-gl .ail-folders { position: absolute; inset: auto var(--ail-margin) 0; flex-wrap: nowrap; gap: 5px; margin: 0; }
+.ail-gl .ail-folders li { flex: 1 1 auto; }
+.ail-gl .ail-folders a { min-height: clamp(52px, 5.6svh, 64px); padding: 6px clamp(5px, .6vw, 16px) 10px; background: linear-gradient(#E9EBF0, #D8DCE4); box-shadow: 0 -1px 0 #FFFFFF, 0 -4px 14px -4px rgba(12, 13, 16, .22); translate: 0 9px; }
+.ail-gl .ail-folders a:hover { translate: 0 3px; }
+.ail-gl .ail-folders a[aria-current='true'] { translate: 0 0; background: #FFFFFF; box-shadow: inset 0 4px 0 var(--own, var(--ail-ink)), 0 -6px 18px -4px rgba(12, 13, 16, .3); }
+@media (max-width: 899px) {
+  .ail-gl .ail-jobs .ail-stage { display: flex; flex-direction: column; justify-content: flex-end; }
+  .ail-gl .ail-jobs .ail-jobs__h { position: absolute; top: calc(var(--ail-bar) + 8px); font-size: 15px; }
+  .ail-gl .ail-jobs__all { position: relative; inset: auto; width: auto; height: 60svh; margin: 0 var(--ail-margin); order: 1; }
+  .ail-gl .ail-folders { order: 2; position: relative; inset: auto; overflow-x: auto; padding: 10px var(--ail-margin) 0; scrollbar-width: none; pointer-events: auto; overscroll-behavior-x: contain; }
+  .ail-gl .ail-folders a { white-space: nowrap; padding-inline: 14px; min-height: 48px; font-size: 15px; }
+  .ail-gl .ail-job { gap: .4em; }
+  .ail-gl .ail-job__test { position: static; width: auto; text-align: left; font-size: 13.5px; line-height: 1.3; }
+  .ail-gl .ail-more__in { right: 0; max-height: 50svh; }
+}
+/* a short phone (Safari with its bars showing): the answer keeps its words, set smaller, and the question is the menu's */
+@media (max-width: 899px) and (max-height: 899px) {
+  .ail-gl .ail-jobs .ail-jobs__h { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ail-gl .ail-job { gap: .35em; font-size: 14.5px; line-height: 1.34; }
+  .ail-gl .ail-job h3 { font-size: 28px; }
+  .ail-gl .ail-job__open { margin-top: 0; font-size: 19px; }
+  .ail-gl .ail-job__say { font-size: 15.5px; }
+  .ail-gl .ail-job__else { gap: .4em; margin-top: .1em; }
+  .ail-gl .ail-job__test { display: none; }
+}

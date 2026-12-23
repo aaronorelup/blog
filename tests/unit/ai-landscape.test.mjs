@@ -9,7 +9,10 @@ import test from 'node:test';
 import { LISTED, SNAPSHOTS } from '../../src/data/ai-landscape.js';
 
 // Snapshots that have been public: deleting one of them from the registry breaks its permanent address.
-const PUBLISHED = ['2026-11-10'];
+const PUBLISHED = ['2026-11-10', '2026-12-23'];
+// The first edition: 45 floors, a lens, his own stack. The checks of its shape hold it to that shape; those of the edition
+// after it are ai-landscape-essay.test.mjs. What every edition owes (its dates, its registry, LISTED) is checked for all.
+const NOVEMBER = SNAPSHOTS.filter((s) => s.date === '2026-11-10');
 const PAGES = 'src/pages/ai-landscape';
 const STATES = new Set(['solid', 'hatch', 'frost', 'dotted', 'hollow']);
 // a date as a path: a dated folder or a dated file (ai-landscape/<date>/, /<date>.json, <date>/sources), not a date in prose
@@ -27,7 +30,7 @@ const filesOf = (date) => [
 const foreignDates = (text, own) => [...new Set(text.match(DATE) || [])].filter((d) => d !== own);
 
 test('a line-up sign is drawn again when its company, layer, state or parts change, and only then', async () => {
-  for (const { date } of SNAPSHOTS) {
+  for (const { date } of NOVEMBER) {
     const file = `../../src/scripts/ai-landscape/${date}/scene/sign.js`;
     if (!fs.existsSync(new URL(file, import.meta.url))) continue;
     const { signKey } = await import(file);
@@ -48,12 +51,12 @@ test('a snapshot\'s files name no other date: a copy that kept one old import pa
   assert.deepEqual(foreignDates('// "Shipped, Confirmed, as of 2026-10-29, Sources 2"', '2026-12-01'), [], 'a date in a sentence is not a path');
   for (const { date } of SNAPSHOTS) {
     const files = filesOf(date);
-    assert.ok(files.length > 100, `${date} has its dated folders`);
+    assert.ok(files.length > 70, `${date} has its dated folders`);
     for (const f of files) assert.deepEqual(foreignDates(fs.readFileSync(f, 'utf8'), date), [], `${f} names another snapshot's date`);
   }
 });
 
-for (const { date } of SNAPSHOTS) {
+for (const { date } of NOVEMBER) {
   const raw = JSON.parse(fs.readFileSync(`src/data/ai-landscape/${date}.json`, 'utf8'));
   const dir = `../../src/components/ai-landscape/${date}/data`;
   const { COPY } = await import(`${dir}/copy.js`);
@@ -227,7 +230,7 @@ for (const { date } of SNAPSHOTS) {
 }
 
 test('the registry is newest first, matches the page files, and keeps every published snapshot', async () => {
-  const { printable } = await import(`../../src/components/ai-landscape/${SNAPSHOTS[0].date}/data/limits.js`);
+  const { printable } = await import(`../../src/components/ai-landscape/${NOVEMBER[0].date}/data/limits.js`);
   const dates = SNAPSHOTS.map((s) => s.date);
   assert.ok(dates.length > 0);
   for (const d of dates) assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
@@ -249,7 +252,8 @@ const built = fs.existsSync(`${DIST}/index.html`);
 test('the built pages: newest at /ai-landscape/, "Newest" only on an older snapshot, the stamp and the sources', { skip: !built && 'no dist/' }, async () => {
   const home = read(`${DIST}/index.html`);
   assert.match(home, new RegExp(`data-snapshot="${SNAPSHOTS[0].date}"`));
-  for (const [k, { date }] of SNAPSHOTS.entries()) {
+  for (const { date } of NOVEMBER) {
+    const k = SNAPSHOTS.findIndex((s) => s.date === date);
     const { COPY } = await import(`../../src/components/ai-landscape/${date}/data/copy.js`);
     const raw = JSON.parse(fs.readFileSync(`src/data/ai-landscape/${date}.json`, 'utf8'));
     const page = read(`${DIST}/${date}/index.html`);
@@ -259,7 +263,7 @@ test('the built pages: newest at /ai-landscape/, "Newest" only on an older snaps
     const newest = (page.match(new RegExp(`<a[^>]*href="/ai-landscape/"[^>]*>${COPY.stamp.newest}</a>`, 'g')) || []).length;
     if (k === 0) assert.equal(newest, 0, `/ai-landscape/${date}/ is the newest and links nothing as ${COPY.stamp.newest}`);
     else assert.ok(newest >= 1, `/ai-landscape/${date}/ links /ai-landscape/ as ${COPY.stamp.newest}`);
-    assert.equal(page.includes('ail-slab--next'), k === 0, 'the empty slot for the next snapshot stands only on the newest');
+    assert.equal(/class="[^"]*ail-slab--next/.test(page), k === 0, 'the empty slot for the next snapshot stands only on the newest');
     assert.match(page, new RegExp(`href="/ai-landscape/${date}/" aria-current="page"`), 'the current edition is marked');
     assert.equal((page.match(/class="ail-since__item"/g) || []).length, raw.sinceSnapshot.length, 'every change since the snapshot is in the page');
     assert.equal((page.match(/class="ail-expiring__item"/g) || []).length, raw.expiring.length, 'every expiring fact is in the page');
@@ -294,7 +298,7 @@ test('the built pages: newest at /ai-landscape/, "Newest" only on an older snaps
 // importer can turn it round without a word (it did once: a print on grey, and a stamp without its wide letters).
 test('the sheets keep their order: base, chrome, trust, static', { skip: !built && 'no dist/' }, () => {
   const MARKS = [['base.css', '.ail-label{'], ['chrome.css', '.ail-skip{'], ['trust.css', '.ail-stamp__k{'], ['static.css', '.ail .ail-proof:focus-visible']];
-  for (const page of ['index.html', ...SNAPSHOTS.flatMap(({ date }) => [`${date}/index.html`, `${date}/sources/index.html`])]) {
+  for (const page of NOVEMBER.flatMap(({ date }) => [`${date}/index.html`, `${date}/sources/index.html`])) {
     const head = read(`${DIST}/${page}`).split('</head>')[0];
     // linked, or written into the page (scripts/build/inline-css.mjs)
     const css = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)"|<style data-href[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[2] ?? read(`dist${m[1]}`)).join('\n');

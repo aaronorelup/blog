@@ -1,0 +1,26 @@
+---
+// The end: the answer in one line, the title on the floor again, and where to go from here.
+import { COPY, DATE } from '../data/view.js';
+const E = COPY.end;
+const { snapshots = [] } = Astro.props;
+const older = snapshots.find((s) => s.date < DATE);
+const newer = snapshots.some((s) => s.date > DATE);
+---
+<section id="end" class="ail-sec ail-end" data-sec="ending" data-screens="1.2" data-rail={E.chapter} data-land="0.7" aria-labelledby="end-h">
+  <div class="ail-stage">
+    <p class="ail-print" aria-hidden="true"><span>{COPY.open.print}</span></p>
+    <div class="ail-end__words" data-beat="words">
+      <h2 id="end-h">{E.title}</h2>
+      <p>{E.line}</p>
+      <p class="ail-open__go"><button type="button" class="ail-btn ail-btn--ink" data-ail-open="answers">{E.answers}</button><a class="ail-btn" href="#top">{E.top}</a></p>
+      <ul class="ail-end__links">
+        {newer && <li><a href="/ai-landscape/">{E.newest}</a></li>}
+        <li><a href={`/ai-landscape/${DATE}/sources/`}>{E.sources}</a></li>
+        {older && <li><a href={`/ai-landscape/${older.date}/`}>{E.before}</a></li>}
+        <li><a href="/visual-essays/">{E.essays}</a></li>
+        <li><a href={`/ai-landscape/${DATE}/facts.json`}>{E.data}</a></li>
+      </ul>
+      <p class="ail-end__made">{E.made}</p>
+    </div>
+  </div>
+</section>

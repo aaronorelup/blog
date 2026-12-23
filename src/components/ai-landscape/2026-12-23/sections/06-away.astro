@@ -1,0 +1,24 @@
+---
+// While you are away: the lights go out and all five stacks keep glowing, each with its agent's price on its plinth.
+import Ref from '../Ref.astro';
+import { COPY, FIVE, money } from '../data/view.js';
+const A = COPY.away;
+---
+<section id="away" class="ail-sec ail-away" data-sec="away" data-screens="1.7" data-rail={A.chapter} data-land="0.8" aria-labelledby="away-h">
+  <div class="ail-stage">
+    <header class="ail-deskhead">
+      <h2 id="away-h">{A.title}</h2>
+      <p>{A.lead}</p>
+    </header>
+    <ol class="ail-cols" data-beat="agents">
+      {FIVE.map((c) => (
+        <li class="ail-agent" data-p={c.id}>
+          <h3>{c.agent.name}</h3>
+          <p class="ail-agent__price">{money(c.agent.usdPerMonth)}{c.agent.usdPerMonth > 0 && ` ${A.month}`}</p>
+          <p>{c.agent.what}</p>
+          <p><b>{A.asks}.</b> {c.agent.asksFirst}<Ref of={c.agent.claims} /></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

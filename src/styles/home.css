@@ -143,7 +143,6 @@
   text-decoration: none; font-weight: 600; font-size: 16px; color: var(--home-btn-text); background: var(--home-btn-bg);
 }
 .home-btn:hover { background: var(--home-pink); }
-.home-btn-start { align-self: flex-start; margin-top: 4px; }
 .home-btn-more { margin-top: 20px; }
 .home-btn-social { padding: 12px 20px; }
 .home-btn-social:hover { background: var(--home-blush); }

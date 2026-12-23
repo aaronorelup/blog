@@ -25,7 +25,7 @@ const { active = 'ledger', view, overlay = false, tagline = 'Notes on learning A
     <div class="pc-bar-row">
       <a href="/" data-panel-home data-no-fly class="pc-home">← Back to the tea house</a>
       <nav class={overlay ? 'pc-navs-o' : 'pc-navs'}>
-        {NAV.map((n) => <a href={n.href} data-nav={n.key} class="pc-nav">{n.label}</a>)}
+        {NAV.map((n) => <a href={n.href} data-nav={n.key} class="pc-nav">{n.short ? <><span class="pc-nav-long">{n.label}</span><span class="pc-nav-short">{n.short}</span></> : n.label}</a>)}
       </nav>
     </div>
   </header>

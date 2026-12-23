@@ -1,0 +1,57 @@
+---
+// Five rooms, one a company. The wall carries its name and one line (printed by sections/room.js), the sheet on the
+// right has three pages: the short version, what it makes, and its agent part by part.
+import '../../../../styles/ai-landscape/2026-12-23/rooms.css';
+import Mark from '../Mark.astro';
+import Ref from '../Ref.astro';
+import { COPY, FIVE, money, PARTS } from '../data/view.js';
+import { world } from '../../../../scripts/ai-landscape/2026-12-23/worlds/index.js';
+const W = COPY.rooms;
+const price = (c) => c.plans.map((p) => (p.upTo ? `${money(p.usdPerMonth)} ${W.upTo} ${money(p.upTo)}` : money(p.usdPerMonth))).filter((v, i, all) => all.indexOf(v) === i).join(', ');
+---
+{FIVE.map((c) => (
+  <section id={c.id} class="ail-sec ail-world" data-sec="room" data-world={c.id} data-screens="2.5" data-rail={c.brand} data-land="0.72" aria-labelledby={`${c.id}-h`}>
+    <div class="ail-stage">
+      <header class="ail-room__head">
+        <Mark provider={c.id} name={c.brand} />
+        <h2 id={`${c.id}-h`}>{c.brand}</h2>
+        <p>{c.inOneLine.say}<Ref of={c.inOneLine} /></p>
+      </header>
+      <div class="ail-sheet" data-own={c.id}>
+        <div class="ail-tabs" role="tablist" aria-label={c.brand}>
+          {W.tabs.map((t, i) => <button type="button" role="tab" id={`${c.id}-t${i}`} aria-controls={`${c.id}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} data-page={i}>{t}</button>)}
+        </div>
+        <div class="ail-page" id={`${c.id}-p0`} data-page="0" data-beat="p0">
+          <h3 class="ail-page__h">{W.tabs[0]}</h3>
+          <figure class="ail-photo">
+            <img src={world(c.id).art.portrait} alt={world(c.id).alt.portrait} width="600" height="800" loading="lazy" decoding="async" />
+            <figcaption>{W.leader} <b>{c.leader.name}</b></figcaption>
+          </figure>
+          <p class="ail-page__one">{c.inOneLine.say}<Ref of={c.inOneLine} /></p>
+          <h4>{W.best}</h4>
+          <ul class="ail-ticks">{c.bestAt.map((x) => <li>{x.say}<Ref of={x} /></li>)}</ul>
+          <h4>{W.catch}</h4>
+          <ul class="ail-ticks ail-ticks--no">{c.catch.map((x) => <li>{x.say}<Ref of={x} /></li>)}</ul>
+          <p class="ail-page__pick"><b>{c.pickIf}</b> {c.skipIf}</p>
+        </div>
+        <div class="ail-page" id={`${c.id}-p1`} data-page="1" data-beat="p1">
+          <h3 class="ail-page__h">{W.tabs[1]}</h3>
+          <h4>{W.makes}</h4>
+          <dl class="ail-goods">{c.products.map((p, i) => <div data-extra={i > 5 ? '' : undefined}><dt>{p.name}{p.status !== 'released' && <em>{W.state[p.status]}</em>}</dt><dd>{p.what} <span>{p.who}</span><Ref of={p.claim} /></dd></div>)}</dl>
+          <h4>{W.models}</h4>
+          <dl class="ail-goods ail-goods--row">{c.models.map((m) => <div><dt>{m.name}</dt><dd>{m.role}<Ref of={m.claim} /></dd></div>)}</dl>
+          <p class="ail-page__pick"><b>{W.plans}:</b> {price(c)} {W.month}.<Ref of={c.plans.map((p) => p.claim)} /></p>
+        </div>
+        <div class="ail-page" id={`${c.id}-p2`} data-page="2" data-beat="p2">
+          <h3 class="ail-page__h">{W.tabs[2]}</h3>
+          <h4>{W.agent} <b>{c.agent.name}</b></h4>
+          <ol class="ail-floors">
+            {PARTS.map((part, i) => { const l = c.layers.find((x) => x.layer === part.id); return (
+              <li data-part={i} data-state={l.state}><b>{part.name}</b><p>{l.say}<Ref of={l.claim} /></p></li>
+            ); })}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+))}

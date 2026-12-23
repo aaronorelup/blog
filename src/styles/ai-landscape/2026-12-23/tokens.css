@@ -1,0 +1,58 @@
+/* The AI landscape's own tokens and faces, on the root class .ail. Two neutrals and no hue: every colour on the page
+   is some company's colour, written into <head> from the world configurations (--ail-own-*). The faces are SIL OFL,
+   Latin subsets, self-hosted beside this snapshot: League Gothic for big words, Karla for everything read. */
+@font-face { font-family: 'League Gothic'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/LeagueGothic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Karla'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/Karla.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+.ail {
+  --ail-paper: #E6E8ED;
+  --ail-floor: #F8F9FB;
+  --ail-ink: #0C0D10;
+  --ail-ink-2: #474B54;
+  --ail-mid: #8C929C;
+  --ail-line: #C9CDD5;
+  --ail-night: #050608;
+
+  /* what the words sit on right now: a dark room or lights-out flips these (sections/*.js set data-chrome) */
+  --ail-fg: var(--ail-ink);
+  --ail-fg-2: var(--ail-ink-2);
+  --ail-bg: var(--ail-paper);
+  --ail-card: #FFFFFF;
+  --ail-hair: var(--ail-line);
+  --ail-veil: rgba(248, 249, 251, .94);
+
+  --ail-display: 'League Gothic', 'Arial Narrow', Impact, sans-serif;
+  --ail-ui: 'Karla', system-ui, 'Segoe UI', sans-serif;
+  --ail-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --ail-fs-body: clamp(16px, .42vw + 11px, 21px);
+  --ail-fs-small: clamp(14px, .3vw + 10px, 17.5px);
+  --ail-fs-h2: clamp(44px, min(4.7vw, 9.4svh), 112px);
+  --ail-fs-h3: clamp(34px, min(3.3vw, 6.6svh), 80px);
+
+  --ail-margin: clamp(18px, 2.4vw, 56px);
+  --ail-bar: clamp(60px, 3vw, 72px);
+  --ail-top: calc(var(--ail-bar) + clamp(18px, 3.4svh, 42px));
+  --ail-r: 4px;
+  --ail-lift: 0 0 0 1px rgba(12, 13, 16, .05), 0 2px 4px rgba(12, 13, 16, .07), 0 18px 40px -12px rgba(12, 13, 16, .28);
+  --ail-ease: cubic-bezier(.2, .7, .1, 1);
+  --ail-t: 380ms;
+}
+.ail[data-chrome='dark'] {
+  --ail-fg: #F8F9FB;
+  --ail-fg-2: #B9BDC6;
+  --ail-bg: var(--ail-night);
+  --ail-hair: #33363D;
+  --ail-veil: rgba(14, 15, 19, .92);
+}
+/* paper stays paper with the lights out: whatever sits on a sheet reads in ink */
+.ail .ail-paper, .ail .ail-sheet, .ail .ail-receipt, .ail .ail-leaf, .ail .ail-proof, .ail .ail-answers, .ail .ail-folders a {
+  --ail-fg: var(--ail-ink); --ail-fg-2: var(--ail-ink-2); --ail-bg: #FFFFFF; --ail-hair: var(--ail-line); color: var(--ail-ink);
+}
+.ail [data-p='anthropic'], .ail [data-own='anthropic'] { --own: var(--ail-own-anthropic); }
+.ail [data-p='openai'], .ail [data-own='openai'] { --own: var(--ail-own-openai); }
+.ail [data-p='google'], .ail [data-own='google'] { --own: var(--ail-own-google); }
+.ail [data-p='meta'], .ail [data-own='meta'] { --own: var(--ail-own-meta); }
+.ail [data-p='xai'], .ail [data-own='xai'] { --own: var(--ail-own-xai); }
+@media (max-width: 899px) { .ail { --ail-fs-h2: clamp(38px, 11.5vw, 64px); --ail-fs-h3: clamp(32px, 9.6vw, 56px); --ail-top: calc(var(--ail-bar) + 14px); } }
