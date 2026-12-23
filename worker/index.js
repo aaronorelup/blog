@@ -6,11 +6,12 @@ import * as stats from './stats/index.js';   import * as session from './session
 import * as search from './search/serve.js'; import * as sync from './search/sync.js';
 import * as ask from './ask/serve.js';       import * as read from './read/step.js';
 import * as cleanup from './cleanup.js';     import * as lantern from './lantern.js';
-import * as hear from './ask/hear.js';
+import * as hear from './ask/hear.js';       import * as cranes from './cranes/serve.js';
 import { status } from './lib/http.js';
 
 const ROUTES = {
   '/api/reads':   { GET: reads.counts, POST: reads.count },
+  '/api/cranes':  { GET: cranes.strung, POST: cranes.fold },
   '/api/stats':   { GET: stats.serve, HEAD: stats.serve },
   '/api/session': { GET: session.flags, POST: session.mint },
   '/api/search':  { GET: search.serve },

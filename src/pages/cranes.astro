@@ -1,0 +1,11 @@
+---
+// /cranes/: the string every folded post hangs on (scripts/cranes/, worker/cranes/).
+import PanelPage from '../layouts/PanelPage.astro';
+import '../styles/cranes.css';
+import CranesView from '../components/cranes/CranesView.astro';
+import { PAGES } from '../data/pages.js';
+---
+
+<PanelPage {...PAGES['/cranes/']} active="none" view="cranes">
+  <CranesView />
+</PanelPage>

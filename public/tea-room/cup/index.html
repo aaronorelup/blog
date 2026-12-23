@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You fell in the tea · Aaron Orelup</title>
+<meta name="description" content="You were not supposed to find this.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#8a3d16">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/labs/tea-room/working/assets/fonts/fonts.css">
+<link rel="stylesheet" href="cup.css">
+<script type="importmap">{"imports":{"three":"/labs/tea-room/working/assets/lib/three.module.min.js"}}</script>
+<script type="module" src="cup.js"></script>
+</head>
+<body>
+<main id="cup">
+  <canvas id="tea" aria-hidden="true"></canvas>
+  <div id="players" role="group" aria-label="The Bottom of the Cup Philharmonic"></div>
+  <section id="title">
+    <p class="eyebrow">Not on the map</p>
+    <h1>You fell in the tea.</h1>
+    <p>It happens. You are about four millimetres tall now. The water is warm and very polite.</p>
+    <button id="dive" class="primary">Hold your breath</button>
+    <p class="small">Better with the sound on.</p>
+  </section>
+  <output id="depth" hidden><b>0.0</b> cm</output>
+  <div id="caption" role="status" aria-live="polite"></div>
+  <div id="ending" hidden>
+    <button class="primary" id="inside">Go inside</button>
+    <button class="plain" id="again">Wake them again</button>
+  </div>
+  <nav aria-label="Cup">
+    <a href="/tea-room/#music" class="plain">Come up for air</a>
+    <button id="sound" class="plain" aria-pressed="true">Sound on</button>
+  </nav>
+  <noscript><p>The tea needs JavaScript. The biscuit is fine. <a href="/tea-room/">Back to the Tea Room</a></p></noscript>
+</main>
+</body>
+</html>

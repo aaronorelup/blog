@@ -1,9 +1,10 @@
 // The post view, on /ledger/<slug>/ and in the homepage overlay. article(root) is what a post and its notes page share:
 // the post components (enhance), the contents list, folded details opened for the #target, where a link lands and the
-// hover card on post links; mount(root) adds the Listen button (read-aloud/listen.js). Each returns unmount. In the
-// homepage overlay fallbackUrl is the post's real page, where a component's lost chunk sends the reader (lazy.js).
+// hover card on post links; mount(root) adds the Listen button (read-aloud/listen.js) and the crane. Each returns
+// unmount. In the homepage overlay fallbackUrl is the post's real page, where a component's lost chunk sends the
+// reader (lazy.js).
 import { enhance } from '../../elements/enhance.js';
-import { lazy } from '../lazy.js';
+import { lazy, optional } from '../lazy.js';
 import { mount as contents } from '../post/contents.js';
 import { mount as copy } from '../post/copy.js';
 import { mount as details } from '../post/details.js';
@@ -58,7 +59,25 @@ export function article(root, fallbackUrl) {
   return () => unmounts.forEach((unmount) => unmount());
 }
 
+// The sheet that folds into a crane (scripts/crane/): shown at once so nothing moves later, loaded a screen away, and
+// gone again if it can't be: it is an ornament, and the reader is still reading.
+function crane(root) {
+  const el = root.querySelector('[data-crane]');
+  if (!el || !window.WebGL2RenderingContext) return () => {};
+  el.hidden = false;
+  let off = false, unmount;
+  const near = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    unmount = await optional(async () => (await import('../crane/index.js')).mount(root));
+    if (!unmount) el.hidden = true;
+    if (off) unmount?.();
+  }, { root: root.closest('#panel-scroll'), rootMargin: '900px' });
+  near.observe(el);
+  return () => { off = true; near.disconnect(); unmount?.(); };
+}
+
 export function mount(root, fallbackUrl) {
-  const unmounts = [article(root, fallbackUrl), listen(root)];
+  const unmounts = [article(root, fallbackUrl), listen(root), crane(root)];
   return () => unmounts.forEach((unmount) => unmount());
 }

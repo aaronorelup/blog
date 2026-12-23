@@ -12,6 +12,7 @@ handler.
 | `worker/lib/` | `http.js` (`json`, `status`, `sameOrigin`, `readJson` with a byte cap), `sql.js` (`ensure`), `flags.js` (`flags`, `spend`), `session.js` (Ask tokens, `SESSION_KEY`, 30 min) |
 | `worker/media/serve.js` | media and `/read/*`: R2 first, then the asset, with byte ranges |
 | `worker/reads/`, `worker/stats/` | `/api/reads` (the reader counter), `/api/stats` and its cron |
+| `worker/cranes/` | `/api/cranes`: `POST {slug}` folds a listed post into one paper crane (`201 {n, day}`), `GET` gives the current thousand for `/cranes/`, `?of=<n>` the finished one crane n is on |
 | `worker/session/`, `worker/search/`, `worker/ask/` | `/api/session` (Turnstile → Ask token), `/api/search` and `search.sync`, RAG Goobie (`docs/ASK.md`) and `/api/ask/hear` |
 | `worker/read/` | `read.step`, the read-aloud recorder (ElevenLabs) |
 | `worker/cleanup.js`, `worker/lantern.js` | the daily sweep (03:07 UTC); `/api/lantern`, a 302 to the `LANTERN_URL` secret |
@@ -30,16 +31,17 @@ bounded step and returns a word for the logs.
 
 `ASSETS` (the build), `MEDIA` (R2 `aaronorelup-site-media`), `DB` (D1 `blog-reads`), `AI` (Workers AI:
 `@cf/baai/bge-m3`, `@cf/openai/whisper-large-v3-turbo`), `SEARCH_INDEX` (Vectorize `blog-search`, 1024 dims, cosine),
-limiters `READS_LIMIT`, `STATS_LIMIT`, `SEARCH_Q`, `SEARCH_ALL`, `ASK_LIMIT`, `ASK_ALL`, `HEAR_LIMIT`, `HEAR_ALL`
-(per location, approximate, never keyed on an address), vars `TURNSTILE_HOSTNAMES`, `DEEPSEEK_URL`.
+limiters `READS_LIMIT`, `STATS_LIMIT`, `SEARCH_Q`, `SEARCH_ALL`, `ASK_LIMIT`, `ASK_ALL`, `HEAR_LIMIT`, `HEAR_ALL`,
+`CRANES_LIMIT`, `CRANES_ALL` (per location, approximate, never keyed on an address), vars `TURNSTILE_HOSTNAMES`, `DEEPSEEK_URL`.
 
 Secrets, set with `node scripts/tools/put-secret.mjs NAME [FROM]` (never prints a value): `CF_ANALYTICS_TOKEN`,
 `LANTERN_URL`, `SESSION_KEY` (rotating it ends every Ask session; unset, Ask answers 503), `TURNSTILE_SECRET`,
 `DEEPSEEK_API_KEY` (without it Ask is off), `ELEVENLABS_API_KEY` (the Worker's own restricted key, never Aaron's
 main one).
 
-Each feature's tables are in a `.sql` beside its code: `reads`, `stats_*`, `flags` and `usage_day`, `search_*` and
-`searches` (no address, token or session stored), `ask_cache`, `read_state`.
+Each feature's tables are in a `.sql` beside its code: `reads`, `cranes` (a number, a post and a UTC day, nothing about
+the reader), `stats_*`, `flags` and `usage_day`, `search_*` and `searches` (no address, token or session stored),
+`ask_cache`, `read_state`.
 
 ## Switches and caps
 
@@ -48,6 +50,7 @@ Each feature's tables are in a `.sql` beside its code: `reads`, `stats_*`, `flag
 ```
 search: on   ask: on   tts: on   search_daily: 20000   ask_daily: 1000   ask_daily_usd: 2   ask_extra_tokens: 40000
 tts_daily_credits: 15000   tts_credit_floor: 0.4   ask_voice: on   hear_daily: 1000   ask_search_daily: 2000
+cranes: on   cranes_daily: 400
 ```
 
 Keep `ask_search_daily` twice `ask_daily`. A row overrides a default within 30 s and survives deploys:
@@ -56,6 +59,11 @@ Keep `ask_search_daily` twice `ask_daily`. A row overrides a default within 30 s
 npx wrangler d1 execute blog-reads --remote --command "INSERT OR REPLACE INTO flags VALUES ('ask','off')"
 npx wrangler d1 execute blog-reads --remote --command "DELETE FROM flags WHERE k = 'ask'"   # back to the default
 ```
+
+Somebody flooded the string of cranes: set `cranes` to `off`, look at the day's rows (`SELECT slug, COUNT(*) FROM cranes
+WHERE day = '<day>' GROUP BY slug`), delete the false ones, and to let readers fold again that day delete its count too
+(`DELETE FROM usage_day WHERE what = 'cranes' AND day = '<day>'`). A deleted number is never given again: its place stays
+bare.
 
 ## Running it from a box
 

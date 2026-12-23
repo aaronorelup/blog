@@ -6,6 +6,7 @@ import loreThumbs from './scripts/lore-thumbs.mjs';
 import media from './scripts/media/integration.mjs';
 import pagefind from './scripts/build/pagefind.mjs';
 import verifyDist from './scripts/build/verify-dist.mjs';
+import glsl from './scripts/build/glsl.mjs';
 import { fileURLToPath } from 'node:url';
 
 // public/, found from this file rather than the working directory (the dev server is often started from
@@ -59,6 +60,6 @@ export default defineConfig({
     // (rgba(240, 192, 106, .2) to #f0c06a33), and the /stats canvas reads those tokens as rgba() strings.
     build: { cssMinify: 'esbuild' },
     define: { __PUBLIC_DIR__: JSON.stringify(publicDir) },
-    plugins: [devStatsFixture()],
+    plugins: [glsl(), devStatsFixture()],
   },
 });

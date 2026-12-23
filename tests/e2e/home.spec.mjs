@@ -112,7 +112,12 @@ test('home-5 the day/night toggle tweens the world over a couple of seconds', as
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--pc-bg').trim()))
     .toMatch(before === 'true' ? /^rgba\(251, 243, 232, 0?\.97\)$/ : /^rgba\(21, 23, 38, 0?\.96\)$/);
   // And it ends on the other mode itself, every material repainted: the screen a fresh load in that mode draws.
-  const fine = async () => (await sharp(await page.screenshot()).resize(96, 60, { fit: 'fill' }).raw().toBuffer());
+  // (both held at one moment of the wind, the pointer's lean off, so only the paint can differ)
+  const fine = async () => {
+    await page.evaluate(() => Object.assign(window.__homeScene, { moment: 8, life: false, lean: [0, 0], lastProgress: -9 }));
+    await page.waitForTimeout(700);
+    return sharp(await page.screenshot()).resize(96, 60, { fit: 'fill' }).raw().toBuffer();
+  };
   const end = await fine();
   await scene(page);
   await page.waitForTimeout(500);

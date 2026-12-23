@@ -1,0 +1,22 @@
+---
+// Fold this page: the end of a listed post, a sheet with every word of it that folds into a crane when pressed
+// (scripts/crane/, loaded by views/post.js once the reader is near). Hidden without JavaScript or WebGL 2. Not on a
+// live notebook, whose text is too long and never still. The cranes hang at /cranes/.
+import { COPY } from '../../data/cranes.js';
+import { isLive } from '../../data/exempt.js';
+import { isListed } from '../../lib/posts.js';
+import { slugOf } from '../../lib/content.js';
+
+const { post } = Astro.props;
+const { id, title, topic } = post.data;
+const shown = isListed(post.data) && !isLive(id) && !isLive(slugOf(post));
+---
+{shown && (
+  <section class="crane" id="fold-this-page" data-crane="waiting" data-id={id} data-title={title} data-topic={topic} data-noread hidden>
+    <button type="button" class="crane-press" disabled>
+      <span class="crane-sheet"><canvas width="1" height="1" aria-hidden="true"></canvas><svg viewBox="-1 -1 2 2" aria-hidden="true"></svg></span>
+      <span class="crane-label">{COPY.fold}</span>
+    </button>
+    <p class="crane-note">{COPY.about}</p>
+  </section>
+)}

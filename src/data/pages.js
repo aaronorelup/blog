@@ -24,6 +24,10 @@ export const PAGES = {
     title: `About · ${SITE}`,
     description: 'I build things with AI agents to find out where they actually hold up. Most of it is about making learning fun and open to anyone who wants it.',
   },
+  '/cranes/': {
+    title: `A thousand cranes · ${SITE}`,
+    description: 'Posts here end in a sheet of paper with every word on it. Fold one and it becomes a crane on this string, next to everyone else’s.',
+  },
   '/research/': {
     title: `Research · ${SITE}`,
     description: "Standalone research documents. They're deeper and drier than ledger entries, written to be handed to an agent as much as read by a person.",

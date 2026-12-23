@@ -38,8 +38,8 @@
     { "binding": "MEDIA", "bucket_name": "aaronorelup-site-media", "remote": true }
   ],
 
-  // The reader counter, the traffic snapshot, the switches and caps, search and Ask: one database. Each feature
-  // makes its own tables (worker/<feature>/*.sql) on first use; tables are only ever added.
+  // The reader counter, the paper cranes, the traffic snapshot, the switches and caps, search and Ask: one database.
+  // Each feature makes its own tables (worker/<feature>/*.sql) on first use; tables are only ever added.
   "d1_databases": [
     { "binding": "DB", "database_name": "blog-reads", "database_id": "f3f7223c-1bd1-467e-8d85-4b4f7f9bce97" }
   ],
@@ -60,7 +60,9 @@
     { "name": "ASK_LIMIT", "namespace_id": "1706", "simple": { "limit": 6, "period": 60 } },     // per Ask session
     { "name": "ASK_ALL", "namespace_id": "1707", "simple": { "limit": 60, "period": 60 } },      // everyone
     { "name": "HEAR_LIMIT", "namespace_id": "1708", "simple": { "limit": 6, "period": 60 } },    // per Ask session
-    { "name": "HEAR_ALL", "namespace_id": "1709", "simple": { "limit": 30, "period": 60 } }      // everyone
+    { "name": "HEAR_ALL", "namespace_id": "1709", "simple": { "limit": 30, "period": 60 } },     // everyone
+    { "name": "CRANES_LIMIT", "namespace_id": "1710", "simple": { "limit": 12, "period": 60 } }, // per post
+    { "name": "CRANES_ALL", "namespace_id": "1711", "simple": { "limit": 10, "period": 60 } }    // everyone
   ],
 
   // Every minute: one step of the traffic snapshot, of the search index sync and of the daily cleanup. Every

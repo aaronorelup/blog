@@ -29,6 +29,13 @@ the toy box and agents. It runs one of six original simulators at a time.
 house for Now and the return to the garden. The old courses link opens the last
 spread of the book. The book itself presents the journal entries and links.
 
+A hidden room starts in the listening room. The cup on the floor (`cuppa.js`, `cuppa.css`) opens `/tea-room/cup/`,
+which no menu, sitemap or list mentions. In `cup/`, `words.js` holds everything anybody says, `band.js` plays the
+waltz live with no recordings, `tea.js` is the milk and the water, and `cup.js` tells the story. The players are
+4 by 4 sprite sheets (`art/<name>.webp`) that keep time with the bar, each with an `-asleep` picture. `?hold` stops the
+clock and exposes `window.CUP` so that a test can step through it. After a visit, `tea-cup` in local storage puts
+Digby on the saucer.
+
 `evening.jpg` is the sharing image. Check the built page with
 `npm run e2e -- --project=desktop room-tour.spec.mjs`. Use the deployed site to check streaming
 media and the two aliases. The local static preview has no Worker redirects.

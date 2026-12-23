@@ -9,6 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const GLOB = 'ledger/**/*.html';
 
+// Pagefind can answer before its last file is on disk (on a busy box the entry file was still empty): ask again, up to 10 s.
+async function entry(file) {
+  for (let left = 100; ; left--) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (!left) throw e; }
+    await new Promise((ok) => { setTimeout(ok, 100); });
+  }
+}
+
 async function writeIndex(dist) {
   const { createIndex, close } = await import('pagefind');
   try {
@@ -20,7 +28,7 @@ async function writeIndex(dist) {
     const written = await index.writeFiles({ outputPath: out });
     if (written.errors.length) throw new Error(written.errors.join('; '));
     // added.page_count counts every file the glob read; the entry file counts the pages in the index.
-    const { languages } = JSON.parse(fs.readFileSync(path.join(out, 'pagefind-entry.json'), 'utf8'));
+    const { languages } = await entry(path.join(out, 'pagefind-entry.json'));
     return Object.values(languages).reduce((n, l) => n + l.page_count, 0);
   } finally {
     await close();

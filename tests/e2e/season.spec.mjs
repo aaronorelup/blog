@@ -26,7 +26,7 @@ async function at(page, when, url) {
 
 // The scene, or null when this browser got the flat page (no WebGL, too slow): then there is no garden to check.
 async function scene(page) {
-  const ready = await page.waitForFunction(() => (window.__homeScene?.reg ? 'scene'
+  const ready = await page.waitForFunction(() => (window.__homeScene ? 'scene'
     : document.documentElement.classList.contains('home-flat') ? 'flat' : null), null, { timeout: 30_000 });
   return (await ready.jsonValue()) === 'scene';
 }

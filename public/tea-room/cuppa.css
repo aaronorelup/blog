@@ -1,0 +1,24 @@
+/* A cup on the floor of the listening room, in the shade. */
+#cuppa {position:absolute;z-index:4;right:clamp(20px,5.5vw,120px);bottom:calc(var(--bar) + .6vh);width:clamp(74px,7.6vw,150px);aspect-ratio:420/335;padding:0;filter:brightness(.5) saturate(.8);transition:filter .5s,rotate .3s;visibility:hidden;opacity:0}
+#music[data-part="0"].active #cuppa {visibility:visible;opacity:var(--copy,1)}
+#cuppa:is(:hover,:focus-visible,.caught) {filter:none}
+#cuppa>img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cuppa .well {position:absolute;left:36%;width:23%;bottom:67%;height:96%;overflow:hidden;border-radius:0 0 50% 50%/0 0 7% 7%;pointer-events:none}
+#cuppa .well img {position:absolute;left:14%;top:0;width:72%;height:auto;transform:translateY(118%);transition:transform .34s cubic-bezier(.5,0,.8,.4)}
+#cuppa.up .well img {transform:translateY(24%);transition:transform 1.1s cubic-bezier(.2,1.3,.4,1)}
+#cuppa.caught .well img {transform:translateY(5%)}
+#cuppa .well span {position:absolute;inset:0;transform:scaleX(var(--glance,-1));transition:transform .5s steps(4)}
+#cuppa .guest {display:none;inset:auto auto -4% -46%;width:52%;height:auto;rotate:-3deg}
+#cuppa.been .guest {display:block}
+#cuppa.gulp {rotate:-7deg}
+#cuppa.gulp .well img {transform:translateY(118%)}
+#splash {position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(120% 90% at 50% 0,#f2a13f,#d9782a 50%,#b7571d);clip-path:circle(0 at var(--x) var(--y));animation:gulp 1s cubic-bezier(.6,0,.35,1) forwards}
+#splash i {position:absolute;left:var(--x);top:var(--y);width:30vmax;height:30vmax;margin:-15vmax;border:3px solid #ffe3b0;border-radius:50%;opacity:0;animation:ring 1s ease-out forwards}
+#splash i:nth-child(2) {animation-delay:.14s}
+#splash i:nth-child(3) {animation-delay:.28s}
+@keyframes gulp {to {clip-path:circle(150vmax at var(--x) var(--y))}}
+@keyframes ring {from {transform:scale(0);opacity:.9} to {transform:scale(4);opacity:0}}
+#directory .settings {flex-wrap:wrap;gap:.4em 1em}
+#no-tea {position:relative;margin:0;font:italic .92em Georgia,serif;opacity:.42}
+#no-tea::before {content:"";position:absolute;right:-1.1em;top:50%;width:5.2em;height:4.9em;transform:translateY(-52%) rotate(24deg);border:3px solid #b4713a;border-width:3px 5px 2px 4px;border-radius:50%;opacity:.42;pointer-events:none}
+@media(max-width:620px) {#no-tea {order:3;margin:.7em auto 0}}

@@ -144,7 +144,7 @@ const songs = [
   ["Draw by Ear", 137, "/labs/draw-by-ear/", "/labs/strange-signals/media/draw-by-ear/jacket-248f75cc8096.webp", "/labs/strange-signals/media/draw-by-ear/draw-0b8c3d075157.mp3", "Three voices sing a drawing lesson. The eight shoes you draw get a tap solo in this extended mix."],
   ["Normal Wear", 251, "/music/normal-wear/", "/labs/strange-signals/media/music/normal-wear/sleeve.webp", "/media/music/normal-wear/normal-wear.mp3", "He remembers every inch of the dance hall. The public address system remembers him too. A 176 BPM drum and bass interview."],
   ["Room for Rain", 136, "/labs/strange-signals/records/05/", "/labs/strange-signals/media/records/05-poster-v1.webp", "/labs/strange-signals/media/records/05-master-v1.mp3", "A moth auditions for the last spot in a jazz club inside a raindrop."],
-  ["High Bid", 120, "/labs/strange-signals/play/10/", "/labs/strange-signals/media/gallery/10-v1.webp", "/media/music/gallery/high-bid.mp3", "A fish auctioneer counts the bids. Ice, crates and a steel weighing pan keep the beat."]
+  ["High Bid", 123, "/labs/strange-signals/play/10/", "/labs/strange-signals/media/gallery/10-v2.webp", "/media/music/gallery/high-bid-remaster.mp3", "A fish auctioneer calls the tide up by mistake. Ice, crates, a wet flatfish and a steel weighing pan keep the beat."]
 ]
 const sets = [
   ["Bless You in Advance", 1200, "/labs/bless-you-in-advance/", "/labs/bless-you-in-advance/cover.webp", "/media/music/bless-you-in-advance-v4.mp3", "A director asks for something he can walk to. The musician asks how long his legs are. Twenty minutes later, they’ve tried everything from samba to racing their own voices."],

@@ -13,7 +13,10 @@ export function getStaticPaths() {
   }));
 }
 
-export async function GET({ props }) {
+export async function GET({ props, params }) {
+  // A work that ships its own share picture (share.jpg, 1200x630) uses it.
+  const own = publicFile(`/labs/strange-signals/play/${params.id}/share.jpg`);
+  if (fs.existsSync(own)) return new Response(fs.readFileSync(own), { headers: { 'Content-Type': 'image/jpeg' } });
   const { jpg } = await pageImage(props);
   return new Response(jpg, { headers: { 'Content-Type': 'image/jpeg' } });
 }
