@@ -64,16 +64,26 @@
   document.addEventListener('ao-tape-play',stop);
   function observe(){
     observer?.disconnect();
-    const load=img=>{img.src=img.dataset.src;img.removeAttribute('data-src')};
+    const load=img=>{
+      if(img.dataset.srcset){img.sizes=img.clientWidth*Math.min(1.4,2/devicePixelRatio)+'px';img.srcset=img.dataset.srcset;img.removeAttribute('data-srcset')}
+      img.src=img.dataset.src;img.removeAttribute('data-src')
+    };
     if(!window.IntersectionObserver){$$('img[data-src]').forEach(load);return}
     observer=new IntersectionObserver(items=>items.forEach(hit=>{
       if(hit.isIntersecting){observer.unobserve(hit.target);load(hit.target)}
     }),{rootMargin:'180px 0px'});
     $$('img[data-src]').forEach(img=>observer.observe(img))
   }
+  // The posters wider than 800 px have an 800 px copy in small/. index.html asks for game B's before this script comes.
+  const FEATURE='(min-width:1000px) 981px, (min-width:700px) 412px, 76vw';   // the 701 px of a wide screen as if 1.4 times that, so its text stays crisp; a phone's 355 as two dots a pixel
+  function copies(w){
+    if(w.id==='B')return 'small/game-b.webp 800w, '+w.poster+' 1280w';
+    return w.kind==='record'?'small/night-shift-'+w.id+'.webp 800w, '+w.poster+' 1200w':''
+  }
   function image(w,eager=false){
-    const square=w.kind==='song';
-    return '<img alt="" width="'+(square?480:800)+'" height="'+(square?480:450)+'" '+(eager?'fetchpriority="high" src':'decoding="async" data-src')+'="'+esc(w.poster)+'">'
+    const square=w.kind==='song',set=copies(w);
+    return '<img alt="" width="'+(square?480:800)+'" height="'+(square?480:450)+'" '+(eager?'fetchpriority="high" ':'decoding="async" ')+
+      (set?(eager?'sizes="'+FEATURE+'" srcset="':'data-srcset="')+esc(set)+'" ':'')+(eager?'src':'data-src')+'="'+esc(w.poster)+'">'
   }
   function playName(w){
     if(w.kind==='record')return 'Open scene';
