@@ -2,13 +2,15 @@
 // view (VIEW) with its scripts left out (panel.js runs the view's module instead). Parsed pages are cached by path
 // (KEEP), never live nodes: a component that has disconnected was never written to come back. A page from another
 // build (ao-build), or one that can't be fetched or has no view, is opened as the real page and load never settles.
-// The page's stylesheets the homepage lacks are adopted first, before the homepage's own, which keep winning.
+// The page's stylesheets the homepage lacks (each page carries its own in <style data-href>, scripts/build/
+// inline-css.mjs) are adopted first, before the homepage's own, which keep winning.
 const VIEW = '[data-panel-view]';   // the one place the overlay names a page's view
 const KEEP = 12;
 const BUILD = document.querySelector('meta[name="ao-build"]').content;
-const FIRST = document.head.querySelector('link[rel="stylesheet"], style');
+const SHEET = 'style[data-href]';
+const FIRST = document.head.querySelector(SHEET);
 const pages = new Map();   // page → promise of its Document
-const sheets = new Map([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => [l.href, null]));
+const sheets = new Set([...document.querySelectorAll(SHEET)].map((s) => s.dataset.href));
 
 function fetchPage(page) {
   if (!pages.has(page)) {
@@ -25,17 +27,13 @@ function fetchPage(page) {
 // On intent (a pointer going down on a link, keyboard focus on a card or the nav), so the click finds it ready.
 export const prefetch = (page) => { fetchPage(page).catch(() => {}); };
 
-// Each stylesheet once, in the page's order, before the homepage's first; resolved when all have loaded.
+// Each stylesheet once, in the page's order, before the homepage's first.
 function adopt(doc) {
-  return Promise.all([...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => {
-    const href = new URL(l.getAttribute('href'), location.href).href;
-    if (!sheets.has(href)) {
-      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
-      sheets.set(href, new Promise((done) => { link.onload = link.onerror = done; }));
-      FIRST.before(link);
-    }
-    return sheets.get(href);
-  }));
+  for (const s of doc.querySelectorAll(SHEET)) {
+    if (sheets.has(s.dataset.href)) continue;
+    sheets.add(s.dataset.href);
+    FIRST.before(document.importNode(s, true));
+  }
 }
 
 export async function load(route) {
@@ -45,7 +43,7 @@ export async function load(route) {
     location.replace(route.url.href);
     return new Promise(() => {});
   }
-  await adopt(doc);
+  adopt(doc);
   const node = document.importNode(view, true);
   for (const s of node.querySelectorAll('script')) s.remove();
   return { node, title: doc.title };

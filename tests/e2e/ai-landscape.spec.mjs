@@ -100,7 +100,7 @@ test('landscape-1 every page answers 200 with a clean console, fetches nothing f
     expect(response.status(), path).toBe(200);
     expect(await page.locator('meta[name="ao-build"]').getAttribute('content'), path).toMatch(/\S/);
     await expect(page.locator('#panel-screen'), path).toHaveCount(0);
-    expect(await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], link[rel="preload"]')].map((l) => l.href)
+    expect(await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], style[data-href]')].map((l) => l.href ?? l.dataset.href)
       .filter((h) => /PanelChrome|PanelPage|site\.|karla/i.test(h))), path).toEqual([]);
     if (SOURCES.includes(path)) continue;
     await page.waitForFunction(() => window.__landscape && window.__landscape.ready, null, { timeout: 60_000 });

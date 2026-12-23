@@ -22,6 +22,10 @@ const gz = (text) => zlib.gzipSync(text).length;
 export const failing = (rows) => rows.filter((r) => r.bytes > r.budget * (r.hard ? 1 : 1.2));
 const parse = (file) => fromHtml(fs.readFileSync(file, 'utf8'));
 
+// A stylesheet of the page, written into its head by scripts/build/inline-css.mjs: weighed as the file it names (the
+// CSS rows), never as HTML.
+const isSheet = (el) => el.tagName === 'style' && el.properties.dataHref !== undefined;
+
 // The tree without every element the test picks out.
 function without(tree, test) {
   visit(tree, 'element', (el, i, parent) => {
@@ -46,8 +50,8 @@ function closure(dist, js) {
   return js;
 }
 
-// The bytes a page loads up front: its local stylesheets, and its module scripts with their static imports, and its
-// view's module (views/<data-panel-view>.js), which mountView imports as soon as the page has parsed.
+// The bytes a page loads up front: its local stylesheets, inlined or linked, and its module scripts with their static
+// imports, and its view's module (views/<data-panel-view>.js), which mountView imports as soon as the page has parsed.
 function assets(dist, tree) {
   const css = new Set();
   const js = new Set();
@@ -55,6 +59,7 @@ function assets(dist, tree) {
   visit(tree, 'element', (el) => {
     const { href, src, rel = [], dataPanelView } = el.properties;
     if (el.tagName === 'link' && rel.includes('stylesheet') && href?.startsWith('/_astro/')) css.add(href);
+    if (isSheet(el)) css.add(el.properties.dataHref);
     if (el.tagName === 'script' && src?.startsWith('/_astro/')) js.add(src);
     view ??= dataPanelView ?? null;
   });
@@ -109,7 +114,7 @@ export function measure(dist) {
     const { css, js, scripts } = assets(dist, tree);
     for (const s of scripts) upFront.add(s);
     // The post's components' CSS, inlined in the article, is theirs (the element row), not the page's chrome.
-    const html = gz(toHtml(without(tree, (el) => (el.properties.className ?? []).some((c) => PROSE.includes(c))
+    const html = gz(toHtml(without(tree, (el) => isSheet(el) || (el.properties.className ?? []).some((c) => PROSE.includes(c))
       || (el.tagName === 'style' && el.properties.dataAo !== undefined))));
     return { slug, html, css, js, total: html + css + js };
   }).sort((a, b) => b.total - a.total);
@@ -129,7 +134,7 @@ export function measure(dist) {
   const listen = [...closure(dist, new Set([`/_astro/${reader}`]))].filter((s) => !upFront.has(s));
   row('read-aloud on, JS', bytes(dist, listen), 8 * KB);
 
-  const ledger = parse(path.join(dist, 'ledger', 'index.html'));
+  const ledger = without(parse(path.join(dist, 'ledger', 'index.html')), isSheet);
   // A row is the ledger's li.row, which holds its data-ledger-entry link; Start here and the rest are chrome.
   const isRow = (el) => (el.properties.className ?? []).includes('row');
   let count = 0;
@@ -143,7 +148,7 @@ export function measure(dist) {
 
   const home = parse(path.join(dist, 'index.html'));
   const { css, js } = assets(dist, home);
-  const html = gz(toHtml(home));
+  const html = gz(toHtml(without(home, isSheet)));
   row('homepage before the scene', html + css + js, 30 * KB);
   row('  HTML', html, 12 * KB);
   row('  entry JS', js, 12 * KB);
@@ -164,7 +169,7 @@ export function measure(dist) {
   const landscape = path.join(dist, 'ai-landscape', 'index.html');
   if (fs.existsSync(landscape)) {
     const page = assets(dist, parse(landscape));
-    const doc = gz(fs.readFileSync(landscape, 'utf8'));
+    const doc = gz(fs.readFileSync(landscape, 'utf8').replace(/<style data-href=[^>]*>[\s\S]*?<\/style>/g, ''));
     row('/ai-landscape/ first paint', doc + page.css, 95 * KB, 'HTML + CSS', true);
     row('  HTML', doc, 72 * KB, '', true);
     row('  CSS', page.css, 26 * KB, '', true);
