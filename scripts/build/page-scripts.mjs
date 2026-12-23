@@ -1,8 +1,9 @@
 // How a page's scripts reach it in one trip. CHUNKS (astro.config.mjs) joins the small modules every page runs into
 // two shared chunks; pageScripts(), at astro:build:done, writes the whole tree a page will ask for into its <head> as
-// modulepreload links: its scripts, their static imports, its view's module (views/<data-panel-view>.js), the module
-// of each post component in it and each <ao-demo>'s demo. Without them each level is found only once the one above it
-// has arrived: page, view, component, demo, a round trip each. The homepage overlay reads the same links (overlay/load-view.js).
+// modulepreload links: its scripts, their static imports, its view's module (views/<data-panel-view>.js), and the module
+// of each post component in it. Without them each level is found only once the one above it has arrived: page, view,
+// component, a round trip each. A demo is left out: it comes when the reader nears it (elements/ao-demo). The homepage
+// overlay reads the same links (overlay/load-view.js).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,7 @@ const IMPORT = /(?:^|[;}\n])\s*(?:import|export)\s*(?:[\w*{}\s,$]*from\s*)?["'`]
 const LOADED = /"\.\/([\w-]+(?:\/[\w-]+)*)\.js":\(\)=>[^"]*?import\([`"]\.\/([^`"]+)[`"]\)/g;   // an import.meta.glob entry
 
 // The built scripts of dist/, each read once: closure(set) adds every static import, all the way down; loads(set) is
-// what those scripts import on demand from a folder, by name ('post', 'ao-bars/element', 'demos/cf/index') → its chunk.
+// what those scripts import on demand from a folder, by name ('post', 'ao-bars/element') → its chunk.
 export function scriptGraph(dist) {
   const seen = new Map();
   const read = (js) => {
@@ -56,7 +57,6 @@ export function scriptsOf(html, graph) {
   const view = html.match(/\sdata-panel-view="([\w-]+)"/)?.[1];
   if (view) add(view);
   for (const tag of new Set([...html.matchAll(/<(ao-[a-z0-9-]+)[\s>]/g)].map((m) => m[1]))) add(`${tag}/element`);
-  for (const [, name] of html.matchAll(/<ao-demo\s[^>]*?\bname="([\w-]+)"/g)) add(`demos/${name}/index`);
   return [...js];
 }
 
