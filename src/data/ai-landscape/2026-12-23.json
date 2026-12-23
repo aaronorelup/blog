@@ -1131,7 +1131,7 @@
     {
      "name": "Go",
      "usdPerMonth": 8,
-     "gets": "Everything in Free, with more pictures, more voice chats and a longer memory. Ads may appear.",
+     "gets": "Everything in Free, with more messages that use tools. Ads may appear.",
      "claim": {
       "say": "The Go plan costs $8 a month in the United States. It has higher limits than Free, but ads may appear.",
       "sure": "confirmed",
@@ -2873,7 +2873,7 @@
     {
      "name": "Meta One Core",
      "usdPerMonth": 7.99,
-     "gets": "You make more pictures and videos with Meta AI, plus extras in Instagram, WhatsApp and Facebook.",
+     "gets": "You make more pictures and videos with Meta AI, and restyle more Stories on Instagram.",
      "claim": {
       "say": "Meta One Core costs $7.99 a month and lets you make more images and videos with Meta AI.",
       "sure": "confirmed",
@@ -3832,7 +3832,7 @@
     {
      "name": "Ultra",
      "usdPerMonth": 200,
-     "gets": "You get 50 times the use of the $8 plan, the earliest new features and almost no ads on X.",
+     "gets": "You get 50 times the use of the $8 plan and almost no ads on X.",
      "claim": {
       "say": "Ultra costs $200 a month and gives 50 times as much use as Plus, with ad-free scrolling on most of X.",
       "sure": "confirmed",

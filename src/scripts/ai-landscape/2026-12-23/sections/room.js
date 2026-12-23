@@ -100,6 +100,7 @@ export function create(ctx, el, sec) {
       studio.warmth = cfg.hour.warmth * open;
       studio.roomX = tower.x;
       tower.lid.show = 1 - smooth(open / 0.08);
+      tower.tell = open;
 
       // shut for the first two pages with the figure on its lid, apart for the last with the figure beside it
       const apart = smooth(span(u, PAGES[2] - 0.12, PAGES[2] + 0.2)) * (1 - smooth(span(u, end - 0.3, end - 0.1)));
