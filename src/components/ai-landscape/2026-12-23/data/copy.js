@@ -69,7 +69,7 @@ export const COPY = {
     title: 'Sources', facts: 'facts', pages: 'pages', lead: 'Every fact in the essay and the pages it rests on, all read on December 23, 2026. Confirmed means we read it at the source. Reported means someone says so and we could not check it there.',
     back: 'Back to the page', confirmed: 'Confirmed', reported: 'Reported', jobs: 'The jobs', cross: 'Privacy, ads and who needs whom', until: 'may change after',
   },
-  ref: { one: '1 source', many: 'sources', reported: 'reported', past: 'this has ended' },
+  ref: { one: '1 source', many: 'sources', reported: 'reported', past: '(that date has passed)' },
 };
 
 // The names people know. Company names come from the data.

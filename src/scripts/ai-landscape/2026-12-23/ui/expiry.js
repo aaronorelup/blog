@@ -1,4 +1,4 @@
-// A fact with an end date says it has ended once that date is behind the reader: every [data-until] earlier than today gets
+// A fact with a date it turns on says so once that date is behind the reader: every [data-until] earlier than today gets
 // data-past, in the 3D page and in the text version alike (base.css shows the words then). The date is on its proof card.
 import { $$ } from '../core/dom.js';
 
