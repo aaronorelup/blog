@@ -73,7 +73,7 @@
     {"name": "shift-animatic-2", "title": "The second dive", "song": "Still on Shift", "description": "Placeholder figures stand in for the crew in the underwater scenes that guided the second film.", "duration": 165, "animatic": true, "video": "/media/music/cinema/shift-animatic-2.mp4", "art": "/labs/strange-signals/media/music/shift-animatic-2.webp"}
   ],
   "gallery": [
-    {"title": "High Bid", "page": "/labs/strange-signals/play/10/", "audio": "/media/music/gallery/high-bid.mp3", "duration": 120, "art": "/labs/strange-signals/media/gallery/10-v1.webp", "context": "A fish auctioneer counts the bids. Ice, crates and a steel weighing pan keep the beat."},
+    {"title": "High Bid", "page": "/labs/strange-signals/play/10/", "audio": "/media/music/gallery/high-bid-remaster.mp3", "duration": 123, "art": "/labs/strange-signals/media/gallery/10-v2.webp", "context": "A fish auctioneer calls the tide up by mistake. Ice, crates, a wet flatfish and a steel weighing pan keep the beat."},
     {"title": "Draw by Ear (Original)", "page": "/labs/strange-signals/play/11/", "audio": "/media/music/gallery/draw-by-ear-original.mp3", "duration": 120, "art": "/labs/strange-signals/media/gallery/11-v1.webp", "context": "The original two-minute drawing lesson. Three voices sing over a pencil sharpener and a drum break."},
     {"title": "After You", "page": "/labs/strange-signals/play/12/", "audio": "/media/music/gallery/after-you.mp3", "duration": 120, "art": "/labs/strange-signals/media/gallery/12-v1.webp", "context": "An elevator ride in twelve chapters. Bells and brass take the singer from the lobby to the rooftop."}
   ]
