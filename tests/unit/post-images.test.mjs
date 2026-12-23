@@ -77,5 +77,5 @@ test('a video waits for its poster and preload, unless the post opens with it or
   assert.equal(attr(waiting, 'poster'), null);
   assert.match(waiting, / width="\d+" height="\d+"/);
   assert.equal(attr(await tag(video), 'poster'), '/media/earthlight/desk.webp');
-  assert.equal(attr(await tag(`${LONG}\n\n${video}`, 'src/content/posts/teardown-lab.md'), 'poster'), '/media/earthlight/desk.webp');
+  assert.equal(await tag(`${LONG}\n\n${video}`, 'src/content/posts/teardown-lab.md'), video.replace('</video>', ''));
 });

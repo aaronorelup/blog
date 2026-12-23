@@ -7,7 +7,7 @@
 // Every video gets its poster's width and height (a poster is a frame of the video, at its size) and, unless the post
 // opens with it, waits: its poster and preload move to data-poster and data-preload, which src/elements/_core/later.js
 // puts back as the reader comes near, because no browser holds back a poster by itself. Without JS such a video still
-// plays, with no still. A live notebook gets the sizes only.
+// plays, with no still. A live notebook gets its pictures' width, height and data-full only.
 import fs from 'node:fs';
 import path from 'node:path';
 import rehypeRaw from 'rehype-raw';
@@ -80,11 +80,12 @@ export default function rehypePostImages({ publicDir: pub }) {
     };
 
     const video = async (el, opens) => {
+      if (live) return;
       const p = el.properties || (el.properties = {});
       const at = fileOf(pub, p.poster);
       const still = at && await info(at.file);
       if (still && p.width == null && p.height == null) { p.width = still.width; p.height = still.height; }
-      if (live || opens || p.autoPlay || !still) return;
+      if (opens || p.autoPlay || !still) return;
       p.dataPoster = p.poster;
       delete p.poster;
       if (p.preload !== 'none') { p.dataPreload = p.preload || 'metadata'; p.preload = 'none'; }
