@@ -1,151 +1,184 @@
 ---
-// The listening library. Each release links to the original experience as well as its master.
+// The music page is one building at two in the morning, cut open so every release is a room (docs/MUSIC.md). This file
+// is the order of its floors; the rooms are components/music/, what moves in them is scripts/house/.
 import PanelPage from '../../layouts/PanelPage.astro';
+import Dock from '../../components/music/Dock.astro';
+import Flat from '../../components/music/Flat.astro';
 import Play from '../../components/music/Play.astro';
+import SetRoom from '../../components/music/SetRoom.astro';
+import Stage from '../../components/music/Stage.astro';
 import { PAGES } from '../../data/pages.js';
 import music from '../../data/music.json';
+import ART from '../../data/room-art.json';
+import { clock } from '../../lib/music/rooms.js';
 import '../../styles/music.css';
+import '../../styles/house.css';
+import '../../styles/house-floors.css';
 
-const stamp = (s) => Math.floor(Math.round(s)/60) + ':' + String(Math.round(s)%60).padStart(2,'0');
-const number = (n) => String(n+1).padStart(2,'0');
-const releases = [
-  { id:'songs', name:'Interactive singles', tracks:music.singles },
-  { id:'night', name:'Night Shift', tracks:music.night },
-  { id:'gallery', name:'From the gallery', tracks:music.gallery }
-];
-const songs = [...new Set(music.films.map(f => f.song))];
+const number = (n) => String(n + 1).padStart(2, '0');
+const songs = [...new Set(music.films.map((f) => f.song))];
+const labels = ['SLIPPER CUP', 'FINALS', 'HALF PRICE', 'LAST TRAIN'];
+// Floors are counted from the street, so a new set goes on top and nobody's number changes.
+const top = 6 + music.sets.length;
+const wall = (name) => `--wall:${ART[name].wall}`;
+const directions = [['#sets', 'DJ sets', `${top}–7`], ['#songs', 'Singles', 6], ['#night', 'Night Shift', 5], ['#gallery', 'Gallery', 3],
+  ['#films', 'Videos', 2], ['#tapes', 'Cassettes', 1], ['#race', 'Jet Brigade', 'B1'], ['#music-box', 'Music box', 'B2']];
 ---
-<PanelPage {...PAGES['/music/']} active="music" view="music" tagline="Music from the tea house.">
+<PanelPage {...PAGES['/music/']} image="/music/share.jpg" active="music" view="music" tagline="Music from the tea house.">
   <script slot="head" is:inline defer data-tape-loader src="/joy/tape.js"></script>
-  <div class="mu">
-    <header id="sets" class="mu-top">
-      <h1>Music</h1>
-      <nav aria-label="Music sections">
-        <a href="#sets">DJ sets</a><a href="#songs">Singles</a><a href="#night">Night Shift</a>
-        <a href="#gallery">Gallery</a><a href="#tapes">Cassettes</a><a href="#films">Videos</a>
-        <a href="#race">Jet Brigade</a><a href="#music-box">Music box</a>
-      </nav>
-    </header>
-    <section class="mu-sets" aria-label="DJ sets">
-      {music.sets.map((t,i) => (
-        <article class:list={['mu-set',i===0 && 'mu-feature']}>
-          <a class="mu-sleeve" href={t.page} aria-label={'Open the interactive set for '+t.title}>
-            {!i && <span class="mu-record"></span>}
-            <img src={t.art} alt="" fetchpriority={i?'auto':'high'} />
-          </a>
-          <div>
-            <span class="mu-kicker">{i?'DJ set':'Latest DJ set'} / {t.edition} · {stamp(t.duration)}</span>
-            <h2><a href={t.page}>{t.title}</a></h2>
-            <p>{t.context}</p>
-            <div class="mu-actions">
-              <Play track={t} label="Play set" />
-              <a class="mu-more" href={t.page}>{t.action} →</a>
-            </div>
-          </div>
-        </article>
-      ))}
-    </section>
-    {releases.filter(r => r.tracks.length).map(({id,name,tracks}) => (
-      <section id={id}>
-        <div class="mu-heading">
-          <h2>{name}</h2>
-          {id==='night' && <a class="mu-more" href="/labs/strange-signals/records/">Explore the album →</a>}
+  <div class="mu house">
+    <header id="roof" class="mu-top roof">
+      <Stage name="roof" first class="at-night" /><Stage name="roof-day" class="at-day" />
+      <div class="roof-copy">
+        <span class="mu-kicker"><time class="house-clock">2:00</time> a.m. in the building</span>
+        <h1>Music</h1>
+        <p>Every room is a song. The walls are thin.</p>
+        <div class="roof-actions">
+          <a class="roof-play" href={music.sets[0].audio} data-play={music.sets[0].audio}><span class="mu-glyph" aria-hidden="true"></span><span>Play {music.sets[0].title}</span></a>
+          <button type="button" class="ear" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Listen at the walls</span></button>
+          <button type="button" class="open-directory" hidden>Directory</button>
         </div>
-        {id==='night' && <p>Nine jobs between dusk and dawn. Each song turns a sound from the job into an instrument.</p>}
-        <div class:list={['mu-grid',id==='songs' && 'mu-pair']}>
-          {tracks.map((t,i) => <article>
-            <a class="mu-art" href={t.page} aria-label={'Open '+t.title}>
-              <img loading="lazy" src={t.art} alt="" />
-              {id==='night' && <span>{number(i)}</span>}
-            </a>
-            <div class="mu-copy">
-              <div class="mu-row"><Play track={t}/><h3><a href={t.page}>{t.title}</a></h3><time>{stamp(t.duration)}</time></div>
-              <p>{t.context}</p>
-              <a class="mu-more" href={t.page}>Open song page →</a>
-            </div>
-          </article>)}
+      </div>
+      <nav aria-label="Music sections">{directions.map(([href, name, floor]) => <a href={href}><small aria-hidden="true">{floor}</small>{name}</a>)}</nav>
+    </header>
+
+    <div class="building">
+      <div class="shaft" aria-hidden="true">
+        <div class="car"><img src="/music/rooms/car.webp" alt="" width="208" height="460" /><b>{top}</b></div>
+      </div>
+
+      <section id="sets" class="mu-sets" aria-label="DJ sets">
+        {music.sets.map((track, i) => <SetRoom track={track} order={i} floor={top - i} />)}
+      </section>
+
+      <section id="songs" class="floor" data-floor="6">
+        <a class="floor-no" href="#songs" aria-label="Floor 6, singles"><span>6</span></a>
+        <div class="flats two">
+          <h2 class="sign">Interactive singles</h2>
+          {music.singles.map((track) => <Flat track={track} />)}
         </div>
       </section>
-    ))}
-    <section id="tapes">
-      <div class="mu-heading"><h2>Cassettes</h2><a class="mu-more" href="/labs/strange-signals/ep/">Open the EP →</a></div>
-      <div class="mu-tapes">
-        {music.tapes.map((t,i) => <article>
-          <a href={t.page} class="mu-tape" aria-label={'Open '+t.title}>
-            <span><b>{number(i)}</b> {['SLIPPER CUP','FINALS','HALF PRICE','LAST TRAIN'][i]}</span>
-            <i><em></em><em></em></i><small>{stamp(t.duration)}</small>
-          </a>
-          <div class="mu-row"><Play track={t}/><h3><a href={t.page}>{t.title}</a></h3></div>
-        </article>)}
-      </div>
-    </section>
-    <section id="films">
-      <h2>Music videos</h2>
-      {songs.map(song => <div class="mu-film">
-        <h3>{song}</h3>
-        <div class="mu-grid">
-          {music.films.filter(f=>f.song===song).map((f,i) =>
-            <a href={'/music/'+f.name+'/'} id={f.name}>
-              <div class="mu-art"><img src={f.art} loading="lazy" alt=""/><span>▶ {stamp(f.duration)}</span></div>
-              <span class="mu-kicker">{f.animatic?'Animatic':'Cut '+number(i)}</span>
-              <h4>{f.title}</h4><p>{f.description}</p>
-            </a>)}
-        </div>
-      </div>)}
-    </section>
-    <section id="race">
-      <div class="mu-race">
-        <div><span class="mu-kicker">Game soundtrack</span>
-          <h2>Jet Brigade Racers</h2>
-          <p>Twenty tracks for the race, followed by the original theme.</p>
-        </div>
-        <img loading="lazy" src="/labs/strange-signals/media/music/racer.webp" alt="" />
-      </div>
-      {music.racer.map((t,i) => <Play track={t} number={number(i)}>
-        <b>{t.title}</b><span class="mu-style">{t.style}</span><time>{stamp(t.duration)}</time>
-      </Play>)}
-    </section>
-    <section id="music-box">
-      <div class="mu-heading"><h2>Music box</h2></div>
-      <div class="mu-grid mu-pair">
-        <article>
-          <a class="mu-art" href={music.musicBox.page} aria-label="Open the interactive music box">
-            <img src={music.musicBox.art} loading="lazy" alt="" />
-          </a>
-          <div class="mu-copy">
-            <div class="mu-row"><Play track={music.musicBox}/><h3><a href={music.musicBox.page}>{music.musicBox.title}</a></h3><time>{stamp(music.musicBox.duration)}</time></div>
-            <p>A music box improvises as it learns 609 fiddle tunes. The surer it is of a note, the louder it plays.</p>
-            <a class="mu-more" href={music.musicBox.page}>Choose how it ends →</a>
+
+      <section id="night" class="floor" data-floor="5">
+        <a class="floor-no" href="#night" aria-label="Floor 5, Night Shift"><span>5</span></a>
+        <div class="facade">
+          <div class="facade-copy">
+            <h2>Night Shift</h2>
+            <p>Nine jobs between dusk and dawn. Each song turns a sound from the job into an instrument.</p>
+            <a class="mu-more" href="/labs/strange-signals/records/">Explore the album →</a>
           </div>
-        </article>
-        <article>
-          <a class="mu-art" href="/labs/quiet-hour/" aria-label="Watch The Quiet Hour">
-            <img src="/media/three-ai-experiments/fable-opus-quiet-hour-lab-poster.webp" loading="lazy" alt="" />
-          </a>
-          <div class="mu-copy">
-            <span class="mu-kicker">Companion film · 1:40</span>
-            <h3><a href="/labs/quiet-hour/">The Quiet Hour</a></h3>
-            <p>On a late-night TV show, two hands feed paper into the music box. Each hole is a note it picked.</p>
-            <a class="mu-more" href="/labs/quiet-hour/">Watch the four endings →</a>
+          <div class="windows">
+            {music.night.map((t) => <article class="window" data-track={t.audio}>
+              <a class="mu-art" href={t.page} tabindex="-1" aria-label={'Open ' + t.title}><img loading="lazy" decoding="async" src={t.art} alt="" width="640" height="360" /></a>
+              <div class="mu-row"><Play track={t} /><h3><a href={t.page}>{t.title}</a></h3><time>{clock(t.duration)}</time></div>
+              <p>{t.context}</p>
+            </article>)}
           </div>
-        </article>
-      </div>
-    </section>
-    <a class="mu-more" href="#sets">Back to DJ sets ↑</a>
-    <aside class="mu-player" hidden aria-label="Now playing">
-      <audio preload="none"></audio>
-      <div class="mu-deck">
-        <img alt="" width="48" height="48"/>
-        <strong aria-live="polite"></strong>
-        <div class="mu-controls">
-          <button class="mu-unmute" hidden aria-label="Unmute" title="Unmute"><svg viewBox="0 0 20 20"><path d="M1 7h4l5-4v14l-5-4H1zM12 8l1-1 2 2 2-2 1 1-2 2 2 2-1 1-2-2-2 2-1-1 2-2z"/></svg></button>
-          <button aria-label="Previous track" data-step="-1"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3L6 10l11 7Z"/></svg></button>
-          <button aria-label="Play" class="mu-toggle"><span class="mu-glyph"></span></button>
-          <button aria-label="Next track" data-step="1"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7Z"/></svg></button>
         </div>
-        <div class="mu-seek"><time>0:00</time><input type="range" aria-label="Seek" min="0" step=".1" value="0"/><time></time></div>
-        <button aria-label="Close player" class="mu-stop">×</button>
+      </section>
+
+      <div class="floor no-floor">
+        <span class="floor-no" aria-hidden="true"><span>4</span></span>
+        <p>There is no fourth floor. The ticket machine has it.</p>
       </div>
-    </aside>
+
+      <section id="gallery" class="floor" data-floor="3">
+        <a class="floor-no" href="#gallery" aria-label="Floor 3, songs from the gallery"><span>3</span></a>
+        <div class="flats three">
+          <h2 class="sign">From the gallery</h2>
+          {music.gallery.map((track) => <Flat track={track} />)}
+        </div>
+      </section>
+
+      <section id="films" class="floor" data-floor="2">
+        <a class="floor-no" href="#films" aria-label="Floor 2, music videos"><span>2</span></a>
+        <div class="room" style={wall('screening')}>
+          <Stage name="screening">
+            <img slot="props" class="screen-still is-on" src={music.films[0].art} alt="" loading="lazy" decoding="async" style="left:46.9%;top:11.7%;width:43.7%;height:57.3%" />
+          </Stage>
+          <div class="room-copy">
+            <h2>Music videos</h2>
+            <p>{music.films.length} films of {songs.length} songs. Hold a ticket up to the light and it plays on the screen.</p>
+            <p class="now-showing" aria-hidden="true"></p>
+          </div>
+          <div class="tickets">
+            {songs.map((song) => <div class="reel">
+              <h3>{song}</h3>
+              <div>
+                {music.films.filter((f) => f.song === song).map((f, i) =>
+                  <a class="ticket" href={'/music/' + f.name + '/'} id={f.name} data-film={f.video}>
+                    <span class="mu-art"><img src={f.art} loading="lazy" decoding="async" alt="" width="640" height="360" /></span>
+                    <span class="stub"><small>{f.animatic ? 'Animatic' : 'Cut ' + number(i)} · {clock(f.duration)}</small><b>{f.title}</b><span>{f.description}</span></span>
+                  </a>)}
+              </div>
+            </div>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="tapes" class="floor" data-floor="1">
+        <a class="floor-no" href="#tapes" aria-label="Floor 1, cassettes in the lobby"><span>1</span></a>
+        <div class="room" style={wall('lobby')}>
+          <Stage name="lobby">
+            <Fragment slot="props">
+              {music.tapes.slice(0, 6).map((t, i) => <a class="tape" tabindex="-1" href={t.audio} data-play={t.audio} title={t.title}
+                style={`left:${51.9 + (i % 2) * 6.2}%;bottom:${[65.2, 48.6, 38.6][i >> 1]}%;--drop:${[495, 290, 168][i >> 1]}%`}><span>{labels[i] ?? t.title}</span><i><em></em><em></em></i></a>)}
+              {music.tapes.slice(0, 4).map((t, i) => <i class="vend-button" data-play={t.audio} style={`left:${66.75}%;top:${57.25 + i * 3.63}%`}></i>)}
+            </Fragment>
+          </Stage>
+          <div class="room-copy">
+            <h2>Cassettes</h2>
+            <div class="rack">
+              {music.tapes.map((t) => <article data-track={t.audio}>
+                <div class="mu-row"><Play track={t} /><h3><a href={t.page}>{t.title}</a></h3><time>{clock(t.duration)}</time></div>
+              </article>)}
+            </div>
+            <a class="mu-more" href="/labs/strange-signals/ep/">Open the EP →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="race" class="floor below" data-floor="B1">
+        <a class="floor-no" href="#race" aria-label="Basement 1, Jet Brigade Racers"><span>B1</span></a>
+        <div class="room" style={wall('garage')}>
+          <Stage name="garage" />
+          <div class="room-copy">
+            <span class="mu-kicker">Game soundtrack</span>
+            <h2>Jet Brigade Racers</h2>
+            <p>Twenty tracks for the race, followed by the original theme. The jukebox takes them all.</p>
+          </div>
+          <div class="jukebox">
+            {music.racer.map((t, i) => <Play track={t} number={number(i)}>
+              <b>{t.title}</b><span class="mu-style">{t.style}</span><time>{clock(t.duration)}</time>
+            </Play>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="music-box" class="floor below" data-floor="B2">
+        <a class="floor-no" href="#music-box" aria-label="Basement 2, the music box"><span>B2</span></a>
+        <div class="room" style={wall('boiler')}>
+          <Stage name="boiler">
+            <a slot="props" class="tv" href="/labs/quiet-hour/" tabindex="-1" style="left:84.5%;top:52.3%;width:3.7%;height:8.2%"><img src="/media/three-ai-experiments/fable-opus-quiet-hour-lab-poster.webp" loading="lazy" alt="" /></a>
+          </Stage>
+          <div class="room-copy">
+            <h2>Music box</h2>
+            <article data-track={music.musicBox.audio}>
+              <div class="mu-row"><Play track={music.musicBox} /><h3><a href={music.musicBox.page}>{music.musicBox.title}</a></h3><time>{clock(music.musicBox.duration)}</time></div>
+              <p>A music box improvises as it learns 609 fiddle tunes. The surer it is of a note, the louder it plays.</p>
+              <a class="mu-more" href={music.musicBox.page}>Choose how it ends →</a>
+            </article>
+            <article>
+              <span class="mu-kicker">On the television · 1:40</span>
+              <h3><a href="/labs/quiet-hour/">The Quiet Hour</a></h3>
+              <p>On a late-night TV show, two hands feed paper into the music box. Each hole is a note it picked.</p>
+              <a class="mu-more" href="/labs/quiet-hour/">Watch the four endings →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="ground"><a class="mu-more" href="#roof">Back up to the roof ↑</a></p>
+    <Dock />
   </div>
 </PanelPage>

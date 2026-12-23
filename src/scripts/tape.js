@@ -375,10 +375,15 @@ export function startDeck(library) {
   )) state.play = false;
   mount(init);
   return {
-    select(file) {
+    // From the top, or from second t: then a recording that is already on moves there instead of pausing.
+    select(file, t = null) {
       if (!byFile.has(file)) return;
-      if (file === state?.track) return toggle();
-      state = { track: file, t: 0, v: song() ? state.v : 1, side: state?.side ?? 'right', view: 'slim', play: true };
+      if (file === state?.track) {
+        if (t === null) return toggle();
+        seek(t);
+        return moving() ? undefined : play();
+      }
+      state = { track: file, t: t ?? 0, v: song() ? state.v : 1, side: state?.side ?? 'right', view: 'slim', play: true };
       mount(false);
     },
     toggle, skip, seek, close: () => eject(false),

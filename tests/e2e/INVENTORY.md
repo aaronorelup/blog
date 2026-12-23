@@ -338,6 +338,10 @@ the recording.
 | A double-click on "leaves" in the hero line peels a leaf off the word, washes the page to its ground and opens `/leaves/`; the room strips the `#from=` hash | the same, on `pointerup` | leaves-2 (desktop: a phone long-presses; `@timing`: within 3 s, in `desktop-timing`) |
 | A peek at “chair” loads no player or media. Enter or a second tap plays tape 01. Tape 00 survives a reader view and navigation. Eject forgets it on Back. | `tape-door.js`, `/joy/tape.js`, Head's loader | tape-1 |
 | A Music queue advances on another page. Pause, mute and close survive history navigation. Choosing the chair or a library song replaces the other queue. | `deck.js`, `tape.js`, `music-footer.js` | tape-2, tape-3 |
+| The music page asks for no audio before a press, and a part of a set starts the set at that second. | `music.js` → `house/index.js`, `mu:play` | music-1, music-7 |
+| Listening at the walls plays a room's clip, names it, and Open the door starts the recording where the clip was. Choosing any song ends the listening. | `.ear`, `house/walls.js` | music-8 |
+| The directory lists every recording from the page's own buttons, filters without accents and plays the one chosen. | `.open-directory`, `house/directory.js` | music-9 |
+| A set heard to its end moves the roof clock a minute, and Please Take a Number brings back the fourth floor. | `house/night.js`, `localStorage ao:building` | music-10 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
