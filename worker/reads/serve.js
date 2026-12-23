@@ -4,7 +4,7 @@
 // call itself a bot, for a listed post. The limiters are keyed on the post, so one script can add at most about
 // 30 reads a minute to one post per Cloudflare location (the post says a patient script can inflate it).
 import { json, readJson, status, sameOrigin } from '../lib/http.js';
-import { ensure } from '../lib/sql.js';
+import { ensure, read } from '../lib/sql.js';
 import { buildJson } from '../lib/build-files.js';
 import SCHEMA from './reads.sql';
 
@@ -40,14 +40,13 @@ export async function counts(request, env) {
   if (!(await isListed(env, slug))) return status(404);
   if (!(await env.STATS_LIMIT.limit({ key: slug })).success) return status(429);
   const now = Date.now();
-  await ensure(env.DB, SCHEMA);
-  const [all, days, countries] = await env.DB.batch([
+  const [all, days, countries] = await read(env.DB, SCHEMA, () => env.DB.batch([
     env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS total, MIN(day) AS first FROM reads WHERE slug = ?1').bind(slug),
     env.DB.prepare('SELECT day, SUM(n) AS n FROM reads WHERE slug = ?1 AND day >= ?2 GROUP BY day ORDER BY day')
       .bind(slug, isoDay(now - 29 * DAY)),
     env.DB.prepare('SELECT country, SUM(n) AS n FROM reads WHERE slug = ?1 GROUP BY country ORDER BY n DESC, country LIMIT 8')
       .bind(slug),
-  ]);
+  ]));
   const t = isoDay(now);
   return json({
     slug,

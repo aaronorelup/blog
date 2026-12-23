@@ -325,7 +325,7 @@ fails the build, or only warns in a live notebook.
 | Path | What |
 |---|---|
 | `worker/index.js` | `ROUTES` and `CRONS`: the routes and jobs above |
-| `worker/lib/` | `http.js` (json, status, sameOrigin, readBytes, readJson), `sql.js` (ensure), `flags.js` + `flags.sql` (switches, daily caps), `memo.js` (a read shared for 30 s), `session.js` (Ask tokens), `text.js` (normalize, scrub, sha256), `build-files.js` |
+| `worker/lib/` | `http.js` (json, status, sameOrigin, readBytes, readJson), `sql.js` (ensure; `read`, a first query without it), `flags.js` + `flags.sql` (switches, daily caps), `memo.js` (a read shared for 30 s), `session.js` (Ask tokens), `text.js` (normalize, scrub, sha256), `build-files.js` |
 | `worker/media/serve.js` | video, audio, HLS and `/read/*`: R2 first, then the asset, with byte ranges |
 | `worker/reads/` | `serve.js` + `reads.sql`: the reader counter |
 | `worker/cranes/` | `serve.js` + `cranes.sql`: the string of folded posts at `/cranes/` (number, post, UTC day and nothing else) |

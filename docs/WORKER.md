@@ -9,7 +9,7 @@ handler.
 | Path | What |
 |---|---|
 | `worker/index.js` | `ROUTES` and `CRONS`; a thrown error is a `503` |
-| `worker/lib/` | `http.js` (`json`, `status`, `sameOrigin`, `readJson` with a byte cap), `sql.js` (`ensure`), `flags.js` (`flags`, `spend`), `session.js` (Ask tokens, `SESSION_KEY`, 30 min) |
+| `worker/lib/` | `http.js` (`json`, `status`, `sameOrigin`, `readJson` with a byte cap), `sql.js` (`ensure`, `read`), `flags.js` (`flags`, `spend`), `session.js` (Ask tokens, `SESSION_KEY`, 30 min) |
 | `worker/media/serve.js` | media and `/read/*`: R2 first, then the asset, with byte ranges |
 | `worker/reads/`, `worker/stats/` | `/api/reads` (the reader counter), `/api/stats` and its cron |
 | `worker/cranes/` | `/api/cranes`: `POST {slug}` folds a listed post into one paper crane (`201 {n, day}`), `GET` gives the current thousand for `/cranes/`, `?of=<n>` the finished one crane n is on |

@@ -12,3 +12,14 @@ export function ensure(db, schema) {
   }
   return done.get(schema);
 }
+
+// read(db, schema, query): query() at once. In a fresh isolate, which most requests of a small site meet, ensure()
+// first is one more trip to the database in front of the visitor, for tables that have been there since the first
+// one. Only a database without them runs the schema, and is asked again. For one statement or one batch: both fail whole.
+export async function read(db, schema, query) {
+  try { return await query(); } catch (e) {
+    if (!/no such table/i.test(e.message)) throw e;
+    await ensure(db, schema);
+    return query();
+  }
+}

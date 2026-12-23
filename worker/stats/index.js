@@ -10,7 +10,7 @@ import {
   makeSite, mentionsUnlisted, scrubDay,
 } from './shape.js';
 import { json } from '../lib/http.js';
-import { ensure } from '../lib/sql.js';
+import { ensure, read } from '../lib/sql.js';
 import SCHEMA from './stats.sql';
 
 const GRAPHQL = 'https://api.cloudflare.com/client/v4/graphql';
@@ -45,7 +45,7 @@ const AUTH = /authenticat|unauthori[sz]ed|not authori[sz]ed|forbidden|permission
 // ---------------------------------------------------------------------------------------------
 // The endpoint. It never parses the snapshot: the cron stored it as text, it goes out as text.
 
-export async function serve(request, env) {
+export async function serve(request, env, ctx) {
   const url = new URL(request.url);
   // One cache entry per location whatever the query string, so ?x=1, ?x=2 … can't reach D1.
   const key = new Request(url.origin + url.pathname, { method: 'GET' });
@@ -54,8 +54,8 @@ export async function serve(request, env) {
   if (hit) return hit;
   let body = null, lastError = null;
   try {
-    await ensure(env.DB, SCHEMA);
-    const { results } = await env.DB.prepare("SELECT k, v FROM stats_state WHERE k IN ('snapshot', 'lastError')").all();
+    const { results } = await read(env.DB, SCHEMA,
+      () => env.DB.prepare("SELECT k, v FROM stats_state WHERE k IN ('snapshot', 'lastError')").all());
     for (const r of results) {
       if (r.k === 'snapshot') body = r.v || null;
       else lastError = readJSON(r.v, null);
@@ -74,7 +74,7 @@ export async function serve(request, env) {
   const res = new Response(body, {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   });
-  await cache.put(key, res.clone());
+  ctx.waitUntil(cache.put(key, res.clone())); // the reader never waits for the copy
   return res;
 }
 
