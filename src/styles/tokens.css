@@ -1,7 +1,8 @@
 /* The only source of colour and type. Each mode's --pc-* token is a plain value with today's exact string: the /stats
    canvas reads them with getPropertyValue and a comma regex, and lore.css re-themes the chrome by overriding them.
    The homepage's own tokens and its day/night tween, which mixes these pairs, are home.css's: no panel page pays for
-   them. fonts.css is written by scripts/tools/fonts.mjs. */
+   them. fonts.css is written by scripts/tools/fonts.mjs. Every ink a small text wears (all but head, which is for
+   titles) reads at 4.5:1 or better on its mode's page. */
 @import './fonts.css';
 
 /* A title's stand-in until Zen Maru Gothic arrives: the device's bold Arial (or Helvetica) at Zen Maru's width and
@@ -18,12 +19,12 @@
   --day-head: rgb(190, 122, 16);        --night-head: rgb(240, 192, 106);
   --day-strong: rgb(58, 58, 66);        --night-strong: rgb(242, 231, 213);
   --day-body: rgb(74, 74, 80);          --night-body: rgb(201, 188, 169);
-  --day-quiet: rgb(122, 108, 93);       --night-quiet: rgb(142, 131, 117);
+  --day-quiet: rgb(116, 103, 88);       --night-quiet: rgb(147, 136, 121);
   --day-soft: rgb(107, 94, 82);         --night-soft: rgb(156, 145, 127);
   --day-line: rgb(226, 213, 192);       --night-line: rgb(48, 46, 62);
   --day-line2: rgb(208, 190, 163);      --night-line2: rgb(74, 68, 90);
-  --day-accent: rgb(168, 94, 43);       --night-accent: rgb(226, 121, 92);
-  --day-gold: rgb(176, 138, 46);        --night-gold: rgb(201, 162, 39);
+  --day-accent: rgb(155, 87, 40);       --night-accent: rgb(226, 121, 92);
+  --day-gold: rgb(134, 105, 35);        --night-gold: rgb(201, 162, 39);
   --day-tile: rgb(243, 231, 210);       --night-tile: rgb(32, 31, 44);
   --day-hover: rgb(244, 233, 216);      --night-hover: rgb(34, 33, 48);
   --day-code: rgb(240, 229, 210);       --night-code: rgb(34, 33, 48);
@@ -57,4 +58,5 @@
   --pc-accent: var(--day-accent); --pc-gold: var(--day-gold); --pc-tile: var(--day-tile);
   --pc-hover: var(--day-hover); --pc-code: var(--day-code); --pc-scrim: var(--day-scrim);
   --pc-shadow: var(--day-shadow);
+  --pc-lit: rgb(152, 97, 13);   /* head's gold for a small word (the nav's lit item): head itself is 3.2:1 on cream */
 }

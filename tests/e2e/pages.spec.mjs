@@ -24,6 +24,21 @@ test('pages-2 /version.json says which build this is', async ({ request }) => {
   expect(previews.posts[v.newest.slug].id).toBe(v.newest.id);
 });
 
+test('pages-12 the first scrolling key scrolls a panel page before anything is clicked, and typing stays in its field', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'a keyboard');
+  const top = () => page.locator('#panel-scroll').evaluate((n) => n.scrollTop);
+  await page.goto('/ledger/');
+  await allDefined(page);
+  await page.keyboard.press('PageDown');
+  await expect.poll(top).toBeGreaterThan(200);
+  await page.goto('/ledger/');
+  const search = page.locator('.search-input').first();
+  await search.click();
+  await page.keyboard.type('a b');
+  await expect(search).toHaveValue('a b');
+  await expect(search).toBeFocused();
+});
+
 test.describe('/stats with the numbers', () => {
   test('pages-3 /stats draws the snapshot', async ({ page }) => {
     const errors = [];

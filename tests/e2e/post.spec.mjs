@@ -1,7 +1,7 @@
 // The post page (src/components/post/, src/scripts/views/post.js, src/scripts/post/): the short version, the
 // contents list, folded details and deep links, Read next, older and newer, the byline, the share card, the RSS
-// categories, a wide picture holding its place, Reload and Back keeping the reader's place, and the Copy button on code
-// blocks. INVENTORY rows post-*.
+// categories, pictures and components holding their place, Reload and Back keeping the reader's place, and the Copy
+// button on code blocks. INVENTORY rows post-*.
 import fs from 'node:fs';
 import matter from 'gray-matter';
 import sharp from 'sharp';
@@ -262,4 +262,22 @@ test('post-12 a code block gets a Copy button beside it that puts the code on th
   await expect(block.locator('.code-copy')).toHaveText('Copied');
   // A Windows clipboard hands the text back with CRLF line ends.
   expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')).toBe(code);
+});
+
+test('post-13 a slider, a comparison and a shot strip take their place before their scripts arrive', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one layout is enough');
+  for (const tag of ['ao-slider', 'ao-compare', 'ao-shots']) {
+    const url = pagesWith(tag)[0];
+    const heights = () => page.locator(tag).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    const noScripts = (r) => r.abort();
+    await page.route('**/_astro/*.js', noScripts);
+    await page.goto(url, { waitUntil: 'load' });
+    const before = await heights();
+    await page.unroute('**/_astro/*.js', noScripts);
+    await page.reload({ waitUntil: 'load' });
+    await allDefined(page);
+    const after = await heights();
+    expect(before.length).toBeGreaterThan(0);
+    before.forEach((h, i) => expect(Math.abs(h - after[i]), `${url} ${tag} ${i}: ${h} then ${after[i]}`).toBeLessThan(24));
+  }
 });

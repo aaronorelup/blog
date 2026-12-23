@@ -55,7 +55,7 @@ const counts = countTiers(threads.flatMap((s) => s.bullets));
                     </td>
                   );
                 })}
-                <td>{series.length ? <a class="cell" href={`#${tid(s)}-across`}><Fragment set:html={marks(series, 6)} /></a> : <span class="none">·</span>}</td>
+                <td>{series.length ? <a class="cell" href={`#${tid(s)}-across`} title={`${series.length} across the series`}><Fragment set:html={marks(series, 6)} /></a> : <span class="none">·</span>}</td>
               </tr>
             );
           })}

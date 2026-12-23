@@ -537,11 +537,12 @@ const HELD = `(() => {
 const step = (page, n) => page.evaluate((k) => window.__askStep(k ?? undefined), n ?? null);
 // The how-it-works post (ABOUT_POST) as before it was listed: its card taken out of previews.json. It is listed since
 // AO-076 went out (7 Dec 2026); search-8, -17 and -22 check what Ask shows before that, and -22 then lists it again.
-const unlistAbout = (page) => page.route('**/ledger/previews.json', async (route) => {
-  const json = await (await route.fetch()).json();
+// The file is read before the page asks for it: a fetch still under way as a test ends would fail that test.
+const unlistAbout = async (page) => {
+  const json = await (await page.request.get('/ledger/previews.json')).json();
   delete json.posts[ABOUT_POST];
-  await route.fulfill({ json });
-});
+  await page.route('**/ledger/previews.json', (route) => route.fulfill({ json }));
+};
 
 test.describe('Ask RAG Goobie at work', () => {
   test('search-17 the steps show in order, with titles from previews.json, then the answer and its summary', async ({ page, context, request }) => {

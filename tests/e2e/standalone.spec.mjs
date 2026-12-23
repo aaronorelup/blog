@@ -28,7 +28,7 @@ for (const [path, s] of pages) {
   }
   if (targets.pages[path]?.video || targets.pages[path]?.audio) {
     for (const href of s.hrefs) {
-      test(`standalone-3 ${href} sets up its media, and each answers a byte range`, async ({ page }) => {
+      test(`standalone-3 ${href} sets up its media, and each answers a byte range`, async ({ page, request }) => {
         await page.goto(href);
         await page.waitForTimeout(800);
         // An HLS stream that hls.js feeds through a blob: is hls-1's; every other source is a file on R2.
@@ -38,8 +38,12 @@ for (const [path, s] of pages) {
           return { files: [...new Set(srcs.filter((u) => !u.startsWith('blob:')))], streams: srcs.filter((u) => u.startsWith('blob:')).length };
         });
         expect(files.length + streams).toBeGreaterThan(0);
-        const statuses = await page.evaluate((files) => Promise.all(files.map((u) =>
-          fetch(u, { headers: { Range: 'bytes=0-1' } }).then((r) => `${r.status} ${new URL(u).pathname}`))), files);
+        // Asked from outside the page: a page's own Content-Security-Policy may allow it no fetch.
+        const here = new URL(page.url()).origin;
+        const statuses = await Promise.all(files.map((f) => new URL(f)).map(async (u) => {
+          const url = u.origin === here ? u.pathname + u.search : u.href;
+          return `${(await request.get(url, { headers: { Range: 'bytes=0-1' } })).status()} ${u.pathname}`;
+        }));
         expect(statuses.filter((s) => !s.startsWith('206 '))).toEqual([]);
       });
     }

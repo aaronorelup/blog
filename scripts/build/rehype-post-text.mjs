@@ -1,8 +1,9 @@
 // The one pass over a post's rendered HTML that every feature reads (ARCHITECTURE.md "The extraction"). It writes
 // `text` into the remark frontmatter (pages: render(entry).remarkPluginFrontmatter.text), stamps data-r="i" on read
-// block i, data-noread on inline code that isn't read, data-pagefind-ignore on every <ao-*>, and fails on an <ao-*>
-// that isn't a post component (a live notebook only gets a warning). text.full is Ask's text (fullText, below). Runs
-// after rehype-post-images and rehype-heading-ids. Options: `tags`, the post components; `v` is for Astro's cache.
+// block i, data-noread on inline code that isn't read, data-pagefind-ignore and the shape (--ao-cols, --ao-aspect) on
+// every <ao-*>, and fails on an <ao-*> that isn't a post component (a live notebook only gets a warning). text.full is
+// Ask's text (fullText, below). Runs after rehype-post-images and rehype-heading-ids. Options: `tags`, the post
+// components; `v` is for Astro's cache.
 import path from 'node:path';
 import { isLive } from '../../src/data/exempt.js';
 import { blockOf, countWords, nested, normalize, numberList, plainCode, skipped } from '../../src/lib/text/rules.js';
@@ -50,6 +51,11 @@ export default function rehypePostText({ tags }) {
         return;
       }
       el.properties.dataPagefindIgnore = '';
+      // Its cols and aspect as the custom properties its style.css lays out by, so the page holds the component's
+      // place from first paint and nothing below moves when its script arrives (and no-JS readers get the columns).
+      const { cols, aspect, style } = el.properties;
+      const shape = [style, cols && `--ao-cols:${cols}`, aspect && `--ao-aspect:${aspect}`].filter(Boolean);
+      if (cols || aspect) el.properties.style = shape.join(';');
       elements.add(tag === 'ao-demo' ? `${tag}/${el.properties.name}` : tag);
     };
 

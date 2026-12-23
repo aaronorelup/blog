@@ -31,6 +31,11 @@ ao-shots > ol.ao-shots-strip,
   scrollbar-width: thin;
   scrollbar-color: var(--pc-line2) transparent;
 }
+/* The strip's one row from first paint where a script will run (it adds a line under each: the shot's time). */
+@media (scripting: enabled) {
+  ao-shots > ol:not(.ao-shots-strip),
+  .pc-prose ao-shots > ol:not(.ao-shots-strip) { flex-wrap: nowrap; overflow: hidden; padding: 4px 2px 24px; }
+}
 ao-shots > ol > li,
 .pc-prose ao-shots > ol > li {
   flex: 0 0 auto;
@@ -77,7 +82,7 @@ ao-shots li img {
 }
 ao-shots li.is-current { color: var(--pc-strong); }
 ao-shots li.is-current img { border-color: var(--pc-head); box-shadow: 0 0 0 1px var(--pc-head); }
-ao-shots li.is-current .ao-shots-at { color: var(--pc-head); }
+ao-shots li.is-current .ao-shots-at { color: var(--pc-lit, var(--pc-head)); }
 ao-shots img { transition: border-color 180ms cubic-bezier(.4,0,.2,1); }
 ao-shots figcaption { margin-top: 6px; }
 @media (max-width: 640px) {
