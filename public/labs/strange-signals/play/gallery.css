@@ -29,6 +29,8 @@ a{transition:color .12s}
  display:flex;align-items:center;gap:16px
 }
 .mast,.base,.feature-info,.section-title,.above,.thread{justify-content:space-between}
+/* Until gallery.js draws the page the footer waits below the fold, so it isn't seen jumping away. */
+@media(scripting:enabled){#content:has(>noscript){min-height:100vh}}
 .mast{min-height:76px;border-bottom:2px solid var(--ink)}
 .mast a,.base a,.actions a,.actions button,.brief,.back,.above a,.find-bar a,.cut button{
  font-weight:700;font-size:16px
