@@ -31,7 +31,7 @@ const five = view.providers.map((p) => ({ ...p, markName: world(p.id).marks.of =
           <span class="ail-open__who ail-label">
             <a class="ail-open__name" href={`#${p.id}`}>{p.name}</a>
           </span>
-          <span class="ail-open__agent"><Fact fact={p.agent.access} full>{p.agent.name}</Fact></span>
+          <span class="ail-open__agent"><Fact fact={p.agent.access}>{p.agent.name}</Fact></span>
         </li>
       ))}
     </ol>

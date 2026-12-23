@@ -27,7 +27,7 @@ const rows = G.matrix.map((m) => ({ id: m.provider, name: view.provider(m.provid
             <th scope="row" class="ail-agn__p ail-label">{r.name}</th>
             {r.cells.map((c) => (
               <td class="ail-agn__cell" data-v={c.value}>
-                <Fact fact={c.fact} full tag={false}><span class="ail-lampx" data-v={c.value} aria-hidden="true"></span><span class="ail-agn__w">{SAY[c.value]}</span></Fact>
+                <Fact fact={c.fact} says tag={false}><span class="ail-lampx" data-v={c.value} aria-hidden="true"></span><span class="ail-agn__w">{SAY[c.value]}</span></Fact>
               </td>
             ))}
           </tr>
@@ -40,7 +40,7 @@ const rows = G.matrix.map((m) => ({ id: m.provider, name: view.provider(m.provid
     <details class="ail-agn__more">
       <summary class="ail-ar-more"><svg class="ail-ar-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.5M12 12h.5M19 12h.5" /></svg><span class="ail-ar-morew ail-label">{G.plumbing.length} {COPY.world.more}</span></summary>
       <ul class="ail-agn__plumb ail-card">
-        {G.plumbing.map((x) => <li><b>{x.name}</b> {x.what} <Fact fact={fact(x.claim)} full>{fact(x.claim).short}</Fact></li>)}
+        {G.plumbing.map((x) => <li><b>{x.name}</b> {x.what} <Fact fact={fact(x.claim)}>{fact(x.claim).short}</Fact></li>)}
       </ul>
     </details>
   </div>

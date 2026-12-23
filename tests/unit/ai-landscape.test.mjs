@@ -263,6 +263,14 @@ test('the built pages: newest at /ai-landscape/, "Newest" only on an older snaps
     assert.equal((page.match(/class="ail-since__item"/g) || []).length, raw.sinceSnapshot.length, 'every change since the snapshot is in the page');
     assert.equal((page.match(/class="ail-expiring__item"/g) || []).length, raw.expiring.length, 'every expiring fact is in the page');
     assert.ok(!page.includes('class="ail-strip'), 'no edition strip under the text version: the stamp\'s shelf is the one list');
+    // a fact's button names its claim, whose proof card is filled from facts.json, or carries the card's words itself
+    const { proofOf } = await import(`../../src/components/ai-landscape/${date}/data/view.js`);
+    const facts = JSON.parse(read(`${DIST}/${date}/facts.json`));
+    const buttons = page.match(/<button[^>]*class="ail-fact"[^>]*>/g) || [];
+    const named = new Set(buttons.filter((b) => !b.includes(' data-src')).map((b) => b.match(/data-fact="([^"]+)"/)[1]));
+    assert.ok(named.size > 100, 'most facts are claims named by their id');
+    assert.deepEqual([...named].filter((id) => !facts[id]), [], 'every claim named on the page is in facts.json');
+    for (const [id, proof] of Object.entries(facts)) assert.deepEqual(proof, proofOf(id), `${id} is the fact base's own`);
     const src = read(`${DIST}/${date}/sources/index.html`);
     assert.ok(src, 'the sources page is built');
     const rows = src.match(/<li class="ail-src"[\s\S]*?<\/li>/g) || [];

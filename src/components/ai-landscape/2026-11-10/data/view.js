@@ -39,6 +39,12 @@ export function fact(c) {
     sources: c.sources || [], gap: c.gap || null, staleAfter: c.staleAfter || null, quote: c.quote || null, quoteBy: c.quoteBy || null };
 }
 
+// A claim as its proof card reads it, for facts.json: [sentence, date, status, confidence, sources, gap, end date].
+// isClaim: a displayed fact that is its claim unchanged, so the page can name it by its id alone (Fact.astro).
+const proof = (f) => [f.text, f.asOf, f.status, f.confidence || '', f.sources.join(' '), f.gap || '', f.staleAfter || ''];
+export const proofOf = (id) => (claims.has(id) ? proof(fact(claims.get(id))) : null);
+export const isClaim = (f) => claims.has(f.id) && proof(f).join('\n') === proofOf(f.id).join('\n');
+
 // A gap as a fact: a cell with no answer still has a reason, and a proof card can open it (status "none").
 export const gapFact = (id, node) => (!node || !node.reason ? null : { id, text: node.reason, short: null, asOf: raw.snapshot.date, status: 'none', confidence: null, sources: [], gap: node.gap || 'absent', staleAfter: null, quote: null, quoteBy: null });
 

@@ -36,7 +36,7 @@ const model = p.stack[4];                                                       
     <header class="ail-world__head">
       <Mark provider={p.id} name={markName} />
       <p class="ail-kicker ail-label">
-        <span>{p.name}</span>{p.nameNote && <span class="ail-kicker__note">{p.rename ? <Fact fact={p.rename} full tag={false}>{p.nameNote}</Fact> : p.nameNote}</span>}<span>{p.brand}</span>
+        <span>{p.name}</span>{p.nameNote && <span class="ail-kicker__note">{p.rename ? <Fact fact={p.rename} tag={false}>{p.nameNote}</Fact> : p.nameNote}</span>}<span>{p.brand}</span>
       </p>
       <h2 id={`${p.id}-name`} class="ail-world__name ail-display">{p.name}</h2>
     </header>
@@ -51,7 +51,7 @@ const model = p.stack[4];                                                       
     {cfg.portrait && cfg.art.portrait && cfg.alt.person && <p class="ail-world__caption ail-label">{cfg.alt.person}</p>}
 
     <div class="ail-world__intro" data-beat="a">
-      <p class="ail-known"><span class="ail-label">{COPY.world.knownFor}</span> <span class="ail-sentence"><Fact fact={p.signature.fact} full tag={false}>{p.signature.line}</Fact></span></p>
+      <p class="ail-known"><span class="ail-label">{COPY.world.knownFor}</span> <span class="ail-sentence"><Fact fact={p.signature.fact} tag={false}>{p.signature.line}</Fact></span></p>
       <p class="ail-leads">
         <span class="ail-label">{COPY.world.leads}</span>
         {p.leads.length > 0
@@ -69,7 +69,7 @@ const model = p.stack[4];                                                       
       <p class="ail-top">
         <span class="ail-label">{COPY.world.topModels}</span>
         <span class="ail-top__list">
-          {p.top.map((m) => <span class="ail-top__m">{m.fact ? <Fact fact={m.fact} full tag={false}>{m.name}</Fact> : m.name}{m.released && <time class="ail-label" datetime={m.released}>{m.released}</time>}</span>)}
+          {p.top.map((m) => <span class="ail-top__m">{m.fact ? <Fact fact={m.fact} tag={false}>{m.name}</Fact> : m.name}{m.released && <time class="ail-label" datetime={m.released}>{m.released}</time>}</span>)}
         </span>
       </p>
       {p.flagship.price && (
@@ -116,11 +116,11 @@ const model = p.stack[4];                                                       
                 <li class="ail-sig__item" data-n={n}>
                   {it.lead && <span class="ail-sig__lead ail-label">{it.lead}</span>}
                   <span class="ail-own" data-owner={it.owner || p.id} data-official={it.dashed ? 'no' : undefined}>
-                    {it.fact ? <Fact fact={it.fact} full={it.fact.text !== it.text} tag={false}>{it.text}</Fact> : it.text}
+                    {it.fact ? <Fact fact={it.fact} tag={false}>{it.text}</Fact> : it.text}
                   </span>
                   {it.tail && <span class="ail-sig__tail ail-label">{it.tail}</span>}
                   {it.note && <span class="ail-note">{it.note}</span>}
-                  {it.tag && (it.tagFact ? <Fact fact={it.tagFact} full tag={false}><span class="ail-tag">{it.tag}</span></Fact> : <span class="ail-tag">{it.tag}</span>)}
+                  {it.tag && (it.tagFact ? <Fact fact={it.tagFact} tag={false}><span class="ail-tag">{it.tag}</span></Fact> : <span class="ail-tag">{it.tag}</span>)}
                 </li>
               ))}
             </ul>
@@ -130,13 +130,13 @@ const model = p.stack[4];                                                       
     </div>
 
     <div class="ail-catch" data-beat="d">
-      <p class="ail-catch__line"><span class="ail-label">{COPY.world.catch}</span> {line && <s class="ail-catch__myth"><span class="ail-vh">{A.myth} </span>{myth.myth}</s>} <span class="ail-sentence"><Fact fact={p.tension.fact} full tag={false}>{p.tension.line}</Fact></span></p>
+      <p class="ail-catch__line"><span class="ail-label">{COPY.world.catch}</span> {line && <s class="ail-catch__myth"><span class="ail-vh">{A.myth} </span>{myth.myth}</s>} <span class="ail-sentence"><Fact fact={p.tension.fact} tag={false}>{p.tension.line}</Fact></span></p>
       {p.catch.length > 0 && (
         <ul class="ail-catch__list">
           {p.catch.map((it, n) => (
             <li class="ail-catch__item" data-n={n} data-kind={it.kind}>
               {it.was && <s class="ail-catch__was">{it.was}</s>}
-              <span class="ail-own" data-owner={p.id}>{it.fact ? <Fact fact={it.fact} full tag={false}>{it.text}</Fact> : it.text}</span>
+              <span class="ail-own" data-owner={p.id}>{it.fact ? <Fact fact={it.fact} tag={false}>{it.text}</Fact> : it.text}</span>
               {it.note && <span class="ail-note">{it.note}</span>}{it.tag && <span class="ail-tag">{it.tag}</span>}
             </li>
           ))}
