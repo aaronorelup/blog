@@ -19,14 +19,15 @@ function whenQuiet(fn) {
 }
 
 // A demo is taller than its fallback. Where one grows above what is on screen the browser holds the reader's place;
-// one without scroll anchoring (Safari) doesn't, so there the panel is scrolled by what the demo grew.
+// one without scroll anchoring (Safari) doesn't, so there the panel is scrolled by what the demo grew, unless the post
+// is holding a place itself (data-held: views/post.js land()).
 function hold(el, scroller) {
   if (!scroller || CSS.supports('overflow-anchor: auto')) return null;
   let was = el.offsetHeight;
   const ro = new ResizeObserver(() => {
     const grew = el.offsetHeight - was;
     was += grew;
-    if (grew && el.getBoundingClientRect().bottom - grew <= scroller.getBoundingClientRect().top) scroller.scrollTop += grew;
+    if (grew && !scroller.hasAttribute('data-held') && el.getBoundingClientRect().bottom - grew <= scroller.getBoundingClientRect().top) scroller.scrollTop += grew;
   });
   ro.observe(el);
   return ro;
