@@ -30,7 +30,7 @@ const lengthOf = (i) => (parts[i + 1]?.[0] ?? track.duration) - parts[i][0];
         <a class="mu-more" href={track.page}>{track.action} →</a>
       </div>
     </div>
-    {parts.length > 1 && <ol class="parts" aria-label={`Parts of ${track.title}`} style={`--n:${parts.length}`}>
+    {parts.length > 1 && <ol class:list={['parts', { many: parts.length > 12 }]} aria-label={`Parts of ${track.title}`} style={`--n:${parts.length};--half:${Math.ceil(parts.length / 2)}`}>
       {parts.map(([at, name], i) => <li style={`flex-grow:${Math.round(lengthOf(i))}`}>
         <a class="part" href={`${track.audio}#t=${Math.floor(at)}`} data-at={at} data-end={parts[i + 1]?.[0] ?? track.duration}
           data-clip={clips && clipUrl(track, clips, i)} data-from={clips?.[i]} data-name={name} title={name} aria-label={`${name}, from ${clock(at)}`}>

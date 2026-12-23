@@ -99,6 +99,10 @@
 .mu-set .room:has(.parts) { --parts:58px; }
 .mu .parts { list-style:none; display:flex; padding:0; height:58px; background:#12111c; }
 .parts li { flex:1 1 0; min-width:min(92px,100% / var(--n)); }
+/* More than twelve take two rows, or their names would not fit. */
+.mu-set .room:has(.many) { --parts:108px; }
+.mu .parts.many { display:grid; grid-template-columns:repeat(var(--half),minmax(0,1fr)); grid-auto-rows:54px; height:108px; }
+.many li { min-width:0; }
 .part {
   position:relative; display:flex; align-items:center; gap:9px; height:100%; padding:0 8px 0 12px; overflow:hidden;
   font-size:13px; line-height:1.2; font-weight:600; border-right:1px solid #35324a; transition:background .18s;

@@ -62,8 +62,8 @@ async function press(track) {
     const { duration, loud, levels, sky } = await measure(file);
     if (track.duration == null) {
       track.duration = Math.round(duration * 100) / 100;
-      const key = `"audio": ${JSON.stringify(track.audio)}`, text = fs.readFileSync(MUSIC, 'utf8').replace(/"audio":(?=")/g, '"audio": ');
-      fs.writeFileSync(MUSIC, text.replace(key, `${key}, "duration": ${track.duration}`));
+      const key = new RegExp(`"audio":\\s*${JSON.stringify(track.audio).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+      fs.writeFileSync(MUSIC, fs.readFileSync(MUSIC, 'utf8').replace(key, (mine) => `${mine}, "duration": ${track.duration}`));
     } else if (Math.abs(duration - track.duration) > 2) {
       console.warn(`${track.title}: music.json says ${track.duration} s, the recording is ${duration.toFixed(2)} s`);
     }
