@@ -3,7 +3,6 @@
 // counts from its data through courseCounts), the lore hub's sections with what each holds, and the next-course slot.
 import { COURSES, NEXT_COURSE, courseCounts, fmtMinutes } from '../../data/courses.js';
 import { COPY } from '../../data/tea.js';
-import { picture } from '../../lib/picture.js';
 import { BASE as LORE_BASE, LORE } from '../../lib/lore.js';
 import { loreHub } from '../../lib/tea.js';
 import TeaChapter from './TeaChapter.astro';
@@ -14,8 +13,6 @@ const facts = (c) => {
   if (c.extra) return [...COPY.loreFacts((LORE.characters || []).length, (LORE.episodes || []).length), lessons];
   return [COPY.lessonsToWatch(n.watchable), lessons, COPY.runtime(fmtMinutes(n.runtimeSeconds))];
 };
-const art = Object.fromEntries(await Promise.all(COURSES.map(async ({ card }) =>
-  [card, await picture(card, 'auto, (max-width: 760px) calc(100vw - 36px), 560px')])));
 const hub = loreHub(LORE, LORE_BASE, COPY.hub);
 ---
 
@@ -24,7 +21,7 @@ const hub = loreHub(LORE, LORE_BASE, COPY.hub);
     {COURSES.map((c) => (
       <li class:list={['tea-plate', `is-${c.slug}`]}>
         <div class="tea-plate-art">
-          <img {...art[c.card]} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+          <img src={c.card} alt="" width="1280" height="720" loading="lazy" decoding="async" />
           <span class="tea-plate-code">{c.code}</span>
         </div>
         <div class="tea-plate-body">
