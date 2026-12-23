@@ -1,7 +1,8 @@
 // scripts/tools/budgets.mjs over a made-up dist/: every row is measured, the heaviest post is named, the ledger's
 // rows are counted, an element's chunk and inlined CSS are weighed (and left out of the post's chrome), so is what
-// Listen loads, a live notebook is never measured, and an over-budget row is reported as over. Then the dist/ the
-// last npm run build wrote: no budget more than 20% over, no hard row over at all (P step 2 builds first).
+// Listen loads, a page's stylesheet weighs the same inlined (inline-css.mjs) as linked, a live notebook is never
+// measured, and an over-budget row is reported as over. Then the dist/ the last npm run build wrote: no budget more
+// than 20% over, no hard row over at all (P step 2 builds first).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -35,8 +36,10 @@ function seed() {
   const season = '<script>(function(){var c={"f":1,"u":2,"c":"/_astro/season.css"}})()</script>';
   put('index.html', page('<main>home</main>', head + season));
   put('ledger/index.html', page(`<ol>${'<li class="row"><a data-ledger-entry>row</a></li>'.repeat(3)}</ol>`, head));
+  // The light post carries its stylesheet in the page, as the build leaves it: CSS all the same, not chrome HTML.
+  const inline = head.replace('<link rel="stylesheet" href="/_astro/site.css">', '<style data-href="/_astro/site.css">body{margin:0}</style>');
   put('ledger/light/index.html', page('<article><style data-ao>ao-big{display:block}\nao-x{display:grid}</style>' +
-    '<nav>chrome</nav><div class="pc-prose"><ao-x>a</ao-x><ao-big>b</ao-big></div></article>', head));
+    '<nav>chrome</nav><div class="pc-prose"><ao-x>a</ao-x><ao-big>b</ao-big></div></article>', inline));
   // Chrome no prose rule removes, made of random bytes so gzip can't shrink it: the heaviest post, over budget.
   const noise = Array.from({ length: 30000 }, (_, i) => ((i * 2654435761) >>> 0).toString(36)).join(' ');
   put('ledger/heavy/index.html', page(`<nav>${noise}</nav><article class="prose">words</article>`, head));

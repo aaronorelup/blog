@@ -1,8 +1,8 @@
 /* The stylesheet of every panel page (layouts/PanelPage.astro) and the homepage (layouts/Home.astro), in cascade order:
-   all a post or notes page links. The other views' own rules (the ledger, its search, projects, about and now,
-   research) are views.css, which those pages and the homepage link after this one, so the overlay adopts no second
-   copy of either and a post page pays for none of them. The homepage's own rules are home.css, which only Home links:
-   no panel page pays for them. */
+   all a post or notes page carries, written into its head by the build (scripts/build/inline-css.mjs). The other
+   views' own rules (the ledger, its search, projects, about and now, research) are views.css, which those pages and
+   the homepage carry after this one, so the overlay adopts no second copy of either and a post page pays for none of
+   them. The homepage's own rules are home.css, which only Home imports: no panel page pays for them. */
 @import './tokens.css';
 @import './base.css';
 @import './chrome.css';

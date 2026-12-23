@@ -4,6 +4,14 @@
    them. fonts.css is written by scripts/tools/fonts.mjs. */
 @import './fonts.css';
 
+/* A title's stand-in until Zen Maru Gothic arrives: the device's bold Arial (or Helvetica) at Zen Maru's width and
+   height, so the page shows its words at once and no line breaks elsewhere when the font takes over. An Android phone
+   has neither and shows Roboto, 1% off as it is. Karla needs none: Arial and Roboto are within 2% of it. */
+@font-face {
+  font-family: 'Zen Maru stand-in'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica-Bold'), local('Helvetica Bold');
+  size-adjust: 93%; ascent-override: 124.7%; descent-override: 31%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00B7, U+2013-2014, U+2018-201D, U+2026;
+}
+
 :root {
   --day-page: rgb(251, 243, 232);       --night-page: rgb(16, 18, 32);
   --day-bg: rgba(251, 243, 232, 0.97);  --night-bg: rgba(21, 23, 38, 0.96);
@@ -29,7 +37,7 @@
   --pc-hover: var(--night-hover); --pc-code: var(--night-code); --pc-scrim: var(--night-scrim);
   --pc-shadow: var(--night-shadow);
 
-  --font-display: 'Zen Maru Gothic', sans-serif;
+  --font-display: 'Zen Maru Gothic', 'Zen Maru stand-in', sans-serif;
   --font-body: Karla, system-ui, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
