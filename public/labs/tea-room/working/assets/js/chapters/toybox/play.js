@@ -39,7 +39,7 @@ export function mountPlay(o) {
   camera.position.set(0, PAINT.HC, 0);
 
   let roomIn = false, alive = true;
-  const room = makeRoom(THREE, scene, renderer, { img: o.img, back: o.back, onBack: () => { dirty = true; o.redraw(); } });
+  const room = makeRoom(scene, renderer, { img: o.img, back: o.back, onBack: () => { dirty = true; o.redraw(); } });
   room.ready.then((ok) => { if (!alive) return; roomIn = true; dirty = true; o.redraw(); if (o.onReady) o.onReady(ok); });
   const world = new World();
   world.planes.push(
@@ -103,8 +103,8 @@ export function mountPlay(o) {
   }
 
   /* -------------------------------------------------------------- the box and what is in it */
-  const box = makeBox(THREE, scene);
-  const shadows = makeShadows(THREE, scene, ROSTER.length + 2);
+  const box = makeBox(scene);
+  const shadows = makeShadows(scene, ROSTER.length + 2);
   const toys = [];
   const rand = rng(7);
   let state = 'closed';      // closed | open | returning
@@ -196,7 +196,7 @@ export function mountPlay(o) {
   layout();
   const CAST = ROSTER.filter((d) => !(phone && d.desk));
   let loaded = false;
-  loadToys(THREE, renderer, scene, CAST, (toy) => {
+  loadToys(renderer, scene, CAST, (toy) => {
     if (!alive) return;
     // (a toy's place in the huddle follows its line in the roster, not the order the models happen to arrive in: so
     // the huddle is the same on every load, and after any scrolling)

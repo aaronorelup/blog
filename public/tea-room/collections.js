@@ -3,6 +3,7 @@
 import { PROJECTS } from 'scenes/projects/data.js'
 import { pictures, skyGroups, shuffleSky } from './art/selection.js'
 import { mountExperiment } from './art/experiment.js'
+import { late } from './late.js'
 export { pictures }
 
 const $ = selector => document.querySelector(selector)
@@ -10,12 +11,34 @@ export const images = '/labs/tea-room/working/assets/img/'
 export const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 export const number = n => String(n).padStart(2, '0')
 const route = slug => '/ledger/' + slug + '/'
+// Every room is on the page from the start, one on top of the other, so the browser sees each
+// picture in all of them as on screen. A room that has not been woken keeps its pictures'
+// addresses in data-src; tour.js wakes it when it is next, or when the visitor sets off for it.
+const awake = new WeakSet()
+// (The set stands in the garden's doorway, tv.js, and still belongs to the television room.)
+const roomOf = el => el.closest('#tv-set') ? $('#tv') : el.closest('main > section')
+const from = section => awake.has($(section)) ? 'src' : 'data-src'
+function picture(img,src) {
+  if (awake.has(roomOf(img))) img.src = src
+  else img.dataset.src = src
+}
+export function wake(section) {
+  if (awake.has(section)) return
+  awake.add(section)
+  for (const img of document.querySelectorAll('main img[data-src]')) {
+    if (roomOf(img) !== section) continue
+    img.src = img.dataset.src
+    delete img.dataset.src
+  }
+  section.dispatchEvent(new Event('wake'))
+}
 const viewer = $('#viewer'), inside = $('#inside')
 const audio = $('#audio')
 let releaseArt
 function show(html, type) {
   releaseArt?.()
   releaseArt=null
+  delete viewer.dataset.picture
   inside.innerHTML = html
   viewer.className = type
   if (!viewer.open) viewer.showModal()
@@ -94,6 +117,14 @@ function television() {
     toggle.setAttribute('aria-label',label)
     toggle.innerHTML=icon(enabled?'pause':'play')
   }
+  // Next door, only the film's first frame. The rest comes as the visitor walks in and it plays.
+  function tune() {
+    const clip=episodes[channel][5]
+    if (!awake.has(room) || !autoplay() || !clip.endsWith('.mp4') || trailer.getAttribute('src')===clip) return
+    trailer.preload=room.matches('.active,.moving')?'auto':'metadata'
+    trailer.src=clip
+  }
+  room.addEventListener('wake',tune)
   const observer=new MutationObserver(changes=>{
     if (changes.some(change=>change.target===root) && automatic!==autoplay()) enabled=automatic=autoplay()
     play()
@@ -110,7 +141,7 @@ function television() {
     channel=i
     set.dataset.channel=i
     set.style.setProperty('--channel',i)
-    $('#still').src=src
+    picture($('#still'),src)
     $('#ep-title').textContent=name+(youtube?'':'  ·  Coming up')
     $('#ep-story').textContent=text
     $('#making').href=slug ? route(slug) : 'https://www.youtube.com/watch?v='+youtube
@@ -128,10 +159,7 @@ function television() {
     trailer.removeAttribute('src')
     trailer.load()
     loop.removeAttribute('src')
-    if (autoplay() && clip.endsWith('.mp4')) {
-      trailer.preload='auto'
-      trailer.src=clip
-    }
+    tune()
     play()
   })
   $('#tv-channel').onclick=()=>channels[(channel+1)%channels.length].click()
@@ -152,8 +180,7 @@ const sets = [
   ["Please Take a Number", 1200, "/labs/please-take-a-number/", "/labs/please-take-a-number/cover.svg", "/media/music/please-take-a-number.mp3", "A director asks a musician to take out beat four. The ticket machine keeps it. They have twenty minutes to get it back."],
   ["Hold That Floor", 1200, "/labs/hold-that-floor/", "/labs/hold-that-floor/cover.svg", "/media/music/hold-that-floor.mp3", "Two men test a musical elevator. They let the bass go up alone. When they press stop, the elevator stops them. Contains panic and screaming."],
   ["Keep Warm", 1233, "/labs/keep-warm/", "/labs/keep-warm/cover.webp", "/media/music/keep-warm.mp3", "Two people make music in a kitchen at two in the morning while the rice cooks. The fridge is in G and it keeps the saxophone."],
-  ["Leave It In", 1200, "/labs/leave-it-in/", "/labs/leave-it-in/cover.webp", "/media/music/leave-it-in.mp3", "Ollie has all the taste and no hands. Ike can play anything. Something skips in the first minute and they keep it. Contains panic and screaming."],
-  ["Somebody’s Lost a Dog", 1286, "/labs/somebodys-lost-a-dog/", "/labs/somebodys-lost-a-dog/cover.webp", "/media/music/somebodys-lost-a-dog.mp3", "An attendant opens an empty swimming baths before six in the morning. Then something keeps pulling him out of the water. Contains sirens, shouting and a medical emergency. There is no dog."]
+  ["Leave It In", 1200, "/labs/leave-it-in/", "/labs/leave-it-in/cover.webp", "/media/music/leave-it-in-first-cut.mp3", "Ollie has all the taste and no hands. Ike can play anything. Something skips in the first minute and they keep it. Contains panic and screaming."]
 ]
 let selectPart
 export function musicPart(part) { selectPart(part) }
@@ -202,7 +229,7 @@ function music() {
     $('#music-shelf').textContent=mix?'DJ sets  /  Twenty minutes each':'Songs  /  The listening room'
     $('.transport').hidden=!part
     if (!part) {
-      $('#cover').src=songs[0][3]
+      picture($('#cover'),songs[0][3])
       $('#cover').alt='A Bainha do Dia'
       return
     }
@@ -215,7 +242,7 @@ function music() {
       duration=length
       audio.title=title
       if (!same) audio.src=src
-      $('#cover').src=cover
+      picture($('#cover'),cover)
       $('#cover').alt=title+' cover'
       $('#album-name').textContent=title
       $('.listening').textContent=note
@@ -238,7 +265,7 @@ function projects() {
       const p = items[j]
       $('#projects').dataset.feature=p.pic.src
       const action = p.run === 'link' ? '<a class="primary" href="'+p.href+'">'+p.label+' '+icon('out')+'</a>' : '<button class="primary" data-demo="'+p.key+'">'+p.label+' '+icon('play')+'</button>'
-      $('#sample').innerHTML = '<img src="'+p.pic.src+'" alt=""><h3>'+p.name+'</h3><p>'+p.line+'</p><div class="actions">'+action+'<small>'+(p.needs || p.note || (p.mb ? p.mb+' MB' : ''))+'</small></div>'
+      $('#sample').innerHTML = '<img '+from('#projects')+'="'+p.pic.src+'" alt=""><h3>'+p.name+'</h3><p>'+p.line+'</p><div class="actions">'+action+'<small>'+(p.needs || p.note || (p.mb ? p.mb+' MB' : ''))+'</small></div>'
     })
   })
   document.addEventListener('click', e => {
@@ -273,6 +300,7 @@ function experiment(p) {
         <button class="circle" aria-label="Next experiment" id="next-art">${icon('right')}</button>
       </nav>
     </div>`, 'lightbox experiment')
+  viewer.dataset.picture = p.src
   releaseArt = mountExperiment($('.experiment-media'),p)
   $('#prev-art').onclick = () => enlarge(start+(index-start+count-1)%count)
   $('#next-art').onclick = () => enlarge(start+(index-start+1)%count)
@@ -288,6 +316,7 @@ export function enlarge(i) {
   const p = pictures[index]
   if (p.experiment) return experiment(p)
   show('<img src="'+p.src+'" alt="'+p.title+'"><nav><button class="circle" aria-label="Previous artwork" id="prev-art">'+icon('right')+'</button><div><h3>'+p.title+'</h3><small>'+number(index+1)+' / '+pictures.length+'</small> &nbsp; '+(p.slug ? '<a href="'+route(p.slug)+'">How I made it</a> &nbsp; ' : '')+'<button id="all-art" class="link">All art</button></div><button id="next-art" aria-label="Next artwork" class="circle">'+icon('right')+'</button></nav>', 'lightbox')
+  viewer.dataset.picture = p.src
   if (p.motion) {
     const img=inside.querySelector('img')
     const stage=document.createElement('div')
@@ -304,7 +333,7 @@ export function enlarge(i) {
     stage.append(mount)
     let clearWallpaper,clearCast
     releaseArt=()=>{clearWallpaper?.();clearCast?.()}
-    import('./art/wallpapers.js').then(({mountWallpaper})=>{
+    late(()=>import('./art/wallpapers.js')).then(({mountWallpaper})=>{
       if (mount.isConnected) clearWallpaper=mountWallpaper(mount,p.motion)
     }).catch(()=>{controls.firstChild?.remove()})
     stage.onpointermove=e=>{
@@ -323,7 +352,7 @@ export function enlarge(i) {
         enter.disabled=true
         enter.textContent='Setting the stage…'
         try {
-          const {stageCast}=await import('./cast.js')
+          const {stageCast}=await late(()=>import('./cast.js'))
           if (!stage.isConnected) return
           const release=await stageCast(stage,controls,calm)
           if (!stage.isConnected) {release();return}
@@ -407,10 +436,27 @@ export function collections() {
   }
   $('#film').addEventListener('watch-film', e => watchFilm(e.detail))
   $('#films').onclick = async () => {
-    const { films } = await import('scenes/film-selection.js')
+    // (the room's own code holds the list, so in the room it is here already)
+    let films
+    try { ({ films } = await late(()=>import('scenes/film.js'),'films')) }
+    catch {
+      show('<h2>Garden cinema</h2><p>The list of films couldn’t load. <a class="link" href="/ledger/every-ai-film-so-far/">Read about them in The Ledger</a></p>','collection')
+      return
+    }
     show('<h2>Garden cinema</h2><div class="grid">'+films.map(c =>
       '<button><img src="'+images+'film/poster/'+c.file+'.webp" alt=""><strong>'+c.title+
       (c.excerpt?' · Excerpt':'')+'</strong><span>'+c.what+'</span></button>').join('')+'</div>', 'collection')
     inside.querySelectorAll('button').forEach((b,i) => b.onclick = () => watchFilm(films[i]))
   }
+}
+// What the visitor had opened when the page had to start again (late.js).
+export function reopen() {
+  let open
+  try {
+    open=sessionStorage.getItem('tea-open')
+    sessionStorage.removeItem('tea-open')
+  } catch { return }
+  if (open==='films') $('#films').click()
+  const i=pictures.findIndex(p=>p.src===open)
+  if (i>=0) enlarge(i)
 }

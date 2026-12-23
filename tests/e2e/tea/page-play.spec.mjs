@@ -49,6 +49,8 @@ test('tea-next-30 one button: an embed shows one paper button and nothing of the
   await press(page, game.key, game.chapter);
   await expect(box.locator('ao-game iframe')).toHaveCount(1);
   await expect(box.locator('.ao-game-load, .ao-game-poster')).toHaveCount(0);
+  // the player the game brings shares a chunk with the post view; the post's hover card, unstyled here, stays out
+  expect(asked.filter((u) => /\/hover\.|\/previews\.json$/.test(u))).toEqual([]);
   await expect(box.locator('[data-room-play]')).toBeHidden();
 });
 
@@ -103,9 +105,9 @@ test('tea-next-31 one thing plays: starting a film pauses a running game, and wi
 });
 
 // Every request the top of the page makes, beside 2.9's list: the HTML, the CSS and the engine (/_astro/), the
-// fonts, the hero's plates and the television's (/tea/hero/, /tea/scenes/hero/), the shared paper and screens, and
-// straight after first paint the room behind the door. The screens' shadow of the next change is the screens'
-// own. Nothing of a scene more than one and a half chapters away.
+// fonts, the tape's loader (/joy/resume.js), the hero's plates and the television's (/tea/hero/, /tea/scenes/hero/),
+// the shared paper and screens, and straight after first paint the room behind the door. The screens' shadow of the
+// next change is the screens' own. Nothing of a scene more than one and a half chapters away.
 test('tea-next-32 weight: the top of the page fetches only what 2.9 lists, and the bytes are printed beside their targets', async ({ page, baseURL }) => {
   const got = [];
   page.on('response', async (r) => {
@@ -118,8 +120,8 @@ test('tea-next-32 weight: the top of the page fetches only what 2.9 lists, and t
   await settle(page);
   await page.waitForTimeout(1000);
   const [hero, door, next] = CHAPTERS;
-  const allowed = [/^\/labs\/tea-room\/engine\/$/, /^\/_astro\//, /^\/fonts\//, /^\/tea\/hero\//, /^\/tea\/shared\//, /^\/favicon/,
-    new RegExp(`^/tea/scenes/(${hero.id}|${door.id})/`), new RegExp(`^/tea/scenes/${next?.id}/shadow\\.webp$`)];
+  const allowed = [/^\/labs\/tea-room\/engine\/$/, /^\/_astro\//, /^\/fonts\//, /^\/joy\/resume\.js$/, /^\/tea\/hero\//, /^\/tea\/shared\//,
+    /^\/favicon/, new RegExp(`^/tea/scenes/(${hero.id}|${door.id})/`), new RegExp(`^/tea/scenes/${next?.id}/shadow\\.webp$`)];
   const extra = got.filter(([u]) => !allowed.some((re) => re.test(u)));
   const total = got.reduce((n, [, b]) => n + b, 0);
   console.log(`first paint and straight after, ${page.viewportSize().width}x${page.viewportSize().height}: ${(total / 1024).toFixed(1)} KB (targets 800 KB + 700 KB; text counted as served, not gzip)`);

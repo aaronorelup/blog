@@ -38,6 +38,7 @@ var EDGE = 600;                                   // how far left of the plate t
 
 export function mount(host, options) {
   var RM = options.reduced, HELD = options.held, section = options.section, marks = options.marks;
+  var late = options.load || function (load) { return load(); };   // (the public tour asks again for code that is gone)
   var root = document.documentElement, alive = true, active = false;
 
   host.innerHTML =
@@ -112,7 +113,7 @@ export function mount(host, options) {
   var W = root.clientWidth, H = window.innerHeight;
   if (RM) useStill();
   else {
-    import('./games-arena.js').then(function (m) { return m.mount(canvas, {}); }).then(function (a) {
+    late(function () { return import('./games-arena.js'); }).then(function (m) { return m.mount(canvas, {}); }).then(function (a) {
       if (!alive) { a.dispose(); return; }
       arena = a;
       canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); arena = null; if (alive) { useStill(); options.redraw(); } });
@@ -125,7 +126,7 @@ export function mount(host, options) {
   }
 
   // the second world: its stills and depth come with the chapter, its footage only when the reader is near it
-  import('./games-bonk.js').then(function (m) {
+  late(function () { return import('./games-bonk.js'); }).then(function (m) {
     if (!alive) return;
     bonk = m.mount(bonkEl, { lobbyOnly: options.lobbyOnly, reduced: RM, held: HELD, redraw: options.redraw });
     options.redraw();

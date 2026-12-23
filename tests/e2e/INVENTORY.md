@@ -16,6 +16,9 @@ pages from `tests/e2e/targets.json`, which `scripts/tools/element-usage.mjs` rew
 and never pick a live notebook (AO-073, `src/data/exempt.js`). A row whose behaviour is broken on `main` is a
 `test.fail()` and says why under "Broken on main". No row is loosened to get green (P step 9).
 
+A page carries its CSS in its HTML (`scripts/build/inline-css.mjs`), so a spec that fetches a page and looks for a class
+or attribute name in the text takes the `<style>` blocks out first, or it finds the rule and not the element.
+
 ## Core: one player at a time (`core.spec.mjs`)
 
 Pages: any post with media; groups are `ao-compare[sync]`, `ao-cues`, `ao-listen`, `ao-game`; the iframes are the
@@ -102,7 +105,7 @@ notes, `earthlight`'s notes, `nine-claudes-one-painting` today).
 | Behaviour | Listener or attribute | Spec |
 |---|---|---|
 | `labels` name the sides; the divider starts at `start` (50) | `labels`, `start`, `aspect` | slider-1 |
-| Keys move the divider | range `input` | slider-2 |
+| Keys move the divider, and each picture keeps to its own side of it | range `input`, `--ao-pos` | slider-2 |
 | A drag moves the divider | range `input` | slider-3 |
 | Full size opens both pictures in the viewer | zoom `click` | slider-4 |
 
@@ -347,7 +350,6 @@ the recording.
 | The walls, the door and the slider work by keyboard: 5 seconds an arrow, 30 a page, and focus never falls off the page. | `house/index.js`, `music-footer.js` | music-13 |
 | The painted buttons of the vending machine play the tape beside them. | `.vend-button`, `music-footer.js` | music-14 |
 | Leave It In's drawer holds what the record has dropped by that second: jumping ahead fills it, going back empties it, and the log follows. | `labs/leave-it-in/room.js`, `score.js` | music-15 |
-| The baths wait for the button, and what is said stays folded away until asked for. | `labs/somebodys-lost-a-dog/index.html` | music-16 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
@@ -374,6 +376,20 @@ that ships none of it skips every row. On the switch `'preview'` the in-season r
 | `?christmas=on` shows the look on any day and `?christmas=off` puts it away, each for the rest of the tab, over the date | the pre-paint script, `sessionStorage` | season-2 |
 | The homepage builds its garden with the winter (`__homeScene.winter`), and with `?christmas=off` the garden as ever | `scripts/home/index.js` → `mount(winter)` | season-3 (skipped on the flat page) |
 | Out of season, or on `'preview'` without `?christmas=on`, nothing of it loads: no mark, no stylesheet, no winter chunk | the pre-paint script | season-4 (skipped on `'on'`) |
+
+## The Barbapapa guide (`strange-signals.spec.mjs`)
+
+| Behaviour | Where | Test |
+|---|---|---|
+| A film page and the home page are there before `app.js`, and nothing moves when it takes over | `[data-painted]`, `scripts/tools/strange-signals-paint.mjs` | guide-1, guide-2 |
+| `#archive` and every other address inside the guide opens its own view; a search reads the whole essays | `render()`, `row.search` | guide-2 |
+| A game's page is fetched when it is opened | `cases.js`, `restoreExperiment` | guide-3 |
+
+## The lore course (`lore.spec.mjs`)
+
+| Behaviour | Where | Test |
+|---|---|---|
+| The tier filter holds from page to page; Back to a page the browser kept shows the filter chosen since | `localStorage['ilmet-tier']`, `pageshow` | lore-1 |
 
 ## Fold this page (`crane.spec.mjs`)
 
@@ -450,7 +466,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | The ledger's copy button puts the feed's address on the clipboard | overlay-11 (desktop: clipboard permissions are Chromium's in Playwright) |
 | A view is fetched on intent only: nothing on idle, the page on the pointer going down, once | overlay-12 |
 | The homepage asks for no picture of a view it isn't showing | overlay-13 |
-| Courses brings its own stylesheets, put before the homepage's, and they apply | overlay-14 |
+| Courses brings its own stylesheets with its page (no trip of their own), put before the homepage's, and they apply | overlay-14 |
 | Opening and closing every view (and a post) leaves the homepage's body and card colours as they were | overlay-15 |
 | A page from another build (`ao-build`) opens as the real page | overlay-16 |
 | Back, or "← LEDGER", from a post finds the ledger filtered (`?topic=`, even one set after it was mounted) and scrolled as it was left | overlay-17 |
@@ -460,7 +476,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | A project's own page ("Start the course", `data-no-fly`) leaves at once from the panel, with no flight | overlay-21 |
 | Ask works again in a ledger mounted afresh: its Turnstile widget goes into the box on screen | overlay-22 |
 | A view opened just after scrolling a post opens at its top: the post keeps its place only in its own history entry | overlay-23 |
-| No view brings a second copy of the site's rules: the homepage links site.css and views.css, so opening the ledger, projects, about, now and a post adopts no stylesheet | overlay-24 |
+| No view brings a second copy of the site's rules: the homepage carries site.css and views.css, so opening the ledger, projects, about, now and a post adopts no stylesheet | overlay-24 |
 | A view in the panel has the colours it has on its own page, by day and by night, and its focused search box looks the same | overlay-25 |
 | While the panel is up the day/night switch sits in its header, clear of the card's corner and the nav, and still switches; it goes back on close | overlay-26 |
 | On a phone the panel's footer is two short lines (under a tenth of the window), every link kept: exactly the feed, the tea room and every elsewhere | overlay-27 (phone) |
@@ -486,6 +502,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | A post link on `/stats` opens its card (`stats.astro` imports `cards/hover.js`) | ledger-13 (desktop) |
 | RSS: one item per listed post, guid = the post URL | pages-1 |
 | `/version.json`'s shape | pages-2 |
+| The first Space, Page Down, End or arrow scrolls a panel page (`#panel-scroll`) before anything was clicked (`scripts/keys.js`); a key typed in a field stays there | pages-12 (desktop) |
 | `/stats` draws the snapshot (`/api/stats` 200) | pages-3 |
 | `/stats` says the numbers aren't connected (503) | pages-4 |
 | The doorway's sort counts each pile up as its dots land, every frame, in its own text node: over the whole sort (watched from the page's first script, since the sort can start as the page loads) the pile buttons never have a node replaced (listen-5), and their figures change | pages-6 |
@@ -494,6 +511,8 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | `/now` shows the newest snapshot of `src/content/now/`, lit in the nav; its History links every snapshot by date, newest first; each `/now/<date>/` shows that snapshot, marks its own row unlinked and points back to `/now` | pages-8 |
 | The note for agents (`chrome/AgentNote.astro`) on `/`, `/ledger/` and a post: an HTML comment first in `<body>` and one `.ao-agent`, `aria-hidden`, at most 1×1 px, nothing focusable in it, never hidden by `display` or `visibility`, outside every `[data-panel-view]`, article and search body; the overlay never mounts a fetched page's (overlay-2) | pages-9 |
 | `/llms.txt` names every listed post's Markdown twin (the live notebook by its page); a post's head links its `.md` twin and `/llms.txt`, and the twin is that post | pages-10 |
+| Every script a post and the ledger run up front is named in the page's head (`scripts/build/page-scripts.mjs`); hovering a link fetches nothing, pressing it fetches the page the click opens (`scripts/ahead.js`) | pages-11 (the press: desktop) |
+| A page drawn ahead or kept for Back opens in the day/night mode chosen on another page meanwhile, its switch's `aria-pressed` with it; a page in view keeps its own (`scripts/mode.js`) | pages-13 |
 
 ## The post page (`post.spec.mjs`)
 
@@ -508,9 +527,11 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | Every listed post shares an absolute `/og/<slug>.jpg?v=` card, 1200×630 JPEG under 150 KB, as `og:type article` | post-7 (desktop: built files) |
 | RSS categories are the topic label, then the project labels | post-8 (desktop: built files) |
 | A wide picture in `<ao-compare>` holds its ratio before it loads, so the page doesn't jump | post-9 |
+| A post's pictures come as wide as their slot needs (`srcset`), and a video below the opening gets its poster and its preload as the reader comes within a screen of it (`_core/later.js`) | post-14 |
 | Reload, and Back with and without the page cache, put `#panel-scroll` back where the reader was, on a long post with components | post-10 |
 | The notes page is the post view without the short version, Read next or older/newer; its way back is the short version | post-11 |
 | Every fenced code block in a post or notes page gets a Copy button beside it (not in the `<pre>`, not in a component) that puts the code on the clipboard (`scripts/post/copy.js`) | post-12 (Chromium) |
+| `<ao-slider>`, `<ao-compare>` and `<ao-shots>` take the place they end up with before their scripts arrive (`--ao-cols` and `--ao-aspect` from the build, `scripting: enabled` rules in their style.css); a slider's two pictures are both fetched and shown before its script, and stack if none comes in ten seconds | post-13 (desktop) |
 
 ## Search and Ask RAG Goobie (`search.spec.mjs`)
 
@@ -648,7 +669,7 @@ picks (`src/data/tea-picks.json`), the registry and `COPY.room`. The live notebo
 | A window fetches only its own composition's pictures, the scene on screen first, and the other after a turn | tea-next-27 |
 | Book mode fetches no picture only the stage draws | tea-next-28 |
 | On a slow network the first paint is a picture and nothing shifts from load to settled | tea-next-29 |
-| One button: an embed shows one paper button and nothing of the thing before a press; a game mounts with none of its own; a machine opens in a sheet, the wheel over its paper or its machine never scrolls the page, and Esc closes it | tea-next-30 (two tests) |
+| One button: an embed shows one paper button and nothing of the thing before a press; a game mounts with none of its own and brings no post hover card; a machine opens in a sheet, the wheel over its paper or its machine never scrolls the page, and Esc closes it | tea-next-30 (two tests) |
 | One thing plays: a film pauses a running game; with `?still=1` no video plays (loops: added with the first loop) | tea-next-31 |
 | Weight: the top of the page fetches only 2.9's list; the bytes printed | tea-next-32 |
 | 3D stays lazy: no `three`, GLTFLoader or `.glb` at load, live, reduced motion, Save-Data, no WebGL | tea-next-33 |

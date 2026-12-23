@@ -1,11 +1,12 @@
 // The homepage overlay: a scene card's link grows the panel (PanelChrome around an empty [data-panel-host]), which
 // shows the route's view (routes.js), fetched from its real page (load-view.js), a fresh copy each time run by its
 // module as on its page (views/index.js mountView). It owns the panel's history, Esc, resize, the links that open in
-// it and prefetch on intent. The scene follows it with onPanel(fn): 'open' (growing, or open: no input), 'covered'
-// (it fills the window: nothing to draw), 'closing', 'closed'; and leaves through closePanel() when it flies out.
+// it and prefetch on intent (ahead.js: the links it doesn't open). onPanel(fn) tells the scene 'open' (growing, or open:
+// no input), 'covered' (it fills the window: nothing to draw), 'closing' or 'closed'; closePanel() when it flies out.
 import { appear, fit, grow, shrink } from './frame.js';
 import { load, prefetch } from './load-view.js';
-import { routeOf } from './routes.js';
+import { OPENED, routeOf } from './routes.js';
+import { ahead } from '../../ahead.js';
 import { targetOf } from '../../post/target.js';
 import { mountView } from '../../views/index.js';
 
@@ -182,6 +183,7 @@ export function mountOverlay() {
   addEventListener('keydown', onKey);
   addEventListener('resize', () => { if (isOpen()) fit(); });
   addEventListener('popstate', onPop);
+  ahead(OPENED);
   const route = routeOf(location.href);
   if (route) open(route, null, false);
 }

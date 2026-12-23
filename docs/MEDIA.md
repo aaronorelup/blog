@@ -40,3 +40,9 @@ never deleted (a rolled-back deploy still finds its audio), not in the manifest.
 `<AO-###>-96.webp` (6 KB), from the agent kit's icon recipe. Project pictures: `public/media/projects/<name>.webp`,
 640x360, 60 KB, from the project's own media. Share cards (`/og/<slug>.jpg`) are drawn by the build
 (`src/lib/og/`); a new design bumps `V` in `src/lib/og/image.js`.
+
+Commit the full-size picture only: the build makes the smaller WebP copies and the browser picks one. The smallest is
+exactly as wide as the picture's slot (720 px in a post's column, 353 px in a pair): a copy a little wider is shrunk by
+the browser and blurs. A post's pictures get them with no markup. An `.astro` component asks with `picture(src, sizes)`
+(`src/lib/picture.js`), a page built by hand in `public/` with `<img src="a/x.webp" data-copies="<sizes>">`; end `sizes`
+with the slot's width on a wide screen (`..., 280px`). The viewer opens the original.

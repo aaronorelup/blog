@@ -7,6 +7,9 @@ with no tag. `npm run check` reports an element folder with no section here.
 Keep each block free of blank lines, or Markdown ends the HTML block early. Captions carry facts, not scores. Without
 JS every component falls back to its plain children (the table, the videos, the list).
 
+Write `poster` and `preload` on a video as usual. The build holds them back on every video below the post's opening, and
+the page puts them back a screen before the reader gets there (`_core/later.js`). Without JS such a video shows no still.
+
 ## <ao-ask>
 
 Questions put to an AI agent, each with the tool call it became and what came back, so a reader sees what a connection can answer and can take the question for their own.
@@ -191,7 +194,8 @@ One subject run through a grid of settings (a method per row, a target per colum
 
 ## <ao-model>
 
-A GLB the reader can turn around. Attributes: `src`, `poster`, `size`, `label`, `ratio="wide"`.
+A GLB the reader can turn around. Attributes: `src`, `poster`, `size`, `label`, `ratio="wide"`. Nothing loads before
+the click; then the model and one script come together. It draws only while it is on screen and something moved.
 
 ```html
 <ao-model src="/media/x/model.glb" poster="/media/x/model.webp" size="2.1 MB" label="X, in 3D"></ao-model>

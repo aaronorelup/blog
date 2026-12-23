@@ -6,11 +6,16 @@ import { AO_STOP } from './player.js';
 import { viewable } from './viewer.js';
 import { zoom } from './zoom.js';
 
-const bestSrc = (img) => {
-  if (img.dataset.full) return img.dataset.full;
-  const set = (img.getAttribute('srcset') || '').split(',').map((s) => s.trim().split(/\s+/))
-    .filter((p) => p[0] && /^\d+w$/.test(p[1] || '')).sort((a, b) => parseInt(b[1], 10) - parseInt(a[1], 10));
-  return set.length ? set[0][0] : img.currentSrc || img.src;
+// The widest file a srcset names: [address, width], or undefined.
+const widest = (img) => (img.getAttribute('srcset') || '').split(',').map((s) => s.trim().split(/\s+/))
+  .filter((p) => p[0] && /^\d+w$/.test(p[1] || '')).map(([src, w]) => [src, parseInt(w, 10)]).sort((a, b) => b[1] - a[1])[0];
+const bestSrc = (img) => img.dataset.full || widest(img)?.[0] || img.currentSrc || img.src;
+// The picture's own size: with a srcset, naturalWidth is the width of its slot in the page, not the file's, and a
+// picture that hasn't loaded yet (further down, paged to from here) has only its tag's width and height.
+const sizeOf = (img) => {
+  const w = img.naturalWidth || +img.getAttribute('width') || 1600, h = img.naturalHeight || +img.getAttribute('height') || 900;
+  const own = widest(img)?.[1] || w;
+  return { w: own, h: (own * h) / w };
 };
 const captionOf = (img) => {
   const cap = img.closest('figure, ao-slider')?.querySelector('figcaption');
@@ -116,7 +121,7 @@ export const viewer = {
     const src = this.list[i];
     const shown = src.currentSrc || src.src;
     const full = bestSrc(src);
-    this.nat = { w: src.naturalWidth || 1600, h: src.naturalHeight || 900 };
+    this.nat = sizeOf(src);
     this.img.alt = src.alt || '';
     this.img.src = shown;
     this.dlg.querySelector('.ao-lb-orig').href = full;

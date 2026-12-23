@@ -1,7 +1,8 @@
 # The music page
 
-`/music/` is one apartment building at two in the morning, cut open. Every release is a room. The newest DJ set is the
-top floor, and floors are counted from the street, so a new set never changes another one's number.
+`/music/` is one apartment building at two in the morning, cut open. Every release is a room. A new DJ set goes
+on the top floor, and floors are counted from the street, so it never changes another one's number. Moving a set does:
+the `notes` name floors, so renumber them.
 
 ## Add a DJ set
 

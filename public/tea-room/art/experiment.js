@@ -1,3 +1,4 @@
+import { late } from '../late.js'
 // Only the open demonstration owns a running player, WebGL context or audio graph.
 export function mountExperiment(stage, p) {
   const still = document.documentElement.classList.contains('still')
@@ -55,10 +56,10 @@ export function mountExperiment(stage, p) {
   host.className = p.relight ? 'light-study' : p.panorama ? 'living panorama' : 'study-host'
   host.append(poster)
   stage.append(host)
-  const load = p.relight ? import('./relight.js').then(m=>m.relight)
+  const load = late(()=>p.relight ? import('./relight.js').then(m=>m.relight)
     : p.panorama ? import('./panorama.js').then(m=>m.mountPanorama)
     : p.strike ? import('./strike.js').then(m=>m.mountStrike)
-    : import('./studies.js').then(m=>m.mountStudy)
+    : import('./studies.js').then(m=>m.mountStudy))
   let release, closed = false
   load.then(mount=>{
     if (!closed) release = mount(host,p)

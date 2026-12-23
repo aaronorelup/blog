@@ -146,7 +146,7 @@ its parts); from 561 px a gutter and a skip-link offset that follow the centred 
 | `src/styles/tea/stage.css` | the stage, poster per mode and shape, canvas fade, readability shade, the `dock` and `flow` layouts, the docked box |
 | `src/scripts/tea/hero/boot.js` | the tiny entry: gating, then `import('./stage.js')` |
 | `src/scripts/tea/hero/stage.js` | `mount(section, stage)`: three, the scene, pin, frame loop, pause, resize, mode (followed from the start of the mount), the lead and the lens shift, a lost context, reduced motion turned on; `window.__teaHero` hook |
-| `src/scripts/tea/hero/three.js` | three and GLTFLoader through the same dynamic imports `<ao-model>` makes, as live bindings (see "three and the shared chunks") |
+| `src/scripts/tea/hero/three.js` | the names the hero uses from three, and GLTFLoader, re-exported so the rest is dropped (see "three and the shared chunks") |
 | `src/scripts/tea/hero/pin.js` | `data-3d` when it moves nothing (`whenPinnable`, `keepPlace`), the layout (`layoutFor`, `dockShare`, `relayout`, the glide), the lead (`leadOf`), progress (`rawOf`), phase and end, the place kept for a reload (`onLeave`, `placeBack`) |
 | `src/scripts/tea/hero/manifest.js` | fetch and normalise the manifest (defaults for every optional field) |
 | `src/scripts/tea/hero/actors.js` | GLB loading (GLTFLoader + MeshoptDecoder), rest positions per screen shape (`orientActors`), props, material overrides, tint, bend |
@@ -369,17 +369,12 @@ Both rig kinds through one mechanism:
 
 ## three and the shared chunks
 
-`three` is one shared chunk (`three.module.*.js`, 166.6 KB gzip) that the homepage scene, `<ao-model>` and the hero
-all use; `GLTFLoader.*.js` is shared with `<ao-model>`. A static `import { X } from 'three'` in the hero adds X to
-that chunk's export list (the hero's eight new names took it from 94 to 102 exports, 101 bytes larger), and a static
-GLTFLoader import turns GLTFLoader's chunk into a shared one; both then re-hash, every chunk that names them re-hashes
-after them, and the homepage downloads three again after the deploy. So `src/scripts/tea/hero/three.js` reaches
-three and GLTFLoader through the same dynamic imports `<ao-model>` makes (`import('three')`, the namespace it already
-exports, and `import('three/examples/jsm/loaders/GLTFLoader.js')`) and fills live bindings once; `stage.js` awaits
-`loadThree()` first, and no hero module makes a three object at its top level. Built against an untouched build of
-the branch the hero joined: `three.module` and `GLTFLoader` byte-identical, no other main-site chunk renamed.
-**Keep it that way: never `import ... from 'three'` in `src/scripts/tea/hero/`, import from `./three.js`** (and add a
-name to its list). A top-level `await import('three')` there instead re-splits the whole site's chunks.
+The site's bundled pages that draw in 3D share one three chunk, and the bundler keeps in it only the names somebody
+imports. One `import('three')`, or `THREE` handed around as a value, keeps the whole library: 659 KB instead of 543 on
+2026-12-23, 166 KB gzip instead of 136, with the same scenes on the page. So `src/scripts/tea/hero/three.js`
+re-exports by name what the hero uses, `src/elements/ao-model/three.js` what `<ao-model>` uses, and each is reached
+through a dynamic import of the file that needs it, never of three itself. **Never `import('three')` or
+`import * as THREE` in `src/`; add the name to the list.** `stage.js` still awaits `loadThree()`, which is ready at once.
 
 ## Running it
 
@@ -414,8 +409,8 @@ and restores the poster.
   which is 22.4 KB of it, 6.1 KB gzip; the actor swap added 1,181 B, 410 B gzip; the portrait camera path and the
   leave-the-page grace 301 B more; the loads tried again, the pictures uploaded at the mount and freed at the dispose
   1,349 B, 419 B gzip). Loads only after first paint, only on the 3D path.
-- It also loads `three.module.*.js` (166.6 KB gzip) and `GLTFLoader.*.js` (13.1 KB gzip), byte-identical to the
-  chunks the site already ships, so cached for anyone who has seen the homepage or a post with a model.
+- It also loads the shared `three.module.*.js` (166.6 KB gzip then; see "three and the shared chunks" for now) and
+  `GLTFLoader.*.js` (13.1 KB gzip), cached for anyone who has seen a post with a model.
 - Files on the 3D path per visit (2026-11-12, without the characters): 829,282 B (the one model, `tv_rig.glb`
   229,364 B; the four picture layers 594,260 B, the other mode's two among them fetched after the first frame; the
   manifest 5,658 B, 1.6 KB gzip) plus the one poster (41 to 76 KB: tall 40,772 / 54,080 B, wide 57,464 / 76,258 B,

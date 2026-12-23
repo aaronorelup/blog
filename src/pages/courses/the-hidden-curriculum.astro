@@ -18,6 +18,7 @@
 // rows, so `rebuilt` is false there and the lines that describe the rebuild stay out (the page may deploy first).
 import PanelPage from '../../layouts/PanelPage.astro';
 import Coin from '../../components/courses/Coin.astro';
+import { picture } from '../../lib/picture.js';
 import LessonList from '../../components/courses/LessonList.astro';
 import '../../styles/courses.css';
 import { COURSES, fmtDuration, fmtMinutes, courseCounts, isLegacyRow } from '../../data/courses.js';
@@ -44,6 +45,7 @@ const legacyBySlug = Object.fromEntries(rows.filter(isLegacyRow).map((l) => [l.s
 const watchable = rows.filter((l) => l.status === 'published' && !l.coveredBy);
 const feature = (d.latest && !d.latest.coveredBy && d.latest) || watchable[watchable.length - 1];
 const start = watchable[0];
+const plate = await picture('/courses/the-hidden-curriculum/engine/assets/teahouse-night.jpg', '(max-width: 900px) calc(100vw - 36px), 520px');
 const modulesByN = Object.fromEntries(d.modules.map((m) => [m.n, m]));
 const subtitle = (name) => {
   const rest = name.includes(':') ? name.split(':').slice(1).join(':').trim() : '';
@@ -161,7 +163,7 @@ const faq = [
 
       {feature && (
         <a class="hc-feature" href={feature.url} aria-label={`Watch lesson ${shownId(feature)}${isLegacyRow(feature) ? ' (legacy)' : ''}: ${feature.title}, ${fmtDuration(feature.duration)}`}>
-          <img src="/courses/the-hidden-curriculum/engine/assets/teahouse-night.jpg" alt="" width="1920" height="1080" decoding="async" />
+          <img {...plate} alt="" width="1920" height="1080" decoding="async" />
           <span class="hc-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="rgb(240,192,106)" /></svg></span>
           <span class="hc-cap">
             <span><small>Latest lesson · {shownId(feature)}{isLegacyRow(feature) && ' · Legacy'}</small><strong>{feature.title}</strong></span>

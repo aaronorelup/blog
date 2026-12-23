@@ -158,18 +158,19 @@ test('overlay-3 post A, post B, back to A and on to C: every component works on 
 });
 
 test('overlay-4 a lost component chunk still ends on a working post', async ({ page }) => {
-  // A deploy since the homepage loaded: the first chunk the post's view module asks for is gone, so mountView's lazy()
-  // opens the real page, which comes from the new build and names new chunks. Here those are the same files under
-  // ?deploy=2 (WebKit would otherwise hand the real page the failure it keeps for the old name). Vite 8 quotes a
-  // dynamic import's specifier with backticks, the others with double quotes.
+  // A deploy since the homepage loaded: the first chunk the post brings is gone (its preload fails, and so does the
+  // import after it), so mountView's lazy() opens the real page, which comes from the new build and names new chunks.
+  // Here those are the same files under ?deploy=2 (WebKit would otherwise hand the real page the failure it keeps for
+  // the old name). Vite 8 quotes a dynamic import's specifier with backticks, the others with double quotes.
   await home(page);
   await openLedger(page);
   let lost = null;
   await page.route(/\/_astro\/[^/?]+\.js$/, (r) => {
-    lost = new URL(r.request().url()).pathname;
-    return r.fulfill({ status: 404, body: '' });
-  }, { times: 1 });
-  const renamed = (text) => text.replace(/((?:src=|from|import\()\s*["'`](?:\/_astro\/|\.\/)[^"'`]+\.js)(["'`])/g, '$1?deploy=2$2');
+    const asked = new URL(r.request().url()).pathname;
+    lost ??= asked;
+    return asked === lost ? r.fulfill({ status: 404, body: '' }) : r.fallback();
+  });
+  const renamed = (text) => text.replace(/((?:src=|href=|from|import\()\s*["'`](?:\/_astro\/|\.\/)[^"'`]+\.js)(["'`])/g, '$1?deploy=2$2');
   await page.route(`**${modelPost}`, async (r) => {
     if (r.request().resourceType() !== 'document') return r.fallback();
     const response = await r.fetch();
@@ -193,10 +194,11 @@ test('overlay-4b a lost post component chunk opens the real page at once, withou
   await openLedger(page);
   let lost = null;
   await page.route(/\/_astro\/element\.[^/?]+\.js$/, (r) => {
-    lost = new URL(r.request().url()).pathname;
-    return r.fulfill({ status: 404, body: '' });
-  }, { times: 1 });
-  const renamed = (text) => text.replace(/((?:src=|from|import\()\s*["'`](?:\/_astro\/|\.\/)[^"'`]+\.js)(["'`])/g, '$1?deploy=2$2');
+    const asked = new URL(r.request().url()).pathname;
+    lost ??= asked;
+    return asked === lost ? r.fulfill({ status: 404, body: '' }) : r.fallback();
+  });
+  const renamed = (text) => text.replace(/((?:src=|href=|from|import\()\s*["'`](?:\/_astro\/|\.\/)[^"'`]+\.js)(["'`])/g, '$1?deploy=2$2');
   await page.route(`**${modelPost}`, async (r) => {
     if (r.request().resourceType() !== 'document') return r.fallback();
     const response = await r.fetch();
@@ -378,11 +380,13 @@ test('overlay-13 the homepage asks for no picture of a view it isn’t showing',
 
 test('overlay-14 Courses brings its own stylesheet, put before the homepage’s', async ({ page }) => {
   const sheetsOf = async (url) => [...(await (await page.request.get(url)).text())
-    .matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+    .matchAll(/<style data-href="([^"]+)"/g)].map((m) => m[1]);
   const own = await sheetsOf('/');
   const brought = (await sheetsOf('/courses/')).filter((h) => !own.includes(h));
   expect(brought.length).toBeGreaterThan(0);
-  const linked = () => page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => new URL(l.href).pathname));
+  const asked = [];
+  page.on('request', (r) => r.resourceType() === 'stylesheet' && asked.push(new URL(r.url()).pathname));
+  const linked = () => page.evaluate(() => [...document.querySelectorAll('style[data-href]')].map((s) => s.dataset.href));
   await home(page);
   expect((await linked()).filter((h) => brought.includes(h))).toEqual([]);
   await openFrom(page, '/courses/');
@@ -394,6 +398,7 @@ test('overlay-14 Courses brings its own stylesheet, put before the homepage’s'
   }
   // Its rules apply: a course row is laid out by courses.css, as on /courses/.
   await expect(panel(page).locator('.cv-row').first()).toHaveCSS('display', 'grid');
+  expect(asked, 'it came with the page: no trip of its own').toEqual([]);
 });
 
 test('overlay-15 opening and closing every view leaves the homepage’s colours as they were', async ({ page }) => {
@@ -576,12 +581,13 @@ test('overlay-23 a view opened just after scrolling a post opens at its top, not
   expect(await page.evaluate(() => history.state?.scroll)).toBeUndefined();
 });
 
-test('overlay-24 no view brings a second copy of the site’s rules: the homepage already links them', async ({ page }) => {
+test('overlay-24 no view brings a second copy of the site’s rules: the homepage already carries them', async ({ page }) => {
   await home(page);
   const adopted = [];
   page.on('request', (r) => r.resourceType() === 'stylesheet' && adopted.push(new URL(r.url()).pathname));
-  // Linked sheets: a post's article carries its components' own CSS in a <style> of its own (ElementStyles).
-  const sheets = () => page.evaluate(() => [...document.styleSheets].filter((s) => s.href).length);
+  // The pages' sheets (<style data-href>): a post's article carries its components' own CSS in a <style> of its own
+  // (ElementStyles).
+  const sheets = () => page.evaluate(() => document.querySelectorAll('style[data-href]').length);
   const before = await sheets();
   await openLedger(page);
   for (const key of ['projects', 'about', 'now', 'ledger']) {

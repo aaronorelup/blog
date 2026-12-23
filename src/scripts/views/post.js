@@ -13,9 +13,6 @@ import { bind as listen } from '../read-aloud/listen.js';
 
 const MOVES = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
 
-// The hover card on post links opens only under a mouse, so a phone never loads it.
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) lazy(() => import('../cards/hover.js'));
-
 // Where the reader lands once the components have drawn: each loads its own chunk and often draws after the load
 // event, when the browser has already scrolled to the #heading, and a chart is rarely as tall as the table it replaces.
 // After a Reload or a Back that missed the page cache, where they were (only #panel-scroll scrolls, and browsers keep
@@ -54,7 +51,11 @@ function land(root, drawn) {
   };
 }
 
+// The hover card on post links opens only under a mouse, so a phone never loads it. Loaded here, not as this module
+// is: importing hover.js mounts it on the whole page, and the tea room, which has no style for the card, gets this
+// module too, in the chunk its games' player is in (scripts/build/page-scripts.mjs CHUNKS).
 export function article(root, fallbackUrl) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) lazy(() => import('../cards/hover.js'));
   const unmounts = [contents(root), details(root), copy(root), land(root, enhance(root, fallbackUrl))];
   return () => unmounts.forEach((unmount) => unmount());
 }

@@ -12,7 +12,9 @@ export function highlight(article, url = new URL(location.href)) {
   const hs = url.searchParams.get('hs');
   const hl = url.searchParams.get('hl');
   if (!hs && !hl) return;
-  const { text, nodes } = flatten(section(article, decodeURIComponent(url.hash.slice(1))));
+  let id = url.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* as written */ }
+  const { text, nodes } = flatten(section(article, id));
   const ranges = (hs && sentenceOf(text, hs)) || (hl ? wordsOf(text, hl) : []);
   const marks = ranges.reverse().flatMap(([s, e]) => wrap(nodes, s, e)).reverse();
   if (!marks.length) return;

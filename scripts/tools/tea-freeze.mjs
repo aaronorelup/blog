@@ -108,6 +108,8 @@ function rewriteHtml(html, { map, dirs, base, dist, address, from, commit }) {
     let changed = false;
     const parts = attrs.map((a) => {
       if (a.value === undefined) return a.raw;
+      // An inlined sheet's name (scripts/build/inline-css.mjs) is for the live homepage's overlay: a copy has no use for it.
+      if (tag === 'style' && a.name === 'data-href') { changed = true; return ''; }
       let v = a.value;
       if ((tag === 'meta' && named === 'og:url' && a.name === 'content') || (tag === 'link' && rel === 'canonical' && a.name === 'href')) {
         v = SITE + address + '/';

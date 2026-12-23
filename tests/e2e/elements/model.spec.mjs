@@ -11,6 +11,8 @@ test('model-1 nothing loads before the click, then the canvas renders the model'
   const btn = el.locator('.ao-model-load');
   await expect(btn).toHaveText(new RegExp('Turn it around in 3D' + (size ? '.*' + size.replace(/[.()]/g, '\\$&') : '')));
   await expect(el.locator('canvas')).toHaveCount(0);
+  // The poster holds its place before its file arrives, and is the smaller copy the page names.
+  expect(await el.locator('img.ao-model-poster').evaluate((i) => [i.width > 0 && i.hasAttribute('width') && i.hasAttribute('height'), i.src.endsWith(i.closest('ao-model').getAttribute('poster'))])).toEqual([true, true]);
   const glb = page.waitForResponse((r) => r.url().endsWith('.glb'));
   await btn.click();
   expect((await glb).status()).toBe(200);

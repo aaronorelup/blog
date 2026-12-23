@@ -1,14 +1,17 @@
 // Every spec imports `test` and `expect` from here. Each browser context answers /api/* and /cdn-cgi/trace from
 // recorded shapes (fixtures/api.json; `test.use({ api: { '/api/stats': 'stats-503' } })` picks another; a shape with
-// `sse` is RAG Goobie's event stream) and, off the live site, fetches media and /read/* GETs from
-// https://aaronorelup.com. No run posts to the live API.
+// `sse` is RAG Goobie's event stream) and, off the live site, fetches what the Worker serves from R2 (every other path of
+// wrangler.jsonc's run_worker_first) from https://aaronorelup.com; so does `request`'s get. No run posts to the live API.
 import fs from 'node:fs';
 import { test as base, expect } from '@playwright/test';
 
 export { expect };
 export const LIVE = 'https://aaronorelup.com';
-const MEDIA = /\.(mp4|m4v|webm|mov|mp3|m4a|aac|wav|ogg|oga|opus|flac|m3u8|ts)$/i;
 const here = (f) => new URL(f, import.meta.url);
+const FIRST = /"run_worker_first":\s*\[([^\]]*)\]/.exec(fs.readFileSync(here('../../wrangler.jsonc'), 'utf8'))[1];
+// The paths the Worker answers from R2: `astro preview` has no such file, or an old copy.
+const MEDIA = new RegExp('^(?:' + FIRST.match(/(?<=")\/[^"]+(?=")/g).filter((p) => !p.startsWith('/api/'))
+  .map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*')).join('|') + ')$', 'i');
 const SHAPES = JSON.parse(fs.readFileSync(here('fixtures/api.json'), 'utf8'));
 const DEFAULTS = { 'GET /api/reads': 'reads-200', 'POST /api/reads': 'reads-204', 'GET /api/stats': 'stats-200',
                    'GET /api/session': 'session-on', 'POST /api/session': 'session-mint', 'GET /api/search': 'search-200',
@@ -68,11 +71,17 @@ function answer(route, picks) {
 
 export const test = base.extend({
   api: [{}, { option: true }],
+  request: async ({ request, baseURL }, use) => {
+    const get = request.get.bind(request);
+    const live = (url) => new URL(baseURL).origin !== LIVE && url.startsWith('/') && MEDIA.test(new URL(url, LIVE).pathname);
+    request.get = (url, options) => get(live(url) ? LIVE + url : url, options);
+    await use(request);
+  },
   context: async ({ context, baseURL, api }, use) => {
     const origin = new URL(baseURL).origin;
     const ours = (u) => u.origin === origin;
     if (lo > 0) await context.route((u) => u.origin === LIVE && MEDIA.test(u.pathname), async (r) => { await late(); await r.fallback(); });
-    if (origin !== LIVE) await context.route((u) => ours(u) && (MEDIA.test(u.pathname) || u.pathname.startsWith('/read/')), forward);
+    if (origin !== LIVE) await context.route((u) => ours(u) && MEDIA.test(u.pathname), forward);
     await context.route((u) => ours(u) && (u.pathname.startsWith('/api/') || u.pathname === '/cdn-cgi/trace'), (r) => answer(r, api));
     await use(context);
   },

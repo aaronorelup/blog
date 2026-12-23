@@ -128,6 +128,7 @@ ao-timeline time {
   text-transform: uppercase;
   color: var(--ao-c);
 }
+ao-timeline li[data-lane-idx='1'] .ao-tl-who { color: var(--pc-lit, var(--pc-head)); }
 ao-timeline li[data-lane-idx='3'] .ao-tl-who { color: var(--pc-soft); }
 .pc-prose ao-timeline .ao-tl-body p,
 ao-timeline .ao-tl-body p {

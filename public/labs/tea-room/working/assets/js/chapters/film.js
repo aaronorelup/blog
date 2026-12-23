@@ -10,6 +10,7 @@
    moves by itself) and which moment of the reel is on (the light). ?m=3 picks the moment a held frame shows. */
 import { REEL } from './film-reel.js';
 import { films, drawingOn, projectorControls } from './film-selection.js';
+export { films };                                  // (the public tour's list of them)
 import { PW, PH, FOCUS, FILM_UV, GLOW, homography, carry, clothH, FILMQ, FILM_MID, FILM_HGT, JOIN, diveEnd, arenaAt } from './join.js';
 
 var IMG = new URL('../../img/', import.meta.url).href;

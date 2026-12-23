@@ -146,7 +146,7 @@ function load(index,play=false,fromHash=false){
   document.documentElement.style.setProperty('--horizon',color);
   $('sun').setAttribute('cx',440-idx*28);
   $('sun').setAttribute('cy',90-Math.round(Math.sin(idx*Math.PI/8)*44));
-  $('art').src=w.poster;
+  $('art').sizes=$('art').clientWidth*Math.min(1.4,2/devicePixelRatio)+'px';$('art').srcset='../play/small/night-shift-'+w.id+'.webp 800w, '+w.poster+' 1200w';$('art').src=w.poster;
   $('scene').href=$('visit').href=w.page;
   $('scene').setAttribute('aria-label','Open '+w.title+' · Interactive scene');
   $('download').href=w.audio;$('download').download=w.id+' - '+w.title+'.mp3';
