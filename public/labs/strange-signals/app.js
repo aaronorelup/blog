@@ -2857,11 +2857,6 @@ window.installFundamentals=(host,api)=>{
       }
       function start() {
         if (!active || !box.isConnected || document.hidden) return;
-        const html = string(window.testCases?.[id]);
-        if (!html.trim()) {
-          hint.textContent = 'This game isn’t available yet.';
-          return;
-        }
         observer?.disconnect();
         screen.replaceChildren();
         tools.replaceChildren();
@@ -2873,7 +2868,7 @@ window.installFundamentals=(host,api)=>{
         frame.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'");
         frame.referrerPolicy = 'no-referrer';
         hint.textContent = 'Loading the game…';
-        window.restoreExperiment(id, html).then(async scene => {
+        window.restoreExperiment(id).then(async scene => {
   await new Promise(resolve=>{
             const waitForStage=()=>{
               if(!frame.isConnected||frame.clientWidth>1&&frame.clientHeight>1)resolve();
@@ -3000,7 +2995,7 @@ window.installFundamentals=(host,api)=>{
         add(controls, 'strong', '', 'How to play ');
         controls.append(data.controls);
       }
-      if (string(window.testCases?.[id]).trim()) player(main, id, name);
+      if (records.includes(data)) player(main, id, name);
       else add(main, 'p', 'ex-hint', 'This game isn’t available yet.');
       const notes = add(article, 'aside', 'ex-notes');
       for (const [key, label] of [['review','What worked'], ['visual','What to look for'], ['audio','What to listen for'], ['limitations','Limits of this version']]) {
@@ -3236,8 +3231,8 @@ window.installFundamentals=(host,api)=>{
  const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'');
  const rows=films.map(f=>{
     const [date,cc,short,group,aliases]=data.records[f.id]||[],year=(date||f.date||'').slice?.(0,4)||'';
-    const search=norm([f.id,f.jp,f.title,f.hook,year,short,aliases,f.tags,...f.body,...f.shots,JSON.stringify(f.music),JSON.stringify(f.visual),f.connection?.title].join(' '));
-    return {f,year,cc,group,search};
+    let search;   // folded on the first search: all 109 essays are a long task while the page is still arriving
+    return {f,year,cc,group,get search(){return search??=norm([f.id,f.jp,f.title,f.hook,year,short,aliases,f.tags,...f.body,...f.shots,JSON.stringify(f.music),JSON.stringify(f.visual),f.connection?.title].join(' '))}};
  });
  const years=[...new Set(rows.map(x=>x.year).filter(Boolean))].sort().reverse();
  const favkey='signal-favorites-v1';
@@ -3265,7 +3260,7 @@ window.installFundamentals=(host,api)=>{
  const pageSize=12;
  function matching(){
     const q=norm(filters.q);
-    const result=rows.filter(({f,year,cc,group,search})=>(!filters.q||search.includes(q))&&(!filters.year||filters.year===year)&&(!filters.group||group?.includes(filters.group))&&(!filters.saved||saved.has(f.id))&&(!filters.cc||cc)&&(!filters.short||f.duration<180));
+    const result=rows.filter(row=>{const {f,year,cc,group}=row;return (!filters.q||row.search.includes(q))&&(!filters.year||filters.year===year)&&(!filters.group||group?.includes(filters.group))&&(!filters.saved||saved.has(f.id))&&(!filters.cc||cc)&&(!filters.short||f.duration<180)});
     if(filters.sort==='early')result.reverse();
     if(filters.sort==='brief')result.sort((a,b)=>a.f.duration-b.f.duration);
     if(filters.sort==='long')result.sort((a,b)=>b.f.duration-a.f.duration);
@@ -3738,6 +3733,8 @@ window.playSeeds={"ideas":[["deadpan","Deadpan Japanese absurdism",["a","b","c",
  function render(){
    const path=alias(location.hash.slice(1)||'home');
    if(path==='main'){main.focus();return}
+   // The page as scripts/tools/strange-signals-paint.mjs wrote it into the HTML: a reader may already be down it.
+   const painted=!!main.querySelector(':scope>[data-painted]');
    if(depart&&path.startsWith('video-'))try{history.replaceState({returnTo:depart},'')}catch{}
    if(tour)try{history.replaceState({tour:+tour},'')}catch{}
    depart='';tour='';
@@ -3759,7 +3756,7 @@ window.playSeeds={"ideas":[["deadpan","Deadpan Japanese absurdism",["a","b","c",
    if(bar){main.insertAdjacentHTML('afterbegin',bar);main.insertAdjacentHTML('beforeend',bar)}
    main.focus({preventScroll:true});
    const focus=host.anchor&&document.getElementById(host.anchor);
-   if(focus)focus.scrollIntoView();else scrollTo(0,0);
+   if(focus)focus.scrollIntoView();else if(!painted)scrollTo(0,0);
  }
  document.addEventListener('click',ev=>{
    const a=ev.target.closest('a[href^="#"]');

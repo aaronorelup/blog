@@ -378,6 +378,14 @@ that ships none of it skips every row. On the switch `'preview'` the in-season r
 | The homepage builds its garden with the winter (`__homeScene.winter`), and with `?christmas=off` the garden as ever | `scripts/home/index.js` → `mount(winter)` | season-3 (skipped on the flat page) |
 | Out of season, or on `'preview'` without `?christmas=on`, nothing of it loads: no mark, no stylesheet, no winter chunk | the pre-paint script | season-4 (skipped on `'on'`) |
 
+## The Barbapapa guide (`strange-signals.spec.mjs`)
+
+| Behaviour | Where | Test |
+|---|---|---|
+| A film page and the home page are there before `app.js`, and nothing moves when it takes over | `[data-painted]`, `scripts/tools/strange-signals-paint.mjs` | guide-1, guide-2 |
+| `#archive` and every other address inside the guide opens its own view; a search reads the whole essays | `render()`, `row.search` | guide-2 |
+| A game's page is fetched when it is opened | `cases.js`, `restoreExperiment` | guide-3 |
+
 ## Fold this page (`crane.spec.mjs`)
 
 The sheet at the end of a listed post (`src/components/post/Crane.astro`, `src/scripts/crane/`). Every test answers
