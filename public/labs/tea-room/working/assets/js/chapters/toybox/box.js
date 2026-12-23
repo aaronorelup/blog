@@ -1,10 +1,12 @@
 /* The toy box itself, made in code: planks, an inked outline like the room's drawing, brass corners, a lid on a
    springy hinge, a warm light inside, and the handful of paper stars that fly when it bursts. */
 
+import * as THREE from 'three';
+
 const BW = 0.58, BH = 0.3, BD = 0.4, TH = 0.024;
 const OPEN = 2.02;   // how far back the lid falls, in radians
 
-function wood(THREE, w, h, o) {
+function wood(w, h, o) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
   let seed = o.seed || 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -37,14 +39,14 @@ function wood(THREE, w, h, o) {
   return t;
 }
 
-export function makeBox(THREE, scene) {
+export function makeBox(scene) {
   const g = new THREE.Group(); scene.add(g);
   const ink = new THREE.MeshBasicMaterial({ color: 0x1d1219, side: THREE.BackSide });
   const mat = (tex) => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.78, metalness: 0, envMapIntensity: 0.5 });
-  const front = mat(wood(THREE, 768, 384, { seed: 3, planks: 3, badge: true }));
-  const side = mat(wood(THREE, 512, 384, { seed: 11, planks: 3 }));
-  const back = mat(wood(THREE, 768, 384, { seed: 17, planks: 3 }));
-  const top = mat(wood(THREE, 768, 512, { seed: 23, planks: 4 }));
+  const front = mat(wood(768, 384, { seed: 3, planks: 3, badge: true }));
+  const side = mat(wood(512, 384, { seed: 11, planks: 3 }));
+  const back = mat(wood(768, 384, { seed: 17, planks: 3 }));
+  const top = mat(wood(768, 512, { seed: 23, planks: 4 }));
   const inside = new THREE.MeshStandardMaterial({ color: 0x4a2a1c, roughness: 0.9, emissive: 0xff9a3c, emissiveIntensity: 0 });
   const brass = new THREE.MeshStandardMaterial({ color: 0xd9a93a, roughness: 0.38, metalness: 0.75, envMapIntensity: 1.2 });
 

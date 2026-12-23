@@ -20,7 +20,7 @@ original Quiet Rain v017 and Fence Vault v025 layers. Panoramas, the light study
 video clips mount only while their respective viewers are open. `gallery.js` begins
 the walk to the tea house during the tilt down, handing the same view to the toy room.
 
-`tour.js` handles navigation and preloading. A wheel gesture or swipe starts
+`tour.js` handles navigation and preloading (see "Weight"). A wheel gesture or swipe starts
 one timed camera move in `journey.js`. The native scrollbar follows at the end. Reduced motion
 and direct entry links such as `#music`, `#sky` and `#learning-2` settle directly on a pose.
 The 13 rooms share a route with an interactive lunar interlude (`moon.js`) between
@@ -39,6 +39,25 @@ Digby on the saucer.
 `evening.jpg` is the sharing image. Check the built page with
 `npm run e2e -- --project=desktop room-tour.spec.mjs`. Use the deployed site to check streaming
 media and the two aliases. The local static preview has no Worker redirects.
+
+### Weight
+
+- **The build bundles it.** `astro dev` serves `public/tea-room/` as plain modules through the page's import map. A
+  build runs `scripts/build/tea-room.mjs`: one chunk a room, only the parts of three the rooms use, minified and
+  hashed under `/_astro/tea-room/`. So a room's file is reached through the map of `import()`s in `tour.js` and its
+  sheet through `sheets.js`; `THREE` is imported by each file that uses it and never passed as a value (that keeps
+  the whole library); and `import.meta.url` still means the source file's own address.
+- **The words are painted first.** `tour.js` waits for the page's first frame before it sets the rooms up, and the
+  garden's three nearest pictures are preloaded so they are there when it does.
+- **Only the next room is fetched.** `preload()` in `tour.js` wakes and mounts the next room once the visitor stands
+  still, and fetches the code of the one after. A link in the directory fetches its room when it is pointed at.
+- **Pictures wait too.** All rooms are stacked on one another, so `loading="lazy"` never waits. A picture outside the
+  garden takes `data-src` in `index.html`, or `picture()` in `collections.js`; `wake()` turns it into `src`. The TV
+  preview streams only when the visitor walks in.
+- **Models are light copies.** Everything in `assets/models/toys/` and the two fighters in `assets/models/games/` are
+  meshopt compressed (`EXT_meshopt_compression`, `KHR_mesh_quantization`) with WebP textures: 1024 px for a big
+  character's base colour, 512 for its other maps and for props. A loader for them needs `setMeshoptDecoder`.
+  `games/props.glb` stays uncompressed: the arena reads its raw positions. The posts keep their own full files.
 
 ## Earlier prototypes and engine notes
 

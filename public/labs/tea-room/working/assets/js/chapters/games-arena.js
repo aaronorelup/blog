@@ -7,6 +7,7 @@
    Nothing here keeps a clock of its own, so any frame can be asked for again and comes out the same. */
 import * as THREE from 'three';
 import { GLTFLoader } from '../../lib/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../../lib/libs/meshopt_decoder.module.js';
 import * as G from './games-glsl.js';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -114,7 +115,7 @@ function loadTile(file, aniso) {
     tex.minFilter = THREE.LinearMipmapLinearFilter; ok(tex);
   }, undefined, bad));
 }
-const loadModel = (file) => new Promise((ok, bad) => new GLTFLoader().load(new URL(file, ROOT).href, ok, undefined, bad));
+const loadModel = (file) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL(file, ROOT).href);
 
 // ------------------------------------------------------------------ materials, by the game's naming contract
 function toonMaterial(src, kind, shared) {

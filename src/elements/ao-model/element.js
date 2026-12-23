@@ -24,13 +24,14 @@ class AoModel extends HTMLElement {
     btn.disabled = true;
     btn.textContent = 'Loading…';
     try {
-      const THREE = await lazy(() => import('three'));
-      const { GLTFLoader } = await lazy(() => import('three/examples/jsm/loaders/GLTFLoader.js'));
-      const { OrbitControls } = await lazy(() => import('three/examples/jsm/controls/OrbitControls.js'));
-      const { RoomEnvironment } = await lazy(() => import('three/examples/jsm/environments/RoomEnvironment.js'));
-      const gltf = await new GLTFLoader().loadAsync(this.getAttribute('src'));
+      // The code and the model's file are asked for together: neither waits for the other's round trip.
+      const src = this.getAttribute('src');
+      const file = fetch(src).then((r) => { if (!r.ok) throw new Error(src + ': ' + r.status); return r.arrayBuffer(); });
+      file.catch(() => {});   // awaited below; here only so a failure during the import is not unhandled
+      const THREE = await lazy(() => import('./three.js'));
+      const gltf = await new THREE.GLTFLoader().parseAsync(await file, src.slice(0, src.lastIndexOf('/') + 1));
       if (!this.isConnected) return;
-      this.mount(THREE, OrbitControls, RoomEnvironment, gltf);
+      this.mount(THREE, gltf);
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Could not load the model. Try again';
@@ -38,7 +39,7 @@ class AoModel extends HTMLElement {
     }
   }
 
-  mount(THREE, OrbitControls, RoomEnvironment, gltf) {
+  mount(THREE, gltf) {
     this.querySelector('.ao-model-poster')?.remove();
     this.querySelector('.ao-model-load')?.remove();
     const canvas = h('canvas', { class: 'ao-model-canvas' });
@@ -52,7 +53,7 @@ class AoModel extends HTMLElement {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
     const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.position.set(2, 3, 2.5);
     scene.add(key, new THREE.HemisphereLight(0xfff4e0, 0x202030, 0.6));
@@ -67,13 +68,16 @@ class AoModel extends HTMLElement {
 
     const camera = new THREE.PerspectiveCamera(32, 1, radius / 50, radius * 50);
     camera.position.set(0, radius * 0.25, radius * 3.4);
-    const controls = new OrbitControls(camera, canvas);
+    const controls = new THREE.OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     controls.autoRotateSpeed = 1.4;
     controls.minDistance = radius * 0.8;
     controls.maxDistance = radius * 8;
     controls.addEventListener('start', () => { controls.autoRotate = false; hint.remove(); });
+    let stale = true;   // the picture on the canvas is not what the scene shows now
+    controls.addEventListener('change', () => { stale = true; });
+    canvas.addEventListener('webglcontextrestored', () => { stale = true; });
 
     const resize = () => {
       const w = this.clientWidth || 600;
@@ -82,21 +86,26 @@ class AoModel extends HTMLElement {
       canvas.style.height = h + 'px';
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      stale = true;
     };
     resize();
     this._ro = new ResizeObserver(resize);
     this._ro.observe(this);
 
-    // Only draw while on screen; a post can hold several of these.
-    let visible = true;
-    this._io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-    this._io.observe(this);
+    // The loop runs only while the model is on screen (a post can hold several of these), and draws only a frame
+    // that differs from the last one: once the reader has taken hold of it and let go, it costs nothing.
     const tick = () => {
       this._raf = requestAnimationFrame(tick);
-      if (!visible) return;
       controls.update();
+      if (!stale) return;
+      stale = false;
       renderer.render(scene, camera);
     };
+    this._io = new IntersectionObserver((seen) => {
+      cancelAnimationFrame(this._raf);
+      if (seen.at(-1).isIntersecting) tick();
+    });
+    this._io.observe(this);
     tick();
     this._dispose = () => {
       cancelAnimationFrame(this._raf);

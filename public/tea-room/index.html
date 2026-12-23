@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/labs/tea-room/working/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/labs/tea-room/working/assets/css/diorama.css">
-<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="room.css" data-room>
 <link rel="stylesheet" href="journey.css">
 <link rel="stylesheet" href="tv.css">
 <link rel="stylesheet" href="cinema.css">
@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="art/studies.css">
 <link rel="stylesheet" href="art/strike.css">
 <link rel="stylesheet" href="cuppa.css">
-<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-ground.webp">
-<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/room.webp">
-<link rel="modulepreload" href="/labs/tea-room/working/assets/lib/three.module.min.js">
+<link rel="preload" as="image" fetchpriority="high" href="/labs/tea-room/working/assets/img/garden-ground.webp">
+<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-sky.webp">
+<link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-mid.webp">
 <script type="importmap">{"imports":{"three":"/labs/tea-room/working/assets/lib/three.module.min.js","scenes/":"/labs/tea-room/working/assets/js/chapters/"}}</script>
 <script type="module" src="tour.js"></script>
 <script type="module" src="cuppa.js"></script>
@@ -111,7 +111,7 @@
     <div class="scenery music-bg"></div>
     <div class="spread">
       <div class="player">
-        <div class="turntable"><div id="sleeves" aria-hidden="true"><img src="/labs/strange-signals/media/records/01-poster-v1.webp" alt=""><img src="/labs/strange-signals/media/gallery/10-v2.webp" alt=""></div><div class="vinyl"></div><img alt="" id="cover"></div>
+        <div class="turntable"><div id="sleeves" aria-hidden="true"><img data-src="/labs/strange-signals/media/records/01-poster-v1.webp" alt=""><img data-src="/labs/strange-signals/media/gallery/10-v2.webp" alt=""></div><div class="vinyl"></div><img alt="" id="cover"></div>
         <div class="transport">
           <button class="circle" id="listen" aria-label="Play"></button>
           <output id="elapsed">0:00</output><input type="range" id="seek" aria-label="Track position" min="0" value="0" step=".1"><output id="duration"></output>
@@ -136,9 +136,9 @@
       </div>
     </div>
     <button id="cuppa" aria-label="A cup of tea on the floor. Something in it is looking at you.">
-      <img src="cup/art/cup.webp" alt="" loading="lazy">
-      <span class="well"><span><img src="cup/art/scope.webp" alt="" loading="lazy"></span></span>
-      <img class="guest" src="cup/art/soggy.webp" alt="" loading="lazy">
+      <img data-src="/tea-room/cup/art/cup.webp" alt="" loading="lazy">
+      <span class="well"><span><img data-src="/tea-room/cup/art/scope.webp" alt="" loading="lazy"></span></span>
+      <img class="guest" data-src="/tea-room/cup/art/soggy.webp" alt="" loading="lazy">
     </button>
   </section>
   <section id="film" data-title="Film" data-guide="Watch the garden cinema reel">
@@ -238,7 +238,7 @@
   </section>
   <section id="now" data-title="Now" data-guide="My latest mix and the tools on my desk">
     <div class="spread">
-      <a class="latest" href="/labs/bless-you-in-advance/"><img loading="lazy" src="/labs/bless-you-in-advance/cover.webp" alt="Play the Bless You in Advance DJ set"><span>Bless You in Advance</span></a>
+      <a class="latest" href="/labs/bless-you-in-advance/"><img data-src="/labs/bless-you-in-advance/cover.webp" alt="Play the Bless You in Advance DJ set"><span>Bless You in Advance</span></a>
       <div class="copy"><p class="eyebrow">On my desk &nbsp; / &nbsp; December 2026</p>
       <h2>Bless You<br><em>in Advance</em></h2>
       <p>I’m trying to tell a story over a whole DJ set. A director asks for music he can walk to. The musician wants to know how long his legs are.</p>

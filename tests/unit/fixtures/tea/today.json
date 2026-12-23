@@ -1,5 +1,5 @@
 {
- "docs/TEA_HERO.md": "229876c81b1da43b83e44f95e65a7e1901977487449522403e28f720be89f22e",
+ "docs/TEA_HERO.md": "82742247fb74b8b0f4be0b7beb5c8774929f74c4ea4ce9cb7aab4dc26845d4f9",
  "public/tea/hero/bg-far-day.webp": "d3cc7de7a4b38aa97f6d2bf0fd572c956611227b62b0c04f6cbac82025883f3f",
  "public/tea/hero/bg-far-night.webp": "f6c1ca7eb2f442f628647b6cee4847582a45a7970da6956bff06163b51b88e40",
  "public/tea/hero/bg-mid-day.webp": "1be8f686aee5b62fdda9e4d4c8265008609a8d8ab25cd991a2d5a95a3bca0844",
@@ -45,7 +45,7 @@
  "src/scripts/tea/hero/motes.js": "5707d791e78d581f6e409cc15329a56d92cfbbc5d98b9b4c81a643566ea2a40d",
  "src/scripts/tea/hero/pin.js": "4aa458c50293db5e79cb6c0c9eac2b49b387c309ff90b2eb5148eb7e68cd6581",
  "src/scripts/tea/hero/stage.js": "64ad10ab292e505b585b6f5c29ec0d2a7ae804decc9ead6e4ce9fb79c42684dc",
- "src/scripts/tea/hero/three.js": "bddf8200e11fb36023c3152be7ced970590e5f7d6cbd471646e805e7937941dd",
+ "src/scripts/tea/hero/three.js": "47c45a95f245022c4464395f106e1d9ed8e29d86166e84fe80ecd2ffa19bcbd0",
  "src/scripts/tea/hero/tracks.js": "dc59687ef410c5f49e83b8264a81758158f01ca278322733d2616a5d4096e905",
  "src/scripts/tea/rail.js": "493e0301347d266d46291d3fd66521dff9727a7c0131508871a6aa8ff72e88b5",
  "src/styles/tea/chapters.css": "9edccc0ef9b50eb941c72e9cc4bef870802290df572fff3067fd362a631fd7ac",

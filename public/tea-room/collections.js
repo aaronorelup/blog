@@ -10,6 +10,27 @@ export const images = '/labs/tea-room/working/assets/img/'
 export const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 export const number = n => String(n).padStart(2, '0')
 const route = slug => '/ledger/' + slug + '/'
+// Every room is on the page from the start, one on top of the other, so the browser sees each
+// picture in all of them as on screen. A room that has not been woken keeps its pictures'
+// addresses in data-src; tour.js wakes it when it is next, or when the visitor sets off for it.
+const awake = new WeakSet()
+// (The set stands in the garden's doorway, tv.js, and still belongs to the television room.)
+const roomOf = el => el.closest('#tv-set') ? $('#tv') : el.closest('main > section')
+const from = section => awake.has($(section)) ? 'src' : 'data-src'
+function picture(img,src) {
+  if (awake.has(roomOf(img))) img.src = src
+  else img.dataset.src = src
+}
+export function wake(section) {
+  if (awake.has(section)) return
+  awake.add(section)
+  for (const img of document.querySelectorAll('main img[data-src]')) {
+    if (roomOf(img) !== section) continue
+    img.src = img.dataset.src
+    delete img.dataset.src
+  }
+  section.dispatchEvent(new Event('wake'))
+}
 const viewer = $('#viewer'), inside = $('#inside')
 const audio = $('#audio')
 let releaseArt
@@ -94,6 +115,14 @@ function television() {
     toggle.setAttribute('aria-label',label)
     toggle.innerHTML=icon(enabled?'pause':'play')
   }
+  // Next door, only the film's first frame. The rest comes as the visitor walks in and it plays.
+  function tune() {
+    const clip=episodes[channel][5]
+    if (!awake.has(room) || !autoplay() || !clip.endsWith('.mp4') || trailer.getAttribute('src')===clip) return
+    trailer.preload=room.matches('.active,.moving')?'auto':'metadata'
+    trailer.src=clip
+  }
+  room.addEventListener('wake',tune)
   const observer=new MutationObserver(changes=>{
     if (changes.some(change=>change.target===root) && automatic!==autoplay()) enabled=automatic=autoplay()
     play()
@@ -110,7 +139,7 @@ function television() {
     channel=i
     set.dataset.channel=i
     set.style.setProperty('--channel',i)
-    $('#still').src=src
+    picture($('#still'),src)
     $('#ep-title').textContent=name+(youtube?'':'  ·  Coming up')
     $('#ep-story').textContent=text
     $('#making').href=slug ? route(slug) : 'https://www.youtube.com/watch?v='+youtube
@@ -128,10 +157,7 @@ function television() {
     trailer.removeAttribute('src')
     trailer.load()
     loop.removeAttribute('src')
-    if (autoplay() && clip.endsWith('.mp4')) {
-      trailer.preload='auto'
-      trailer.src=clip
-    }
+    tune()
     play()
   })
   $('#tv-channel').onclick=()=>channels[(channel+1)%channels.length].click()
@@ -202,7 +228,7 @@ function music() {
     $('#music-shelf').textContent=mix?'DJ sets  /  Twenty minutes each':'Songs  /  The listening room'
     $('.transport').hidden=!part
     if (!part) {
-      $('#cover').src=songs[0][3]
+      picture($('#cover'),songs[0][3])
       $('#cover').alt='A Bainha do Dia'
       return
     }
@@ -215,7 +241,7 @@ function music() {
       duration=length
       audio.title=title
       if (!same) audio.src=src
-      $('#cover').src=cover
+      picture($('#cover'),cover)
       $('#cover').alt=title+' cover'
       $('#album-name').textContent=title
       $('.listening').textContent=note
@@ -238,7 +264,7 @@ function projects() {
       const p = items[j]
       $('#projects').dataset.feature=p.pic.src
       const action = p.run === 'link' ? '<a class="primary" href="'+p.href+'">'+p.label+' '+icon('out')+'</a>' : '<button class="primary" data-demo="'+p.key+'">'+p.label+' '+icon('play')+'</button>'
-      $('#sample').innerHTML = '<img src="'+p.pic.src+'" alt=""><h3>'+p.name+'</h3><p>'+p.line+'</p><div class="actions">'+action+'<small>'+(p.needs || p.note || (p.mb ? p.mb+' MB' : ''))+'</small></div>'
+      $('#sample').innerHTML = '<img '+from('#projects')+'="'+p.pic.src+'" alt=""><h3>'+p.name+'</h3><p>'+p.line+'</p><div class="actions">'+action+'<small>'+(p.needs || p.note || (p.mb ? p.mb+' MB' : ''))+'</small></div>'
     })
   })
   document.addEventListener('click', e => {
