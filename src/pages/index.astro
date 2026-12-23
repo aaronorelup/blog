@@ -6,6 +6,9 @@ import ModeToggle from '../components/chrome/ModeToggle.astro';
 import PanelChrome from '../components/chrome/PanelChrome.astro';
 import Home from '../layouts/Home.astro';
 import { PAGES } from '../data/pages.js';
+import { picture } from '../lib/picture.js';
+
+const face = await picture('/aaron.webp', 'clamp(96px, 11vw, 124px)', { widths: [256, 384] });   // .coin (home.css)
 ---
 
 <Home {...PAGES['/']}>
@@ -47,7 +50,7 @@ import { PAGES } from '../data/pages.js';
               <span id="avatar-spin" class="coin-spin">
                 <span id="coin-rim" class="coin-spin"></span>
                 <span class="coin-face">
-                  <img class="coin-img" src="/aaron.webp" alt="" width="512" height="512">
+                  <img class="coin-img" {...face} alt="" width="512" height="512">
                 </span>
                 <span id="coin-back" class="coin-face coin-back">
                   <span id="coin-back-night" class="coin-night">
