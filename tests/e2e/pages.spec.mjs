@@ -1,6 +1,6 @@
 // Contract files and the pages built from them: RSS guids and /version.json's shape, /stats drawn from /api/stats
-// (mocked: 200 from fixtures/stats-200.json, 503 not-connected), where a link into a post lands, and the Now page's
-// dated snapshots. INVENTORY rows pages-*.
+// (mocked: 200 from fixtures/stats-200.json, 503 not-connected), where a link into a post lands, the Now page's
+// dated snapshots, and a panel page's scrolling keys. INVENTORY rows pages-*.
 import { test, expect } from './fixtures.mjs';
 import { allDefined, pagesWhere, watchContent } from './helpers.mjs';
 
@@ -202,4 +202,19 @@ test('pages-10 /llms.txt and the Markdown twin a post links', async ({ page, req
   const md = await (await request.get(href)).text();
   expect(md).toContain(`<!-- Canonical: https://aaronorelup.com/ledger/${slug}/ -->`);
   expect(md).toContain(`${previews.posts[slug].id} · `);
+});
+
+test('pages-11 the first scrolling key scrolls a panel page before anything is clicked, and typing stays in its field', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'a keyboard');
+  const top = () => page.locator('#panel-scroll').evaluate((n) => n.scrollTop);
+  await page.goto('/ledger/');
+  await allDefined(page);
+  await page.keyboard.press('PageDown');
+  await expect.poll(top).toBeGreaterThan(200);
+  await page.goto('/ledger/');
+  const search = page.locator('.search-input').first();
+  await search.click();
+  await page.keyboard.type('a b');
+  await expect(search).toHaveValue('a b');
+  await expect(search).toBeFocused();
 });

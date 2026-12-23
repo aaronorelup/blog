@@ -74,6 +74,7 @@ const card = image ?? (noindex ? undefined : await shareImage(Astro.url.pathname
       </div>
     </div>
     <script>
+      import '../scripts/keys.js';
       import { mountView } from '../scripts/views/index.js';
       const root = document.querySelector('[data-panel-view]');
       if (root) mountView(root);
