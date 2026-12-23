@@ -95,13 +95,17 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
     });
   }
 
+  // The part a company does not explain is a whole floor until its own room is open (tell). There it fades out, under
+  // "not disclosed": over a price or a test score the gap and its words would seem to speak of those.
+  const aimOf = (f) => (f.state === 'dotted' && tower.tell < 0.5 ? STATES.solid : f.target);
+
   // Give the nine floors their states (and guests). Floors ease to a new state in about 0.7 s unless `now`.
   tower.setCells = (list, now = false) => {
     tower.floors.forEach((f, i) => {
       const c = list[i] || { s: 'solid', g: [] };
       f.state = STATES[c.s] ? c.s : 'solid';
       f.target = STATES[f.state];
-      if (now) Object.assign(f.cur, f.target);
+      if (now) Object.assign(f.cur, aimOf(f));
       const key = `${(c.g || []).join(' ')}|${(c.k || []).join(' ')}`;
       if (f.guestKey !== key) { f.guestKey = key; setGuests(f, c.g, c.k); }
     });
@@ -134,7 +138,8 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
     // a stack outside an open world: its glass is cut by the iris in the shader, its lines fade with it here
     const out = tower.side < 0 ? 1 - Math.min(1, (ctx.mats.irisOpen || 0) * 4) : 1;
     for (const f of tower.floors) {
-      for (const key of EASED) f.cur[key] += (f.target[key] - f.cur[key]) * k;
+      const aim = aimOf(f);
+      for (const key of EASED) f.cur[key] += (aim[key] - f.cur[key]) * k;
       f.pulse = Math.max(0, f.pulse - dt * 1.6);
       const y = f.y + f.raise;
       const guests = f.guests.length && f.guestShow > 0.01;
@@ -151,19 +156,17 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
       const lineA = Math.max(f.cur.line, f.frost * 0.85, tower.edge * Math.min(1, f.cur.alpha * 2)) * tower.show * out * (1 - Math.max(tower.dim, f.dim) * 0.7);
       f.line.visible = lineA > 0.012;
       f.line.material.opacity = lineA;
-      const dotted = f.target.dash > 0.5 || f.frost > 0.5;
+      const dotted = aim.dash > 0.5 || f.frost > 0.5;
       f.line.material.dashSize = dotted ? 0.034 : 1;
       f.line.material.gapSize = dotted ? 0.062 : 0;
-      // "not disclosed" on a floor its company does not explain, in that company's own room only: over a price or a
-      // test it would seem to speak of those
-      if (f.cur.mark > 0.02 && !f.mark && ctx.textures && tower.tell > 0) {
+      if (f.cur.mark > 0.02 && !f.mark && ctx.textures) {
         f.mark = ctx.textures.label(ctx.data.say.untold, ctx.phone ? FLOOR.h : 0.2);
         group.add(f.mark);
       }
       if (f.mark) {
-        f.mark.visible = f.cur.mark > 0.02 && tower.tell > 0.02 && tower.show > 0.5;
+        f.mark.visible = f.cur.mark > 0.02 && tower.show > 0.5;
         f.mark.position.set(f.slide, y, FLOOR.w / 2 + 0.01);
-        f.mark.material.uniforms.uOpacity.value = tower.tell * f.cur.mark * (1 - tower.dim) * Math.max(0, 1 - 2 * (tower.named || 0));
+        f.mark.material.uniforms.uOpacity.value = f.cur.mark * (1 - tower.dim) * Math.max(0, 1 - 2 * (tower.named || 0));
         f.mark.material.uniforms.uSide.value = tower.side;
       }
       f.guests.forEach((g) => {
