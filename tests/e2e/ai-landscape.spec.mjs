@@ -600,8 +600,8 @@ test('landscape-12 one frame loop however often the tab is hidden and shown agai
 
 test('landscape-13 the skip link pressed before the scene arrives gives the whole text version, and the scene that arrives later stays out', async ({ page, isMobile }) => {
   test.setTimeout(180_000);
-  const names = chunkOf('scene');
-  expect(names.length).toBe(1);
+  const names = chunkOf('scene');                   // one for each edition: whichever this page asks for comes late
+  expect(names.length).toBeGreaterThan(0);
   await page.route('**/_astro/*.js', async (route) => { if (names.some((n) => route.request().url().endsWith(n))) await new Promise((r) => setTimeout(r, 4000)); await route.continue(); });
   await page.goto(`${HOME}?tier=low`);
   await page.waitForFunction(() => window.__landscape && window.__landscape.tier === 'low');
@@ -1049,8 +1049,8 @@ test('landscape-23 a finger gets targets it can hit: a touch tablet held sideway
   expect(await sizes(tablet, '.ail-map__col'), 'the five company links wait behind their button').toEqual([]);
   for (const sel of ['.ail-map__open', '.ail-chrome__chip']) for (const [w, h] of await sizes(tablet, sel)) { expect(w, sel).toBeGreaterThanOrEqual(44); expect(h, sel).toBeGreaterThanOrEqual(44); }
   await tablet.locator('.ail-map__open').tap();
+  await expect.poll(async () => (await sizes(tablet, '.ail-map__col')).length, 'the list has faded in').toBe(5);
   const links = await sizes(tablet, '.ail-map__col');
-  expect(links.length).toBe(5);
   for (const [w, h] of links) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
   await go(tablet, 'best-at', 2.35, 600);
   const rows = await sizes(tablet, '#best-at .ail-bd__open');
