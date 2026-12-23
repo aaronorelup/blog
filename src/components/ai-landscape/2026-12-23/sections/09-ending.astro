@@ -4,7 +4,7 @@ import { COPY, DATE } from '../data/view.js';
 const E = COPY.end;
 const { snapshots = [] } = Astro.props;
 const older = snapshots.find((s) => s.date < DATE);
-const newer = snapshots.find((s) => s.date > DATE);
+const newer = snapshots.some((s) => s.date > DATE);
 ---
 <section id="end" class="ail-sec ail-end" data-sec="ending" data-screens="1.2" data-rail={E.chapter} data-land="0.7" aria-labelledby="end-h">
   <div class="ail-stage">
@@ -14,7 +14,7 @@ const newer = snapshots.find((s) => s.date > DATE);
       <p>{E.line}</p>
       <p class="ail-open__go"><button type="button" class="ail-btn ail-btn--ink" data-ail-open="answers">{E.answers}</button><a class="ail-btn" href="#top">{E.top}</a></p>
       <ul class="ail-end__links">
-        {newer && <li><a href="/ai-landscape/">{newer.date}</a></li>}
+        {newer && <li><a href="/ai-landscape/">{E.newest}</a></li>}
         <li><a href={`/ai-landscape/${DATE}/sources/`}>{E.sources}</a></li>
         {older && <li><a href={`/ai-landscape/${older.date}/`}>{E.before}</a></li>}
         <li><a href="/visual-essays/">{E.essays}</a></li>

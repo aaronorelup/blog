@@ -1,10 +1,11 @@
 // The site's nav and its links elsewhere. components/chrome/PanelChrome.astro renders both; the homepage overlay
 // opens the NAV entries marked overlay (scripts/home/overlay/routes.js). A key is also the view's name
-// (data-active-view).
+// (data-active-view). short: the label on a phone, where the nav is one line.
 export const NAV = [
   { key: 'stats', href: '/stats/', label: 'Stats', overlay: false },
   { key: 'ledger', href: '/ledger/', label: 'Ledger', overlay: true },
   { key: 'courses', href: '/courses/', label: 'Courses', overlay: true },
+  { key: 'essays', href: '/visual-essays/', label: 'Visual essays', short: 'Essays', overlay: false },
   { key: 'projects', href: '/projects/', label: 'Projects', overlay: true },
   { key: 'music', href: '/music/', label: 'Music', overlay: false },
   { key: 'about', href: '/about/', label: 'About', overlay: true },

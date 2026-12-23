@@ -56,7 +56,7 @@ export const COPY = {
   end: {
     chapter: 'The end', title: 'Pick by the job, not the logo',
     line: 'Nobody wins every job. Most of them have a free answer, and the order changes every few weeks.',
-    answers: 'All twelve answers', sources: 'Every source', before: 'The November edition', essays: 'More visual essays', data: 'The facts as a file', top: 'Back to the start',
+    answers: 'All twelve answers', sources: 'Every source', newest: 'Read the newest edition', before: 'The November edition', essays: 'More visual essays', data: 'The facts as a file', top: 'Back to the start',
     made: 'Made by Aaron Orelup with Claude Opus 5.6. The rooms are cut-paper pictures made with AI.',
   },
   answers: { title: 'Just the answers', lead: 'Twelve jobs, one line each. Tests and prices as of', job: 'You want to', open: 'Open', free: 'Cheapest way', company: 'Which company is which', close: 'Close' },

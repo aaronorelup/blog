@@ -1,0 +1,11 @@
+---
+// The visual essays: every page of the site that explains one subject in pictures, with its sources.
+import PanelPage from '../layouts/PanelPage.astro';
+import '../styles/essays.css';
+import EssaysView from '../components/essays/EssaysView.astro';
+import { PAGES } from '../data/pages.js';
+---
+
+<PanelPage {...PAGES['/visual-essays/']} active="essays">
+  <EssaysView />
+</PanelPage>

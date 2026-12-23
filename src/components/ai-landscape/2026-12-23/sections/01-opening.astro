@@ -3,8 +3,10 @@
 // .ail-open__proof is the poster in plain lines, shown until the scene has drawn it (sections/opening.js).
 import '../../../../styles/ai-landscape/2026-12-23/opening.css';
 import Mark from '../Mark.astro';
-import { COPY, FIVE } from '../data/view.js';
+import { COPY, DATE, FIVE } from '../data/view.js';
 const O = COPY.open;
+const { snapshots = [] } = Astro.props;
+const newer = snapshots.some((s) => s.date > DATE);
 ---
 <section id="top" class="ail-sec ail-open" data-sec="opening" data-screens="1.5" data-rail={O.chapter} aria-labelledby="top-h">
   <div class="ail-stage">
@@ -14,7 +16,7 @@ const O = COPY.open;
     </div>
     <div class="ail-open__words">
       <h2 id="top-h">{O.promise}</h2>
-      <p>{O.more}</p>
+      <p>{O.more}{newer && <Fragment>{' '}<a href="/ai-landscape/">{COPY.end.newest}</a></Fragment>}</p>
       <p class="ail-open__go">
         <a class="ail-btn ail-btn--ink" href="#jobs">{O.walk}</a>
         <button type="button" class="ail-btn" data-ail-open="answers">{O.answers}</button>

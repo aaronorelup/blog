@@ -41,10 +41,13 @@
 }
 /* The links are 14px tall; the padding, taken back by the margin, makes each a finger's height and moves nothing. */
 .pc-nav { color: var(--pc-quiet); text-decoration: none; padding-block: 9px; margin-block: -9px; }
+.pc-nav-short { display: none; }
+@media (max-width: 760px) { .pc-nav-long { display: none; } .pc-nav-short { display: inline; } }
 /* The lit item is the panel's data-active-view (src/data/site.js NAV keys). */
 [data-active-view='stats'] .pc-nav[data-nav='stats'],
 [data-active-view='ledger'] .pc-nav[data-nav='ledger'],
 [data-active-view='courses'] .pc-nav[data-nav='courses'],
+[data-active-view='essays'] .pc-nav[data-nav='essays'],
 [data-active-view='projects'] .pc-nav[data-nav='projects'],
 [data-active-view='music'] .pc-nav[data-nav='music'],
 [data-active-view='about'] .pc-nav[data-nav='about'],

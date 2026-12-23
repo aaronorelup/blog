@@ -51,6 +51,6 @@ source/gemini-spark.svg and source/gemini-spark.png (the Gemini spark) - HELD, N
   Nobody on this job filed Google's approval form. The owner's direction is to show each provider's real marks.
   Weighing it against the rule above is his decision (SPEC 10, open item 1). Until he decides, the Google G is
   the lid mark. To show the spark: move one of the two files up into this folder and set
-  lid: mark('google', 'gemini-spark') in src/scripts/ai-landscape/2026-11-10/worlds/google.js. Then keep it
+  lid: mark('google', 'gemini-spark') in src/scripts/ai-landscape/2026-12-23/worlds/google.js. Then keep it
   unaltered, never recoloured, cropped, animated or placed on art, with the page's own name and the
   "independent, marks belong to their owners" line more prominent than the icon.

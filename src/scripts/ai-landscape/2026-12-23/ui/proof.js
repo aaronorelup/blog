@@ -5,7 +5,7 @@
 import { $, $$, announce } from '../core/dom.js';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d ? `${d} ` : ''}${MONTHS[m - 1]} ${y}`; };
+const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d ? `${d}, ` : ''}${y}`; };
 const node = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 
 export function setupProof() {

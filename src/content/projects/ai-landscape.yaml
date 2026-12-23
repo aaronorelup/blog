@@ -1,12 +1,12 @@
 name: "AI Landscape"
-line: "Five AI companies, their personal agents and the nine layers under each, in one dated snapshot you scroll through. Each company gets its own world."
+line: "Which AI to open for each job, what each one costs and what is inside, as a visual essay you scroll through. Every fact links to its source."
 section: play
 state: finished
 since: "2026-11"
 needs: "Any browser. The 3D needs WebGL, and without it the page reads as text"
 image:
   src: /media/projects/ai-landscape.webp
-  alt: "The opening of the AI landscape: five glass stacks, one per company, each with its mark and its agent on top, over the title"
+  alt: "The opening of the AI landscape: five stacks of slabs, one each for Claude, ChatGPT, Gemini, Meta AI and Grok, over the title"
 main:
   href: "/ai-landscape/"
 posts: [making-the-ai-landscape-page, progress-report-on-my-3d-ai-landscape-page]

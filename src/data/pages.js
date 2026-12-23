@@ -16,6 +16,10 @@ export const PAGES = {
     title: `Projects · ${SITE}`,
     description: 'Everything I’ve made or am making, sorted by what you can do with it: games to play in the browser, apps to download, films to watch, and the private tools behind them.',
   },
+  '/visual-essays/': {
+    title: `Visual essays · ${SITE}`,
+    description: 'One subject each, explained in pictures you scroll through, with a source behind every fact. The first one compares Claude, ChatGPT, Gemini, Meta AI and Grok.',
+  },
   '/music/': {
     title: `Music · ${SITE}`,
     description: 'One building at two in the morning where every room is a song. Play the DJ sets, listen at the walls, drop a cassette, sit in the cinema or take the jukebox in the garage.',
