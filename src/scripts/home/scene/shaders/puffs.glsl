@@ -29,7 +29,7 @@ void main() {
   float d = distance(p, eye.xyz), toward = dot(aOut.xyz, eye.xyz - p) / d;
   // what faces away is behind its own crown, and only a crown's rim needs a line
 #ifdef INK
-  bool hid = abs(toward - .1) > .5;
+  bool hid = abs(toward - .15) > .45;     // never a line where the puff itself is not drawn
 #else
   bool hid = toward < -.35;
 #endif
