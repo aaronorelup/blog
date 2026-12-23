@@ -365,6 +365,43 @@ that ships none of it skips every row. On the switch `'preview'` the in-season r
 | The homepage builds its garden with the winter (`__homeScene.winter`), and with `?christmas=off` the garden as ever | `scripts/home/index.js` → `mount(winter)` | season-3 (skipped on the flat page) |
 | Out of season, or on `'preview'` without `?christmas=on`, nothing of it loads: no mark, no stylesheet, no winter chunk | the pre-paint script | season-4 (skipped on `'on'`) |
 
+## Fold this page (`crane.spec.mjs`)
+
+The sheet at the end of a listed post (`src/components/post/Crane.astro`, `src/scripts/crane/`). Every test answers
+`POST /api/cranes` itself. Run on `desktop` alone so far: the box they were written on has no WebKit.
+
+| Behaviour | Listener or attribute | Spec |
+|---|---|---|
+| A listed post ends with the sheet; an unlisted post, the live notebook and a notes page do not | `isListed`, `isLive` | crane-1 |
+| A press folds it (`ready`, `folding`, `folded`): one `POST {slug}`, the number and its link to `/cranes/#crane-<n>`, the crease pattern left behind, the canvas gone | `[data-crane]`, `.crane-press` `click` | crane-2 |
+| Folding again, and again after a reload, sends nothing more and keeps the number | `localStorage['ao-cranes']` | crane-3 |
+| A failed count (`503`) still folds; the note has no number and nothing is kept | `hang()` | crane-4 |
+| Under reduced motion the finished crane is there at once (`still`), with no flight, counted once; it is whole even with half the sheet off the window | `matchMedia('(prefers-reduced-motion: reduce)')` | crane-5, crane-5b |
+| Enter folds it, and the focus stays in the section during the fold and after it | `.crane-press` | crane-6 |
+| In the homepage's reader it folds over the panel; going back to the ledger or closing the panel mid-fold takes the canvas away, and the crane still counts | `views/post.js` unmount | crane-7 |
+| At 390 px nothing scrolls sideways at any frame, and what follows the sheet does not move as the note empties | `.crane-sky`, `.crane-note` | crane-8, crane-9 |
+| A crane that can't be loaded (offline, or a deploy since) hides the sheet and leaves the page as it is | `optional()` in `scripts/lazy.js` | crane-10 |
+| One reader and post is one crane even where nothing can be stored | `counted` in `scripts/crane/index.js` | crane-11 |
+
+## The string of cranes (`cranes.spec.mjs`)
+
+`/cranes/` (`src/components/cranes/CranesView.astro`, `src/scripts/cranes/`): every folded post hangs here. The fold
+itself is `crane.spec.mjs`.
+
+| Behaviour | Listener or attribute | Spec |
+|---|---|---|
+| One `GET /api/cranes` a visit: the count, the string on the canvas, the posts listed under it with a link and a tally, no sideways scroll, no script error | `[data-cranes]`, `.is-up` | cranes-1 |
+| The arrow keys step through the cranes (label and status line), Esc lets go, Enter opens the post | scene `keydown` | cranes-2 |
+| `#crane-<n>` opens on that crane, "by you" when `localStorage['ao-cranes']` holds it, also when the answer is older than the fold | `hashchange`, `find()` | cranes-3 |
+| An empty string offers the first fold; a failed answer says it can't be reached | `data-cranes` `bare`, `lost` | cranes-4 |
+| Without WebGL 2 the count and the list stand alone | `.is-flat` | cranes-5 |
+| Under reduced motion nothing moves by itself | `matchMedia('(prefers-reduced-motion: reduce)')` | cranes-6 |
+| A crane on a finished string opens that string (`?of=`), with a link to the one being filled | `ask()`, `COPY.count` | cranes-7 |
+| The whole label is the link, and a lost WebGL context comes back with the string | `.cranes-tag a::after`, `webglcontextrestored` | cranes-8 |
+
+Not checked by a spec: a drag turns the string and lets it spin on, the pointer stirs the threads it passes, a mouse over
+a crane or a tap on one shows its label (`pointermove`, `pointerup`), the loop stops while the scene is off screen.
+
 ## The leaves room (`leaves.spec.mjs`)
 
 `/leaves/` (`src/pages/leaves/index.astro`, `src/scripts/leaves/`): a cup of tea, one leaf per listed entry, that settles

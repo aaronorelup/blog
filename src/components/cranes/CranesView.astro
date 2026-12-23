@@ -1,0 +1,33 @@
+---
+// A thousand cranes: the string at /cranes/, one crane for every time a reader folded a post (post/Crane.astro). The
+// canvas is drawn by scripts/cranes/index.js from /api/cranes and the listed posts' titles below; without WebGL 2 the
+// list under it says the same in words. Copy: data/cranes.js.
+import { COPY } from '../../data/cranes.js';
+import { listedPosts, slugOf } from '../../lib/content.js';
+import { ledgerOrder } from '../../lib/posts.js';
+
+const listed = ledgerOrder(await listedPosts());
+const posts = Object.fromEntries(listed.map((p) => [slugOf(p), { title: p.data.title, topic: p.data.topic }]));
+const json = JSON.stringify(posts).replace(/</g, '\\u003c');
+---
+
+<div class="cranes" data-cranes="asking">
+  <div class="cranes-scene" tabindex="0" role="group" aria-label={COPY.scene} aria-describedby="cranes-keys">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cranes-words">
+      <h1 class="view-title">{COPY.title}</h1>
+      <p class="cranes-count"></p>
+      <p class="cranes-tale">{COPY.tale}</p>
+      <p class="cranes-first"><a href={`/ledger/${slugOf(listed[0])}/#fold-this-page`}>{COPY.first}</a></p>
+      <noscript><p>{COPY.noscript}</p></noscript>
+    </div>
+    <p class="cranes-hint" id="cranes-keys"><span class="cranes-mouse">{COPY.hint}</span><span class="cranes-touch">{COPY.touch}</span></p>
+    <div class="cranes-tag" hidden></div>
+    <p class="cranes-heard" role="status"></p>
+  </div>
+  <section class="cranes-list" hidden>
+    <h2>{COPY.list}</h2>
+    <ol></ol>
+  </section>
+  <script type="application/json" set:html={json} />
+</div>

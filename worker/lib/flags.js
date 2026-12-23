@@ -11,9 +11,11 @@ import SCHEMA from './flags.sql';
 // search_daily is /api/search's embedding calls a UTC day and a resting answer's one lookup (usage_day 'search');
 // ask_search_daily is a question's own (usage_day 'ask_search'): the most ask_daily's questions can make, 2 calls
 // each (the question, then the planner's queries: ask/run.js), so 2 x 1000. Raise ask_daily and it together.
+// cranes_daily is the paper cranes folded a UTC day, all posts together (usage_day 'cranes').
 const DEFAULTS = {
   search: 'on', ask: 'on', tts: 'on', search_daily: 20000, ask_daily: 1000, ask_daily_usd: 2, ask_extra_tokens: EXTRA_TOKENS,
   tts_daily_credits: 15000, tts_credit_floor: 0.4, ask_voice: 'on', hear_daily: 1000, ask_search_daily: 2000,
+  cranes: 'on', cranes_daily: 400,
 };
 export const NO_CAP = Number.MAX_SAFE_INTEGER;   // a settle, which may only ever lower a total
 
