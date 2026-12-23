@@ -1,0 +1,41 @@
+JOB after-you-art, for Aaron. Run unattended: never ask, decide, and say what you decided in your HQ report.
+File on HQ: project music, work after-you, take remaster. Report with cc_project_report, started_by aaron.
+
+WHY YOU: another Claude session (HQ session cse_01H1qqxuZ2CXtWGZbxJVoYAG) writes the song, page and video on a box with
+no Infisical login. You have the keys, so you make the pictures and do the uploads. Do not write the song, page or video.
+Do not push to main and do not change the live site.
+
+LOAD: comfyui (references/runpod.md, references/prompting/qwen-image-21.md), runpod-render, studio-library, projects.
+
+STEP 1, PICTURES (Aaron asked for ComfyUI on RunPod for every one of these)
+- Work on the branch after-you-work. The list is work/after-you/art.json: 90 assets with id, size, prompt, refs and how
+  many seeds. Qwen-Image 2.1, 25 steps.
+- Rent ONE pod of your own as runpod-render says (L40S, US-MO-1), --max-hours 3. Cost cap 4 dollars in all, under his 5
+  dollar line, so no yes is needed. Another session may be rendering for his song High Bid: never touch its pod or files.
+- Order: the four *_full figures first. Pick the best of each, then everything that has it as a ref. Then props, rooms,
+  textures.
+- Look at every picture before you accept it. What matters most:
+  1. The look: cheap, glossy, plain hobbyist 3D computer animation with adult human proportions, plainly lit, completely
+     deadpan. Not a photo, not Pixar, not anime, no outlines.
+  2. Faces are real modelled faces with cheeks that join the jaw. Known failure: a person wearing an actual mask. The
+     singer has straight, bell-shaped, dark green hair: never red, never curls. No fish heads, no shrimp hair.
+  3. Puppet parts are clean, vertical, seen from the front, and match the full figure in colour and light. Limb ends that
+     go into a joint are smooth round caps. If an edit keeps the whole body, reword it, or cut the part out of the full
+     figure with SAM 3.1 and round the ends yourself.
+  4. The singer heads (singer_head, singer_head_blink, singer_mouth_*) line up exactly: they are swapped on every sung
+     vowel. If an edit moves the head, paste only the mouth or eyes back onto singer_head with a soft mask. Same for the
+     other *_blink heads.
+  5. No readable writing anywhere. Rooms have no people in them.
+- You may change a prompt when it fails. Never put the name of a YouTube channel or artist in a prompt.
+- Clean the alpha as qwen-image-21.md says, trim empty borders to 8 px.
+- Save each accepted picture as WebP: public/labs/strange-signals/play/12/art/<id>.webp, longest side at most 1400 px
+  (rooms 2048 wide, no alpha), quality about 86, under 400 KB. Write art/index.json: {"<id>": {"w","h","seed","note"}}.
+- Commit and push to after-you-work in batches as they are ready (figures, parts, props, rooms). Pull with rebase before
+  each push: the other session pushes to the same branch in other folders.
+- File all PNG originals with studio push under project music with NOTES (rejected ones as reference) and attach the run
+  to work after-you, take remaster. Then pull_and_wipe, terminate your pod, check it is gone, note the cost.
+
+STEP 2, UPLOADS
+- Then look in work/after-you/ on the branch for uploads.json every few minutes, for up to 3 hours. It will name the
+  finished files with links: studio push the ones marked library, npm run media:push the ones marked site, and write
+  work/after-you/uploads-done.json with the library ids and live URLs. Upload only what that file names.
