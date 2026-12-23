@@ -11,6 +11,7 @@ const SIGMA = [0.6, 1.2, 3.4];
 const EYE = 1.6;                                  // the eye, above the cup's middle, in cup units
 const SPAN = 1.02;
 const LD = (() => { const v = [-0.4, -0.36, 1.6], n = Math.hypot(...v); return v.map((c) => c / n); })();
+const [LX, LY, LZ] = LD;
 const E1 = (() => { const v = [LD[2], 0, -LD[0]], n = Math.hypot(...v); return v.map((c) => c / n); })();
 const E2 = [LD[1] * E1[2] - LD[2] * E1[1], LD[2] * E1[0] - LD[0] * E1[2], LD[0] * E1[1] - LD[1] * E1[0]];
 
@@ -50,7 +51,8 @@ export function shade(L, s, pal) {
       gxR[m] = (rip[m + 1] - rip[m - 1]) * RS; gyR[m] = (rip[m + RM] - rip[m - RM]) * RS;
     }
   }
-  const lerp2 = (g, m, fx, fy) => (g[m] * (1 - fx) + g[m + 1] * fx) * (1 - fy) + (g[m + RM] * (1 - fx) + g[m + RM + 1] * fx) * fy;
+  // An exp() whose power is past -20 would add less than a millionth of a step of the byte it ends in: it is not
+  // taken, and most pixels are far from the lamp's image and from the waterline.
   for (let k = 0, q = 0; k < n * n; k++, q += 4) {
     if (!inside[k]) { trans[q] = trans[q + 1] = trans[q + 2] = 255; trans[q + 3] = 255; add[q] = add[q + 1] = add[q + 2] = 0; add[q + 3] = 255; continue; }
     const x = xs[k], y = ys[k], r = rs[k];
@@ -58,23 +60,34 @@ export function shade(L, s, pal) {
     const D = W - hb[k] + eta;
     let tr = 1, tg = 1, tb = 1, ar = 0, ag = 0, ab = 0;
     let gx = (2 * dip * x) / 6 * bend, gy = (2 * dip * y + tilt) / 6 * bend;
-    if (rip) { const m = ri[k], fx = rt[k * 2], fy = rt[k * 2 + 1]; gx += lerp2(gxR, m, fx, fy); gy += lerp2(gyR, m, fx, fy); }
+    if (rip) {
+      const m = ri[k], fx = rt[k * 2], fy = rt[k * 2 + 1], a = (1 - fx) * (1 - fy), b = fx * (1 - fy), c = (1 - fx) * fy, d = fx * fy;
+      gx += gxR[m] * a + gxR[m + 1] * b + gxR[m + RM] * c + gxR[m + RM + 1] * d;
+      gy += gyR[m] * a + gyR[m + 1] * b + gyR[m + RM] * c + gyR[m + RM + 1] * d;
+    }
     const nn = 1 / Math.sqrt(gx * gx + gy * gy + 1), nx = -gx * nn, ny = -gy * nn, nz = nn;
     const vx = view[k * 3], vy = view[k * 3 + 1], vz = view[k * 3 + 2];
     const nv = nx * vx + ny * vy + nz * vz;
     const Rx = 2 * nv * nx - vx, Ry = 2 * nv * ny - vy, Rz = 2 * nv * nz - vz;
-    let spec;
+    let spec = 0;
     if (night) {
       // the lantern: a soft round moon and its halo
-      const th = Math.sqrt(Math.max(0, 2 * (1 - (Rx * LD[0] + Ry * LD[1] + Rz * LD[2]))));
-      const e = (th - 0.05) / 0.032;
-      spec = (e < -1 ? 1 : e > 1 ? 0 : 0.5 - 0.5 * Math.sin(e * 1.5708)) * 1.05 + Math.exp(-th * th / 0.01) * 0.2;
+      const t2 = Math.max(0, 2 * (1 - (Rx * LX + Ry * LY + Rz * LZ)));
+      if (t2 < 0.2) {
+        const e = (Math.sqrt(t2) - 0.05) / 0.032;
+        spec = (e < -1 ? 1 : e > 1 ? 0 : 0.5 - 0.5 * Math.sin(e * 1.5708)) * 1.05 + Math.exp(-t2 / 0.01) * 0.2;
+      }
     } else {
       // the morning window, its shoji lattice in it
-      const a = Rx * E1[0] + Ry * E1[1] + Rz * E1[2], b = Rx * E2[0] + Ry * E2[1] + Rz * E2[2];
-      const box = Math.max(0, Math.min(1, (0.085 - Math.abs(a)) * 15)) * Math.max(0, Math.min(1, (0.065 - Math.abs(b)) * 15));
-      const ma = Math.abs(((a + 0.085) / 0.0425) % 1 - 0.5), mb = Math.abs(((b + 0.065) / 0.043) % 1 - 0.5);
-      spec = box * (1 - 0.6 * Math.max(0, 1 - Math.min(ma, mb) / 0.1)) * 0.8 + Math.exp(-(a * a + b * b) / 0.02) * 0.1;
+      const a = Rx * E1[0] + Ry * E1[1] + Rz * E1[2], b = Rx * E2[0] + Ry * E2[1] + Rz * E2[2], d2 = a * a + b * b;
+      if (d2 < 0.4) {
+        const box = Math.max(0, Math.min(1, (0.085 - Math.abs(a)) * 15)) * Math.max(0, Math.min(1, (0.065 - Math.abs(b)) * 15));
+        if (box > 0) {
+          const ma = Math.abs(((a + 0.085) / 0.0425) % 1 - 0.5), mb = Math.abs(((b + 0.065) / 0.043) % 1 - 0.5);
+          spec = box * (1 - 0.6 * Math.max(0, 1 - Math.min(ma, mb) / 0.1)) * 0.8;
+        }
+        spec += Math.exp(-d2 / 0.02) * 0.1;
+      }
     }
     if (wet && r < dry) {
       // wet glaze: a touch darker and glossy, until it dries
@@ -87,10 +100,10 @@ export function shade(L, s, pal) {
       const m = di[k], fx = dt[k * 2], fy = dt[k * 2 + 1];
       const c = c0 + (dye[m] * (1 - fx) + dye[m + 1] * fx) * (1 - fy) + (dye[m + DN] * (1 - fx) + dye[m + DN + 1] * fx) * fy;
       const cd = Math.max(0, c) * D;
-      const wr = Math.exp(-SIGMA[0] * cd), wg = Math.exp(-SIGMA[1] * cd), wb = Math.exp(-SIGMA[2] * cd);
+      const wr = Math.exp(-SIGMA[0] * cd), wg = wr * wr, wb = Math.exp(-SIGMA[2] * cd);   // (green's sigma is twice red's)
       // its own glow, brighter toward the lamp; a meniscus where it thins against the glaze
       const glow = night ? 0.55 + 0.45 * Math.max(0, -(x * 0.62 + y * 0.78)) : 0.85;
-      const men = Math.exp(-D / 0.05) * 0.55 * f;
+      const men = D < 1 ? Math.exp(-D / 0.05) * 0.55 * f : 0;
       tr = tr * o + wr * f; tg = tg * o + wg * f; tb = tb * o + wb * f;
       ar = ar * o + (sr * (1 - wg) * glow + er * men + spec * lr) * f;
       ag = ag * o + (sg * (1 - wg) * glow + eg * men + spec * lg) * f;
