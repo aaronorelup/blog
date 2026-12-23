@@ -106,6 +106,9 @@ a.ail-slab:hover { background: var(--ail-fg); color: var(--ail-bg); }
 .ail-proof__date time, .ail-proof__until time { color: var(--ail-ink); }
 .ail-proof__src { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ail-line); }
 .ail-proof__src > .ail-label { color: var(--ail-ink-2); }
+.ail-proof__wait, .ail-proof__lost { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ail-line); color: var(--ail-ink-2); }
+.ail-proof[data-wait='yes'] .ail-proof__wait, .ail-proof[data-wait='lost'] .ail-proof__lost { display: block; }
+.ail-proof__lost span { display: block; margin-bottom: 8px; }
 .ail-proof__list { display: grid; margin-top: 4px; }
 .ail-proof__list a { display: flex; align-items: baseline; gap: 10px; min-height: 34px; padding: 6px 0 4px; font-size: 15px; line-height: 1.25; text-decoration: none; }
 .ail-proof__list b { flex: none; min-width: 3.4em; padding: 3px 5px 2px; font: 400 12px/1 var(--ail-mono); letter-spacing: .04em; text-align: center; box-shadow: inset 0 0 0 1px var(--ail-ink); }

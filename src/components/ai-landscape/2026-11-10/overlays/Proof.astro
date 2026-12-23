@@ -1,7 +1,8 @@
 ---
-// The proof card (SPEC 2.11): one card for every fact on the page. A fact is a button carrying its claim's id, or its
-// own data (Fact.astro); facts.json says the rest. Activating it fills this card with the claim's sentence, its status, how sure it is, its date (and
-// the day it holds until, when it has one) and its source numbers, each a link into the sources drawer.
+// The proof card (SPEC 2.11): one card for every fact on the page. A fact is a button carrying its claim's id, whose
+// proof is in facts.json, or its own data (Fact.astro). Activating it fills this card with the claim's sentence, its
+// status, how sure it is, its date (and the day it holds until, when it has one) and its source numbers, each a link
+// into the sources drawer. __wait shows while facts.json is on its way, __lost when it did not load.
 import '../../../../styles/ai-landscape/2026-11-10/trust.css';
 import Glyph from '../Glyph.astro';
 import { COPY } from '../data/copy.js';
@@ -23,6 +24,8 @@ const S = COPY.state;
     <p class="ail-label">{COPY.stamp.sources}</p>
     <ol class="ail-proof__list"></ol>
   </div>
+  <p class="ail-proof__wait ail-label">{COPY.stamp.sources}...</p>
+  <p class="ail-proof__lost"><span>{COPY.fault.lost}</span> <button type="button" class="ail-btn" data-again>{COPY.fault.again}</button></p>
   <button type="button" class="ail-proof__x" data-close aria-label={COPY.frame.back}><Glyph name="close" /></button>
 </div>
 <script>

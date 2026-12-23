@@ -5,10 +5,10 @@
 // price beside its model, a name that prints no status) carries the lot. `says` puts the sentence on the button too,
 // for a style that prints it. A status of preview, announced or shut-down prints its tag unless `tag` is false.
 // A screen reader hears that it opens a dialog, and the page's one hint (#ail-fact-hint, Page.astro): it shows sources.
-import { isClaim, tagOf } from './data/view.js';
+import { named, tagOf } from './data/view.js';
 const { fact, tag = true, says = false } = Astro.props;
 const label = tag ? tagOf(fact.status) : null;
-const own = isClaim(fact) ? { 'data-conf': fact.confidence === 'reported' ? 'reported' : undefined, 'data-text': says ? fact.text : undefined }
+const own = named(fact) ? { 'data-conf': fact.confidence === 'reported' ? 'reported' : undefined, 'data-text': says ? fact.text : undefined }
   : { 'data-as-of': fact.asOf, 'data-status': fact.status, 'data-conf': fact.confidence, 'data-src': fact.sources.join(' '),
     'data-gap': fact.gap || undefined, 'data-stale': fact.staleAfter || undefined, 'data-text': fact.text };
 ---

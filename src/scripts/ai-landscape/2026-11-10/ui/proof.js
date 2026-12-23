@@ -14,21 +14,23 @@ let raf = 0;
 
 // What the cards say of the page's claims: id to [sentence, date, status, confidence, sources, gap, end date]. Asked
 // for three seconds after the page has loaded, when a pointer or the focus first reaches a fact, or by the first card.
+// A line that hangs is let go after 5 seconds and tried once more; after that the next card, or Try again, asks anew.
 let known = null;
 let asked = null;
-let wanted = null;        // the fact whose card opens when they arrive
-function loadFacts() {
-  asked ??= fetch(card.dataset.facts, { credentials: 'same-origin', priority: 'low' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`ai-landscape: facts ${r.status}`))))
-    .then((all) => { known = all; })
-    .catch(() => { asked = null; });
+async function ask(ms, priority) {
+  const r = await fetch(card.dataset.facts, { credentials: 'same-origin', priority, signal: AbortSignal.timeout?.(ms) });
+  if (!r.ok) throw new Error(`ai-landscape: facts ${r.status}`);
+  known = await r.json();
+}
+function loadFacts(priority = 'high') {
+  asked ??= ask(5000, priority).catch(() => ask(10000, 'high')).catch(() => { asked = null; });
   return asked;
 }
 const own = (fact) => fact.dataset.src !== undefined;
 function proofOf(fact) {
   if (own(fact)) return fact.dataset;
   const [text, asOf, status, conf, src, gap, stale] = (known && known[fact.dataset.fact]) || [];
-  return { text, asOf, status, conf: conf || fact.dataset.conf, src, gap, stale };
+  return { text: text || fact.dataset.text, asOf, status, conf: conf || fact.dataset.conf, src, gap, stale };
 }
 
 const word = (key) => (key && card.getAttribute(`data-w-${key}`)) || '';
@@ -122,27 +124,30 @@ function follow() {
 export function openProof(fact) {
   if (!card) return;
   if (from === fact && !card.hidden) { close(true); return; }
-  if (!known && !own(fact)) {
-    if (wanted === fact) return;
-    wanted = fact;
-    loadFacts().then(() => { if (wanted === fact && fact.isConnected) show(fact); });
-    return;
-  }
-  show(fact);
-}
-function show(fact) {
-  wanted = null;
   if (from) from.setAttribute('aria-expanded', 'false');
   from = fact;
   card.ailFrom = fact;
+  delete card.dataset.wait;
   const text = fill(fact);
   card.hidden = false;
   last = '';
   fact.setAttribute('aria-expanded', 'true');
+  if (known || own(fact)) announce(summary(text)); else wait(fact);
   place();
   card.focus({ preventScroll: true });
-  announce(summary(text));
   if (!raf) raf = requestAnimationFrame(follow);
+}
+
+// A card opened before facts.json is here: it says the button's own words, and the rest when the file arrives
+// (data-wait "yes", trust.css), or that it did not load ("lost").
+async function wait(fact) {
+  card.dataset.wait = 'yes';
+  await loadFacts();
+  if (from !== fact || !card.dataset.wait) return;
+  if (!known) { card.dataset.wait = 'lost'; announce($('.ail-proof__lost span', card).textContent); return; }
+  delete card.dataset.wait;
+  const text = fill(fact);
+  announce(`${text} ${summary(text)}`);
 }
 
 // Put the card away. `refocus`: give focus back to the fact (Escape, the button, or focus was inside the card).
@@ -162,16 +167,16 @@ if (card) {
     if (fact && !card.contains(fact)) {
       e.preventDefault();          // a world's floor row reads this and leaves its push-in alone
       openProof(fact);
-    } else {
-      wanted = null;
-      if (!card.hidden && !card.contains(e.target)) close(false);
-    }
+    } else if (!card.hidden && !card.contains(e.target)) close(false);
   }, true);
   for (const type of ['pointerover', 'focusin']) {
     window.addEventListener(type, (e) => { if (!known && e.target.closest && e.target.closest('.ail-fact')) loadFacts(); }, { passive: true });
   }
-  window.addEventListener('load', () => setTimeout(loadFacts, 3000));
-  card.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(true); });
+  window.addEventListener('load', () => setTimeout(loadFacts, 3000, 'low'));
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) close(true);
+    if (e.target.closest('[data-again]') && from) { card.focus({ preventScroll: true }); wait(from); }
+  });
   window.addEventListener('keydown', (e) => {
     if (card.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); return; }

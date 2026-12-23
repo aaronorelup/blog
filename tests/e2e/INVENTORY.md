@@ -731,6 +731,7 @@ read through `window.__landscape`. The walks draw the 3D at a pixel ratio of 0.5
 | A fact opens its proof card: the claim's sentence, date and source numbers come from `facts.json`, fetched once; a fact the page made (a price, a gap) says its own; Escape gives the focus back | `.ail-fact` `click`, Enter, Escape | landscape-31 |
 
 ## The live site (`live.spec.mjs`, `npm run e2e:live`)
+| The card opens at once with the button's words when `facts.json` is not here yet, and fills when it comes; a hung request is let go after 5 s and tried once more; when nothing comes it says so and offers Try again | `.ail-fact` `click`, `[data-again]` `click` | landscape-32 |
 
 GET and HEAD only: `/version.json` is a main build (live-1), every baseline path answers (live-2), media come from
 R2 in byte ranges (live-3), `/api/stats` and `/api/reads` answer in their shapes (live-4), the homepage and a post

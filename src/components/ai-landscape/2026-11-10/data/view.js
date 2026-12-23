@@ -4,6 +4,7 @@
 import raw from '../../../../data/ai-landscape/2026-11-10.json' with { type: 'json' };
 import { COPY } from './copy.js';
 import { misses, printable } from './limits.js';
+import { SHOWN } from './shown.js';
 
 export const ORDER = ['anthropic', 'openai', 'google', 'meta', 'xai'];
 export const DOOR_KINDS = ['personal-agent', 'chat-app', 'coding-agent', 'task-agent', 'voice', 'search', 'browser', 'creative-tool'];
@@ -40,10 +41,10 @@ export function fact(c) {
 }
 
 // A claim as its proof card reads it, for facts.json: [sentence, date, status, confidence, sources, gap, end date].
-// isClaim: a displayed fact that is its claim unchanged, so the page can name it by its id alone (Fact.astro).
+// named: a displayed fact that is a claim of that file, unchanged, so its button can say its id alone (Fact.astro).
 const proof = (f) => [f.text, f.asOf, f.status, f.confidence || '', f.sources.join(' '), f.gap || '', f.staleAfter || ''];
 export const proofOf = (id) => (claims.has(id) ? proof(fact(claims.get(id))) : null);
-export const isClaim = (f) => claims.has(f.id) && proof(f).join('\n') === proofOf(f.id).join('\n');
+export const named = (f) => SHOWN.has(f.id) && proof(f).join('\n') === proofOf(f.id).join('\n');
 
 // A gap as a fact: a cell with no answer still has a reason, and a proof card can open it (status "none").
 export const gapFact = (id, node) => (!node || !node.reason ? null : { id, text: node.reason, short: null, asOf: raw.snapshot.date, status: 'none', confidence: null, sources: [], gap: node.gap || 'absent', staleAfter: null, quote: null, quoteBy: null });
