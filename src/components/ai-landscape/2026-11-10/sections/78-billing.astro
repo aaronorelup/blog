@@ -37,7 +37,7 @@ const rows = B.providers.map((bp) => {
           <tr class="ail-bill__row" data-p={r.id}>
             <th scope="row" class="ail-bill__name"><button type="button" class="ail-bill__pick ail-label" aria-pressed="false"><span class="ail-bill__pn">{r.name}</span></button><span class="ail-bill__nm ail-title" aria-hidden="true">{r.name}</span></th>
             {HEADS.map(([k, w]) => (
-              <td class="ail-bill__cell" data-k={k}><span class="ail-bill__h ail-label" aria-hidden="true">{w}</span><Fact fact={r.cells[k]} full>{r.cells[k].short}</Fact></td>
+              <td class="ail-bill__cell" data-k={k}><span class="ail-bill__h ail-label" aria-hidden="true">{w}</span><Fact fact={r.cells[k]}>{r.cells[k].short}</Fact></td>
             ))}
             <td class="ail-bill__x">
               <details class="ail-bill__more">

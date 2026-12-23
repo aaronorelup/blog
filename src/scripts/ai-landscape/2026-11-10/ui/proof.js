@@ -1,7 +1,8 @@
-// The proof card (SPEC 2.11, 7.4): any .ail-fact opens it by mouse, touch, Enter or Space, filled from the fact's own
-// data. It sits under the fact (over it when there is no room, a sheet on a phone) and follows it, keeps Tab inside,
-// and goes away on Escape, its button, a click elsewhere, or when the fact leaves the screen. Escape and the button
-// give focus back to the fact. Each source number is a link into the sources drawer, titled once the list has loaded.
+// The proof card (SPEC 2.11, 7.4): any .ail-fact opens it by mouse, touch, Enter or Space, filled from facts.json (or
+// from the button, for a fact the page made itself: Fact.astro). It sits under the fact (over it when there is no room,
+// a sheet on a phone) and follows it, keeps Tab inside, and goes away on Escape, its button, a click elsewhere, or when
+// the fact leaves the screen. Escape and the button give focus back to the fact. Each source number is a link into the
+// sources drawer, titled once the list has loaded.
 import { $, $$, announce } from '../core/dom.js';
 import { source } from './drawer.js';
 
@@ -11,11 +12,30 @@ let from = null;
 let last = '';
 let raf = 0;
 
+// What the cards say of the page's claims: id to [sentence, date, status, confidence, sources, gap, end date]. Asked
+// for three seconds after the page has loaded, when a pointer or the focus first reaches a fact, or by the first card.
+let known = null;
+let asked = null;
+let wanted = null;        // the fact whose card opens when they arrive
+function loadFacts() {
+  asked ??= fetch(card.dataset.facts, { credentials: 'same-origin', priority: 'low' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`ai-landscape: facts ${r.status}`))))
+    .then((all) => { known = all; })
+    .catch(() => { asked = null; });
+  return asked;
+}
+const own = (fact) => fact.dataset.src !== undefined;
+function proofOf(fact) {
+  if (own(fact)) return fact.dataset;
+  const [text, asOf, status, conf, src, gap, stale] = (known && known[fact.dataset.fact]) || [];
+  return { text, asOf, status, conf: conf || fact.dataset.conf, src, gap, stale };
+}
+
 const word = (key) => (key && card.getAttribute(`data-w-${key}`)) || '';
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
 function fill(fact) {
-  const d = fact.dataset;
+  const d = proofOf(fact);
   const text = d.text || clean(fact.textContent);
   $('.ail-proof__say', card).textContent = text;
   const state = $('.ail-proof__state', card);
@@ -102,6 +122,16 @@ function follow() {
 export function openProof(fact) {
   if (!card) return;
   if (from === fact && !card.hidden) { close(true); return; }
+  if (!known && !own(fact)) {
+    if (wanted === fact) return;
+    wanted = fact;
+    loadFacts().then(() => { if (wanted === fact && fact.isConnected) show(fact); });
+    return;
+  }
+  show(fact);
+}
+function show(fact) {
+  wanted = null;
   if (from) from.setAttribute('aria-expanded', 'false');
   from = fact;
   card.ailFrom = fact;
@@ -132,8 +162,15 @@ if (card) {
     if (fact && !card.contains(fact)) {
       e.preventDefault();          // a world's floor row reads this and leaves its push-in alone
       openProof(fact);
-    } else if (!card.hidden && !card.contains(e.target)) close(false);
+    } else {
+      wanted = null;
+      if (!card.hidden && !card.contains(e.target)) close(false);
+    }
   }, true);
+  for (const type of ['pointerover', 'focusin']) {
+    window.addEventListener(type, (e) => { if (!known && e.target.closest && e.target.closest('.ail-fact')) loadFacts(); }, { passive: true });
+  }
+  window.addEventListener('load', () => setTimeout(loadFacts, 3000));
   card.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(true); });
   window.addEventListener('keydown', (e) => {
     if (card.hidden) return;

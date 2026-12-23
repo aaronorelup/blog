@@ -61,7 +61,7 @@ const METER = 'M4 16a8 8 0 0 1 16 0M12 16l4-5M3 19h18';             // paid by u
   <div class="ail-stage">
     <header class="ail-ms__head">
       <h2 id="ms-title" class="ail-title" aria-labelledby="ms-t"><span id="ms-t">{COPY.architecture.myStack}</span> <span class="ail-ms__who ail-label">{COPY.frame.name}</span> <a class="ail-ms__date ail-label" href={me.permalink} title={date}>{COPY.ending.now}</a></h2>
-      <p class="ail-ms__quote ail-sentence"><Fact fact={fact(routerNode.claim)} full tag={false}>&ldquo;{routerNode.quote}&rdquo;</Fact></p>
+      <p class="ail-ms__quote ail-sentence"><Fact fact={fact(routerNode.claim)} tag={false}>&ldquo;{routerNode.quote}&rdquo;</Fact></p>
     </header>
     <ol class="ail-ms__bands">
       {bands.map((b) => (
@@ -81,8 +81,8 @@ const METER = 'M4 16a8 8 0 0 1 16 0M12 16l4-5M3 19h18';             // paid by u
                     {p.name && <p class="ail-ms__node">{p.node}</p>}
                     <p>{p.what}</p>
                     {p.quote && <p class="ail-ms__his">&ldquo;{p.quote}&rdquo;</p>}
-                    {p.verbs.length > 0 && <ul class="ail-ms__verbs">{p.verbs.map((x) => <li>{x.fact ? <Fact fact={x.fact} full tag={false}>{x.text}</Fact> : x.text}</li>)}</ul>}
-                    <p class="ail-ms__proof"><Fact fact={p.fact} full>{p.fact.short}</Fact></p>
+                    {p.verbs.length > 0 && <ul class="ail-ms__verbs">{p.verbs.map((x) => <li>{x.fact ? <Fact fact={x.fact} tag={false}>{x.text}</Fact> : x.text}</li>)}</ul>}
+                    <p class="ail-ms__proof"><Fact fact={p.fact}>{p.fact.short}</Fact></p>
                   </div>
                 </details>
                 {p.swap && (

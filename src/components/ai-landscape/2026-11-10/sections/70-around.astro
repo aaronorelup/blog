@@ -20,7 +20,7 @@ const layers = A.aroundLayers.map((l) => ({
   <div class="ail-stage">
     <header class="ail-ar__head">
       <h2 id="around-title" class="ail-title">{COPY.architecture.title}</h2>
-      <p class="ail-ar__quote ail-sentence"><Fact fact={fact(frame.claim)} full tag={false}>&ldquo;{frame.quote}&rdquo;</Fact></p>
+      <p class="ail-ar__quote ail-sentence"><Fact fact={fact(frame.claim)} tag={false}>&ldquo;{frame.quote}&rdquo;</Fact></p>
     </header>
     <ol class="ail-ar__list">
       {layers.map((l) => (
@@ -30,7 +30,7 @@ const layers = A.aroundLayers.map((l) => ({
             <div class="ail-ar__more ail-card">
               <p>{l.without}</p>
               <p class="ail-chips">{l.fills.map((f) => <span class="ail-own" data-owner={f.owner}>{f.name}</span>)}</p>
-              {l.proof && <p class="ail-ar__proof"><Fact fact={l.proof} full>{l.proof.short}</Fact></p>}
+              {l.proof && <p class="ail-ar__proof"><Fact fact={l.proof}>{l.proof.short}</Fact></p>}
             </div>
           </details>
           <p class="ail-ar__say">{l.sentence}</p>

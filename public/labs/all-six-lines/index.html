@@ -306,7 +306,7 @@ for(let i=0;i<6;i++){
 keys.push($('all'))
 keys.forEach((b,i)=>b.onclick=()=>jump(i))
 const playPath='M9 3L36 20L9 37Z'
-let act=-1,ac,analyzer,freq,art=0,vol=.88,dimmer,awaiting
+let act=-1,ac,analyzer,freq,art=0,vol=.88,dimmer,awaiting,raf=0
 function gain(){vol=+$('gain').value;if(dimmer)dimmer.gain.setTargetAtTime(vol,ac.currentTime,.014);else try{a.volume=vol}catch{};$('indicator').style.transform='rotate('+(vol*280-140)+'deg)';$('gain').setAttribute('aria-valuetext',Math.round(100*vol)+' percent')}
 $('gain').oninput=gain;gain()
 function analyze(){
@@ -321,23 +321,23 @@ function play(){analyze();a.play().catch(()=>{$('toggle').textContent='RETRY'})}
 function toggle(){a.paused?play():a.pause()}
 function jump(i){if(a.readyState>0)a.currentTime=starts[i];else awaiting=i;play();burst(i)}
 $('power').onclick=toggle
-function state(){let p=a.paused;$('symbol').setAttribute('d',p?playPath:'M7 4H16V36H7ZM24 4H33V36H24Z');$('toggle').textContent=p?'PLAY':'PAUSE';$('power').setAttribute('aria-label',p?'Play':'Pause')}
+function state(){let p=a.paused;$('symbol').setAttribute('d',p?playPath:'M7 4H16V36H7ZM24 4H33V36H24Z');$('toggle').textContent=p?'PLAY':'PAUSE';$('power').setAttribute('aria-label',p?'Play':'Pause');wake()}
 a.onplay=a.onpause=state
 a.onloadedmetadata=()=>{$('seek').max=a.duration;if(awaiting!=null){a.currentTime=starts[awaiting];awaiting=null}sync()}
 $('seek').oninput=()=>{a.currentTime=+$('seek').value;sync()}
 function sync(){
  let t=a.currentTime||0;lineup(t)
  $('time').textContent=fmt(t)+' / '+fmt(a.duration||full);$('seek').value=t
- $('seek').setAttribute('aria-valuetext',fmt(t))
+ $('seek').setAttribute('aria-valuetext',fmt(t));wake()
 }
 a.ontimeupdate=sync;a.onseeked=sync;sync()
 const scope=$('scope').getContext('2d'),spark=$('sparks').getContext('2d')
 function size(){let c=spark.canvas;c.width=c.clientWidth*1.2;c.height=c.clientHeight*1.2}
 onresize=size;size()
-let target=[0,0],pos=[0,0],ticks=[],bang=0
+let target=[0,0],pos=[0,0],ticks=[],bang=0,drawn=''
 function burst(i=0){
  let r=keys[i].getBoundingClientRect(),c=spark.canvas.getBoundingClientRect()
- ticks.push([(r.x+r.width*.5-c.x)*1.2,(r.y-c.y)*1.2,performance.now(),i]);bang=1
+ ticks.push([(r.x+r.width*.5-c.x)*1.2,(r.y-c.y)*1.2,performance.now(),i]);bang=1;wake()
 }
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return
@@ -347,12 +347,18 @@ document.addEventListener('keydown',e=>{
  if(/^([asdfgh])$/.test(k)&&!e.repeat)strike('asdfgh'.indexOf(k))
  if((k==='arrowleft'||k==='arrowright')&&e.target.tagName!=='INPUT'){e.preventDefault();a.currentTime=Math.max(0,a.currentTime+(k==='arrowleft'?-5:5))}
 })
-document.addEventListener('pointermove',e=>{if(!reduced)target=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]})
+document.addEventListener('pointermove',e=>{if(!reduced){target=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5];wake()}})
 $('phone').parentNode.addEventListener('pointerdown',e=>{if(!e.target.closest('button,input'))burst(Math.floor(6*e.clientX/innerWidth)%6)})
+// The drawing runs while something moves; wake() starts it again.
+function wake(){raf=raf||requestAnimationFrame(draw)}
 function draw(now){
- requestAnimationFrame(draw)
+ raf=requestAnimationFrame(draw)
  if(now-art<32)return;art=now
  const t=a.currentTime||0,run=!a.paused,frac=t/(a.duration||full)
+ // paused, with every spark out and the parallax at rest, this frame would only repeat the last one
+ const frame=t+' '+a.duration
+ if(!run&&frame===drawn&&!ticks.length&&(reduced||bang+Math.abs(pos[0]-target[0])+Math.abs(pos[1]-target[1])<.001)){cancelAnimationFrame(raf);raf=0;return}
+ drawn=run||ticks.length?'':frame
  lineup(t)
  let g=0;while(g+1<grid.length&&t>=grid[g+1])g++
  let beat=(t-grid[g])*tempo[g]/60,pulse=run?Math.exp(-6*(beat%1)):0
@@ -396,7 +402,7 @@ function draw(now){
  spark.restore()
  }
 }
-requestAnimationFrame(draw)
+a.ondurationchange=wake;wake()
 
 const lengths=[41520, 23280, 37417, 32353, 24480, 32400, 12193, 25320, 13680, 34560, 21840, 25920]
 let rawPads, loading

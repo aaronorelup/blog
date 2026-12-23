@@ -1729,3 +1729,31 @@ test('landscape-30 a visit to my stack, billing or the line-up and back leaves n
     expect(await live(), `${id}: two more visits and back leave nothing behind`).toEqual(before);
   }
 });
+
+test('landscape-31 a fact opens its proof: the claim\'s own sentence, date and sources from facts.json, asked for once, and a fact the page made says its own', async ({ page }) => {
+  const { proofOf } = await import(`../../src/components/ai-landscape/${NEWEST}/data/view.js`);
+  const asked = [];
+  page.on('request', (r) => { if (r.url().endsWith('/facts.json')) asked.push(r.url()); });
+  await page.goto('/ai-landscape/?tier=static');
+  const card = page.locator('#ail-proof');
+  const said = () => card.evaluate((c) => ({ text: c.querySelector('.ail-proof__say').textContent, date: c.querySelector('.ail-proof__date time').textContent,
+    src: [...c.querySelectorAll('.ail-proof__list b')].map((b) => b.textContent).join(' ') }));
+  const claims = page.locator('main .ail-fact:not([data-src]):visible');
+  for (const k of [0, 40, 90]) {
+    const fact = claims.nth(k);
+    const [text, date, , , src] = proofOf(await fact.getAttribute('data-fact'));
+    await fact.focus();
+    await page.keyboard.press('Enter');
+    await expect(card).toBeVisible();
+    expect(await said()).toEqual({ text, date, src });
+    await page.keyboard.press('Escape');
+    await expect(card).toBeHidden();
+    await expect(fact).toBeFocused();
+  }
+  const own = page.locator('main .ail-fact[data-src]:visible').first();
+  await own.focus();
+  await page.keyboard.press('Enter');
+  await expect(card).toBeVisible();
+  expect((await said()).text).toBe(await own.getAttribute('data-text'));
+  expect(asked.length, 'the facts are fetched once').toBe(1);
+});
