@@ -33,6 +33,8 @@ p+p{margin-top:1em}
 #search,#menubtn{gap:7px}
 #menubtn{display:none}
 #main{min-height:68vh}
+/* Until app.js draws the page the footer waits below the fold, so it isn't seen jumping away. */
+@media(scripting:enabled){#main:has(>noscript){min-height:100vh}}
 .opening{display:grid;grid-template-columns:1fr 1.24fr;align-items:center;gap:clamp(28px,4vw,72px);padding:var(--section) 0 calc(var(--section) * .9)}
 .welcome h1{font-family:var(--serif);font-size:clamp(64px,8.1vw,110px);font-weight:normal;letter-spacing:-.072em;margin:0 0 22px;line-height:.94}
 .welcome p{max-width:47ch;font-size:clamp(17px,1.34vw,19px);line-height:1.55}
