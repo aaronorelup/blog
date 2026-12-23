@@ -10,11 +10,19 @@ const FIRST = document.head.querySelector('link[rel="stylesheet"], style');
 const pages = new Map();   // page → promise of its Document
 const sheets = new Map([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => [l.href, null]));
 
+// The scripts the page preloads (its view's module and its components': scripts/build/page-scripts.mjs), asked for as
+// soon as the page is in rather than one after another once it is on screen. The browser fetches each once.
+function warm(doc) {
+  if (doc.querySelector('meta[name="ao-build"]')?.content !== BUILD) return;
+  document.head.append(...[...doc.querySelectorAll('link[rel="modulepreload"]')].map((l) => document.importNode(l)));
+}
+
 function fetchPage(page) {
   if (!pages.has(page)) {
     const doc = fetch(page, { headers: { Accept: 'text/html' } })
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
       .then((html) => new DOMParser().parseFromString(html, 'text/html'));
+    doc.then(warm, () => {});
     doc.catch(() => pages.delete(page));
     pages.set(page, doc);
     if (pages.size > KEEP) pages.delete(pages.keys().next().value);

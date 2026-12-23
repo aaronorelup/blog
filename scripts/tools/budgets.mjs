@@ -118,9 +118,9 @@ export function measure(dist) {
   // stylesheet and scripts), not that one post.
   const median = byWeight[Math.floor(byWeight.length / 2)].total;
   row('post page minus its prose', worst.total, 20 * KB, `${worst.slug}; the median post ${(median / KB).toFixed(1)} KB`);
-  row('  chrome HTML', worst.html, 4 * KB);
+  row('  chrome HTML', worst.html, 5 * KB);   // with its scripts named in the head, so they come in one trip (page-scripts.mjs)
   row('  CSS', worst.css, 15 * KB);
-  row('  JS up front', worst.js, 8 * KB);
+  row('  JS up front', worst.js, 7 * KB);
   const element = elementWeights(dist, pages, upFront).sort((a, b) => b.bytes / b.budget - a.bytes / a.budget)[0];
   if (element) row('an element, JS + CSS', element.bytes, element.budget, `${element.tag}, the nearest its budget`);
   // What Listen loads: the chunk that marks the word read (the ao-read highlight) and its imports beyond the up-front JS.
