@@ -18,15 +18,15 @@ const queue = [];
 const pump = (limit) => {
   while (running < limit && queue.length) {
     running++;
-    const { file, width, done } = queue.shift();
-    make(cache, file, width).then(done, (e) => done(null, e)).finally(() => { running--; pump(limit); });
+    const { file, widths } = queue.shift();
+    make(cache, file, widths).catch(() => {}).finally(() => { running--; pump(limit); });
   }
 };
 const AHEAD = Math.max(1, os.availableParallelism() - 1);
 // A failure here is not an answer: the copy is made again, and may fail the build, at the end.
 export function warm(file, widths) {
   if (!cache) return;
-  for (const width of widths) queue.push({ file, width, done: () => {} });
+  queue.push({ file, widths });
   pump(AHEAD);
 }
 
@@ -40,7 +40,7 @@ export async function answer(html, rel, publicDir) {
   for (const [tag, sizes] of html.matchAll(ASKS)) {
     const src = /\ssrc="([^"]*)"/.exec(tag)?.[1] || '';
     const at = new URL(src, `http://x/${rel}`).pathname;
-    const set = await smaller(publicDir, at, { asWebp: true });
+    const set = await smaller(publicDir, at, { sizes, asWebp: true });
     out = out.replace(tag, () => tag.replace(/\sdata-copies="[^"]*"/, () => (set ? ` srcset="${set.srcset}" sizes="${sizes}"` : '')));
   }
   return out;
@@ -65,7 +65,7 @@ export default function pictures({ publicDir }) {
       'astro:build:done': async ({ dir, logger }) => {
         const dist = fileURLToPath(dir);
         const t0 = Date.now();
-        const wanted = new Map();                          // address → { file, width }
+        const wanted = new Map();                          // file → Map(address → width)
         for (const page of pages(dist)) {
           const html = fs.readFileSync(page, 'utf8');
           const asks = html.includes('data-copies="');
@@ -77,23 +77,27 @@ export default function pictures({ publicDir }) {
             if (!pic) throw new Error(`${path.relative(dist, page)} names a copy of a picture that isn't in public/: ${url}`);
             // A kept post's HTML may name the picture as it was before its file was replaced: name it as it is.
             if (pic.h8 !== h8) now = now.replaceAll(url, url.replace(`-${h8}/`, `-${pic.h8}/`));
-            wanted.set(`${PREFIX}${width}-${pic.h8}/${name}`, { file, width });
+            if (!wanted.has(file)) wanted.set(file, new Map());
+            wanted.get(file).set(`${PREFIX}${width}-${pic.h8}/${name}`, width);
           }
           if (now !== html) fs.writeFileSync(page, now);
         }
         const all = [...wanted];
-        let i = 0, bytes = 0;
+        let i = 0, copies = 0, bytes = 0;
         await Promise.all(Array.from({ length: os.availableParallelism() + 1 }, async () => {
           while (i < all.length) {
-            const [url, { file, width }] = all[i++];
-            const made = await make(cache, file, width);
-            const out = path.join(dist, decodeURIComponent(url));
-            fs.mkdirSync(path.dirname(out), { recursive: true });
-            await fs.promises.copyFile(made, out);
-            bytes += fs.statSync(out).size;
+            const [file, named] = all[i++];
+            const made = await make(cache, file, [...named.values()]);
+            for (const [n, url] of [...named.keys()].entries()) {
+              const out = path.join(dist, decodeURIComponent(url));
+              fs.mkdirSync(path.dirname(out), { recursive: true });
+              await fs.promises.copyFile(made[n], out);
+              copies++;
+              bytes += fs.statSync(out).size;
+            }
           }
         }));
-        logger.info(`pictures: ${all.length} smaller copies, ${(bytes / 1048576).toFixed(1)} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s at the end`);
+        logger.info(`pictures: ${copies} smaller copies, ${(bytes / 1048576).toFixed(1)} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s at the end`);
       },
     },
   };

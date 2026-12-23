@@ -47,13 +47,15 @@ test('a picture offers smaller copies and ends with itself, at the width of its 
   const [plain, half] = imgs(await page([
     '<img src="/media/earthlight/desk.webp" alt="one">', '',
     '<ao-compare cols="3"><img src="/media/earthlight/dinner.webp" alt="two"></ao-compare>'].join('\n')));
+  const [figure] = imgs(await page('<figure><img src="/media/earthlight/desk.webp" alt="one"></figure>'));
   const set = attr(plain, 'srcset').split(', ');
-  assert.match(set[0], /^\/_astro\/pic\/800-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 800w$/);
-  assert.match(attr(half, 'srcset'), /^\/_astro\/pic\/480-/);
+  assert.match(set[0], /^\/_astro\/pic\/720-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 720w$/);
+  assert.match(attr(half, 'srcset'), /^\/_astro\/pic\/231-/);
   assert.equal(set.at(-1), `/media/earthlight/desk.webp ${attr(plain, 'width')}w`);
   assert.equal(attr(plain, 'src'), '/media/earthlight/desk.webp');
   assert.equal(attr(plain, 'sizes'), '(max-width: 760px) calc(100vw - 36px), 720px');       // it opens the post: no "auto"
-  assert.equal(attr(half, 'sizes'), 'auto, (max-width: 760px) calc(100vw - 36px), 240px');
+  assert.equal(attr(half, 'sizes'), 'auto, (max-width: 760px) calc(100vw - 36px), 231px');
+  assert.match(attr(figure, 'srcset'), /^\/_astro\/pic\/640-/);                              // a plain figure's margins
 });
 
 test('a live notebook, a pixelated picture and one with its own srcset get no copies', async () => {

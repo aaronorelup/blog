@@ -19,17 +19,22 @@ const FULL_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.avif'];
 const OPENING = 900;    // characters of text above it: past this a picture or a video starts below the first screen
 const COLUMN = 720;     // the post's column (src/styles/post.css)
 
+const GAPS = { 280: 16, 150: 12, 110: 8 };     // the galleries' gaps (src/styles/prose.css) that aren't 14 px
+
 const classes = (node) => [].concat(node.properties?.className || []);
-// The width of a picture's slot on a wide screen, for a browser that can't take it from the layout (sizes="auto").
+// The width of a picture's slot on a wide screen: what its copies are made for, and what a browser goes by that can't
+// take it from the layout (sizes="auto").
 function slotOf(parents) {
+  const cell = (n, gap) => (COLUMN - gap * (n - 1)) / n;
   for (const p of parents) {
     const min = /^gallery(?:-(\d+))?$/.exec(classes(p).find((c) => c.startsWith('gallery')) || '');
-    if (min) { const n = Math.max(1, Math.floor((COLUMN + 14) / ((+min[1] || 260) + 14))); return Math.round(COLUMN / n); }
+    if (min) { const gap = GAPS[min[1]] || 14; return cell(Math.max(1, Math.floor((COLUMN + gap) / ((+min[1] || 260) + gap))), gap); }
     if (classes(p).includes('wide')) return COLUMN;       // a row of its own in an ao-compare
-    if (p.tagName === 'ao-compare') return Math.round(COLUMN / (parseInt(p.properties.cols, 10) || 2));
-    if (p.tagName === 'ao-shots') return 160;
+    if (p.tagName === 'ao-compare') return cell(parseInt(p.properties.cols, 10) || 2, 14);
+    if (p.tagName === 'ao-slider') return COLUMN - 2;     // inside its border
+    if (p.tagName === 'ao-shots') return 132;
   }
-  return COLUMN;
+  return parents.some((p) => p.tagName === 'figure') ? COLUMN - 80 : COLUMN;    // a plain figure has a browser's margins
 }
 
 // `publicDir` is astro.config.mjs's own public/ path.
@@ -73,7 +78,7 @@ export default function rehypePostImages({ publicDir: pub }) {
       if (!set) return;
       p.srcSet = set.srcset;
       if (p.sizes == null) {
-        p.sizes = `${p.loading === 'lazy' && p.width != null && p.height != null ? 'auto, ' : ''}(max-width: 760px) calc(100vw - 36px), ${slot}px`;
+        p.sizes = `${p.loading === 'lazy' && p.width != null && p.height != null ? 'auto, ' : ''}(max-width: 760px) calc(100vw - 36px), ${Math.ceil(slot)}px`;
       }
       warm(set.file, set.widths);
     };

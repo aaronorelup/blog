@@ -6,6 +6,6 @@ import { PUBLIC_DIR } from './paths.js';
 import { smaller } from './pictures.js';
 
 export async function picture(src, sizes, options) {
-  const set = await smaller(PUBLIC_DIR, src, options);
+  const set = await smaller(PUBLIC_DIR, src, { sizes, ...options });
   return set ? { src, srcset: set.srcset, sizes } : { src };
 }
