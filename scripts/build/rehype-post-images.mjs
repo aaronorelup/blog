@@ -17,7 +17,6 @@ import { warm } from './pictures.mjs';
 
 const FULL_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.avif'];
 const OPENING = 900;    // characters of text above it: past this a picture or a video starts below the first screen
-const WIDE = 2.6;       // a panorama is shown at its height and panned: the column's width says nothing about it
 const COLUMN = 720;     // the post's column (src/styles/post.css)
 
 const classes = (node) => [].concat(node.properties?.className || []);
@@ -67,8 +66,8 @@ export default function rehypePostImages({ publicDir: pub }) {
           if (fs.existsSync(path.join(pub, stem + '.full' + e))) { p.dataFull = stem + '.full' + e; break; }
         }
       }
-      if (live || !pic || p.srcSet != null || pic.width / pic.height > WIDE || classes(img).includes('pixelated')
-        || parents.some((n) => n.tagName === 'ao-pan')) return;
+      // ao-pan shows its picture at its height and pans it: the column's width says nothing about it.
+      if (live || !pic || p.srcSet != null || classes(img).includes('pixelated') || parents.some((n) => n.tagName === 'ao-pan')) return;
       const slot = slotOf(parents);
       const set = await smaller(pub, p.src, { widths: widthsFor(slot) });
       if (!set) return;
