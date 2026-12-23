@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import matter from 'gray-matter';
 import sharp from 'sharp';
 import { test, expect } from './fixtures.mjs';
-import { allDefined, pagesWhere, pagesWith, targets } from './helpers.mjs';
+import { allDefined, pageWith, pagesWhere, pagesWith, targets } from './helpers.mjs';
 import { PROJECTS, TOPICS } from '../../src/data/taxonomy.js';
 
 const LIVE_SITE = 'https://aaronorelup.com';
@@ -260,6 +260,36 @@ test('post-10 Reload and Back put the reader back where they were on a long post
     await allDefined(page);
     await there(y);
   }
+});
+
+test('post-15 Reload and Back, and a #heading, land where they should in a post whose demos grow above the reader', async ({ page }) => {
+  test.slow();
+  const url = pageWith('ao-demo', (a) => a.name === 'goobie-lab');
+  const drawn = async () => {
+    await allDefined(page);
+    await expect(page.locator('ao-demo:not(:has(> div))')).toHaveCount(0, { timeout: 20_000 });
+  };
+  const top = (id) => page.evaluate((id) => document.getElementById(id).getBoundingClientRect().top, id);
+  await page.goto(url);
+  await drawn();
+  const ids = await page.locator('.pc-prose h2[id]').evaluateAll((hs) => hs.slice(-2).map((h) => h.id));
+  for (const [id, back] of [[ids[1], false], [ids[0], true]]) {
+    await page.locator('#panel-scroll').evaluate((s, id) => { s.scrollTop += document.getElementById(id).getBoundingClientRect().top - 300; }, id);
+    await expect.poll(() => page.evaluate(() => Math.abs((history.state?.scroll ?? -1) - document.getElementById('panel-scroll').scrollTop))).toBeLessThan(1);
+    const was = await top(id);
+    if (back) {
+      // (a page with an unload listener is never kept in the page cache)
+      await page.evaluate(() => addEventListener('unload', () => {}));
+      await page.goto('/about/');
+      await page.goBack();
+    } else await page.reload();
+    await drawn();
+    await expect.poll(async () => Math.abs((await top(id)) - was), { message: `${back ? 'Back' : 'Reload'} at #${id}`, timeout: 10_000 }).toBeLessThan(4);
+  }
+  await page.goto('about:blank');
+  await page.goto(`${url}#${ids[1]}`);
+  await drawn();
+  await expect.poll(async () => Math.abs((await top(ids[1])) - await page.locator('#panel-scroll').evaluate((s) => s.getBoundingClientRect().top)), { timeout: 10_000 }).toBeLessThan(4);
 });
 
 test('post-11 the notes page: the post view without its short version, Listen, Read next or older/newer, its way back the short version', async ({ page }) => {

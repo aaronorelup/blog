@@ -108,14 +108,15 @@ for (const { date } of SNAPSHOTS) {
   });
 
   test(`${date}: the fixed copy is 370 words or fewer, the screen-reader words 60 or fewer, and all print in the page fonts`, () => {
-    const { a11y, ...seen } = COPY;
+    const { a11y, fault = {}, ...seen } = COPY;
     const all = copyStrings(seen);
     const hidden = copyStrings(a11y || {});
     const total = all.reduce((n, s) => n + words(s), 0);
     const quiet = hidden.reduce((n, s) => n + words(s), 0);
     assert.ok(total <= 370, `data/copy.js holds ${total} visible words, over 370`);
     assert.ok(quiet <= 60, `data/copy.js holds ${quiet} screen-reader words, over 60`);
-    for (const s of [...all, ...hidden]) assert.ok(printable(s), `"${s}" has a character the page fonts lack`);
+    assert.ok(copyStrings(fault).reduce((n, s) => n + words(s), 0) <= 12, 'the words for what did not load are 12 or fewer');
+    for (const s of [...all, ...hidden, ...copyStrings(fault)]) assert.ok(printable(s), `"${s}" has a character the page fonts lack`);
   });
 
   test(`${date}: the frozen data carries no unverified lead, only their count, and sources that link safely`, () => {
@@ -263,6 +264,20 @@ test('the built pages: newest at /ai-landscape/, "Newest" only on an older snaps
     assert.equal((page.match(/class="ail-since__item"/g) || []).length, raw.sinceSnapshot.length, 'every change since the snapshot is in the page');
     assert.equal((page.match(/class="ail-expiring__item"/g) || []).length, raw.expiring.length, 'every expiring fact is in the page');
     assert.ok(!page.includes('class="ail-strip'), 'no edition strip under the text version: the stamp\'s shelf is the one list');
+    // a fact's button names its claim, whose proof card is filled from facts.json, or carries the card's words itself:
+    // only a fact that is no claim of the fact base does, so SHOWN is exactly the claims the page shows
+    const { proofOf } = await import(`../../src/components/ai-landscape/${date}/data/view.js`);
+    const { SHOWN } = await import(`../../src/components/ai-landscape/${date}/data/shown.js`);
+    const facts = JSON.parse(read(`${DIST}/${date}/facts.json`));
+    const buttons = page.match(/<button[^>]*class="ail-fact"[^>]*>/g) || [];
+    const val = (b, name) => ((b.match(new RegExp(` data-${name}="([^"]*)"`)) || [])[1] || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const own = buttons.filter((b) => b.includes(' data-src'));
+    const named = new Set(buttons.filter((b) => !own.includes(b)).map((b) => val(b, 'fact')));
+    const heavy = own.filter((b) => String(proofOf(val(b, 'fact'))) === String(['text', 'as-of', 'status', 'conf', 'src', 'gap', 'stale'].map((n) => val(b, n))));
+    assert.ok(named.size > 100, 'most facts are claims named by their id');
+    assert.deepEqual([...SHOWN].filter((id) => !named.has(id)), [], 'every claim of data/shown.js is on the page');
+    assert.deepEqual([...new Set(heavy.map((b) => val(b, 'fact')))], [], 'every claim on the page is in data/shown.js');
+    assert.deepEqual(facts, Object.fromEntries([...SHOWN].map((id) => [id, proofOf(id)])), 'facts.json is those claims as the fact base has them');
     const src = read(`${DIST}/${date}/sources/index.html`);
     assert.ok(src, 'the sources page is built');
     const rows = src.match(/<li class="ail-src"[\s\S]*?<\/li>/g) || [];
@@ -271,6 +286,20 @@ test('the built pages: newest at /ai-landscape/, "Newest" only on an older snaps
     const request = rows.find((r) => r.includes(`id="s-${raw.sources.find((s) => s.kind === 'request').n}"`));
     assert.ok(request && !request.includes('<a '), 'the request has no link');
     assert.ok(src.includes(`<b>${raw.unverifiedCount}</b> ${COPY.stamp.unverified}`), 'the count of unverified leads, and nothing else of them');
+  }
+});
+
+// The page's look rests on the order of its sheets: chrome.css over base.css, then trust.css and static.css, whose print
+// rules must win. The bundler takes that order from every module that imports one, an endpoint's among them, so a new
+// importer can turn it round without a word (it did once: a print on grey, and a stamp without its wide letters).
+test('the sheets keep their order: base, chrome, trust, static', { skip: !built && 'no dist/' }, () => {
+  const MARKS = [['base.css', '.ail-label{'], ['chrome.css', '.ail-skip{'], ['trust.css', '.ail-stamp__k{'], ['static.css', '.ail .ail-proof:focus-visible']];
+  for (const page of ['index.html', ...SNAPSHOTS.flatMap(({ date }) => [`${date}/index.html`, `${date}/sources/index.html`])]) {
+    const head = read(`${DIST}/${page}`).split('</head>')[0];
+    // linked, or written into the page (scripts/build/inline-css.mjs)
+    const css = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)"|<style data-href[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[2] ?? read(`dist${m[1]}`)).join('\n');
+    const at = MARKS.map(([sheet, mark]) => { assert.ok(css.includes(mark), `/ai-landscape/${page} has ${sheet} (${mark})`); return css.indexOf(mark); });
+    assert.deepEqual(at, [...at].sort((a, b) => a - b), `/ai-landscape/${page}: base.css, chrome.css, trust.css, static.css, in that order`);
   }
 });
 

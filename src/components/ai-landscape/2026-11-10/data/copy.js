@@ -1,6 +1,7 @@
 // Every word on the page that is not read from the data file: fixed chrome and labels, never a fact.
-// SPEC section 2 says where each key shows. The unit test caps the visible words at 370, and the words under
-// `a11y` (read only by a screen reader) at 60. Read as COPY.frame.title. Browser modules read words from the DOM.
+// SPEC section 2 says where each key shows. The unit test caps the visible words at 370, the words under `a11y` (read
+// only by a screen reader) at 60 and those under `fault` (seen only when something did not load) at 12. Read as
+// COPY.frame.title. Browser modules read words from the DOM.
 export const COPY = {
   frame: {
     title: 'AI Landscape',
@@ -149,6 +150,10 @@ export const COPY = {
     home: 'Home',
     now: 'Now',
     projects: 'Projects',
+  },
+  fault: {
+    lost: 'The date and sources did not load.',
+    again: 'Try again',
   },
   // read only by a screen reader (.ail-vh, aria-label, title, the live region): counted apart, 60 words or fewer
   a11y: {

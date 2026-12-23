@@ -1,7 +1,8 @@
-// The proof card (SPEC 2.11, 7.4): any .ail-fact opens it by mouse, touch, Enter or Space, filled from the fact's own
-// data. It sits under the fact (over it when there is no room, a sheet on a phone) and follows it, keeps Tab inside,
-// and goes away on Escape, its button, a click elsewhere, or when the fact leaves the screen. Escape and the button
-// give focus back to the fact. Each source number is a link into the sources drawer, titled once the list has loaded.
+// The proof card (SPEC 2.11, 7.4): any .ail-fact opens it by mouse, touch, Enter or Space, filled from facts.json (or
+// from the button, for a fact the page made itself: Fact.astro). It sits under the fact (over it when there is no room,
+// a sheet on a phone) and follows it, keeps Tab inside, and goes away on Escape, its button, a click elsewhere, or when
+// the fact leaves the screen. Escape and the button give focus back to the fact. Each source number is a link into the
+// sources drawer, titled once the list has loaded.
 import { $, $$, announce } from '../core/dom.js';
 import { source } from './drawer.js';
 
@@ -11,11 +12,32 @@ let from = null;
 let last = '';
 let raf = 0;
 
+// What the cards say of the page's claims: id to [sentence, date, status, confidence, sources, gap, end date]. Asked
+// for three seconds after the page has loaded, when a pointer or the focus first reaches a fact, or by the first card.
+// A line that hangs is let go after 5 seconds and tried once more; after that the next card, or Try again, asks anew.
+let known = null;
+let asked = null;
+async function ask(ms, priority) {
+  const r = await fetch(card.dataset.facts, { credentials: 'same-origin', priority, signal: AbortSignal.timeout?.(ms) });
+  if (!r.ok) throw new Error(`ai-landscape: facts ${r.status}`);
+  known = await r.json();
+}
+function loadFacts(priority = 'high') {
+  asked ??= ask(5000, priority).catch(() => ask(10000, 'high')).catch(() => { asked = null; });
+  return asked;
+}
+const own = (fact) => fact.dataset.src !== undefined;
+function proofOf(fact) {
+  if (own(fact)) return fact.dataset;
+  const [text, asOf, status, conf, src, gap, stale] = (known && known[fact.dataset.fact]) || [];
+  return { text: text || fact.dataset.text, asOf, status, conf: conf || fact.dataset.conf, src, gap, stale };
+}
+
 const word = (key) => (key && card.getAttribute(`data-w-${key}`)) || '';
 const clean = (s) => s.replace(/\s+/g, ' ').trim();
 
 function fill(fact) {
-  const d = fact.dataset;
+  const d = proofOf(fact);
   const text = d.text || clean(fact.textContent);
   $('.ail-proof__say', card).textContent = text;
   const state = $('.ail-proof__state', card);
@@ -105,14 +127,27 @@ export function openProof(fact) {
   if (from) from.setAttribute('aria-expanded', 'false');
   from = fact;
   card.ailFrom = fact;
+  delete card.dataset.wait;
   const text = fill(fact);
   card.hidden = false;
   last = '';
   fact.setAttribute('aria-expanded', 'true');
+  if (known || own(fact)) announce(summary(text)); else wait(fact);
   place();
   card.focus({ preventScroll: true });
-  announce(summary(text));
   if (!raf) raf = requestAnimationFrame(follow);
+}
+
+// A card opened before facts.json is here: it says the button's own words, and the rest when the file arrives
+// (data-wait "yes", trust.css), or that it did not load ("lost").
+async function wait(fact) {
+  card.dataset.wait = 'yes';
+  await loadFacts();
+  if (from !== fact || !card.dataset.wait) return;
+  if (!known) { card.dataset.wait = 'lost'; announce($('.ail-proof__lost span', card).textContent); return; }
+  delete card.dataset.wait;
+  const text = fill(fact);
+  announce(`${text} ${summary(text)}`);
 }
 
 // Put the card away. `refocus`: give focus back to the fact (Escape, the button, or focus was inside the card).
@@ -134,7 +169,14 @@ if (card) {
       openProof(fact);
     } else if (!card.hidden && !card.contains(e.target)) close(false);
   }, true);
-  card.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(true); });
+  for (const type of ['pointerover', 'focusin']) {
+    window.addEventListener(type, (e) => { if (!known && e.target.closest && e.target.closest('.ail-fact')) loadFacts(); }, { passive: true });
+  }
+  window.addEventListener('load', () => setTimeout(loadFacts, 3000, 'low'));
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) close(true);
+    if (e.target.closest('[data-again]') && from) { card.focus({ preventScroll: true }); wait(from); }
+  });
   window.addEventListener('keydown', (e) => {
     if (card.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); return; }

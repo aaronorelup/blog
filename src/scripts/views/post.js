@@ -8,6 +8,7 @@ import { lazy, optional } from '../lazy.js';
 import { mount as contents } from '../post/contents.js';
 import { mount as copy } from '../post/copy.js';
 import { mount as details } from '../post/details.js';
+import { goTo, placeOf } from '../post/place.js';
 import { targetOf } from '../post/target.js';
 import { bind as listen } from '../read-aloud/listen.js';
 
@@ -18,27 +19,41 @@ const MOVES = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
 // After a Reload or a Back that missed the page cache, where they were (only #panel-scroll scrolls, and browsers keep
 // its place only in that cache, so it is kept in history.state as they scroll); for a ?hl= or ?hs= link, the passage
 // marked (highlight.js); else the #heading. A place is held while the article still grows above it (a video learning
-// its size), until the reader scrolls, taps or types.
+// its size, a demo loading), until the reader scrolls, taps or types; data-held says so to ao-demo, which would move
+// the panel a second time.
 function land(root, drawn) {
   const scroller = root.closest('#panel-scroll');
-  const saved = history.state?.scroll;
+  const saved = history.state;
   let moved = false;
   let held = null;
-  const stop = () => { moved = true; held?.disconnect(); };
+  let put = 0;         // the scrollTop a held place came to: ours, not one the reader chose
+  const stop = () => {
+    moved = true;
+    if (!held) return;
+    held.disconnect();
+    held = null;
+    scroller.removeAttribute('data-held');
+  };
   for (const type of MOVES) addEventListener(type, stop, { capture: true, once: true, passive: true });
-  const hold = (place) => { held = new ResizeObserver(place); held.observe(root); };
+  const hold = (place) => {
+    scroller.setAttribute('data-held', '');
+    held = new ResizeObserver(() => { place(); put = scroller.scrollTop; });
+    // its parts, not the article: that one is as tall as the panel, however much text runs out of it (.pc-scroll is flex)
+    for (const part of root.children) held.observe(part);
+  };
   let timer = 0;
   // Only into the post's own entry: in the homepage overlay the address moves on while the post is still shown.
   const page = location.pathname;
   const keep = () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (location.pathname === page) history.replaceState({ ...history.state, scroll: scroller.scrollTop }, '');
+      if (location.pathname !== page || (held && scroller.scrollTop === put)) return;
+      history.replaceState({ ...history.state, scroll: scroller.scrollTop, place: placeOf(root, scroller) }, '');
     }, 200);
   };
   scroller.addEventListener('scroll', keep, { passive: true });
   const arrive = () => {
-    if (!moved && saved !== undefined) hold(() => { scroller.scrollTop = saved; });
+    if (!moved && saved?.scroll !== undefined) hold(() => goTo(root, scroller, saved));
     else if (/[?&]h[ls]=/.test(location.search)) lazy(() => import('../post/highlight.js')).then((m) => m.highlight(root));
     else if (!moved && location.hash) hold(() => targetOf(root)?.scrollIntoView());
   };

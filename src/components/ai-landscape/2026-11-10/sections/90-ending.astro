@@ -18,7 +18,7 @@ if (!say) throw new Error(`ai-landscape: the ending needs aaron.opinions "${WORD
   <div class="ail-stage">
     <p class="ail-print ail-end__date"><span><time datetime={DATE}>{DATE}</time></span></p>
     <blockquote class="ail-end__quote">
-      <h2 id="end-say" class="ail-sentence"><Fact fact={fact(say.claim)} full tag={false}>{say.quote}</Fact></h2>
+      <h2 id="end-say" class="ail-sentence"><Fact fact={fact(say.claim)} tag={false}>{say.quote}</Fact></h2>
     </blockquote>
     <div class="ail-end__foot">
       <p class="ail-end__fine">{COPY.ending.disclaimer}</p>

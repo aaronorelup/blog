@@ -63,7 +63,7 @@ const others = ['partial', 'no', 'unknown'].filter((v) => Object.values(voices).
                         )}
                         {v && (
                           <ul class="ail-lu__voices">
-                            {v.list.map((x) => <li><b>{x.name}</b> <Fact fact={x.fact} full tag={false}>{x.fact.short}</Fact></li>)}
+                            {v.list.map((x) => <li><b>{x.name}</b> <Fact fact={x.fact} tag={false}>{x.fact.short}</Fact></li>)}
                           </ul>
                         )}
                       </div>
