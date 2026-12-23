@@ -12,10 +12,12 @@ const PAGE = src(['scripts/lazy', 'scripts/ahead', 'scripts/views/index', 'scrip
 const POST = src(['scripts/views/(?:post|notes)', 'scripts/post/(?:contents|copy|details)', 'scripts/read-aloud/listen',
   'elements/(?:enhance|registry)', 'elements/_core/(?:media|now-playing|player|viewer)', 'elements/_lib/time']);
 // page: what every panel page and the homepage run first. post: the post view, with the players and the viewer hook
-// the components share. A view, a component and a scene stay chunks of their own, and so does the bundler's runtime:
-// three's chunk imports it, and would get a new name whenever ours did.
+// the components share. A view, a component and a scene stay chunks of their own, and so do the bundler's runtime and
+// its preload helper (a group of its own, or page would take it in with the modules that use it): the scenes and the
+// AI landscape import them, and must neither load our modules nor get a new name when one of ours changes.
 export const CHUNKS = [
-  { name: 'page', test: (id) => id.includes('vite/preload-helper') || PAGE.test(id), priority: 2 },
+  { name: 'preload-helper', test: (id) => id.includes('vite/preload-helper'), priority: 3 },
+  { name: 'page', test: PAGE, priority: 2 },
   { name: 'post', test: POST, priority: 1 },
 ];
 
