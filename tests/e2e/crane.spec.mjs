@@ -78,7 +78,7 @@ test('crane-1 a listed post ends with the sheet; an unlisted post, the live note
   await expect(c.press).toHaveText(COPY.fold);
   await expect(c.note).toHaveText(COPY.about);
   for (const url of [UNLISTED, LIVE_NOTEBOOK, pagesWhere((p) => p.kind === 'notes')[0]]) {
-    const html = await (await page.request.get(url)).text();
+    const html = (await (await page.request.get(url)).text()).replace(/<style[^>]*>[\s\S]*?<\/style>/g, '');   // the page carries its CSS, which names it
     expect(html, url).toContain('data-post-article');
     expect(html, url).not.toContain('data-crane');
   }
