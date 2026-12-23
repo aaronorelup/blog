@@ -23,7 +23,7 @@ test('the Tea Room is bundled: one page, its own hashed files, three only in the
   const asked = [...html.matchAll(/<(?:script|link rel="(?:modulepreload|stylesheet)")[^>]* (?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(asked.length >= 3);
   for (const url of asked) assert.ok(files.includes(path.basename(url)) && url.startsWith('/_astro/tea-room/'), url);
-  assert.doesNotMatch(html, /importmap|room\.css|tour\.js"/);
+  assert.doesNotMatch(html, /importmap|(?:src|href)="[^"/#]*\.(?:js|css)"/);
 
   const first = asked.filter((url) => url.endsWith('.js'));
   assert.ok(!first.some((url) => read(url).includes('WebGLRenderer')), 'three is loaded up front');

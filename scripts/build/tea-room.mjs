@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const OUT = '/_astro/tea-room/';
 const CHAPTERS = '/labs/tea-room/working/assets/js/chapters/';
@@ -40,13 +40,15 @@ export async function bundle(pub, dist) {
   const split = links.findIndex((m) => m[2]);
   if (split < 1) throw new Error('tea-room: public/tea-room/index.html lost its <link data-room>');
   const at = (href) => local(href.startsWith('/') ? href : '/tea-room/' + href);
-  const { sheets: rooms } = await import(new URL(`file://${path.join(pub, 'tea-room/sheets.js')}`));
+  const { sheets: rooms } = await import(pathToFileURL(path.join(pub, 'tea-room/sheets.js')));
   const css = await styles({ first: links.slice(0, split).map((m) => at(m[1])), room: links.slice(split).map((m) => at(m[1])),
     ...Object.fromEntries(Object.entries(rooms).map(([id, url]) => [`room-${id}`, [local(url)]])) }, { site, pub, dist });
 
-  // ---- the modules
+  // ---- the modules: the tour, and any other script the page starts
+  const scripts = [...html.matchAll(/^<script type="module" src="([\w-]+\.js)"><\/script>\n/gm)];
+  if (!scripts.length) throw new Error('tea-room: public/tea-room/index.html starts no module');
   const js = await build({
-    entryPoints: { tour: path.join(pub, 'tea-room/tour.js') },
+    entryPoints: Object.fromEntries(scripts.map((m) => [m[1].slice(0, -3), path.join(pub, 'tea-room', m[1])])),
     bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', legalComments: 'none',
     outdir: path.join(dist, OUT), entryNames: '[name].[hash]', chunkNames: '[name].[hash]', write: false, metafile: true,
     absWorkingDir: pub, logLevel: 'silent',
@@ -71,16 +73,17 @@ export async function bundle(pub, dist) {
   const files = js.outputFiles.map((f) => ({ url: OUT + path.basename(f.path), file: f }));
   for (const { url, file } of files) write(dist, url, file.contents);
 
-  // ---- the page: the tour, everything it imports before its first line runs, the two sheets
+  // ---- the page: its scripts, everything they import before their first line runs, the two sheets
   const outputs = Object.fromEntries(Object.entries(js.metafile.outputs).map(([k, v]) => [OUT + path.basename(k), v]));
-  const tour = Object.keys(outputs).find((k) => outputs[k].entryPoint === 'tea-room/tour.js');
+  const entries = scripts.map((m) => Object.keys(outputs).find((k) => outputs[k].entryPoint === 'tea-room/' + m[1]));
   const first = new Set();
-  (function follow(url) {
+  const follow = (url) => {
     for (const i of outputs[url].imports) {
       const next = OUT + path.basename(i.path);
       if (i.kind === 'import-statement' && outputs[next] && !first.has(next)) { first.add(next); follow(next); }
     }
-  })(tour);
+  };
+  entries.forEach(follow);
   const swap = (from, to) => {
     if (!html.match(from)) throw new Error(`tea-room: public/tea-room/index.html has no ${from}`);
     html = html.replace(from, to);
@@ -89,8 +92,9 @@ export async function bundle(pub, dist) {
     swap(m[0], i === 0 ? `<link rel="stylesheet" href="${css.first}">\n` : i === split ? `<link rel="stylesheet" href="${css.room}" data-room>\n` : '');
   }
   swap(/<script type="importmap">.*?<\/script>\n/, '');
-  swap('<script type="module" src="tour.js"></script>',
-    [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('') + `<script type="module" src="${tour}"></script>`);
+  for (const [i, m] of scripts.entries()) {
+    swap(m[0], (i ? '' : [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('')) + `<script type="module" src="${entries[i]}"></script>\n`);
+  }
   html = html.replace(/(<link rel="preload" as="font"[^>]* href=")([^"]+)"/g, (_, tag, url) => `${tag}${sharedFont(url, pub)}"`);
   write(dist, '/tea-room/index.html', html);
   return { files: files.length + Object.keys(css).length, bytes: files.reduce((n, f) => n + f.file.contents.length, 0) };
