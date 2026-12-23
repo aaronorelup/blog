@@ -19,7 +19,7 @@ export const WIDTHS = [480, 800, 1120];        // a card, a post's column (720),
 export const widthsFor = (slot) => (slot < 500 ? WIDTHS : WIDTHS.slice(1));
 const WORTH = 0.8;                             // a copy is made only below this share of the original's width
 export const PREFIX = '/_astro/pic/';
-const COPY = /\/_astro\/pic\/(\d+)-([0-9a-f]{8})\/([^\s"'<>),\\]+)/g;
+const COPY = /\/_astro\/pic\/(\d+)-([0-9a-f]{8})\/([^\s"<>,\\]+)/g;
 
 const infos = new Map();
 // → { width, height, h8, still } of a file, or null when it is missing or not a picture sharp reads.
@@ -60,8 +60,10 @@ export async function smaller(publicDir, src, { widths = WIDTHS, original = true
   return { width: pic.width, height: pic.height, srcset: set.join(', '), widths: use, file: at.file };
 }
 
-// The copies a page names: [{ url, width, h8, rel }], rel the original's path under public/.
-export const copiesIn = (html) => [...html.matchAll(COPY)].map(([url, width, h8, name]) => ({ url, width: +width, h8, name }));
+// The copies a page names: [{ url, width, h8, name }], name the original's path as smaller() encoded it. An address keeps
+// ' ( and ) bare, as Cloudflare spells it (%28 is answered with a redirect); HTML may write the ' as &#39;.
+export const copiesIn = (html) => [...html.matchAll(COPY)].map(([url, width, h8, name]) =>
+  ({ url, width: +width, h8, name: name.replace(/&#(?:39|x27);/gi, "'") }));
 export function sourceOf(publicDir, name) {
   const rel = decodeURIComponent(name);
   const file = path.join(publicDir, rel);

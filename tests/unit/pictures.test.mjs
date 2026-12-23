@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { copiesIn, make, smaller, sourceOf } from '../../src/lib/pictures.js';
-import { answer } from '../../scripts/build/pictures.mjs';
+import pictures, { answer } from '../../scripts/build/pictures.mjs';
 
 const pub = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-'));
 after(() => fs.rmSync(pub, { recursive: true, force: true }));
@@ -49,6 +50,26 @@ test('an address leads back to its file, and make() writes that width once', asy
   const all = await Promise.all([set.file, set.file, path.join(pub, 'a/twin.png')].map((f) => make(cache, f, 300)));
   assert.equal(new Set(all).size, 1);
   assert.equal((await sharp(all[0]).metadata()).width, 300);
+});
+
+test('a picture whose name has a bracket or an apostrophe gets its copies, at the address Cloudflare serves without a redirect', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-build-'));
+  after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'dist'));
+  const page = path.join(root, 'dist/index.html');
+  const { hooks } = pictures({ publicDir: pub });
+  hooks['astro:config:setup']({ command: 'build', config: { root: pathToFileURL(root + '/') } });
+  for (const name of ['shot (1).webp', "basil's stall.webp"]) {
+    await blank(1600, 900).webp().toFile(path.join(pub, 'a', name));
+    const { srcset } = await smaller(pub, `/a/${encodeURIComponent(name)}`);
+    assert.ok(srcset.includes(`/a/${encodeURIComponent(name)} 480w`));            // encodeURIComponent leaves ' ( ) alone
+    fs.writeFileSync(page, `<img srcset="${srcset.replaceAll("'", '&#x27;')}">`);
+    await hooks['astro:build:done']({ dir: pathToFileURL(path.join(root, 'dist/')), logger: { info() {} } });
+    for (const { width, h8 } of copiesIn(srcset)) {
+      assert.equal((await sharp(path.join(root, `dist/_astro/pic/${width}-${h8}/a`, name)).metadata()).width, width);
+    }
+    assert.equal(copiesIn(srcset).length, 3);
+  }
 });
 
 test('a hand-built page gets srcset for data-copies, and nothing else changes', async () => {

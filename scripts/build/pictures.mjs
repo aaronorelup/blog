@@ -76,9 +76,8 @@ export default function pictures({ publicDir }) {
             const pic = file && await info(file);
             if (!pic) throw new Error(`${path.relative(dist, page)} names a copy of a picture that isn't in public/: ${url}`);
             // A kept post's HTML may name the picture as it was before its file was replaced: name it as it is.
-            const fresh = pic.h8 === h8 ? url : url.replace(`-${h8}/`, `-${pic.h8}/`);
-            if (fresh !== url) now = now.replaceAll(url, fresh);
-            wanted.set(fresh, { file, width });
+            if (pic.h8 !== h8) now = now.replaceAll(url, url.replace(`-${h8}/`, `-${pic.h8}/`));
+            wanted.set(`${PREFIX}${width}-${pic.h8}/${name}`, { file, width });
           }
           if (now !== html) fs.writeFileSync(page, now);
         }
