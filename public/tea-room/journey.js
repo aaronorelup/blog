@@ -13,6 +13,7 @@ export function createJourney(garden,images) {
   const door=$('.door'), lawn=$('.garden')
   return {
     resize() {parlor.resize()},
+    wake() {parlor.wake()},
     frame(p,time,point) {
       if (p<1 && !garden.whole()) return
       const approach=part(p,0,.7)
