@@ -7,7 +7,7 @@ import Ref from '../Ref.astro';
 import { COPY, FIVE, money, PARTS } from '../data/view.js';
 import { world } from '../../../../scripts/ai-landscape/2026-12-23/worlds/index.js';
 const W = COPY.rooms;
-const price = (c) => c.plans.map((p) => money(p.usdPerMonth)).filter((v, i, all) => all.indexOf(v) === i).join(', ');
+const price = (c) => c.plans.map((p) => (p.upTo ? `${money(p.usdPerMonth)} ${W.upTo} ${money(p.upTo)}` : money(p.usdPerMonth))).filter((v, i, all) => all.indexOf(v) === i).join(', ');
 ---
 {FIVE.map((c) => (
   <section id={c.id} class="ail-sec ail-world" data-sec="room" data-world={c.id} data-screens="2.5" data-rail={c.brand} data-land="0.72" aria-labelledby={`${c.id}-h`}>

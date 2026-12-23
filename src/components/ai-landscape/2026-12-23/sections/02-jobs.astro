@@ -22,9 +22,9 @@ const lid = (id) => (ORDER.includes(id) ? world(id).marks.icon : null);
         <article class="ail-job" id={`job-${j.id}`} data-at={(0.42 + 0.32 * (i + 0.5)).toFixed(2)} data-beat={j.id} aria-labelledby={`job-${j.id}-h`}>
           <h3 id={`job-${j.id}-h`}>{j.ask}</h3>
           <p class="ail-job__open">
-            {j.answer ? <Fragment>{lid(j.company) && <img src={lid(j.company)} alt="" width="44" height="44" />}<span>{J.open}</span> <b>{j.answer}</b></Fragment> : <b>{J.untested}</b>}
+            {lid(j.company) && <img src={lid(j.company)} alt="" width="44" height="44" />}<span>{J.open}</span> <b>{j.answer}</b>
           </p>
-          <p class="ail-job__say">{j.say.say}<Ref of={j.say} /></p>
+          <p class="ail-job__say">{j.say.say}<Ref of={j.say} full /></p>
           <dl class="ail-job__else">
             {j.second && <div><dt>{J.second} <b>{j.second.name}</b></dt><dd>{said(j.second.say)}<Ref of={j.second.say} /></dd></div>}
             {j.cheap && <div><dt>{J.cheapest}: <b>{j.cheap.name}</b></dt><dd>{said(j.cheap.say)}<Ref of={j.cheap.say} /></dd></div>}

@@ -154,14 +154,14 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
       const dotted = f.target.dash > 0.5 || f.frost > 0.5;
       f.line.material.dashSize = dotted ? 0.034 : 1;
       f.line.material.gapSize = dotted ? 0.062 : 0;
-      if (f.cur.mark > 0.02 && !f.mark && ctx.textures) {
-        f.mark = ctx.textures.glyphPlane('question', 0.2, { side: 0 });
+      if (f.cur.mark > 0.02 && !f.mark && ctx.textures && !ctx.phone) {
+        f.mark = ctx.textures.label(ctx.data.say.untold, 0.2);
         group.add(f.mark);
       }
       if (f.mark) {
         f.mark.visible = f.cur.mark > 0.02 && tower.show > 0.5;
         f.mark.position.set(f.slide, y, FLOOR.w / 2 + 0.01);
-        f.mark.material.uniforms.uOpacity.value = f.cur.mark * 0.7 * (1 - tower.dim);
+        f.mark.material.uniforms.uOpacity.value = f.cur.mark * (1 - tower.dim) * Math.max(0, 1 - 2 * (tower.named || 0));
         f.mark.material.uniforms.uSide.value = tower.side;
       }
       f.guests.forEach((g) => {

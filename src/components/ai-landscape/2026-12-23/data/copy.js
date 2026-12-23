@@ -18,9 +18,9 @@ export const COPY = {
     walk: 'Show me around', answers: 'Just give me the answers', scroll: 'Scroll',
   },
   jobs: {
-    chapter: 'Pick a job', title: 'What do you want to do?', open: 'Open', untested: 'No test settles this one',
-    second: 'Or', cheap: 'For free', cheapest: 'Cheapest', heights: 'How tall they stand', heightsNote: 'is their place on this test:', absent: 'is not on it.', absents: 'are not on it.', changed: 'New since November',
-    verdict: { clear: 'Clear winner', close: 'Close call', untested: 'Nobody has tested this' },
+    chapter: 'Pick a job', title: 'What do you want to do?', open: 'Open', untested: 'Not tested',
+    second: 'Or', cheap: 'For free', cheapest: 'Cheapest', heights: 'How tall they stand', heightsNote: 'is their place among these five on this test:', absent: 'is not on it.', absents: 'are not on it.', changed: 'New since November',
+    verdict: { clear: 'Clear winner', close: 'Close call', untested: 'Nobody has tested this' }, noTest: 'no test yet',
     more: 'What else the tests say', of: 'by',
     tab: { write: 'Writing', picture: 'Pictures', research: 'Research', everyday: 'Questions', documents: 'Big files', code: 'Code', handoff: 'Whole tasks', now: 'News', talk: 'Talking', see: 'Camera', video: 'Video', hard: 'Math, science' },
     order: ['write', 'picture', 'research', 'everyday', 'documents', 'code', 'handoff', 'now', 'talk', 'see', 'video', 'hard'],
@@ -34,8 +34,9 @@ export const COPY = {
   },
   rooms: {
     tabs: ['The short version', 'What you get', 'What is inside'],
-    best: 'Good at', catch: 'The catch', pick: 'Pick it if', skip: 'Look elsewhere if', leader: 'Run by', makes: 'What it makes', models: 'The brains it sells', plans: 'What you pay', month: 'a month', free: 'Free',
+    best: 'Good at', catch: 'The catch', pick: 'Pick it if', skip: 'Look elsewhere if', leader: 'Run by', makes: 'What it makes', models: 'The brains it sells', plans: 'What you pay', month: 'a month', free: 'Free', upTo: 'to',
     inside: 'Its agent, part by part', agent: 'The parts below belong to', context: 'words at once',
+    untold: 'not disclosed',
     state: { released: 'You can use it now', preview: 'Test version', announced: 'Announced, not out', closing: 'Closing', 'not-said': 'The company does not say', none: 'It has none' },
     by: 'Made by',
   },
@@ -55,20 +56,20 @@ export const COPY = {
   changes: { chapter: 'What changed', title: 'What changed in six weeks', lead: 'Since the last edition on November 10.' },
   end: {
     chapter: 'The end', title: 'Pick by the job, not the logo',
-    line: 'Nobody wins every job. Most of them have a free answer, and the order changes every few weeks.',
+    line: 'Nobody wins every job. Each one has a free option, and the order changes every few weeks.',
     answers: 'All twelve answers', sources: 'Every source', newest: 'Read the newest edition', before: 'The November edition', essays: 'More visual essays', data: 'The facts as a file', top: 'Back to the start',
     made: 'Made by Aaron Orelup with Claude Opus 5.6. The rooms are cut-paper pictures made with AI.',
   },
   answers: { title: 'Just the answers', lead: 'Twelve jobs, one line each. Tests and prices as of', job: 'You want to', open: 'Open', free: 'Cheapest way', company: 'Which company is which', close: 'Close' },
   proof: {
     label: 'Where this comes from', close: 'Close', confirmed: 'Confirmed', confirmedMore: 'We read it on the page named here.', reported: 'Reported', reportedMore: 'Someone says so, and we could not check it at the source.',
-    read: 'Read on', until: 'Holds until', all: 'All sources', wait: 'Fetching the sources', lost: 'The sources did not load.', again: 'Try again', published: 'dated',
+    read: 'Read on', until: 'It may change after', all: 'All sources', wait: 'Fetching the sources', lost: 'The sources did not load.', again: 'Try again', published: 'dated',
   },
   sources: {
     title: 'Sources', facts: 'facts', pages: 'pages', lead: 'Every fact in the essay and the pages it rests on, all read on December 23, 2026. Confirmed means we read it at the source. Reported means someone says so and we could not check it there.',
-    back: 'Back to the page', confirmed: 'Confirmed', reported: 'Reported', jobs: 'The jobs', cross: 'Privacy, ads and who needs whom', until: 'holds until',
+    back: 'Back to the page', confirmed: 'Confirmed', reported: 'Reported', jobs: 'The jobs', cross: 'Privacy, ads and who needs whom', until: 'may change after',
   },
-  ref: { one: '1 source', many: 'sources', reported: 'reported', until: 'until', past: 'this has ended' },
+  ref: { one: '1 source', many: 'sources', reported: 'reported', past: 'this has ended' },
 };
 
 // The names people know. Company names come from the data.

@@ -13,7 +13,7 @@ const essays = await Promise.all(VISUAL_ESSAYS.map(async (e) => ({
 <div class="view es">
   <h1 class="view-title">Visual essays</h1>
   <p class="view-intro">
-    One subject each, explained in pictures you scroll through. Every fact links to the page it came from.
+    One subject each, explained in pictures you scroll through. The small numbers in the text open the sources behind a sentence.
   </p>
   <ol class="es-list">
     {essays.map((e, i) => (

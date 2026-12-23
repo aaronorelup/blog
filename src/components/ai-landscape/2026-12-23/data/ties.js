@@ -1,6 +1,6 @@
 // The order the ties are told in: a title for each step, and the ties (from, to, kind) it draws.
 export const STEPS = [
-  { title: 'Claude runs on Musk’s computers. His Grok Bot can think with Claude.', ties: [['anthropic', 'xai', 'rents-computers-from'], ['xai', 'anthropic', 'thinks-with']] },
+  { title: 'Claude runs partly on Musk’s computers. His Grok Bot can think with Claude.', ties: [['anthropic', 'xai', 'rents-computers-from'], ['xai', 'anthropic', 'thinks-with']] },
   { title: 'Google rents computers from Musk too, and owns a piece of his company.', ties: [['google', 'xai', 'rents-computers-from'], ['google', 'xai', 'owns-part-of']] },
   { title: 'Google owns part of its rival Claude, and sells it chips.', ties: [['google', 'anthropic', 'owns-part-of'], ['anthropic', 'google', 'rents-computers-from']] },
   { title: 'Musk is suing OpenAI and selling its models at the same time.', ties: [['xai', 'openai', 'sues'], ['openai', 'xai', 'runs-inside']] },

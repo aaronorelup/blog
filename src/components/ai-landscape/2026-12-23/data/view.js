@@ -53,6 +53,7 @@ const packet = {
     plans: [0, 1, 2].map((s) => { const p = planAt(c, s); return p && [money(p.usdPerMonth), p.usdPerMonth ? p.name : '']; }),
   }])),
   parts: PARTS.map((p) => p.name),
+  say: { untested: COPY.jobs.untested, untold: COPY.rooms.untold },
   jobs: JOBS.map((j) => ({ id: j.id, co: j.company, test: j.test ? j.test.name : '', by: j.test ? j.test.by : '', rank: ORDER.map((id) => { const r = RANK(j)[id]; return r ? [r.place, r.name, r.n] : null; }) })),
 };
 export const json = JSON.stringify(packet).replace(/</g, '\\u003c');

@@ -10,7 +10,7 @@ import { VISUAL_ESSAYS } from '../../src/data/visual-essays.js';
 
 const DATE = '2026-12-23';
 const raw = JSON.parse(fs.readFileSync(`src/data/ai-landscape/${DATE}.json`, 'utf8'));
-const { CLAIMS, COPY, FIVE, JOBS, ORDER, PARTS, SOURCES, planAt } = await import(`../../src/components/ai-landscape/${DATE}/data/view.js`);
+const { CLAIMS, COPY, FIVE, JOBS, ORDER, PARTS, SOURCES, json, planAt } = await import(`../../src/components/ai-landscape/${DATE}/data/view.js`);
 const { OUTSIDE, STEPS } = await import(`../../src/components/ai-landscape/${DATE}/data/ties.js`);
 const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null);
 const DIST = `dist/ai-landscape/${DATE}`;
@@ -28,17 +28,23 @@ test('five companies in the owner\'s order, each with its nine parts, a plan for
   }
 });
 
-test('twelve jobs, each with one answer unless nobody has tested it, a cheapest way unless the answer is free itself, and a ranking whose places rise', () => {
+test('twelve jobs, each with one answer, a cheapest way unless the answer is free itself, and a ranking whose places rise', () => {
   assert.equal(JOBS.length, 12);
   assert.deepEqual([...COPY.jobs.order].sort(), raw.jobs.map((j) => j.id).sort());
   for (const j of JOBS) {
-    assert.ok((j.answer || j.verdict === 'untested') && j.say.say, `${j.id} says what to open and why, or that nobody has tested it`);
+    assert.ok(j.answer && j.say.say, `${j.id} says what to open and why`);
     assert.ok((j.cheap && j.cheap.name) || /free/i.test(j.answer || ''), `${j.id} says the cheapest way, or its answer is free`);
     const places = (j.ranking || []).map((r) => r.place);
     assert.deepEqual(places, [...places].sort((a, b) => a - b), `${j.id}: places in order`);
     for (const r of j.ranking || []) assert.ok(ORDER.includes(r.company), `${j.id} ranks only the five`);
     if (places.length) assert.ok(j.test && /^https:\/\//.test(j.test.url), `${j.id} names the test its places come from`);
   }
+});
+
+// A missing one would stand on every stack as "undefined" (it did, on 23 December 2026)
+test('the scene has every word it prints itself', () => {
+  const { say } = JSON.parse(json);
+  assert.deepEqual(Object.keys(say).sort(), ['untested', 'untold']);
 });
 
 test('every claim is confirmed or reported, was read on the snapshot\'s day and rests on sources that link over https', () => {

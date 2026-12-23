@@ -619,7 +619,7 @@
      "toName": "Grok Build",
      "kind": "runs-inside",
      "official": "yes",
-     "say": "Grok Build, xAI’s coding tool, lets people on its higher plans use Claude models at an extra cost.",
+     "say": "Grok Build, SpaceX’s coding tool, lets people on its higher plans use Claude models at an extra cost.",
      "claim": {
       "say": "Grok Build offers Claude models to people on its Premium plan and above. They pay for that use separately.",
       "sure": "confirmed",
@@ -1160,6 +1160,7 @@
     {
      "name": "Pro",
      "usdPerMonth": 100,
+     "upTo": 500,
      "gets": "More weekly use than Plus, a stronger Pro model, and Skydive. Bigger versions cost $200 and $500.",
      "claim": {
       "say": "The Pro plan starts at $100 a month. Versions at $200 and $500 give you more use.",
@@ -1687,13 +1688,14 @@
      ]
     },
     {
-     "say": "In blind votes on live voice calls, one of its two newest voice models ties for first. The Gemini app uses the other, which ranks twelfth.",
+     "say": "Gemini Live, its voice mode, is free on phones. The model behind it scored 90 points on a test of spoken conversation, first of these five.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
      "src": [
-      81,
-      82
+      82,
+      99,
+      186
      ]
     }
    ],
@@ -1833,7 +1835,7 @@
      "id": "gemini-in-chrome",
      "name": "Gemini in Chrome",
      "what": "Explains the web page you are on. Paid plans let it use sites for you.",
-     "who": "Chrome users. Using sites needs Plus, in the US or India.",
+     "who": "Chrome users. Using sites needs a paid Google plan, in the US or India.",
      "status": "released",
      "claim": {
       "say": "Gemini in Chrome explains the page you are reading. Letting it click through sites for you works only in the US and India.",
@@ -2600,7 +2602,7 @@
    ],
    "catch": [
     {
-     "say": "Muse can tell Instagram and Facebook your interests. It starts on for new users with linked accounts, and ads may use it from March 31, 2027.",
+     "say": "Muse can tell Instagram and Facebook your interests. This is switched on for new users with linked accounts, and ads may use it from March 31, 2027.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": "2027-03-31",
@@ -2652,17 +2654,18 @@
     {
      "id": "muse",
      "name": "Muse",
-     "what": "It does errands for you, such as shopping, booking and email, and keeps going alone.",
+     "what": "It does errands for you, such as shopping, booking and email, and keeps going alone. It also makes short videos.",
      "who": "Adults in the US, UK, EU and several other countries, free.",
      "status": "released",
      "claim": {
-      "say": "Muse is Meta’s personal agent. It is free to use up to a limit, and paid plans let it do more.",
+      "say": "Muse is Meta’s personal agent. It also makes videos of up to 30 seconds. It is free to use up to a limit, and paid plans let it do more.",
       "sure": "confirmed",
       "read": "2026-12-23",
       "until": null,
       "src": [
        79,
-       117
+       117,
+       163
       ]
      }
     },
@@ -2884,7 +2887,7 @@
     {
      "name": "Meta One Premium",
      "usdPerMonth": 19.99,
-     "gets": "You get everything in Core, with the highest limits for making things with Meta AI.",
+     "gets": "You get everything in Meta’s $7.99 plan, with the highest limits for Meta AI. Muse has its own $20 plan.",
      "claim": {
       "say": "Meta One Premium costs $19.99 a month and gives the most room to make things with Meta AI.",
       "sure": "confirmed",
@@ -2913,7 +2916,7 @@
     {
      "name": "Muse Maximum",
      "usdPerMonth": 100,
-     "gets": "Muse gets six times Power’s weekly allowance and can make 20 phone calls a day.",
+     "gets": "Muse gets six times the weekly allowance of its $20 plan and can make 20 phone calls a day.",
      "claim": {
       "say": "Muse Maximum costs $100 a month. It gives six times the weekly allowance of Power and 20 phone calls a day.",
       "sure": "reported",
@@ -3503,7 +3506,7 @@
    },
    "bestAt": [
     {
-     "say": "In one reviewer's October test Grok Bot beat OpenAI's Dots and Meta's Muse on all three jobs, though WIRED's test that month put both ahead.",
+     "say": "In one reviewer's October test Grok Bot beat OpenAI's dots and Meta's Muse on all three jobs, though WIRED's test that month put both ahead.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
@@ -3800,7 +3803,7 @@
     {
      "name": "Premium",
      "usdPerMonth": 30,
-     "gets": "You get Grok Bot, video making and four times the use that Plus gives you.",
+     "gets": "You get Grok Bot, video making and four times the use of Grok’s $8 plan.",
      "claim": {
       "say": "Premium costs $30 a month and is the cheapest plan that includes Grok Bot, with four times as much use as Plus.",
       "sure": "confirmed",
@@ -3814,7 +3817,7 @@
     {
      "name": "Super",
      "usdPerMonth": 100,
-     "gets": "You get everything in Premium, with 15 times the use of Plus and faster answers at busy times.",
+     "gets": "You get everything in Premium, with 15 times the use of the $8 plan and faster answers at busy times.",
      "claim": {
       "say": "Super costs $100 a month and gives 15 times as much use as Plus, with faster answers at busy times.",
       "sure": "confirmed",
@@ -3829,7 +3832,7 @@
     {
      "name": "Ultra",
      "usdPerMonth": 200,
-     "gets": "You get 50 times the use of Plus, the earliest new features and almost no ads on X.",
+     "gets": "You get 50 times the use of the $8 plan, the earliest new features and almost no ads on X.",
      "claim": {
       "say": "Ultra costs $200 a month and gives 50 times as much use as Plus, with ad-free scrolling on most of X.",
       "sure": "confirmed",
@@ -4242,10 +4245,10 @@
     },
     {
      "date": "2026-12-07",
-     "say": "The New York Times sued for billions, alleging the company used millions of its articles to train Grok without permission.",
+     "say": "The New York Times sued Grok’s maker for billions, alleging it trained Grok on millions of Times articles without permission.",
      "weight": 3,
      "claim": {
-      "say": "The New York Times sued for billions, alleging the company used millions of its articles to train Grok without permission.",
+      "say": "The New York Times sued Grok’s maker for billions, alleging it trained Grok on millions of Times articles without permission.",
       "sure": "confirmed",
       "read": "2026-12-23",
       "until": null,
@@ -4388,10 +4391,10 @@
    "id": "code",
    "ask": "Build or fix software",
    "verdict": "close",
-   "answer": "Claude Code",
+   "answer": "Claude Code, on a paid plan",
    "company": "anthropic",
    "say": {
-    "say": "Claude Code scored 60 out of 100 on a coding test, level with GitHub Copilot and Perplexity and one point ahead of Google's Antigravity.",
+    "say": "Claude Code scored 60 out of 100 on a coding test, just behind GitHub Copilot and Perplexity and one point ahead of Google's Antigravity.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
@@ -4661,7 +4664,7 @@
    "id": "write",
    "ask": "Write or edit something people will read",
    "verdict": "close",
-   "answer": "ChatGPT",
+   "answer": "ChatGPT, on Plus",
    "company": "openai",
    "say": {
     "say": "GPT-6.3 Astra in ChatGPT leads blind votes on answers in general, and trails Gemini by 3 points in 1,546 on creative writing, a near tie.",
@@ -4681,7 +4684,7 @@
    "cheap": {
     "name": "ChatGPT Free",
     "company": "openai",
-    "say": "Its $0 plan allows unlimited text chats with GPT-6, though not the newer GPT-6.3 Astra."
+    "say": "Its $0 plan has unlimited text chats with GPT-6 Luna, OpenAI’s cheapest model. It leaves out GPT-6.3 Astra."
    },
    "ranking": [
     {
@@ -4735,7 +4738,7 @@
      ]
     },
     {
-     "say": "Claude Fable 5.2 is fourth on creative writing at 1,525 points, and the newer Claude Opus 5.6 is not on that board yet.",
+     "say": "Claude Fable 5.2 is fourth on the full creative writing board and third among these five. The newer Claude Opus 5.6 is not on that board yet.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
@@ -4785,17 +4788,18 @@
    "id": "documents",
    "ask": "Work through long documents and spreadsheets",
    "verdict": "close",
-   "answer": "Claude",
+   "answer": "Claude, on a paid plan",
    "company": "anthropic",
    "say": {
-    "say": "Claude passed 59 percent of questions on long medical records, against ChatGPT's 41, and is about level with rivals on office projects and Excel.",
+    "say": "Claude passed 59 percent of questions on long medical records, against ChatGPT's 41. On a test of long PDFs it trailed ChatGPT and Grok.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
     "src": [
      228,
      229,
-     230
+     230,
+     231
     ]
    },
    "second": {
@@ -4804,9 +4808,9 @@
     "say": "Use it for spreadsheets. GPT-6.3 Astra led a test of building Excel models by under one point."
    },
    "cheap": {
-    "name": "Claude Free",
-    "company": "anthropic",
-    "say": "The $0 plan has Sonnet 5.6, which nearly matched ChatGPT's best on the office test. Usage is limited."
+    "name": "Gemini Free or Claude Free",
+    "company": "google",
+    "say": "Their $0 models scored 1,751 and 1,731 on the office test, next to 1,748 for ChatGPT's best. Both limit your use."
    },
    "ranking": [
     {
@@ -4914,7 +4918,7 @@
    "answer": "Claude, on a paid plan",
    "company": "anthropic",
    "say": {
-    "say": "Claude scored 92 out of 100 on office chores across several apps, just ahead of Gemini at 89, but WIRED's October hands-on test preferred OpenAI's dots.",
+    "say": "Claude's model scored 92 out of 100 on office chores, ahead of Gemini at 89. In WIRED's October hands-on test OpenAI's dots came first and Claude Duet landed in the middle.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
@@ -4931,7 +4935,7 @@
    "cheap": {
     "name": "Muse",
     "company": "meta",
-    "say": "Meta's agent is free, and it came a close second to dots in WIRED's October test."
+    "say": "Meta's agent is free, and it came a close second to dots in WIRED's October test. Gemini's free agent is newer than that test."
    },
    "ranking": [
     {
@@ -5063,7 +5067,7 @@
   {
    "id": "hard",
    "ask": "Solve hard math, science or logic",
-   "verdict": "clear",
+   "verdict": "close",
    "answer": "ChatGPT, on Plus",
    "company": "openai",
    "say": {
@@ -5218,10 +5222,10 @@
    "id": "everyday",
    "ask": "Ask everyday questions for free",
    "verdict": "untested",
-   "answer": null,
-   "company": null,
+   "answer": "ChatGPT",
+   "company": "openai",
    "say": {
-    "say": "ChatGPT’s free plan promises unlimited everyday text chats, though it may show ads, and we found no independent test comparing the free plans’ answers.",
+    "say": "We found no independent test of the free plans, so this is a pick by what they promise. ChatGPT’s has unlimited everyday text chats, though it may show ads.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
@@ -5232,7 +5236,7 @@
    "second": {
     "name": "Gemini",
     "company": "google",
-    "say": "Use it for free extras like long research reports. It has a 5-hour and a weekly limit."
+    "say": "Use it for the free Gemini agent, which runs errands in four countries. It has a 5-hour and a weekly limit."
    },
    "cheap": {
     "name": "ChatGPT Free",
@@ -5543,13 +5547,14 @@
      ]
     },
     {
-     "say": "Making videos in Gemini needs a paid Google plan, from $4.99 a month, and clips run 3 to 10 seconds on most plans.",
+     "say": "Google Flow makes clips of up to 10 seconds for free. Making videos inside the Gemini app needs a paid Google plan, from $4.99 a month.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
      "src": [
       262,
-      75
+      75,
+      90
      ]
     },
     {
@@ -5580,11 +5585,12 @@
    "answer": "Gemini Live",
    "company": "google",
    "say": {
-    "say": "Gemini Live is free on phones, and the model behind it scored 90 points on a test of spoken conversation, against 88 for OpenAI’s best.",
+    "say": "Gemini Live is free on phones, and the model behind it leads a test of spoken conversation, 90 points to 88 for OpenAI’s best. In blind calls people liked Grok’s voice more.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
     "src": [
+     81,
      82,
      99,
      186
@@ -5651,6 +5657,7 @@
      "read": "2026-12-23",
      "until": null,
      "src": [
+      81,
       186
      ]
     },
@@ -5784,7 +5791,7 @@
      ]
     },
     {
-     "say": "In tests run in June, OpenAI’s model answered 89% of voters’ questions fully and accurately, Google’s 84%, xAI’s 66%, Anthropic’s 64% and Meta’s 61%.",
+     "say": "In tests run in June, OpenAI’s model answered 89% of voters’ questions fully and accurately, Google’s 84%, Grok’s 66%, Claude’s 64% and Meta’s 61%.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
@@ -6152,10 +6159,10 @@
     "from": "google",
     "to": "xai",
     "kind": "rents-computers-from",
-    "say": "Google pays Elon Musk’s SpaceX, which owns xAI, about 920 million dollars a month to rent computers in its data centers.",
+    "say": "Google pays Elon Musk’s SpaceX, the company behind Grok, about 920 million dollars a month to rent computers in its data centers.",
     "weight": 3,
     "claim": {
-     "say": "Google pays Elon Musk’s SpaceX, which owns xAI, about 920 million dollars a month to rent computers in its data centers.",
+     "say": "Google pays Elon Musk’s SpaceX, the company behind Grok, about 920 million dollars a month to rent computers in its data centers.",
      "sure": "reported",
      "read": "2026-12-23",
      "until": null,

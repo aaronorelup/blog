@@ -13,6 +13,7 @@
 .ail-answers thead th { border: 0; color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
 .ail-answers tbody th { width: 44%; }
 .ail-answers__k { display: none; }
+.ail-answers__note { color: var(--ail-fg-2); }
 .ail-answers td img, .ail-answers li img { display: inline-block; width: 24px; height: 24px; object-fit: contain; margin-right: .5em; vertical-align: -.32em; }
 .ail-answers h3 { margin-top: 34px; font: 400 calc(var(--ail-fs-h3) * .7)/1 var(--ail-display); }
 .ail-answers ul { display: grid; gap: .8em; margin-top: 14px; }

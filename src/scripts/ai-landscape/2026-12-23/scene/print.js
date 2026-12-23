@@ -88,6 +88,7 @@ export function createPrint(ctx) {
           });
         },
         update() {
+          tower.named = set.show;          // (a floor with its name on it drops its "not disclosed")
           items.forEach(({ f, mesh, text }, i) => {
             const bare = f.state === 'hollow' || f.state === 'dotted' || f.state === 'frost';
             const o = set.show * tower.show * (set.only < 0 || set.only === i ? 1 : 0.62);

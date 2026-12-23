@@ -372,7 +372,8 @@ test('landscape-9 the five companies are reachable from the keyboard, and every 
   test.setTimeout(480_000);
   await open(page);
   for (const id of COMPANIES) {
-    await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
+    // from the top each time: after a jump Tab goes on from the world the reader landed in
+    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.ail-skip').focus(); });
     let k = 0;
     while (k++ < 30 && !(await page.evaluate((id) => document.activeElement.matches(`.ail-map__col[data-p="${id}"]`), id))) await page.keyboard.press('Tab');
     await expect(page.locator(`.ail-map__col[data-p="${id}"]`)).toBeFocused();

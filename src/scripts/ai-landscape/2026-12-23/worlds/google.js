@@ -29,5 +29,5 @@ export default {
   ],
   fore: { z: 5.6, x: 2.36, y: 0.35, w: 3.3 },                  // four footlights at the front edge, right of the stack: close enough that their feet are below the frame
   dust: '#F8F9FA',
-  wall: { name: [29.6, 41, 42, 52.5], line: [29.8, 54, 41.5, 76] },
+  wall: { name: [29.6, 36.5, 42, 48], line: [29.8, 49, 41.5, 71] },
 };

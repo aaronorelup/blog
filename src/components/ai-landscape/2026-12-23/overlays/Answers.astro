@@ -14,7 +14,7 @@ const A = COPY.answers, J = COPY.jobs;
         {JOBS.map((j) => (
           <tr>
             <th scope="row"><a href={`#job-${j.id}`}>{j.ask}</a></th>
-            <td>{ORDER.includes(j.company) && <img src={world(j.company).marks.icon} alt="" width="24" height="24" />}<b>{j.answer || J.verdict.untested}</b></td>
+            <td>{ORDER.includes(j.company) && <img src={world(j.company).marks.icon} alt="" width="24" height="24" />}<b>{j.answer}</b>{j.verdict === 'untested' && <span class="ail-answers__note"> ({J.noTest})</span>}</td>
             <td>{j.cheap && <Fragment><span class="ail-answers__k">{J.cheapest}: </span>{j.cheap.name}</Fragment>}</td>
           </tr>
         ))}

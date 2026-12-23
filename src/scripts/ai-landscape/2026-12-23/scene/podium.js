@@ -1,5 +1,6 @@
 // The plinths: a paper box under each stack, as tall as its place in a test or its price, with the figure printed on its
 // front. set(list) gives each of the five { h, big, small, dim }; update(dt, k) eases toward it and lifts the stacks.
+// card: no plinth, a paper card with the line on it stands before the stack instead.
 import { BoxGeometry, Mesh, PlaneGeometry } from 'three';
 import { smooth, span } from '../core/clock.js';
 import { block, FACE } from './print.js';
@@ -7,6 +8,7 @@ import { block, FACE } from './print.js';
 const RATE = 4.2, WIDE = 2.75, FRONT = { w: 2.5, h: 1.3, px: 220 };
 // From TALL up the figure stands over its line, drawn full size from FULL up. Lower, both share one line that needs LOW
 const TALL = 0.9, FULL = 1.36, LOW = 0.44;
+const CARD = { w: 0.56, d: 0.02, z: 0.22 };       // the card, as parts of the plinth's box, and how far before the stack it stands
 
 export function createPodium(ctx) {
   const { mats, print, row, scene } = ctx;
@@ -21,7 +23,7 @@ export function createPodium(ctx) {
     const mark = new Mesh(plate, mats.paper(s.texture, { side: 0, tint: '#0C0D10', blended: true, mask: true, opacity: 0 }));
     mark.visible = false; mark.renderOrder = 5;
     scene.add(mesh, mark);
-    return { mesh, mark, s, h: 0, want: 0, key: '', next: '', ink: 0, big: '', small: '', dim: 0, tone: 1 };
+    return { mesh, mark, s, h: 0, want: 0, up: 0, card: false, key: '', next: '', ink: 0, big: '', small: '', dim: 0, tone: 1 };
   });
   function paint(st) {
     const { g, w } = st.s;
@@ -46,7 +48,7 @@ export function createPodium(ctx) {
     set(list) {
       list.forEach((x, i) => {
         const st = steps[i];
-        st.want = x.h; st.big = x.big || ''; st.small = x.small || ''; st.dim = x.dim || 0;
+        st.want = x.h; st.card = !!x.card; st.big = x.big || ''; st.small = x.small || ''; st.dim = x.dim || 0;
         st.next = st.big || st.small ? `${st.big}|${st.small}|${st.want >= TALL ? Math.min(FULL, st.want) : 0}` : '';
       });
     },
@@ -57,21 +59,24 @@ export function createPodium(ctx) {
       steps.forEach((st, i) => {
         const tw = row.towers[i];
         st.h += (st.want - st.h) * e;
-        const h = st.h * k;
+        // a plinth sinks before its card stands up, and the other way round
+        st.up += ((st.card && st.h < 0.06 ? 1 : 0) - st.up) * e;
+        const flat = st.up > 0.02, h = flat ? LOW * st.up * k : st.h * k;
         const on = h > 0.01 && tw.show > 0.02;
         st.mesh.visible = on;
         // the figure leaves before it changes, so a number is never seen turning into another
         const same = st.key === st.next;
         st.ink = Math.max(0, Math.min(1, st.ink + (same ? quick : -quick)));
         if (!same && st.ink <= 0) paint(st);
-        tw.lift = h;
+        tw.lift = flat ? 0 : h;
         const room = smooth(st.tall ? span(h, Math.min(FULL, st.want) - 0.3, Math.min(FULL, st.want) - 0.04) : span(h, LOW - 0.2, LOW));
         st.mark.visible = on && room > 0.01 && st.ink > 0.01 && !!st.key;
         if (!on) return;
         const x = tw.x + tw.shift;
-        st.mesh.position.set(x, 0, tw.z); st.mesh.scale.set(1, h, 1);
+        const z = tw.z + (flat ? WIDE / 2 + CARD.z : 0), deep = flat ? CARD.d : 1;
+        st.mesh.position.set(x, 0, z); st.mesh.scale.set(flat ? CARD.w : 1, h, deep);
         if (!st.mark.visible) return;
-        st.mark.position.set(x, h - 0.05, tw.z + WIDE / 2 + 0.012);
+        st.mark.position.set(x, h - (flat ? 0 : 0.05), z + (WIDE * deep) / 2 + 0.012);
         st.mark.material.uniforms.uOpacity.value = st.ink * room * (st.dim ? 0.6 : 0.95);
       });
     },

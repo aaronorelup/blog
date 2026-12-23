@@ -1,8 +1,7 @@
-// Every texture the scene draws: the world pictures, the mark plates, type and glyphs printed to a canvas.
+// Every texture the scene draws: the world pictures, the mark plates, type printed to a canvas.
 // A mark is the official file drawn once, unaltered, on a plain white or ink plate with its clear space
 // (SPEC 3.3 rule 7, 4.8). With no official file the plate carries the name in the house type: never an imitation.
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, NoColorSpace, PlaneGeometry, SRGBColorSpace, TextureLoader } from 'three';
-import { GLYPHS } from './glyphs.js';
 
 const DISPLAY = '"League Gothic", "Arial Narrow", Impact, sans-serif';
 
@@ -130,22 +129,21 @@ export function createTextures(ctx) {
       return { g, texture: finish(new CanvasTexture(c)) };
     },
 
-    // One of GLYPHS as an ink mask.
-    glyph(name, px = 128) {
-      const key = `glyph:${name}:${px}`;
-      if (cache.has(key)) return cache.get(key);
-      const [c, g] = canvas(px, px);
-      g.fillStyle = '#000'; g.fillRect(0, 0, px, px);
-      g.scale(px / 24, px / 24);
-      g.strokeStyle = '#fff'; g.lineWidth = 1.7; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.stroke(new Path2D(GLYPHS[name] || GLYPHS.lamp));
-      const t = finish(new CanvasTexture(c), false);
-      cache.set(key, t);
-      return t;
-    },
-    // A small upright plane printed with a glyph, in ink (or `tint`).
-    glyphPlane(name, size = 0.3, { side = 0, tint = '#0C0D10' } = {}) {
-      const mesh = new Mesh(new PlaneGeometry(size, size), ctx.mats.paper(tx.glyph(name), { side, tint, blended: true, mask: true }));
+    // A paper label with one short line of type on it, `h` tall, so it reads in a pale room and in a dark one.
+    label(text, h = 0.2) {
+      const key = `label:${text}`, px = 72, tall = 100;
+      if (!cache.has(key)) {
+        const font = `600 ${px}px Karla, "Segoe UI", system-ui, sans-serif`;
+        const [c, g] = canvas(16, tall);
+        g.font = font;
+        c.width = Math.ceil(g.measureText(text).width + px);
+        g.fillStyle = '#F8F9FB'; g.fillRect(0, 0, c.width, tall);
+        g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#33363D'; g.fillText(text, c.width / 2, tall * 0.53);
+        cache.set(key, finish(new CanvasTexture(c)));
+      }
+      const map = cache.get(key);
+      const mesh = new Mesh(new PlaneGeometry((h * map.image.width) / tall, h), ctx.mats.paper(map, { side: 0, blended: true, self: true }));
       mesh.renderOrder = 6;
       return mesh;
     },

@@ -31,7 +31,8 @@ export function create(ctx, el, sec) {
     podium.set(job.rank.map((r) => ({
       h: r ? HEIGHTS[r[0]] : 0,
       big: r ? `${r[0]}${['', 'st', 'nd', 'rd', 'th', 'th'][r[0]]}` : '',
-      small: r && !ctx.phone ? `${r[1]} ${r[2]}` : '',
+      small: ctx.phone ? '' : r ? `${r[1]}: ${r[2]}` : ctx.data.say.untested,
+      card: !r && !ctx.phone,
     })));
     announce($('h3', $$('.ail-job', el)[i]).textContent);
   }
