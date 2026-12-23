@@ -350,7 +350,6 @@ the recording.
 | The walls, the door and the slider work by keyboard: 5 seconds an arrow, 30 a page, and focus never falls off the page. | `house/index.js`, `music-footer.js` | music-13 |
 | The painted buttons of the vending machine play the tape beside them. | `.vend-button`, `music-footer.js` | music-14 |
 | Leave It In's drawer holds what the record has dropped by that second: jumping ahead fills it, going back empties it, and the log follows. | `labs/leave-it-in/room.js`, `score.js` | music-15 |
-| The baths wait for the button, and what is said stays folded away until asked for. | `labs/somebodys-lost-a-dog/index.html` | music-16 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to

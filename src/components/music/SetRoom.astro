@@ -22,7 +22,7 @@ const lengthOf = (i) => (parts[i + 1]?.[0] ?? track.duration) - parts[i][0];
       <a class="mu-sleeve" href={track.page} tabindex="-1" aria-hidden="true"></a>
     </Stage>
     <div class="room-copy">
-      <span class="mu-kicker">{track.kind ?? (order ? 'DJ set' : 'Latest DJ set')} · {track.edition} · {clock(track.duration)}</span>
+      <span class="mu-kicker">{track.kind ?? 'DJ set'} · {track.edition} · {clock(track.duration)}</span>
       <h2><a href={track.page}>{track.title}</a></h2>
       <p>{track.context}</p>
       <div class="mu-actions">
