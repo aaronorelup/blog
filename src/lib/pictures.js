@@ -37,10 +37,10 @@ export function info(file) {
 }
 
 const isWebp = (p) => /\.webp$/i.test(p);
+// Throws on a malformed address ("/x/50%.webp"), so a post that has one fails the build.
 export const fileOf = (publicDir, src) => {
   if (typeof src !== 'string' || !src.startsWith('/') || src.startsWith('//')) return null;
-  let rel;
-  try { rel = decodeURIComponent(src.split(/[?#]/)[0]); } catch { return null; }
+  const rel = decodeURIComponent(src.split(/[?#]/)[0]);
   const file = path.join(publicDir, rel);
   return file.startsWith(publicDir) ? { file, rel: rel.slice(1) } : null;
 };
