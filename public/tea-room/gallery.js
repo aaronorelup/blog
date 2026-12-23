@@ -63,7 +63,7 @@ export function mount(host,options) {
     return {host,id:options.pictures[i].motion}
   })
   let active=false, mountWallpaper, current=null
-  if (!options.reduced) import('./art/wallpapers.js').then(api=>{
+  if (!options.reduced) options.load(()=>import('./art/wallpapers.js')).then(api=>{
     mountWallpaper=api.mountWallpaper
     options.redraw()
   }).catch(()=>{})

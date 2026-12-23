@@ -1,7 +1,8 @@
 import { createJourney, glideLength, travel } from './journey.js'
 import { POSTS, MORE } from 'scenes/learning/posts.js'
 import { makeGarden } from 'scenes/toybox-garden.js'
-import { collections, musicPart, images, setupDialogs, number, enlarge, pictures } from './collections.js'
+import { collections, musicPart, images, setupDialogs, number, enlarge, pictures, wake, reopen } from './collections.js'
+import { sheets } from './sheets.js'
 
 const $ = selector => document.querySelector(selector)
 const root = document.documentElement
@@ -14,6 +15,12 @@ let reduced = prefers.matches
 try { reduced = JSON.parse(localStorage.getItem('tea-motion')) ?? reduced } catch {}
 $('#reduce').checked = reduced
 root.classList.toggle('still',reduced)
+// Setting up thirteen rooms takes a slow phone half a second. Let it paint the words first.
+// (A tab in the background draws no frames, so there it does not wait for one.)
+await new Promise(done=>{
+  requestAnimationFrame(()=>setTimeout(done))
+  setTimeout(done,document.hidden?0:250)
+})
 
 const agents = [
   ['Working with AI agents', 'I write about what it’s like to work with AI agents. An agent can use tools, try an idea and check the result. Once I could ask one to build a game, I wanted to know what a whole team could do.', 'What a session costs', 'what-drives-claude-code-cost'],
@@ -156,6 +163,8 @@ function go(index, instant=false) {
     duration:adjacent || a.c===b.c ? glideLength(index>from?a:b,index>from?b:a) : 490}
   clearTimeout(warmTimer)
   if (a.c!==b.c) preparePart(b)
+  wake(b.c.section)
+  if ([a,b].some(s=>s.c.id==='home' || s.c.id==='tv')) porch.wake()
   prime(b.c)
   if (a.c.id==='music') $('#audio').pause()
   draw()
@@ -210,22 +219,36 @@ window.addEventListener('keydown',e=>{
   if (dir) { e.preventDefault(); if (!e.repeat && !motion) go(adjacent(dir)) }
   if (e.key==='Home' || e.key==='End') {e.preventDefault();go(e.key==='Home'?0:stops.length-1)}
 })
-const base = '/labs/tea-room/working/assets/'
 const styles = new Map()
-const custom={machines:'./moon.js',projects:'./workshop.js',now:'./homeward.js',about:'./homeward.js'}
-const moduleFor=id=>import(id==='art'?'./gallery.js':custom[id] || 'scenes/'+id+'.js')
+// One import() a room, spelled out so the build can bundle each on its own (scripts/build/tea-room.mjs).
+const homeward = ()=>import('./homeward.js')
+const modules = {
+  film:()=>import('scenes/film.js'),
+  games:()=>import('scenes/games.js'),
+  art:()=>import('./gallery.js'),
+  toybox:()=>import('scenes/toybox.js'),
+  machines:()=>import('./moon.js'),
+  agents:()=>import('scenes/agents.js'),
+  learning:()=>import('scenes/learning.js'),
+  site:()=>import('scenes/site.js'),
+  projects:()=>import('./workshop.js'),
+  now:homeward, about:homeward
+}
+const moduleFor=id=>modules[id]()
+// These draw at the tour's own pose, on layers styled by the tour's own sheets.
+const custom=new Set(['machines','projects','now','about'])
 function prime(c) {
   if (c && c.id!=='music' && shots[c.id] && !c.pending && !c.scene && !c.failed) mount(c)
 }
 function sheet(id) {
-  if (custom[id] || id==='music') return Promise.resolve()
+  if (!sheets[id]) return Promise.resolve()
   if (!styles.has(id)) styles.set(id,new Promise((resolve,reject)=>{
     const link = document.createElement('link')
     link.rel='stylesheet'
-    link.href=base+'css/chapters/'+id+'.css'
+    link.href=sheets[id]
     link.onload=resolve
     link.onerror=reject
-    document.head.insertBefore(link,document.querySelector('link[href="room.css"]'))
+    document.head.insertBefore(link,document.querySelector('link[data-room]'))
   }))
   return styles.get(id)
 }
@@ -252,11 +275,41 @@ function fallback(c,error) {
   c.scene = null
   if (c.id==='toybox') {c.section.classList.remove('unpacked'); opened=false; $('#again').disabled=true; $('#again').textContent='Open the box'}
 }
+// A new version of the site takes away the files an open tab still points at. If the room in
+// front of the visitor (or the one they are walking to) is missing one, the page starts again
+// there; one that is still ahead is asked for again when the visitor comes closer.
+const ahead=c=>c!==stops[current].c && c!==motion?.b.c
+function again() {
+  if (motion) address(motion.to)
+  return startAgain()
+}
+function outOfDate(c) {
+  styles.delete(c.id)
+  c.pending=null
+  return ahead(c) || again()
+}
+// The same for what a scene fetches by itself once it stands (the toys, the arena). It falls
+// back to its own still picture only when starting again has been tried.
+function inner(c,host,load) {
+  return load().catch(error=>{
+    if (c.scene && c.host===host) {
+      if (ahead(c)) dispose(c)
+      else if (!again()) throw error
+    }
+    return new Promise(()=>{})
+  })
+}
 async function mount(c) {
   const ticket = c.pending = {}
   try {
     const id = c.id
-    const [module] = await Promise.all([moduleFor(id),sheet(id)])
+    let module
+    try { [module] = await Promise.all([moduleFor(id),sheet(id)]) }
+    catch (error) {
+      if (c.pending!==ticket || outOfDate(c)) return
+      c.pending=ticket
+      throw error
+    }
     if (c.pending !== ticket) return
     const host = c.host = document.createElement('div')
     const top = c.top = document.createElement('div')
@@ -275,7 +328,8 @@ async function mount(c) {
         desk:{title:'The Ledger',sub:'The writing desk',href:'/ledger/'},
         table:{title:'Right now',sub:'The tea table',href:'#now'}
       },
-      pictures:pictures.slice(0,3),still:reduced,onChange:draw
+      pictures:pictures.slice(0,3),still:reduced,onChange:draw,
+      load:load=>inner(c,host,load)
     })
     c.pending = null
     c.scene.resize()
@@ -314,6 +368,13 @@ function preparePart({c,i,pose}) {
   c.section.classList.toggle('looking-up',pose===3)
   c.section.classList.toggle('caption-right',pose===1)
 }
+function address(index) {
+  const url=new URL(location.href)
+  url.searchParams.delete('c')
+  url.searchParams.delete('q')
+  url.hash=index?stops[index].slug:''
+  history.replaceState(null,'',url)
+}
 function activate(index) {
   const prev = stops[current]?.c
   const s = stops[current=index], {c,i} = s
@@ -333,6 +394,8 @@ function activate(index) {
     for (const other of sections) {
       if (index<other.first-2 || index>other.first+other.poses.length+1) dispose(other)
     }
+    wake(c.section)
+    if (c.id==='tv') porch.wake()
     prime(c)
     // Fetch the next room's styles before mounting it in the background.
     const following = sections[sections.indexOf(c)+1]
@@ -388,11 +451,7 @@ function activate(index) {
     $('#site-extra').href=href
     $('#site-extra').textContent=extra
   }
-  const url=new URL(location.href)
-  url.searchParams.delete('c')
-  url.searchParams.delete('q')
-  url.hash=index?s.slug:''
-  history.replaceState(null,'',url)
+  address(index)
 }
 function draw() {
   if (!frameId) frameId=requestAnimationFrame(render)
@@ -435,10 +494,19 @@ function picture(s,pose,ms,raw=false) {
     if (c.id==='art') {
       q=raw ? pose : pose===3 ? scene.skyQ : scene.qOf(pose)
     }
-    if (custom[c.id]) q=pose
+    if (custom.has(c.id)) q=pose
     c.whole=scene.frame(q,t,point)
     if (c.whole) c.section.classList.add('painted')
   } catch(e) {fallback(c,e)}
+}
+// Both live on the root, so writing one restyles the whole document: only when a
+// thousandth has changed, never for every frame of a cursor that is standing still.
+let leaning=''
+function lean() {
+  const x=Math.round(point.x*1000)/1000, y=Math.round(point.y*1000)/1000
+  if (leaning===(leaning=x+' '+y)) return
+  root.style.setProperty('--lean',x)
+  root.style.setProperty('--pitch',y)
 }
 let lastFrame=0
 function render(ms) {
@@ -448,8 +516,7 @@ function render(ms) {
   lastFrame=ms
   const damp=1-Math.exp(-dt/120)
   for (const k of ['x','y']) point[k]=reduced?0:point[k]+(cursor[k]-point[k])*damp
-  root.style.setProperty('--lean',point.x)
-  root.style.setProperty('--pitch',point.y)
+  lean()
   const m=motion, here=stops[current]
   if (!m) {
     picture(here,here.pose,ms)
@@ -514,51 +581,47 @@ coin.onclick=()=>{
   coin.firstElementChild.style.transform='rotateY('+turns+'deg)'
   if (!reduced) coin.animate([{translate:'0 0'},{translate:'0 -14px',offset:.32},{translate:'0 0'}],{duration:780,easing:'ease-in-out'})
 }
-// Warm code and models after first paint. Retain real renderers only around the
-// current position, in particular while the three lanterns and sky are visited.
+// Get the next rooms ready while the visitor looks round this one: pictures, code and a
+// mounted scene for the next, code for the one after. Nothing further ahead is fetched.
+// The toy box alone is 6 MB of models, and it mounts as soon as the lanterns are reached.
 const leanNetwork=navigator.connection?.saveData
-function preload(index) {
-  if (motion || current!==index || document.hidden || leanNetwork) return
+const unhurried=()=>new Promise(done=>'requestIdleCallback' in window ? requestIdleCallback(done,{timeout:1900}) : setTimeout(done,600))
+async function preload(index) {
+  const here=()=>!motion && current===index && !document.hidden && !leanNetwork
+  await painted
+  await unhurried()
+  if (!here()) return
   const c=stops[index].c, n=sections.indexOf(c)
   const following=sections[n+1]
-  if (following) {
-    // Nearby rooms load in the background. The lunar simulator stays
-    // asleep until the camera moves towards it.
-    prime(following)
-    const later=sections[n+2]
-    if (later && later.id!=='music' && shots[later.id]) {
-      moduleFor(later.id).catch(()=>{})
-      sheet(later.id).catch(()=>{})
-    }
+  if (!following) return
+  if (following.id==='tv') porch.wake()
+  wake(following.section)
+  // The lunar simulator stays asleep until the camera moves towards it.
+  prime(following)
+  // The listening room has no scene. Look past it, so the cinema is ready at its door.
+  const later=sections.slice(n+2).find(r=>r.id!=='music')
+  if (n>0 && later && shots[later.id]) {
+    moduleFor(later.id).catch(()=>{})
+    sheet(later.id).catch(()=>{})
   }
 }
-function afterPaint() {
-  if (leanNetwork) return
-  import('scenes/toybox/roster.js').then(async ({ROSTER})=>{
-    const links=ROSTER.filter(r=>innerWidth>760 || !r.desk).map(r=>r.url)
-    async function load() {
-      while (links.length) {
-        try {await (await fetch(links.shift(),{priority:'low',cache:'force-cache'})).arrayBuffer()} catch {}
-      }
-    }
-    await Promise.all([load(),load()])
-  }).catch(()=>{})
-  for (const id of ['film','art','games','toybox','agents','learning','site','machines','projects']) {
-    moduleFor(id).catch(()=>{})
-    sheet(id).catch(()=>{})
-  }
-}
+// A room picked from the directory starts loading when it is pointed at or reached by key.
+for (const type of ['pointerover','focusin']) directory.addEventListener(type,e=>{
+  const id=e.target.closest('a')?.hash.slice(1)
+  if (leanNetwork || !modules[id]) return
+  moduleFor(id).catch(()=>{})
+  sheet(id).catch(()=>{})
+})
 history.scrollRestoration='manual'
 collections()
 setupDialogs(pauseScenes)
 sections.forEach(c=>c.section.inert=true)
+// The garden's flats are placed by the toy box's sheet, which waits for its own room otherwise.
 sheet('toybox')
+const painted=Promise.all(garden.imgs.map(im=>im.decode().catch(()=>{})))
 layout()
 go(lookup(new URLSearchParams(location.search).get('c')||location.hash.slice(1)),true)
-Promise.all(garden.imgs.map(im=>im.decode().catch(()=>{}))).then(()=>{
-  layout();draw()
-  if ('requestIdleCallback' in window) requestIdleCallback(afterPaint,{timeout:1900})
-  else setTimeout(afterPaint,600)
-})
+reopen()
+painted.then(()=>{layout();draw()})
 window.addEventListener('resize',()=>{layout();if(!motion) restore();draw()})
 document.addEventListener('visibilitychange',pauseScenes)

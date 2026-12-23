@@ -4,6 +4,8 @@
    walls. The scroll's camera never leaves the painter's viewpoint; it only looks at a smaller part of the
    painting (a view offset), which is the same glide-and-zoom look B does with its flats. */
 
+import * as THREE from 'three';
+
 const W = 2752, H = 1536;          // the painting, in its own pixels
 const VX = 1398, VY = 690;         // where its floor lines meet (measured)
 const F = 1216;                    // its focal length, in the same pixels (from the 2:1 mats)
@@ -33,7 +35,7 @@ export function rayAt(px, py, ray) {
   return ray;
 }
 
-export function makeRoom(THREE, scene, renderer, opt) {
+export function makeRoom(scene, renderer, opt) {
   // the painting, far behind everything, filling exactly the painter's frame
   const DB = 40;
   const geo = new THREE.BufferGeometry();

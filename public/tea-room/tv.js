@@ -60,11 +60,15 @@ export function createParlor(garden,images) {
     ['prop-table',100,394,.62,454,1],['prop-cushions',608,420,.49,411,1]
   ].map(([name,x,y,d,w,pivot])=>{
     const el=new Image()
-    el.src=images+name+'.webp';el.alt=''
+    el.alt=''
     room.insertBefore(el,set)
     return {el,x,y,d,w,pivot,name}
   })
   let width,height,s,small,previous
+  // The room is behind a closed door until the visitor sets off, or is about to.
+  function wake() {
+    for (const {el,name} of layers) if (!el.src) el.src=images+name+'.webp'
+  }
   function resize() {
     width=document.documentElement.clientWidth
     height=innerHeight
@@ -125,5 +129,5 @@ export function createParlor(garden,images) {
     set.style.setProperty('--power',ease(p,.59,.87))
     room.style.setProperty('--shade',near)
   }
-  return {resize,frame}
+  return {resize,frame,wake}
 }

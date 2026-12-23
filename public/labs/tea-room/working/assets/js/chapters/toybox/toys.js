@@ -1,11 +1,12 @@
 /* The toys: each model is loaded, stood on its feet at its toy size, given a few balls to be held up by in the
    physics, and a soft shadow on the painted floor. Models arrive one at a time, lightest first. */
 
+import * as THREE from 'three';
 import { GLTFLoader } from '../../../lib/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../../../lib/libs/meshopt_decoder.module.js';
 import { Body } from './physics.js';
 
-export function loadToys(THREE, renderer, scene, roster, onToy, onDone) {
+export function loadToys(renderer, scene, roster, onToy, onDone) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
@@ -14,7 +15,7 @@ export function loadToys(THREE, renderer, scene, roster, onToy, onDone) {
     while (live < 3 && i < roster.length) {
       const def = roster[i++]; live++;
       loader.load(def.url, (gltf) => {
-        try { onToy(build(THREE, scene, def, gltf, maxAniso)); } catch (e) { console.warn('toy skipped:', def.id, e); }
+        try { onToy(build(scene, def, gltf, maxAniso)); } catch (e) { console.warn('toy skipped:', def.id, e); }
         live--; done++; if (done === roster.length) onDone(); else next();
       }, undefined, () => { console.warn('toy missing:', def.id); live--; done++; if (done === roster.length) onDone(); else next(); });
     }
@@ -34,7 +35,7 @@ function rim(m) {
   m.customProgramCacheKey = () => 'toyrim';
 }
 
-function build(THREE, scene, def, gltf, maxAniso) {
+function build(scene, def, gltf, maxAniso) {
   const root = gltf.scene;
   let skinned = false;
   root.traverse((o) => {
@@ -151,7 +152,7 @@ function build(THREE, scene, def, gltf, maxAniso) {
 }
 
 /* soft round shadows on the painted floor: one flat disc per toy, thrown away from the lamp */
-export function makeShadows(THREE, scene, max) {
+export function makeShadows(scene, max) {
   const geo = new THREE.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
   const op = new THREE.InstancedBufferAttribute(new Float32Array(max), 1); op.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('aOp', op);

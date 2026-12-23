@@ -301,3 +301,71 @@ test('The tour explains the work in one place and opens the relevant entries', a
   await page.goto(url+'#now');
   await expect(page.locator('#now .latest')).toHaveAttribute('href', '/labs/bless-you-in-advance/');
 });
+
+test('A room opened at its own address has its pictures', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [room, pictures] of [['tv', '#still, #parlor > img'], ['music', '#sleeves img, #cover'], ['projects', '#sample img'], ['now', '#now .latest img']]) {
+    await page.goto('about:blank');
+    await page.goto(url + '#' + room);
+    await expect(page.locator('#' + room)).toHaveClass(/active/);
+    for (const img of await page.locator(pictures).all()) await expect(img, room).toHaveAttribute('src', /./);
+  }
+});
+
+test('The garden fetches the room next door and nothing further in', async ({ page }) => {
+  const asked = [];
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.goto(url);
+  await expect(page.locator('#still')).toHaveAttribute('src', /./);
+  await page.waitForTimeout(1500);
+  expect(asked.filter((path) => /\.glb$|\/three|scenes?\/|art\/|film|(toybox|agents|site|learning|games)\S*\.js/.test(path) && !/crimson-coil/.test(path))).toEqual([]);
+  await expect(page.locator('#now .latest img')).not.toHaveAttribute('src', /./);
+});
+
+// After a deploy an open tab's hashed files are gone, and a browser may keep the answer from a moment one was missing.
+// lose() answers 404 for a file until the page is asked for a second time, or for good, and gives back the number of
+// times it was. (Neither the load event nor the navigation's type tells: the restart can come before the first load.)
+async function lose(page, file, forGood = false) {
+  let loads = 0;
+  page.on('request', (request) => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) loads++; });
+  await page.route(file, (route) => (forGood || loads < 2 ? route.fulfill({ status: 404, body: '' }) : route.fallback()));
+  return () => loads;
+}
+
+test('A tour whose own code went missing starts again', async ({ page }) => {
+  const loads = await lose(page, /tea-room\/chunk\.\w+\.js/);
+  await page.goto(url + '#music-2');
+  await expect(page.locator('#music')).toHaveClass(/active/);
+  expect(loads()).toBe(2);
+  await expect(page).toHaveURL(/#music-2$/);
+});
+
+test('A toy box whose code went missing starts again at the toy box', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const loads = await lose(page, /tea-room\/play\.\w+\.js/);
+  await page.goto(url + '#toybox');
+  await expect.poll(loads).toBe(2);
+  await expect(page.locator('#toybox')).toHaveClass(/painted/, { timeout: 25_000 });   // before its first frame nothing in it is hidden yet
+  await expect(page.locator('#toybox .tb-gl')).toBeVisible({ timeout: 25_000 });
+  await expect(page.locator('#toybox')).not.toHaveClass(/flat-toys/);
+  await expect(page).toHaveURL(/#toybox$/);
+});
+
+test('A picture whose code went missing is open again after the reload', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const loads = await lose(page, /tea-room\/strike\.\w+\.js/);
+  await page.goto(url + '?gallery=candy#sky');
+  await page.locator('#constellation button').filter({ hasText: 'A rare strike' }).click();
+  await expect(page.locator('#viewer[open] .strike')).toBeVisible();
+  expect(loads()).toBe(2);
+});
+
+test('Code that stays missing starts the page again once, and the buttons still answer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const loads = await lose(page, /tea-room\/film\.\w+\.js/, true);
+  await page.goto(url + '#film');
+  await expect(page.locator('#film')).toHaveClass(/unavailable/);
+  await page.locator('#films').click();
+  await expect(page.locator('#viewer[open] a')).toHaveAttribute('href', '/ledger/every-ai-film-so-far/');
+  expect(loads()).toBe(2);
+});
