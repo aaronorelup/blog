@@ -6,7 +6,7 @@
 import LorePage from './LorePage.astro';
 import LoreSection from './LoreSection.astro';
 import {
-  BASE, md, esc, plain, clip, urlOf, titleOf, editHref, allBullets, countTiers, slugify, cleanTitle, mentionedOn, entity,
+  BASE, md, esc, plain, clip, urlOf, titleOf, editHref, imgSet, allBullets, countTiers, slugify, cleanTitle, mentionedOn, entity,
   KIND_LABEL, IMAGE_STATUS, imageSize, TIERS, LESSON_DATA, UNRELEASED, EPISODES, ageAt, epVars,
 } from '../../lib/lore.js';
 import { chip, epChip, tierBar, badge } from '../../lib/lore-html.js';
@@ -79,7 +79,7 @@ const firstImg = images[0]?.url;
           {images.map((img) => (
             <figure class={`lfig is-${img.status || 'none'}`} id={`L${img.line}`}>
               <div class="lfig-img">
-                <a href={img.url}><img src={img.url} alt={plain(img.caption) || ent.title} width={img.size?.w} height={img.size?.h} loading="lazy" decoding="async" /></a>
+                <a href={img.url}><img {...imgSet(img, 'auto, (max-width: 999px) min(84vw, 420px), 340px')} alt={plain(img.caption) || ent.title} width={img.size?.w} height={img.size?.h} loading="lazy" decoding="async" /></a>
                 <Fragment set:html={badge(img.status)} />
               </div>
               <figcaption>

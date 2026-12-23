@@ -296,6 +296,9 @@ export const IMAGE_STATUS = {
 };
 // thumbnails: written next to the build by scripts/lore-thumbs.mjs (560 px wide); the page falls back to the full file
 export const thumbOf = (url) => (url ? url.replace(`${BASE}/media/`, `${BASE}/thumbs/`) : url);
+/** The src, srcset and sizes of a sheet's picture ({ url, size }): the cards' 560 px copy, then the file itself. */
+export const imgSet = ({ url, size }, sizes) =>
+  (size?.w > 560 ? { src: url, srcset: `${thumbOf(url)} 560w, ${url} ${size.w}w`, sizes } : { src: url });
 export const firstImage = (e) => (e?.images || []).find((i) => i.url) || null;
 
 let sharpMod;

@@ -5,7 +5,7 @@
 import LorePage from '../../../../components/lore/LorePage.astro';
 import LoreSection from '../../../../components/lore/LoreSection.astro';
 import {
-  BASE, EPISODES, CHARACTERS, THINGS, LORE, md, plain, clip, allBullets, countTiers, slugify, cleanTitle, urlOf, firstImage, thumbOf,
+  BASE, EPISODES, CHARACTERS, THINGS, LORE, md, plain, clip, allBullets, countTiers, slugify, cleanTitle, urlOf, firstImage, imgSet, thumbOf,
   imageSize, epVars, UNRELEASED, epNumber, editHref, KIND_LABEL, placement, ageAt, mdTitle,
 } from '../../../../lib/lore.js';
 import { chip, epChip, badge, tierBar, marks } from '../../../../lib/lore-html.js';
@@ -111,7 +111,7 @@ const next = EPISODES.find((e) => epNumber(e.id) === n + 1);
       </div>
       {hero && (
         <figure class={`lfig is-${hero.status}`} style="margin:0">
-          <div class="lfig-img"><img src={hero.url} alt={plain(hero.caption)} width={hero.size?.w} height={hero.size?.h} decoding="async" /><Fragment set:html={badge(hero.status)} /></div>
+          <div class="lfig-img"><img {...imgSet(hero, '(max-width: 979px) calc(100vw - 72px), 460px')} alt={plain(hero.caption)} width={hero.size?.w} height={hero.size?.h} decoding="async" /><Fragment set:html={badge(hero.status)} /></div>
           <figcaption><span set:html={md(hero.caption)} /> <span class="lb-m">{hero.src && `{${hero.src}}`}</span></figcaption>
         </figure>
       )}
@@ -134,7 +134,7 @@ const next = EPISODES.find((e) => epNumber(e.id) === n + 1);
         <div class="lfigs is-strip">
           {images.slice(1).map((img) => (
             <figure class={`lfig is-${img.status}`}>
-              <div class="lfig-img"><img src={img.url} alt={plain(img.caption)} width={img.size?.w} height={img.size?.h} loading="lazy" decoding="async" /><Fragment set:html={badge(img.status)} /></div>
+              <div class="lfig-img"><img {...imgSet(img, 'auto, (max-width: 999px) min(84vw, 420px), 340px')} alt={plain(img.caption)} width={img.size?.w} height={img.size?.h} loading="lazy" decoding="async" /><Fragment set:html={badge(img.status)} /></div>
               <figcaption><span set:html={md(img.caption)} /> <span class="lb-m">{img.src && `{${img.src}}`}</span></figcaption>
             </figure>
           ))}
