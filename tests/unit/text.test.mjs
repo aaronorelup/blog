@@ -59,3 +59,11 @@ test('a heading that would take an id the page uses gets -1', async () => {
   const { metadata } = await render(ours, POSTS[0], '## Contents\n\n## Scene 2\n\n## Contents');
   assert.deepEqual(metadata.headings.map((h) => h.slug), ['contents-1', 'scene-2-1', 'contents-2']);
 });
+
+test('a component keeps its cols and aspect as the custom properties its style lays out by, from the HTML on', async () => {
+  const { code } = await render(ours, POSTS[0], [
+    '<ao-compare cols="3" aspect="16/9"></ao-compare>', '<ao-slider aspect="7/6" style="margin:0"></ao-slider>', '<ao-compare></ao-compare>',
+  ].join('\n\n'));
+  const styles = [...code.matchAll(/<ao-[a-z]+([^>]*)>/g)].map((m) => /style="([^"]*)"/.exec(m[1])?.[1]);
+  assert.deepEqual(styles, ['--ao-cols:3;--ao-aspect:16/9', 'margin:0;--ao-aspect:7/6', undefined]);
+});

@@ -447,6 +447,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | `/now` shows the newest snapshot of `src/content/now/`, lit in the nav; its History links every snapshot by date, newest first; each `/now/<date>/` shows that snapshot, marks its own row unlinked and points back to `/now` | pages-8 |
 | The note for agents (`chrome/AgentNote.astro`) on `/`, `/ledger/` and a post: an HTML comment first in `<body>` and one `.ao-agent`, `aria-hidden`, at most 1×1 px, nothing focusable in it, never hidden by `display` or `visibility`, outside every `[data-panel-view]`, article and search body; the overlay never mounts a fetched page's (overlay-2) | pages-9 |
 | `/llms.txt` names every listed post's Markdown twin (the live notebook by its page); a post's head links its `.md` twin and `/llms.txt`, and the twin is that post | pages-10 |
+| The first Space, Page Down, End or arrow scrolls a panel page (`#panel-scroll`) before anything was clicked (`scripts/keys.js`); a key typed in a field stays there | pages-11 (desktop) |
 
 ## The post page (`post.spec.mjs`)
 
@@ -464,6 +465,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | Reload, and Back with and without the page cache, put `#panel-scroll` back where the reader was, on a long post with components | post-10 |
 | The notes page is the post view without the short version, Read next or older/newer; its way back is the short version | post-11 |
 | Every fenced code block in a post or notes page gets a Copy button beside it (not in the `<pre>`, not in a component) that puts the code on the clipboard (`scripts/post/copy.js`) | post-12 (Chromium) |
+| `<ao-slider>`, `<ao-compare>` and `<ao-shots>` take the place they end up with before their scripts arrive (`--ao-cols` and `--ao-aspect` from the build, `scripting: enabled` rules in their style.css) | post-13 (desktop) |
 
 ## Search and Ask RAG Goobie (`search.spec.mjs`)
 

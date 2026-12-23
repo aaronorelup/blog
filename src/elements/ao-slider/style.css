@@ -1,5 +1,5 @@
-/* <ao-slider>: before/after wipe. Until the element upgrades (or without JS) the images and
-   caption simply stack, so nothing here applies before .ao-slider-ready. */
+/* <ao-slider>: before/after wipe. Without JS the images and caption stack; where a script will run, the first image
+   stands in the stage's box until it does, so the page doesn't move when the slider is made. */
 ao-slider {
   --ao-aspect: 16/9;
   --ao-pos: 50%;
@@ -12,6 +12,10 @@ ao-slider:not(.ao-slider-ready) > img {
   height: auto;
   margin-bottom: 10px;
   border-radius: 8px;
+}
+@media (scripting: enabled) {
+  ao-slider:not(.ao-slider-ready) > img { box-sizing: border-box; border: 1px solid transparent; margin: 0; aspect-ratio: var(--ao-aspect); object-fit: contain; }
+  ao-slider:not(.ao-slider-ready) > img ~ img { display: none; }
 }
 .ao-slider-stage {
   position: relative;

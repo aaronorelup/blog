@@ -5,6 +5,10 @@ ao-game {
   display: block;
   margin: 8px 0 28px;
 }
+/* Its place from first paint, until the script swaps the fallback link for the stage and its bar. */
+@media (scripting: enabled) {
+  ao-game:not([role]) { aspect-ratio: var(--ao-aspect); margin-bottom: 63px; }
+}
 ao-game > .ao-game-stage {
   position: relative;
   aspect-ratio: var(--ao-aspect);
