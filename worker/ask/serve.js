@@ -24,12 +24,11 @@ export async function serve(request, env, ctx) {
   if (f.ask !== 'on' || !env.DEEPSEEK_API_KEY) return once('end', { reason: 'off', related: [] });
   const q = normalize(typeof body.q === 'string' ? body.q : '');
   if (q.length < 3 || q.length > 300) return status(400);
-  const [one, all] = await Promise.all([env.ASK_LIMIT.limit({ key: session.s }), env.ASK_ALL.limit({ key: 'all' })]);
+  const start = Date.now();
+  const [one, all, ix] = await Promise.all([env.ASK_LIMIT.limit({ key: session.s }), env.ASK_ALL.limit({ key: 'all' }), corpus(env)]);
   if (!one.success || !all.success) return status(429);
   ctx.waitUntil(count(env, 'ask', q));
 
-  const start = Date.now();
-  const ix = await corpus(env);
   const key = await keyOf(ix.m, f, q);
   const hit = await cached(env, key, ix.m);
   if (hit) {

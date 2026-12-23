@@ -12,14 +12,21 @@ Put it at `public/media/<slug>/clip.mp4`, reference it by URL, run `npm run medi
 updates the manifest, removes the local copies; `-- --keep` keeps them), then commit the post and the manifest. The
 build refuses video or audio in `public/` outside `courses/`, and any file over 25 MiB.
 
+A file replaced under its own name shows on the next look: a browser checks every file each time it uses it (but for
+post icons and the music page's paintings: a day, `public/_headers`), and a copy at a Cloudflare location follows the
+manifest, where a new MD5 is a new copy. Only the same bytes pushed again with another `Content-Type` need a hand: raise
+`SCHEMA` in `worker/media/edge.js`, or the copies say the old type for up to a week.
+
 `media:push` reads `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT` from the environment or Infisical.
 `npm run media:verify` checks every manifest file on the live site (size, type, ETag, seeking, 304): run it after a
-deploy. `npm run dev` fetches media that is not on disk from the live site.
+deploy. It asks the bucket itself (`If-Match`), so a copy at Cloudflare cannot hide a file that is gone; `curl` one the
+same way: `curl -sI -H 'If-Match: *' <url>`. `npm run dev` fetches media that is not on disk from the live site.
 
 ## Taking a file off the site
 
-Removing it from the post and the manifest does not stop the Worker serving it. Delete the object from the bucket
-(dashboard, R2) and `curl -I` it for a 404. Until then, list its folder in `SHOWN` in `worker/media/shown.js`.
+Removing it from the post and the manifest does not stop the Worker serving it. Once that is deployed (without the
+manifest's line no edge copy answers for it), delete the object from the bucket (dashboard, R2) and `curl -I` it for a
+404. Until then, list its folder in `SHOWN` in `worker/media/shown.js`.
 
 ## Read-aloud recordings (`read/`)
 

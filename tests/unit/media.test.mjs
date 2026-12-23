@@ -1,8 +1,12 @@
 // media/serve.js without R2's copy: when the build's list of sizes can't be read, a range request still plays
 // (the whole file, 200, Accept-Ranges), never a 416; a read-aloud post file not recorded yet is 200 { ready: false }.
+// The edge's copy (media-edge.test.mjs) is empty here, and a miss is the site's 404 page, never kept by a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { serve } from '../../worker/media/serve.js';
+import { serve as handle } from '../../worker/media/serve.js';
+
+globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+const serve = (request, env) => handle(request, env, { waitUntil() {} });
 
 const FILE = new Uint8Array(1000).map((_, i) => i % 251);
 const MEDIA = { get: async () => null, head: async () => null };
@@ -10,10 +14,12 @@ const assets = (sizes) => ({
   fetch: async (request) => {
     const { pathname } = new URL(request.url);
     if (pathname === '/media-sizes.json') return sizes();
+    if (pathname === '/404') return new Response('the 404 page');
     if (pathname === '/courses/x/lesson.mp4') return new Response(FILE, { headers: { ETag: '"v1"', 'Content-Type': 'video/mp4' } });
     return new Response('not found', { status: 404 });
   },
 });
+const down = assets(() => new Response('', { status: 500 }));   // the list of sizes can't be read
 const get = (path, headers = {}) => new Request(`https://aaronorelup.com${path}`, { headers });
 
 test('only the bookkeeping WebGL scene texture permits anonymous cross-origin reads', async () => {
@@ -22,8 +28,8 @@ test('only the bookkeeping WebGL scene texture permits anonymous cross-origin re
   } };
   const base = '/labs/strange-signals/stills/';
   const texture = 'bookkeeping-5d0daf62f146b76e.webp';
-  for (const path of [base + texture, base + 'trial-a.webp', '/media/' + texture]) {
-    const response = await serve(get(path, { Origin: 'null' }), { MEDIA: storage });
+  for (const path of [base + texture, base + 'trial-a.webp', '/labs/strange-signals/media/' + texture]) {
+    const response = await serve(get(path, { Origin: 'null' }), { MEDIA: storage, ASSETS: down });
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), path === base + texture ? '*' : null);
     assert.equal(response.headers.get('Access-Control-Allow-Credentials'), null);
   }
@@ -49,7 +55,7 @@ test('legacy Barbapapa URLs download current filenames even on partial responses
     ['strange-signals-library.zip', 'application/zip', 'Barbapapa-library.zip'],
   ]) {
     for (const small of [false, true]) {
-      const result = await serve(get(prefix + file, small ? { Range: 'bytes=0-0' } : {}), { MEDIA: storage });
+      const result = await serve(get(prefix + file, small ? { Range: 'bytes=0-0' } : {}), { MEDIA: storage, ASSETS: down });
       assert.equal(result.status, small ? 206 : 200);
       assert.equal(result.headers.get('Content-Type'), type);
       assert.equal(result.headers.get('Content-Disposition'), `attachment; filename="${name}"`);
@@ -58,7 +64,7 @@ test('legacy Barbapapa URLs download current filenames even on partial responses
       assert.equal(await result.text(), small ? 'a' : 'abcd');
     }
   }
-  const other = await serve(get('/media/another-post/strange-signals.html'), { MEDIA: storage });
+  const other = await serve(get('/labs/strange-signals/media/strange-signals.html'), { MEDIA: storage, ASSETS: down });
   assert.equal(other.headers.get('Content-Disposition'), 'inline');
   assert.equal(other.headers.get('Content-Type'), 'text/html');
 });

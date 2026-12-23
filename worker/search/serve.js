@@ -29,18 +29,20 @@ const citable = ({ vid = '', title, slug, kind, anchor, heading, text, score }) 
 });
 
 export async function serve(request, env, ctx) {
-  const [f, v] = await Promise.all([flags(env), indexVersion(env)]);
-  if (f.search !== 'on') return status(503);
   const q = normalize(new URL(request.url).searchParams.get('q') ?? '');
   if (q.length < 3 || q.length > 200) return status(400);
-  const [all, one] = await Promise.all([
+  // Everything the answer needs before the paid call, asked together: each alone is a trip somewhere.
+  const [f, v, { docs }, all, one] = await Promise.all([
+    flags(env),
+    indexVersion(env),
+    buildJson(env, MANIFEST),
     env.SEARCH_ALL.limit({ key: 'all' }),
-    env.SEARCH_Q.limit({ key: (await sha256(q)).slice(0, 16) }),
+    sha256(q).then((h) => env.SEARCH_Q.limit({ key: h.slice(0, 16) })),
   ]);
+  if (f.search !== 'on') return status(503);
   if (!all.success || !one.success) return status(429);
   ctx.waitUntil(count(env, 'search', q));
 
-  const { docs } = await buildJson(env, MANIFEST);
   const key = new Request(`https://cache.internal/search?s=${SCHEMA}&v=${v}&q=${encodeURIComponent(q)}`);
   const cached = await caches.default.match(key);
   if (cached) {

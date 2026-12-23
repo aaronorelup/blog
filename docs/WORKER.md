@@ -1,7 +1,7 @@
 # The Worker
 
 One Worker, `blog` (`worker/index.js`, configured by `wrangler.jsonc`), runs only for what `run_worker_first` names:
-video, audio and HLS, `/read/*`, `/api/*`. Rules for changing it: `worker/CLAUDE.md`. Each route's answers are in its
+video, audio and HLS, `/read/*`, `/api/*`; and for a path no build file has, which gets the 404 page. Rules for changing it: `worker/CLAUDE.md`. Each route's answers are in its
 handler.
 
 ## Map
@@ -9,8 +9,8 @@ handler.
 | Path | What |
 |---|---|
 | `worker/index.js` | `ROUTES` and `CRONS`; a thrown error is a `503` |
-| `worker/lib/` | `http.js` (`json`, `status`, `sameOrigin`, `readJson` with a byte cap), `sql.js` (`ensure`), `flags.js` (`flags`, `spend`), `session.js` (Ask tokens, `SESSION_KEY`, 30 min) |
-| `worker/media/serve.js` | media and `/read/*`: R2 first, then the asset, with byte ranges |
+| `worker/lib/` | `http.js` (`json`, `status`, `sameOrigin`, `readJson` with a byte cap), `sql.js` (`ensure`, `read`), `flags.js` (`flags`, `spend`), `session.js` (Ask tokens, `SESSION_KEY`, 30 min) |
+| `worker/media/` | media and `/read/*`: this location's copy (`edge.js`), R2, then the asset, with byte ranges; `X-Media-Edge` on an answer says the copy was used (`hit`) or the manifest was enough for a 304 (`known`), and a request with `If-Match` always asks the store itself; `not-found.js`, the 404 page |
 | `worker/reads/`, `worker/stats/` | `/api/reads` (the reader counter), `/api/stats` and its cron |
 | `worker/cranes/` | `/api/cranes`: `POST {slug}` folds a listed post into one paper crane (`201 {n, day}`), `GET` gives the current thousand for `/cranes/`, `?of=<n>` the finished one crane n is on |
 | `worker/session/`, `worker/search/`, `worker/ask/` | `/api/session` (Turnstile → Ask token), `/api/search` and `search.sync`, RAG Goobie (`docs/ASK.md`) and `/api/ask/hear` |

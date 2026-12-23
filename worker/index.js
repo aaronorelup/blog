@@ -1,6 +1,7 @@
-// The blog's one Worker. Only the paths wrangler.jsonc's run_worker_first names reach it: /api/* through ROUTES,
-// everything else (video, audio, HLS, /read/*) through media/serve.js. Each cron runs one bounded step of its
-// features. A thrown error is logged and answered 503; every other failure is a status its handler chose.
+// The blog's one Worker. Only the paths wrangler.jsonc's run_worker_first names reach it, and any path no build file
+// has: /api/* through ROUTES, everything else (video, audio, HLS, /read/*, misses) through media/serve.js. Each cron
+// runs one bounded step of its features. A thrown error is logged and answered 503; every other failure is a status
+// its handler chose.
 import * as media from './media/serve.js';   import * as reads from './reads/serve.js';
 import * as stats from './stats/index.js';   import * as session from './session/serve.js';
 import * as search from './search/serve.js'; import * as sync from './search/sync.js';
