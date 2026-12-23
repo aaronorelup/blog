@@ -1,7 +1,7 @@
 // The post page (src/components/post/, src/scripts/views/post.js, src/scripts/post/): the short version, the
 // contents list, folded details and deep links, Read next, older and newer, the byline, the share card, the RSS
-// categories, a wide picture holding its place, Reload and Back keeping the reader's place, the Copy button on code
-// blocks, and pictures and posters loading at the size and the time they are needed. INVENTORY rows post-*.
+// categories, a wide picture holding its place, Reload and Back keeping the reader's place, and the Copy button on code
+// blocks. INVENTORY rows post-*.
 import fs from 'node:fs';
 import matter from 'gray-matter';
 import sharp from 'sharp';
@@ -206,6 +206,31 @@ test('post-9 a wide picture in <ao-compare> holds its own ratio before it loads,
   for (const [shown, , attr] of ratios) expect(Math.abs(shown - attr)).toBeLessThan(0.02);
 });
 
+test('post-14 pictures come in the size their slot needs, and a video far down gets its poster only as the reader nears it', async ({ page, request }) => {
+  let found = null;
+  for (const url of postUrls) {
+    const html = await (await request.get(url)).text();
+    if ((html.match(/<video[^>]*data-poster=/g) || []).length > 2 && html.includes('/_astro/pic/')) { found = url; break; }
+  }
+  expect(found, 'a post with several waiting videos').toBeTruthy();
+  const asked = [];
+  page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+  await page.goto(found);
+  const last = page.locator('video[data-poster]').last();
+  const poster = await last.getAttribute('data-poster');
+  expect(await last.evaluate((v) => v.getBoundingClientRect().top > 2 * innerHeight)).toBe(true);
+  expect(asked).not.toContain(poster);
+  const at = page.locator(`video[data-poster="${poster}"], video[poster="${poster}"]`).last();
+  await at.scrollIntoViewIfNeeded();
+  await expect(at).toHaveAttribute('poster', poster);
+  await expect.poll(() => asked).toContain(poster);
+  // every picture on screen is at least as wide as its slot, or is the original
+  expect(await page.evaluate(() => [...document.querySelectorAll('.pc-prose img[srcset]')].filter((i) => {
+    const w = Number(/\/_astro\/pic\/(\d+)-/.exec(i.currentSrc)?.[1]);
+    return w && w < i.clientWidth * devicePixelRatio * 0.9;
+  }).map((i) => i.currentSrc))).toEqual([]);
+});
+
 test('post-10 Reload and Back put the reader back where they were on a long post with components, with or without the page cache', async ({ page }) => {
   test.slow();
   const url = pagesWhere((p) => p.kind === 'post' && Object.keys(p.ao).length >= 2)[0];
@@ -262,29 +287,4 @@ test('post-12 a code block gets a Copy button beside it that puts the code on th
   await expect(block.locator('.code-copy')).toHaveText('Copied');
   // A Windows clipboard hands the text back with CRLF line ends.
   expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')).toBe(code);
-});
-
-test('post-13 pictures come in the size their slot needs, and a video far down gets its poster only as the reader nears it', async ({ page, request }) => {
-  let found = null;
-  for (const url of postUrls) {
-    const html = await (await request.get(url)).text();
-    if ((html.match(/<video[^>]*data-poster=/g) || []).length > 2 && html.includes('/_astro/pic/')) { found = url; break; }
-  }
-  expect(found, 'a post with several waiting videos').toBeTruthy();
-  const asked = [];
-  page.on('request', (r) => asked.push(new URL(r.url()).pathname));
-  await page.goto(found);
-  const last = page.locator('video[data-poster]').last();
-  const poster = await last.getAttribute('data-poster');
-  expect(await last.evaluate((v) => v.getBoundingClientRect().top > 2 * innerHeight)).toBe(true);
-  expect(asked).not.toContain(poster);
-  const at = page.locator(`video[data-poster="${poster}"], video[poster="${poster}"]`).last();
-  await at.scrollIntoViewIfNeeded();
-  await expect(at).toHaveAttribute('poster', poster);
-  await expect.poll(() => asked).toContain(poster);
-  // every picture on screen is at least as wide as its slot, or is the original
-  expect(await page.evaluate(() => [...document.querySelectorAll('.pc-prose img[srcset]')].filter((i) => {
-    const w = Number(/\/_astro\/pic\/(\d+)-/.exec(i.currentSrc)?.[1]);
-    return w && w < i.clientWidth * devicePixelRatio * 0.9;
-  }).map((i) => i.currentSrc))).toEqual([]);
 });
