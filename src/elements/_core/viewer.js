@@ -36,6 +36,12 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// A picture whose caption says it all has an empty alt, and a button needs a name: the caption's first words.
+const nameOf = (img) => {
+  const said = img.closest('figure')?.querySelector('figcaption')?.textContent.trim().replace(/\s+/g, ' ') || '';
+  return 'Open the picture' + (said && ': ' + (said.length > 90 ? said.slice(0, 90).replace(/\s\S*$/, '…') : said));
+};
+
 // Make a post's pictures reachable from the keyboard. The standalone page and the homepage's reader both call it
 // through enhance(root).
 export function hookViewer(root = document) {
@@ -44,6 +50,7 @@ export function hookViewer(root = document) {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-haspopup', 'dialog');
+    if (!img.alt) img.setAttribute('aria-label', nameOf(img));
     if (!img.hasAttribute('decoding')) img.decoding = 'async';
   }
 }
