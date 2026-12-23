@@ -1,0 +1,75 @@
+---
+// /ai-landscape/2026-12-23/sources/ : every claim of the page with the pages it rests on, as plain HTML. A source slip on
+// the page links here (#<claim id>), and opens the same list as a card when JavaScript runs (ui/proof.js).
+import '../../../styles/ai-landscape/2026-12-23/tokens.css';
+import '../../../styles/ai-landscape/2026-12-23/base.css';
+import '../../../styles/ai-landscape/2026-12-23/sources.css';
+import { CLAIMS, COPY, DATE, day, FIVE, JOBS, SOURCES } from '../../../components/ai-landscape/2026-12-23/data/view.js';
+import { COMMIT } from '../../../lib/build.js';
+import { LISTED } from '../../../data/ai-landscape.js';
+import { inPublic } from '../../../lib/paths.js';
+
+const S = COPY.sources;
+const page = `/ai-landscape/${DATE}/`;
+const canonical = `https://aaronorelup.com${page}sources/`;
+const og = `ai-landscape/${DATE}/og.jpg`;
+const hasOg = inPublic(og);
+const title = `${S.title}, ${COPY.title}, ${day(DATE)}`;
+const all = Object.entries(CLAIMS);
+const of = (test) => all.filter(([id]) => test(id.split('-')[0]));
+const groups = [
+  ...FIVE.map((c) => ({ id: c.id, name: c.brand, list: of((k) => k === c.id) })),
+  { id: 'jobs', name: S.jobs, parts: JOBS.map((j) => ({ name: j.ask, list: of((k) => k === j.id) })) },
+  { id: 'cross', name: S.cross, list: of((k) => k === 'cross') },
+];
+---
+<!doctype html>
+<html lang="en" class="ail ail-srcs" data-snapshot={DATE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="ao-build" content={COMMIT} />
+    <title>{title}</title>
+    <meta name="description" content={S.lead} />
+    {!LISTED && <meta name="robots" content="noindex" />}
+    {!LISTED && <meta name="ao-secret" content="" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={S.lead} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {hasOg && <meta property="og:image" content={`https://aaronorelup.com/${og}`} />}
+    {hasOg && <meta name="twitter:card" content="summary_large_image" />}
+    <meta name="theme-color" content="#E6E8ED" />
+    <meta name="color-scheme" content="light" />
+  </head>
+  <body>
+    <main class="ail-srcs__in">
+      <p><a class="ail-btn" href={page}>{S.back}</a></p>
+      <h1>{S.title}</h1>
+      <p class="ail-srcs__lead"><b>{all.length} {S.facts}, {SOURCES.length} {S.pages}.</b> {S.lead}</p>
+      <nav aria-label={S.title}><ul>{groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav>
+      {groups.map((g) => (
+        <section id={g.id}>
+          <h2>{g.name}</h2>
+          {(g.parts || [g]).map((part) => (
+            <Fragment>
+              {g.parts && <h3>{part.name}</h3>}
+              <ol>
+                {part.list.map(([id, c]) => (
+                  <li id={id}>
+                    <p>{c.say}</p>
+                    <p class="ail-srcs__by"><b data-sure={c.sure}>{c.sure === 'confirmed' ? S.confirmed : S.reported}</b>{c.until && <span>{S.until} {day(c.until)}</span>}
+                      {c.src.map((n) => { const s = SOURCES[n]; return <a href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher ? `${s.publisher}: ` : ''}{s.title}{s.date ? ` (${day(s.date)})` : ''}</a>; })}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Fragment>
+          ))}
+        </section>
+      ))}
+      <p><a class="ail-btn" href={page}>{S.back}</a></p>
+    </main>
+  </body>
+</html>

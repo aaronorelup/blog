@@ -1,0 +1,82 @@
+/* Page-wide rules: the document, the two modes, type and the small shared pieces (source marker, button, paper tabs).
+   Without the class .ail-gl on <html> this is the text version: every section in flow, readable on its own.
+   With it, a section is a spacer of data-screens screens and its .ail-stage is fixed over the canvas. */
+.ail, .ail body { margin: 0; }
+.ail *, .ail *::before, .ail *::after { box-sizing: border-box; }
+.ail { background: var(--ail-paper); color: var(--ail-fg); font: 400 var(--ail-fs-body)/1.42 var(--ail-ui); -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+.ail body { min-height: 100svh; overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* resets carry no weight (:where), so any class of the page wins over them */
+:where(.ail) :is(h1, h2, h3, h4, p, ol, ul, dl, dt, dd, figure, blockquote) { margin: 0; padding: 0; font: inherit; }
+:where(.ail) :is(ol, ul) { list-style: none; }
+:where(.ail) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:where(.ail) :is(img, svg) { display: block; max-width: 100%; }
+:where(.ail) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; border-radius: 0; }
+:where(.ail) summary { cursor: pointer; list-style: none; }
+:where(.ail) b { font-weight: 700; }
+.ail summary::-webkit-details-marker { display: none; }
+.ail [hidden] { display: none !important; }
+.ail :focus { outline: none; }
+
+.ail-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ail :is(.ail-sec h2) { font: 400 var(--ail-fs-h2)/.92 var(--ail-display); letter-spacing: .004em; text-wrap: balance; }
+
+/* where a sentence comes from: a small paper slip with the number of sources, "reported" beside it when that is all it is */
+.ail-ref { position: relative; display: inline-flex; align-items: center; gap: .35em; height: 1.5em; padding: 0 .42em; border-radius: 4px; background: color-mix(in srgb, var(--ail-fg) 9%, transparent); color: var(--ail-fg-2); font: 600 max(12.5px, .68em)/1 var(--ail-ui); text-decoration: none; white-space: nowrap; vertical-align: .1em; transition: background-color 120ms, color 120ms; }
+.ail-ref::before { content: ''; position: absolute; inset: -8px -6px; }
+.ail-ref i { font-style: normal; font-weight: 500; }
+.ail-ref:hover, .ail-ref[aria-expanded='true'] { background: var(--ail-fg); color: var(--ail-bg); }
+.ail-until { font-size: max(13px, .74em); color: var(--ail-fg-2); white-space: nowrap; }
+.ail-until__x, .ail-until[data-past] .ail-until__w { display: none; }
+.ail-until[data-past] .ail-until__x { display: inline; font-weight: 700; }
+
+.ail-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5em; padding: .2em 1.15em; border-radius: 999px; background: var(--ail-card); color: var(--ail-ink); box-shadow: inset 0 0 0 1px var(--ail-ink);
+  font: 600 var(--ail-fs-body)/1.1 var(--ail-ui); text-decoration: none; white-space: nowrap; transition: background-color 160ms, color 160ms, transform 160ms; }
+.ail-btn:hover { background: var(--ail-ink); color: #FFFFFF; }
+.ail-btn--ink { background: var(--ail-ink); color: #FFFFFF; }
+.ail-btn--ink:hover { background: #33363D; }
+.ail-btn:active { transform: translateY(1px); }
+.ail[data-chrome='dark'] .ail-bar .ail-btn:not(.ail-btn--ink), .ail[data-chrome='dark'] .ail-stage > .ail-btn:not(.ail-btn--ink) { background: transparent; color: var(--ail-fg); box-shadow: inset 0 0 0 1px var(--ail-fg-2); }
+.ail[data-chrome='dark'] .ail-bar .ail-btn--ink { background: #F8F9FB; color: var(--ail-ink); }
+
+/* paper index tabs, cut from the sheet they stand on */
+.ail-tabs { display: flex; gap: 4px; }
+.ail-tabs button { position: relative; overflow: hidden; flex: 1 1 auto; min-height: 2.6em; padding: .3em .9em .25em; border-radius: 9px 9px 0 0; background: #DDE0E7; color: var(--ail-ink-2); font: 600 var(--ail-fs-small)/1.1 var(--ail-ui); text-align: center; box-shadow: inset 0 -7px 8px -8px rgba(12, 13, 16, .3); transition: background-color 160ms, color 160ms; }
+.ail-tabs button:hover { background: #EEF0F4; color: var(--ail-ink); }
+.ail-tabs button[aria-selected='true'] { background: #FFFFFF; color: var(--ail-ink); box-shadow: none; }
+.ail-tabs button[aria-selected='true']::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--own, var(--ail-ink)); }
+[data-p='openai'] .ail-tabs button[aria-selected='true']::before { background: var(--ail-ink); }
+
+.ail-mark { --h: 26px; display: inline-grid; place-items: center; padding: calc(var(--h) * .5); background: #FFFFFF; line-height: 0; border-radius: 6px; }
+.ail-mark[data-plate='ink'] { background: #0C0D10; }
+.ail-mark[data-clear='own'] { padding: 0; }
+.ail-mark[data-clear='own'] img { height: calc(var(--h) * 2); }
+.ail-mark img { height: var(--h); width: auto; max-width: none; }
+
+/* ---- the text version */
+.ail-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; touch-action: pan-y; }
+.ail-main { position: relative; z-index: 1; }
+.ail-sec { position: relative; padding: clamp(40px, 7vw, 88px) var(--ail-margin); max-width: 1120px; margin: 0 auto; }
+.ail-sec + .ail-sec { border-top: 1px solid var(--ail-line); }
+.ail-stage { position: relative; }
+.ail:not(.ail-gl) .ail-sec h2 { margin-bottom: .3em; }
+.ail:not(.ail-gl) .ail-sec :is(p, li, dd) { max-width: 68ch; }
+
+/* ---- the 3D page */
+.ail-gl { background: var(--ail-bg); }
+.ail-gl .ail-canvas { display: block; }
+.ail-gl .ail-main { padding-bottom: 100svh; }
+.ail-gl .ail-sec { min-height: 100svh; padding: 0; border: 0; max-width: none; pointer-events: none; }
+.ail-gl .ail-stage { position: fixed; inset: 0; z-index: 2; visibility: hidden; opacity: 0; pointer-events: none; color: var(--ail-fg); }
+.ail-gl .ail-stage.is-on { visibility: visible; opacity: 1; }
+.ail-gl .ail-stage :is(a, button, summary, [data-hit]) { pointer-events: auto; }
+/* a block that belongs to some beats of its section stays hidden until the section's module lights it */
+.ail-gl [data-beat] { opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0); transition: opacity 160ms linear, transform var(--ail-t) var(--ail-ease), visibility 0s linear 160ms; }
+.ail-gl [data-beat].is-on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ail-t) var(--ail-ease) 90ms, transform var(--ail-t) var(--ail-ease) 90ms, visibility 0s; }
+.ail-pin { position: fixed; left: 0; top: 0; z-index: 3; will-change: transform; }
+.ail-lidmark { position: fixed; left: 0; top: 0; z-index: 1; height: 100px; width: auto; max-width: none; opacity: 0; pointer-events: none; will-change: transform; display: none; }
+.ail-3d .ail-lidmark { display: block; }
+.ail-leaders { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; display: none; }
+.ail-gl .ail-leaders { display: block; }
+.ail-leaders :is(line, path) { stroke: var(--ail-fg); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.ail-cut .ail-canvas { animation: ail-cut 200ms linear; }
+@keyframes ail-cut { from { opacity: .35; } to { opacity: 1; } }

@@ -1,0 +1,29 @@
+---
+// Who needs whom: cords between the five at night, a few at a time, then all of them.
+import '../../../../styles/ai-landscape/2026-12-23/ties.css';
+import Ref from '../Ref.astro';
+import { COPY, CROSS, ORDER } from '../data/view.js';
+import { OUTSIDE, STEPS } from '../data/ties.js';
+const T = COPY.ties;
+const tie = ([a, b, kind]) => CROSS.ties.find((t) => t.from === a && t.to === b && t.kind === kind);
+const outside = CROSS.ties.filter((t) => !ORDER.includes(t.from) || !ORDER.includes(t.to));
+---
+<section id="ties" class="ail-sec ail-ties" data-sec="ties" data-screens={(STEPS.length * 0.42 + 1.1).toFixed(2)} data-rail={T.chapter} data-land="0.5" aria-labelledby="ties-h">
+  <div class="ail-stage">
+    <h2 id="ties-h">{T.title}</h2>
+    <ol class="ail-ties__steps">
+      {STEPS.map((s, i) => (
+        <li data-beat={`t${i}`} data-ties={s.ties.map((t) => t.join(' ')).join(', ')}>
+          <h3>{s.title}</h3>
+          {s.ties.map((t) => <p>{tie(t).say}<Ref of={tie(t).claim} /></p>)}
+        </li>
+      ))}
+      <li data-beat="all">
+        <h3>{T.outside}</h3>
+        <ul>{outside.map((t) => <li><b>{OUTSIDE[`${t.from} ${t.to}`]}.</b> {t.say}<Ref of={t.claim} /></li>)}</ul>
+      </li>
+    </ol>
+    {STEPS.flatMap((s, i) => s.ties.map((t) => <span class="ail-tag" aria-hidden="true" data-step={i} data-tie={t.join(' ')}>{T.kind[t[2]]}</span>))}
+    <ol class="ail-dots" aria-hidden="true">{[...STEPS, null].map((_, i) => <li data-dot={i}></li>)}</ol>
+  </div>
+</section>

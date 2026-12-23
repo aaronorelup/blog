@@ -1,0 +1,11 @@
+---
+// The proof card: a slip of paper with the sentence, how sure it is, and links to the pages it rests on (ui/proof.js).
+import { COPY, DATE } from '../data/view.js';
+const P = COPY.proof;
+---
+<aside class="ail-proof" id="ail-proof" hidden tabindex="-1" role="dialog" aria-label={P.label} data-facts={`/ai-landscape/${DATE}/facts.json`}
+  data-confirmed={P.confirmed} data-confirmed-more={P.confirmedMore} data-reported={P.reported} data-reported-more={P.reportedMore} data-read={P.read} data-holds={P.until} data-published={P.published} data-wait-say={P.wait} data-lost={P.lost}>
+  <div class="ail-proof__body"></div>
+  <p class="ail-proof__end"><a href={`/ai-landscape/${DATE}/sources/`}>{P.all}</a><button type="button" data-close>{P.close}</button></p>
+</aside>
+<p class="ail-live ail-vh" aria-live="polite"></p>
