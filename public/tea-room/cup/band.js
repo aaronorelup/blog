@@ -23,8 +23,10 @@ const under=(m,c)=>{const pcs=[c.r,...c.t].map(n=>n%12);let n=m-3;while (!pcs.in
 const GLISS=[50,55,57,58,60,62,63,66,67,69,70,72,74,75,78,79,81,82]
 export const PLAYERS=['digby','crab','octopus','cubes','earl','lemon','gaston']
 const PAN={digby:-.55,crab:-.3,octopus:.5,cubes:.05,earl:-.12,lemon:.1,gaston:.62,betty:0}
-const LEVEL={digby:.6,crab:.8,octopus:.5,cubes:.4,earl:.3,lemon:.15,gaston:.42,betty:.7}
-const WET={digby:.16,crab:.22,octopus:.34,cubes:.5,earl:.55,lemon:.4,gaston:.22,betty:.9}
+const LEVEL={digby:.78,crab:1.25,octopus:.60,cubes:.74,earl:.235,lemon:.17,gaston:.27,betty:.72}
+const WET={digby:.2,crab:.34,octopus:.5,cubes:.62,earl:.8,lemon:.6,gaston:.3,betty:1}
+// Nobody down here is a machine. The biscuit is early, the choir is late.
+const LOOSE={digby:[-.004,.008],crab:[0,.007],octopus:[.006,.014],cubes:[.014,.018],earl:[.004,.012],gaston:[.008,.012],lemon:[.012,.016]}
 
 export function createBand(ctx) {
   const sr=ctx.sampleRate
@@ -35,10 +37,19 @@ export function createBand(ctx) {
     return n
   }
   // A soft limiter keeps seven instruments and a whale under control.
-  const limit=node('DynamicsCompressor',{threshold:-13,knee:16,ratio:5,attack:.004,release:.18},ctx.destination)
+  const round=new Float32Array(1025)
+  for (let i=0;i<1025;i++) {const x=i/512-1;round[i]=Math.abs(x)<.7?x:Math.sign(x)*(.7+.27*Math.tanh((Math.abs(x)-.7)/.27))}
+  const soft=node('WaveShaper',{curve:round},ctx.destination)
+  const limit=node('DynamicsCompressor',{threshold:-13,knee:16,ratio:5,attack:.004,release:.18},soft)
   const master=node('Gain',{gain:.0001},limit)
   const surface=node('BiquadFilter',{type:'lowpass',frequency:900,Q:.4},master)
-  const music=node('Gain',{gain:1},surface)
+  // Water never holds still, so neither does the pitch.
+  const music=node('Gain',{gain:1},node('Gain',{gain:.62},surface))
+  const sway=node('Delay',{delayTime:.011},node('Gain',{gain:.62},surface))
+  music.connect(sway)
+  const tide=node('Gain',{gain:.0021},sway.delayTime)
+  node('Oscillator',{frequency:.43},tide).start()
+  node('Oscillator',{frequency:.171},tide).start()
   const fx=node('Gain',{gain:.9},master)
   // The room is a porcelain cup, so it rings a little.
   const hall=ctx.createBuffer(2,Math.floor(sr*2.7),sr)
@@ -57,7 +68,9 @@ export function createBand(ctx) {
   for (const id of [...PLAYERS,'betty']) {
     const pan=node('StereoPanner',{pan:PAN[id]},music)
     const send=node('Gain',{gain:WET[id]},verb)
-    bus[id]=node('Gain',{gain:LEVEL[id]},pan,send)
+    const tone={gaston:['peaking',620,-7],cubes:['highpass',430,0],octopus:['peaking',520,-5],digby:['lowshelf',150,6.5],lemon:['peaking',2600,-6],earl:['highshelf',3200,-4]}[id]
+    const shape=tone?node('BiquadFilter',{type:tone[0],frequency:tone[1],gain:tone[2],Q:.8},pan,send):null
+    bus[id]=shape?node('Gain',{gain:LEVEL[id]},shape):node('Gain',{gain:LEVEL[id]},pan,send)
   }
   const wave=amps=>ctx.createPeriodicWave(new Float32Array(amps.length+1),new Float32Array([0,...amps]))
   const brass=wave([1,.86,.7,.52,.36,.25,.16,.1,.07,.04])
@@ -120,11 +133,12 @@ export function createBand(ctx) {
       const f=hz(m), g=node('Gain',{},to)
       env(g.gain,t,[.028,v],[.1,v*.72],[Math.max(.12,d-.06),v*.56],[d+.07,0])
       const lp=node('BiquadFilter',{type:'lowpass',Q:1.4},g)
-      lp.frequency.setValueAtTime(190,t);lp.frequency.linearRampToValueAtTime(1050,t+.04);lp.frequency.setTargetAtTime(560,t+.05,.09)
+      lp.frequency.setValueAtTime(190,t);lp.frequency.linearRampToValueAtTime(1500,t+.035);lp.frequency.setTargetAtTime(560,t+.05,.09)
       const o=ctx.createOscillator();o.setPeriodicWave(brass);o.connect(lp)
       o.frequency.setValueAtTime(f*.955,t);o.frequency.setTargetAtTime(f,t,.018)
       o.start(t);o.stop(t+d+.1)
-      hiss(t,.05,'bandpass',420,1,.16*v,to)
+      hiss(t,.06,'bandpass',420,1,.24*v,to)
+      const sub=node('Oscillator',{type:'sine',frequency:f},node('Gain',{gain:.55},g));sub.start(t);sub.stop(t+d+.1)
     },
     gaston(notes,t,d,v=1,to=bus.gaston) {
       const g=node('Gain',{},to)
@@ -175,11 +189,13 @@ export function createBand(ctx) {
     const g=node('Gain',{gain:.0001},bus.lemon)
     const body=node('BiquadFilter',{type:'peaking',frequency:1150,Q:1.1,gain:7},g)
     const o=node('Oscillator',{type:'triangle',frequency:392},body), o2=node('Oscillator',{type:'sine',frequency:784},node('Gain',{gain:.23},body))
-    const vib=node('Gain',{gain:22},o.detune,o2.detune), l=node('Oscillator',{frequency:5.7},vib)
-    for (const x of [o,o2,l]) x.start()
+    const o3=node('Oscillator',{type:'sawtooth',frequency:392},node('BiquadFilter',{type:'bandpass',frequency:560,Q:3.4},node('Gain',{gain:1.1},g)),node('BiquadFilter',{type:'bandpass',frequency:1240,Q:6},node('Gain',{gain:.5},g)))
+    const vib=node('Gain',{gain:22},o.detune,o2.detune,o3.detune), l=node('Oscillator',{frequency:5.7},vib)
+    node('BufferSource',{buffer:noise,loop:true},node('BiquadFilter',{type:'bandpass',frequency:1500,Q:1.2},node('Gain',{gain:.09},g))).start()
+    for (const x of [o,o2,o3,l]) x.start()
     return (m,t,d,v=1)=>{
       const f=hz(m)
-      o.frequency.setTargetAtTime(f,t,.032);o2.frequency.setTargetAtTime(f*2,t,.032)
+      for (const [x,n] of [[o,1],[o2,2],[o3,1]]) x.frequency.setTargetAtTime(f*n,t,.032)
       g.gain.setTargetAtTime(v,t,.045);g.gain.setTargetAtTime(v*.55,t+Math.min(.2,d*.4),.2);g.gain.setTargetAtTime(.0001,t+d*.9,.07)
       vib.gain.setTargetAtTime(6,t,.02);vib.gain.setTargetAtTime(28,t+.18,.12)
     }
@@ -194,6 +210,12 @@ export function createBand(ctx) {
     env(g.gain,at,[.008,v],[.1,0])
     o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*2.3,at+.1)
     o.start(at);o.stop(at+.13)
+  }
+  function blup(m,t,v) {
+    const f=hz(m), g=node('Gain',{},music,node('Gain',{gain:.5},verb)), o=node('Oscillator',{type:'sine'},g)
+    env(g.gain,t,[.012,v],[.05,v*.7],[.13,0])
+    o.frequency.setValueAtTime(f*.62,t);o.frequency.exponentialRampToValueAtTime(f,t+.045);o.frequency.exponentialRampToValueAtTime(f*1.28,t+.13)
+    o.start(t);o.stop(t+.15)
   }
   const pour=node('Gain',{gain:0},fx)
   node('BufferSource',{buffer:noise,loop:true},node('BiquadFilter',{type:'bandpass',frequency:520,Q:.7},pour)).start()
@@ -215,6 +237,7 @@ export function createBand(ctx) {
     else if (id==='crab') {play.claw(t,v);play.claw(t+.14,v*.6)}
     else hum(67,t,.9,v*.8)
   }
+  const at=(id,t)=>Math.max(ctx.currentTime,t+LOOSE[id][0]+(Math.random()-.5)*LOOSE[id][1]*(mode==='stir'?.5:1))
   function schedule(t) {
     const n=step%192, bar=Math.floor(n/6), s=n%6, half=spb/2
     const c=chordAt(), after=CHORDS[(bar+1)%32], section=Math.floor(bar/8)
@@ -223,46 +246,49 @@ export function createBand(ctx) {
     if (mode==='sleep') {snore(t);return}
     if (mode==='box') {
       // After the storm: only Earl, very slowly, with one harp string.
-      for (const [beat,,m] of TUNE[8+bar%8]) if (Math.floor(beat*2)===s) play.earl(m+12,t,.8)
-      if (s===0) play.octopus(c.r+12,t,.5)
-      if (s===2 || s===4) play.earl(CHORDS[8+bar%8].t[s/2-1]+12,t,.3)
+      for (const [beat,,m] of TUNE[8+bar%8]) if (Math.floor(beat*2)===s) play.earl(m+12,at('earl',t),.8)
+      if (s===0) play.octopus(c.r+12,at('octopus',t),.5)
+      if (s===2 || s===4) play.earl(CHORDS[8+bar%8].t[s/2-1]+12,at('earl',t),.3)
       return
     }
     const wild=mode==='stir'
     if (on('digby')) {
-      if (s===0) play.digby((bar%2?c.f:c.r)+k,t,spb*.8,1)
-      if (s===4 && bar%4===3) play.digby(after.r+k-(after.r>c.r?1:-1),t,spb*.6,.75)
+      if (s===0) play.digby((bar%2?c.f:c.r)+k,at('digby',t),spb*.8,1)
+      if (s===4 && bar%4===3) play.digby(after.r+k-(after.r>c.r?1:-1),at('digby',t),spb*.6,.75)
     }
     if (on('gaston')) {
-      if (section===2 && s===0 && !wild) play.gaston(c.t.map(m=>m+k),t,spb*2.8,.62)
-      else if (section!==2 || wild) if (s===2 || s===4) play.gaston(c.t.map(m=>m+k+(s===4?0:0)),t,spb*.42,s===2?.95:.75)
-      if (bar%8===7) [0,1,2].forEach(i=>{if (s===i*2) play.gaston((c===Gm?[[74,79],[79,82],[82,86]]:[[78,81],[81,84],[84,86]])[i].map(m=>m+k),t,spb*.7,.5)})
+      if (section===2 && s===0 && !wild) play.gaston(c.t.map(m=>m+k),at('gaston',t),spb*2.8,.62)
+      else if (section!==2 || wild) if (s===2 || s===4) play.gaston(c.t.map(m=>m+k+(s===4?0:0)),at('gaston',t),spb*.42,s===2?.95:.75)
+      if (bar%8===7) [0,1,2].forEach(i=>{if (s===i*2) play.gaston((c===Gm?[[74,79],[79,82],[82,86]]:[[78,81],[81,84],[84,86]])[i].map(m=>m+k),at('gaston',t),spb*.7,.5)})
     }
     if (on('crab')) {
-      if (s===0) play.claw(t,.9)
-      if (s===2 || s===4) play.clink(t,s===2?.46:.36,s===2?1:1.09)
+      if (s===0) play.claw(at('crab',t),.9)
+      if (s===2 || s===4) play.clink(at('crab',t),s===2?.46:.36,s===2?1:1.09)
       if (bar%8===7 && s>1) play.claw(t+half/2,.5)
       if (bar%8===0 && s===0) play.crash(t,.55)
-      if (wild && s%2) play.clink(t,.24,1.2)
+      if (wild && s%2) play.clink(at('crab',t),.24,1.2)
     }
     if (on('octopus')) {
       const run=[c.t[0]-12,c.t[1]-12,c.t[2]-12,c.t[0],c.t[1],c.t[2],c.t[0]+12,c.t[1]+12]
       const i=bar%2?[7,6,5,4,3,2][s]:[0,1,2,3,4,5][s]
-      play.octopus(run[i]+12+k,t,s?.62:.85)
-      if (bar%16===15) [0,.33,.66].forEach((f,j)=>play.octopus(GLISS[s*3+j]+k,t+f*half,.42))
+      play.octopus(run[i]+12+k,at('octopus',t),s?.62:.85)
+      if (bar%16===15) [0,.33,.66].forEach((f,j)=>play.octopus(GLISS[s*3+j]+k,at('octopus',t)+f*half,.42))
     }
     if (on('earl')) {
-      if (section===1 || section===3) for (const [beat,,m] of TUNE[bar]) {if (Math.floor(beat*2)===s) play.earl(m+12+k,t,.75)}
-      else if (s%2 || s===4) play.earl(c.t[(s+bar)%3]+24+k,t,.42)
+      if (section===1 || section===3) for (const [beat,,m] of TUNE[bar]) {if (Math.floor(beat*2)===s) play.earl(m+12+k,at('earl',t),.75)}
+      else if (s%2 || s===4) play.earl(c.t[(s+bar)%3]+24+k,at('earl',t),.42)
     }
     if (on('cubes')) {
       if (section===2) {
-        for (const [beat,len,m] of TUNE[bar]) if (Math.floor(beat*2)===s) {play.cube(m+k,t,len*spb*.94,.72,'ah');play.cube(under(m,c)+k,t,len*spb*.94,.46,'ah')}
-      } else if (bar%8===7) {if (s%2===0) play.cube((c===Gm?[79,82,86]:[78,81,86])[s/2]+k,t,spb*.32,.8,'ah')}
-      else if (s===0) c.t.forEach(m=>play.cube(m+12+k,t,spb*1.1,.34,'oo'))
-      else if (s===4) c.t.forEach(m=>play.cube(m+12+k,t,spb*.4,.3,'oo'))
+        for (const [beat,len,m] of TUNE[bar]) if (Math.floor(beat*2)===s) {play.cube(m+k,at('cubes',t),len*spb*.94,.72,'ah');play.cube(under(m,c)+k,at('cubes',t),len*spb*.94,.46,'ah')}
+      } else if (bar%8===7) {if (s%2===0) play.cube((c===Gm?[79,82,86]:[78,81,86])[s/2]+k,at('cubes',t),spb*.32,.8,'ah')}
+      else if (s===0) c.t.forEach(m=>play.cube(m+12+k,at('cubes',t),spb*1.1,.34,'oo'))
+      else if (s===4) c.t.forEach(m=>play.cube(m+12+k,at('cubes',t),spb*.4,.3,'oo'))
     }
-    if (on('lemon')) for (const [beat,len,m] of TUNE[bar]) if (Math.abs(Math.floor(beat*2)-s)<.1) hum(m+k,t+(beat*2%1)*half,len*spb,1)
+    if (on('lemon')) for (const [beat,len,m] of TUNE[bar]) if (Math.abs(Math.floor(beat*2)-s)<.1) hum(m+k,at('lemon',t)+(beat*2%1)*half,len*spb,1)
+    // Bubbles in the rhythm section, on the off beats, more or less in tune.
+    if (bar%2 && (s===3||s===5)) blup(c.t[(bar+s)%3]+24+k,at('earl',t),s===3?.30:.2)
+    if (bar%4===2 && s===5) {blup(c.t[0]+36+k,t,.16);blup(c.t[2]+36+k,t+half*.5,.14)}
     if (betty && s===0 && bar%2===0) play.betty(c.r+k,CHORDS[(bar+2)%32].r+k,t,spb*5.7,.8)
   }
   function tick() {
@@ -283,14 +309,14 @@ export function createBand(ctx) {
     ctx,play,bus,bubble,awake,
     // For the test bench: write the next bars straight onto the clock.
     render(from,bars) {next=from;running=true;for (let i=0;i<bars*6;i++) {schedule(next);next+=spb/2;step++}},
-    force(m,ids) {mode=m;for (const id of ids) {awake.add(id);joined.add(id)};surface.frequency.value=15000;master.gain.value=.62},
+    force(m,ids) {mode=m;for (const id of ids) {awake.add(id);joined.add(id)};surface.frequency.value=15000;master.gain.value=.54},
     start() {
       if (running) return
       running=true;next=ctx.currentTime+.12
-      master.gain.setTargetAtTime(.62,ctx.currentTime,.5)
+      master.gain.setTargetAtTime(.54,ctx.currentTime,.5)
       timer=setInterval(tick,30)
     },
-    volume(v) {master.gain.setTargetAtTime(v?.62:.0001,ctx.currentTime,.08)},
+    volume(v) {master.gain.setTargetAtTime(v?.54:.0001,ctx.currentTime,.08)},
     wake(id) {
       const t=ctx.currentTime+.02
       awake.add(id)
