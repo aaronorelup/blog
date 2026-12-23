@@ -49,6 +49,8 @@ test('tea-next-30 one button: an embed shows one paper button and nothing of the
   await press(page, game.key, game.chapter);
   await expect(box.locator('ao-game iframe')).toHaveCount(1);
   await expect(box.locator('.ao-game-load, .ao-game-poster')).toHaveCount(0);
+  // the player the game brings shares a chunk with the post view; the post's hover card, unstyled here, stays out
+  expect(asked.filter((u) => /\/hover\.|\/previews\.json$/.test(u))).toEqual([]);
   await expect(box.locator('[data-room-play]')).toBeHidden();
 });
 
