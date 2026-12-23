@@ -13,8 +13,14 @@ class AoModel extends HTMLElement {
     const size = this.getAttribute('size');
     this.setAttribute('role', 'group');
     this.setAttribute('aria-label', label);
+    // The picture the post was written with is the poster's, with its size and smaller copies: the page doesn't jump.
+    const img = [...this.querySelectorAll('img')].find((i) => i.getAttribute('src') === poster) ?? h('img', { src: poster, loading: 'lazy' });
     this.innerHTML = '';
-    if (poster) this.appendChild(h('img', { src: poster, alt: label, loading: 'lazy', class: 'ao-model-poster' }));
+    if (poster) {
+      img.alt = label;
+      img.className = 'ao-model-poster';
+      this.appendChild(img);
+    }
     const btn = h('button', { type: 'button', class: 'ao-model-load',
       text: 'Turn it around in 3D' + (size ? ' (' + size + ')' : ''), onclick: () => this.load(btn) });
     this.appendChild(btn);
