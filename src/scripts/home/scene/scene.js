@@ -36,7 +36,7 @@ export async function mount(world, winter) {
   pickTier(s, query);
   s.onLost = (e) => { e.preventDefault(); bail(s, 'context lost'); };
   s.canvas.addEventListener('webglcontextlost', s.onLost);
-  await createView(s, await Promise.all([world, ...(winter ? [winter.props] : [])].map(unpack)));
+  await createView(s, [world, ...(winter ? [winter.props] : [])].map(unpack));
   if (!s.alive) return s;
   paint(s, mixNow());
   winter?.build(s);

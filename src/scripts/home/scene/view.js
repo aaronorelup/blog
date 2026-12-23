@@ -9,6 +9,7 @@ import { MATERIALS, MAT } from './materials.js';
 import { lookAt, multiply, perspective, slant } from './math.js';
 import { colourAt, lightAt } from './palette.js';
 import { POND, STONES } from './plants.js';
+import { breath } from './unpack.js';
 import DRIFT from './shaders/drift.glsl';
 import FLAKES from './shaders/flakes.glsl';
 import GRASS from './shaders/grass.glsl';
@@ -21,7 +22,10 @@ import WORLD from './shaders/world.glsl';
 const SUN_SIZE = 2048, ROOM_SIZE = 1024;
 const TINTS = ['skyTop', 'skyLow', 'grassDark', 'grassTip', 'gravel', 'heri', 'cloud', 'cloudLow', 'water', 'waterDeep', 'koi'];
 
+// worlds: the unpacked files' promises. The programs compile, and what is grown here grows, while those are on their way.
 export async function createView(s, worlds) {
+  const all = Promise.all(worlds);
+  all.catch(() => {});                     // awaited below; a throw before that must not leave it unheard
   const gl = s.canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const defs = `#define MATS ${MATERIALS.length}\n#define CAT ${MAT.catCream}\n#define NOREN ${MAT.indigo}\n#define SHOJI ${MAT.shoji}`;
@@ -44,14 +48,13 @@ export async function createView(s, worlds) {
   s.camera = { position: [0, 3, 19], target: [0, 2, 0], fov: 46, aspect: 1 };
 
   const { BYTE, UNSIGNED_BYTE, SHORT, FLOAT } = gl;
-  v.sets = worlds.flatMap(({ data, index, sets }) => {
-    const { vao, buffer } = layout(gl, data, 16, [[0, 3, SHORT, false, 0], [1, 2, UNSIGNED_BYTE, false, 6], [2, 4, BYTE, true, 8], [3, 3, UNSIGNED_BYTE, false, 12]], { index });
-    return sets.filter(({ name }) => !(s.winter && (name === 'pond' || name === 'noren'))).map((set) => ({ ...set, vao, buffer, at: [0, 0, 0] }));
-  });
+  await breath();
   const leaves = buildFoliage({ snow: s.winter });
   v.leaves = { ...leaves, ...layout(gl, leaves.data, 48, [[0, 4, FLOAT, false, 0], [1, 4, FLOAT, false, 16], [2, 4, FLOAT, false, 32]], { every: 1 }) };
+  await breath();
   const grass = s.winter ? new Float32Array(0) : buildGrass(innerWidth < 640 ? 1300 : 2600, true);
   v.tufts = { count: grass.length / 4, ...layout(gl, grass, 16, [[0, 4, FLOAT, false, 0]], { every: 1 }) };
+  await breath();
   const drift = buildDrift(s.winter ? 0 : innerWidth < 640 ? 70 : 240, { winter: s.winter });
   v.drifting = { ...drift, ...layout(gl, drift.data, 32, [[0, 4, FLOAT, false, 0], [1, 4, FLOAT, false, 16]], { every: 1 }) };
   if (!s.winter) {
@@ -64,6 +67,10 @@ export async function createView(s, worlds) {
   gl.bufferData(gl.UNIFORM_BUFFER, v.frame.byteLength, gl.DYNAMIC_DRAW);
   v.sunMap = shadowMap(gl, SUN_SIZE); v.roomMap = shadowMap(gl, ROOM_SIZE); noiseMap(gl);
   gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  v.sets = (await all).flatMap(({ data, index, sets }) => {
+    const { vao, buffer } = layout(gl, data, 16, [[0, 3, SHORT, false, 0], [1, 2, UNSIGNED_BYTE, false, 6], [2, 4, BYTE, true, 8], [3, 3, UNSIGNED_BYTE, false, 12]], { index });
+    return sets.filter(({ name }) => !(s.winter && (name === 'pond' || name === 'noren'))).map((set) => ({ ...set, vao, buffer, at: [0, 0, 0] }));
+  });
   await ready(gl, programs);
 }
 
@@ -228,9 +235,10 @@ function drifting(s, v, seconds) {
   gl.enable(gl.CULL_FACE);
 }
 
-// One frame at the frame loop's time, as the camera stands; a still world (reduced motion) stands at one moment of its wind.
+// One frame at the frame loop's time, as the camera stands; a still world (reduced motion, or a test that sets s.moment)
+// stands at one moment of its wind.
 export function render(s, ts) {
-  const seconds = s.reduced ? 8 : ts / 1000;
+  const seconds = s.moment ?? (s.reduced ? 8 : ts / 1000);
   s.fall?.(s, seconds);
   draw(s, seconds);
   s.drewAt = ts;

@@ -1,8 +1,8 @@
 // The Christmas look's switch (src/data/season.js) and its one decision, the pre-paint script chrome/Head.astro
 // inlines (src/lib/season.js), run here as a page runs it: the window's first and last days by the visitor's own
 // calendar, the switch over the dates, the ?christmas= preview over both (kept for the tab), blocked storage; what it
-// loads in season and that it loads nothing out of it. Then the homepage's winter: its colours join both palettes,
-// and the winter itself keeps the contract the scene builds it by.
+// loads in season and that it loads nothing out of it. Then the homepage's colours, the winter's among them: every
+// material's are in the palette, by day and by night (its props' files: bake.test.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -116,22 +116,14 @@ test('a switch or a date typed wrong fails the build', () => {
   }
 });
 
-test("a season's colours join both palettes, and a key with one mode only is refused", async () => {
-  const { P, addColours, setPalette } = await import('../../src/scripts/home/scene/palette.js');
-  setPalette(0);
-  const wall = P.wall;
-  addColours({ testSnow: 0xF4F1EA }, { testSnow: 0xC9CFE0 });
-  setPalette(0);
-  assert.equal(P.testSnow, 0xF4F1EA);
-  assert.equal(P.wall, wall, 'the rest of the palette is untouched');
-  setPalette(1);
-  assert.equal(P.testSnow, 0xC9CFE0);
-  assert.throws(() => addColours({ onlyDay: 1 }, {}), /onlyDay needs a day and a night value/);
-});
-
-test("the homepage's winter keeps the scene's contract", async () => {
-  const winter = (await import('../../src/scripts/home/scene/xmas/winter.js')).default;
-  assert.deepEqual(Object.keys(winter.colours.day).sort(), Object.keys(winter.colours.night).sort(), 'every colour in both modes');
-  assert.equal(typeof winter.build, 'function');
-  if (winter.particles) for (const k of ['build', 'set', 'update']) assert.equal(typeof winter.particles[k], 'function', k);
+test("the homepage's world and its winter paint only with colours the palette has, each by day and by night", async () => {
+  const { TABLE, colourAt } = await import('../../src/scripts/home/scene/palette.js');
+  const { MATERIALS, MAT } = await import('../../src/scripts/home/scene/materials.js');
+  for (const [key, pair] of Object.entries(TABLE)) {
+    assert.equal(pair.length, 2, `${key} has a day and a night value`);
+    for (const c of pair) assert.ok(Number.isInteger(c) && c >= 0 && c <= 0xFFFFFF, `${key} is a colour`);
+  }
+  for (const [name, { key, e }] of MATERIALS) for (const k of [key, e]) assert.ok(!k || TABLE[k], `${name} is painted with ${k}`);
+  assert.deepEqual(colourAt('snow', 0), [1, 1, 1], 'snow is white by day');
+  for (const name of ['snow', 'xgold', 'xberry', 'xribbon', 'xink', 'xfir', 'xclump']) assert.ok(MAT[name] > 0, `the winter's ${name}`);
 });

@@ -26,10 +26,10 @@ export function buildFoliage({ snow = false } = {}) {
     out.push(x, y, z, R * 0.92 * flat, 0, 0.4, 0, 0.55, kind, turn, lamp, 0);        // the dark inside
     for (let i = 0; i < n; i++) {
       const h = 1 - (i + 0.5) / n * (1 - base), a = turn + i * 2.39996 + r() * 0.5, c = Math.sqrt(1 - h * h), R1 = R * (0.8 + 0.14 * r());
-      const p = [x + Math.cos(a) * c * R1, y + h * R1 * flat, z + Math.sin(a) * c * R1];
-      if (within.some(([bx, by, bz, br]) => Math.hypot(p[0] - bx, p[1] - by, p[2] - bz) < br * 0.62)) continue;
-      const d = p.map((v, k) => (v - mid[k]) * 0.45 + (v - [x, y, z][k]) * 0.55), l = Math.hypot(...d) || 1;
-      out.push(...p, R * size * (0.82 + 0.36 * r()), d[0] / l, d[1] / l, d[2] / l, 1 - 0.3 * Math.max(0, -h), kind, r() * 6.28, lamp, snow && kind !== SPRAY ? 1 : 0);
+      const px = x + Math.cos(a) * c * R1, py = y + h * R1 * flat, pz = z + Math.sin(a) * c * R1;
+      if (within.some((b) => (px - b[0]) ** 2 + (py - b[1]) ** 2 + (pz - b[2]) ** 2 < (b[3] * 0.62) ** 2)) continue;
+      const dx = px - mid[0] * 0.45 - x * 0.55, dy = py - mid[1] * 0.45 - y * 0.55, dz = pz - mid[2] * 0.45 - z * 0.55, l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+      out.push(px, py, pz, R * size * (0.82 + 0.36 * r()), dx / l, dy / l, dz / l, 1 - 0.3 * Math.max(0, -h), kind, r() * 6.28, lamp, snow && kind !== SPRAY ? 1 : 0);
     }
   };
   TREES.forEach((t, i) => {
@@ -43,11 +43,14 @@ export function buildFoliage({ snow = false } = {}) {
   FAR_WOODS.forEach(([x, z, R]) => { ball([x, R * 0.55, z, R], 9, 0.55, WOODS, { base: -0.2 }); });
   const outlined = out.length / 12;
   // nearest the garden's gate first, so what is behind costs only its depth
-  const near = Array.from({ length: outlined }, (_, i) => out.slice(i * 12, i * 12 + 12)).sort((a, b) => b[2] - a[2]).flat();
-  near.forEach((v, i) => { out[i] = v; });
+  const order = Array.from({ length: outlined }, (_, i) => i * 12).sort((a, b) => out[b + 2] - out[a + 2]);
+  const near = new Float32Array(out.length + CLOUDS.length * PUFFY.length * 12);
+  order.forEach((from, i) => { for (let k = 0; k < 12; k++) near[i * 12 + k] = out[from + k]; });
+  out.length = 0;
   CLOUDS.forEach(([x, y, z, s], n) => PUFFY.forEach(([px, py, pz, ps]) => {
     const R = ps * s * 3.3;
     out.push(x + px * s * 3.1, y + py * s * 2.4 + Math.sin(n) * 1.2, z + pz * s * 3.1, R, 0, py, 0, 1, CLOUD, r() * 6.28, 0, 0);
   }));
-  return { data: new Float32Array(out), outlined, count: out.length / 12 };
+  near.set(out, outlined * 12);
+  return { data: near, outlined, count: near.length / 12 };
 }
