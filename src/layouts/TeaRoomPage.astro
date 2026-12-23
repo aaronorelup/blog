@@ -19,7 +19,7 @@ interface Props { title: string; description: string; staging?: boolean; first: 
 const { title, description, staging = false, first } = Astro.props;
 if (first !== 'hero') throw new Error(`${PICKS}: the tea room's first chapter must be the hero, and it is "${first}"`);
 const seo = teaSeo();
-const face = (family: string, weight: number) => FONTS.faces.find((f) => f.family === family && f.weight === weight && /-latin\./.test(f.file))?.file;
+const face = (family: string, weight: number) => FONTS.faces.find((f) => f.family === family && f.weight === weight && /-basic\./.test(f.file))?.file;
 const preload = [face('Zen Maru Gothic', 700), face('JetBrains Mono', 500)].filter(Boolean);
 ---
 <!doctype html>
