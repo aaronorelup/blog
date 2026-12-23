@@ -150,6 +150,12 @@ const stampText = STAMP?.at ? `built ${fmtDate(String(STAMP.at).slice(0, 10))}${
       if (b && b.tagName === 'BUTTON') set(b.dataset.tf || '');
     });
     paint();
+    // Back to a page the browser kept: the filter chosen since, on another page
+    addEventListener('pageshow', (e) => {
+      let v = root.dataset.tf || '';
+      try { if (e.persisted) v = localStorage.getItem(KEY) || ''; } catch {}
+      if (v !== (root.dataset.tf || '') && (!v || NAMES[v])) set(v);
+    });
 
     // a link to a line inside a closed fold (#L123) opens the fold and brings the line into view
     function reveal() {

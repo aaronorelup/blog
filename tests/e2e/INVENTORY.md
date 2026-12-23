@@ -386,6 +386,12 @@ that ships none of it skips every row. On the switch `'preview'` the in-season r
 | `#archive` and every other address inside the guide opens its own view; a search reads the whole essays | `render()`, `row.search` | guide-2 |
 | A game's page is fetched when it is opened | `cases.js`, `restoreExperiment` | guide-3 |
 
+## The lore course (`lore.spec.mjs`)
+
+| Behaviour | Where | Test |
+|---|---|---|
+| The tier filter holds from page to page; Back to a page the browser kept shows the filter chosen since | `localStorage['ilmet-tier']`, `pageshow` | lore-1 |
+
 ## Fold this page (`crane.spec.mjs`)
 
 The sheet at the end of a listed post (`src/components/post/Crane.astro`, `src/scripts/crane/`). Every test answers
