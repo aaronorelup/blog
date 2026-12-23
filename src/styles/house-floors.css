@@ -165,7 +165,7 @@
   .room > .room-copy, .low > .room > .room-copy { width:auto; min-height:0; padding:24px 24px 28px; background:linear-gradient(#0003,#0000 40px),var(--wall); }
   .room-copy p { font-size:16.5px; max-width:60ch; }
   .now-showing { display:none; }
-  .mu .parts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); height:auto; } .parts li { min-width:0; height:54px; }
+  .mu .parts, .mu .parts.many { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); height:auto; } .parts li { min-width:0; height:54px; }
   .part { border-bottom:1px solid #35324a; }
   .jukebox .mu-style { display:none; }
 }
@@ -194,7 +194,7 @@
   .low > .room > .view { height:clamp(180px,52vw,260px); }
   .room > .room-copy, .low > .room > .room-copy { padding:20px 18px 22px; }
   /* A rail like the tickets', so every part keeps its name. */
-  .mu .parts { display:flex; height:52px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; } .parts li { flex:none; height:auto; min-width:0; }
+  .mu .parts, .mu .parts.many { display:flex; height:52px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; } .parts li { flex:none; height:auto; min-width:0; }
   .part { padding:0 16px 0 14px; font-size:14px; border-bottom:0; } .part span { display:block; white-space:nowrap; }
   .flats.two { grid-template-columns:1fr; gap:var(--slab) 0; }
   .plate { padding:16px 18px 22px; }
