@@ -63,12 +63,12 @@
 .mu-player input { appearance:none; position:absolute; inset:0; width:100%; height:100%; margin:0; background:none; cursor:pointer; outline:0; opacity:0; }
 
 @media (max-width:760px) {
-  .mu-deck { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:0 10px; padding-top:8px; }
+  .mu-deck { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto auto; gap:0 4px; padding-top:8px; }
   .mu-where img { width:42px; height:42px; }
-  .mu-name { width:auto; }
+  .mu-name { width:auto; padding-left:6px; }
   .mu-name strong { font-size:15px; }
   .mu-controls [data-step="-1"] { display:none!important; }
-  .mu-seek { grid-area:2/1/3/5; height:46px; gap:8px; }
+  .mu-seek { grid-area:2/1/3/6; height:46px; gap:8px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .mu *, .mu-player * { transition:none!important; animation:none!important; }

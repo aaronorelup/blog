@@ -144,3 +144,15 @@
 :is(.prop-beat,.prop-line).is-off { background:#5b1e06; opacity:.8; }
 :is(.prop-beat,.prop-line):not(.is-off) { background:#fff3c4; opacity:0; }
 :is(.prop-beat,.prop-line).is-live:not(.is-off) { opacity:.45; box-shadow:0 0 22px #ffb84d; }
+
+/* Staying: the room that plays is lifted over the page, down to the dock (scripts/house/stay.js). */
+@property --fx { syntax:'<number>'; inherits:true; initial-value:.5; }
+.view.is-stay { position:fixed!important; inset:0 0 var(--dock,77px)!important; width:auto; height:auto!important; max-height:none; margin:0; padding:0; border:0; aspect-ratio:auto!important; overflow:hidden; -webkit-mask:none!important; mask:none!important; animation:mu-arrive 1.1s var(--ease-panel); }
+.view.is-stay::after { opacity:0!important; }
+@keyframes mu-arrive { from { opacity:0; } }
+.mu-stay .mu-stay-here { color:#f0c06a!important; }
+.mu-still, .mu-still .view.is-stay { cursor:none; }
+/* On a tall screen most of the painting is out of sight, so the room goes slowly by. */
+@media (max-aspect-ratio:5/4) { .view.is-stay { animation:mu-arrive 1.1s var(--ease-panel), mu-drift 90s ease-in-out infinite; } }
+@keyframes mu-drift { 30% { --fx:.26; } 75% { --fx:.88; } }
+@media (prefers-reduced-motion:reduce) { .view.is-stay { animation:none; } }
