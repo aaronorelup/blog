@@ -448,6 +448,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | The note for agents (`chrome/AgentNote.astro`) on `/`, `/ledger/` and a post: an HTML comment first in `<body>` and one `.ao-agent`, `aria-hidden`, at most 1×1 px, nothing focusable in it, never hidden by `display` or `visibility`, outside every `[data-panel-view]`, article and search body; the overlay never mounts a fetched page's (overlay-2) | pages-9 |
 | `/llms.txt` names every listed post's Markdown twin (the live notebook by its page); a post's head links its `.md` twin and `/llms.txt`, and the twin is that post | pages-10 |
 | Every script a post and the ledger run up front is named in the page's head (`scripts/build/page-scripts.mjs`); hovering a link fetches nothing, pressing it fetches the page the click opens (`scripts/ahead.js`) | pages-11 (the press: desktop) |
+| A page drawn ahead or kept for Back opens in the day/night mode chosen on another page meanwhile, its switch's `aria-pressed` with it; a page in view keeps its own (`scripts/mode.js`) | pages-13 |
 
 ## The post page (`post.spec.mjs`)
 

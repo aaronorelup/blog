@@ -228,3 +228,25 @@ test('pages-11 a page finds every script it needs in its head, and the next page
   const how = () => page.evaluate(() => performance.getEntriesByType('navigation')[0].deliveryType);
   expect(await how()).toBe('navigational-prefetch');
 });
+
+// A page drawn ahead (scripts/ahead.js) or kept for Back was set up in the mode of its moment. Playwright's browsers
+// do neither, so the browser's own events are sent to it: storage and prerenderingchange, and a pageshow from the cache.
+test('pages-13 a page set up before it is seen opens in the day/night mode chosen meanwhile, and its switch says so', async ({ page }) => {
+  await page.goto('/about/');
+  const toggle = page.locator('#mode-toggle');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  const after = (mode, how) => page.evaluate(([m, h]) => {
+    localStorage.setItem('scene-mode', m);
+    Object.defineProperty(document, 'prerendering', { configurable: true, value: h === 'drawn ahead' });
+    if (h === 'shown') document.dispatchEvent(new Event('prerenderingchange'));
+    else if (h === 'back') dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    else dispatchEvent(new StorageEvent('storage', { key: 'scene-mode', newValue: m }));
+    return [document.documentElement.dataset.mode ?? 'night', document.getElementById('mode-toggle').getAttribute('aria-pressed')];
+  }, [mode, how]);
+  expect(await after('day', 'drawn ahead')).toEqual(['day', 'false']);
+  expect(await after('night', 'shown')).toEqual(['night', 'true']);
+  expect(await after('day', 'back')).toEqual(['day', 'false']);
+  expect(await after('night', 'in view'), 'another tab’s choice leaves a page being read alone').toEqual(['day', 'false']);
+  await toggle.click();
+  expect(await after('night', 'back')).toEqual(['night', 'true']);
+});
