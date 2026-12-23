@@ -28,7 +28,7 @@ export function mount(root) {
       track.classList.toggle('is-playing', active);
       track.setAttribute('aria-label', (active ? 'Pause ' : 'Play ') + track.dataset.say);
       const label = track.querySelector('.mu-label');
-      if (label) label.textContent = active ? 'Pause' : 'Play set';
+      if (label) { label.dataset.rest ??= label.textContent; label.textContent = active ? 'Pause' : label.dataset.rest; }
     }
     for (const el of others) {
       const active = playing && !!current && el.dataset.play === song.audio;

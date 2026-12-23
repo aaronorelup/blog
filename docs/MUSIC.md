@@ -14,7 +14,8 @@ top floor, and floors are counted from the street, so a new set never changes an
 
    `movements` are `[second, name]`. They become the strip under the painting, the marks in the skyline and the clips
    heard through the wall. `notes` are `[second, who, text]`: a neighbour pushes one under the door at that second.
-   Both can be left out, and so can `room` and `duration` (the press measures it).
+   Both can be left out, and so can `room` and `duration` (the press measures it). A long piece that is no DJ set
+   says what it is in `kind`, which is then printed in place of "DJ set".
 3. `npm run music:press`, then `npm run media:push`.
 4. Add a twenty minute set to `sets` in `public/tea-room/collections.js` too: the tea room keeps its own shelf.
    `npm test` says so when one is missing.

@@ -6,6 +6,8 @@
 //   alt     what is painted
 // A painting with no entry here still hangs, still glows and still leans. Sizes and wall colours: room-art.json.
 export const ROOMS = {
+baths: { at: [68, 58], hops: [[83.7, 74, 4, 1.2], [55.8, 50, 4, .3]], props: [],
+    alt: 'A tiled swimming baths on the top floor. An armchair, a coat stand and a grand piano stand in the water, and one orange armband floats beside them.' },
   drawer: { at: [62, 48], hops: [[58.6, 70, 5, 1], [66.8, 70, 5, 1], [46.8, 61, 6, .7], [49, 13, 5, .5]], props: [],
     alt: 'A studio lit by one long open drawer. A saxophone, a bass, a tambourine, two wooden hands and a small open door stand in it, and two pairs of headphones hang over the edge.' },
   kitchen: { at: [82, 50], hops: [[50.4, 91, 5, 1], [60.5, 93, 5, .8]],

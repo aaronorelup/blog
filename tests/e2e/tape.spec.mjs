@@ -1,4 +1,8 @@
+import fs from 'node:fs';
+import { tracksOf } from '../../src/lib/music/tracks.js';
 import { test, expect } from './fixtures.mjs';
+
+const music = JSON.parse(fs.readFileSync(new URL('../../src/data/music.json', import.meta.url), 'utf8'));
 
 // A short PCM clock, generated in memory so the test can run before the media ships.
 function silence() {
@@ -63,8 +67,8 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
   }));
   await page.goto('/music/');
   const queue = await page.locator('.mu-play').evaluateAll(links => links.map(a => a.pathname));
-  expect(queue).toHaveLength(47);
-  expect(queue[8]).toBe('/media/music/normal-wear/normal-wear.mp3');
+  expect(queue).toHaveLength(tracksOf(music).length);
+  expect(queue[music.sets.length + 1]).toBe('/media/music/normal-wear/normal-wear.mp3');
   await page.locator('.mu-sets .mu-play').last().click();
   await expect.poll(async () => (await state())?.t).toBeGreaterThan(0);
   await page.locator('[data-nav=about]').click();
@@ -77,7 +81,7 @@ test('tape-2 · Music carries the queue across pages, then respects pause and cl
     input.dispatchEvent(new Event('input'));
   });
   await expect(deck.locator('#song')).toHaveText('Draw by Ear');
-  await expect.poll(async () => (await state())?.track).toBe(queue[7]);
+  await expect.poll(async () => (await state())?.track).toBe(queue[music.sets.length]);
   await deck.locator('#run').click();
   await deck.locator('#speaker').click();
   await page.goBack();

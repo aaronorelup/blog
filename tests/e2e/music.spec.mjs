@@ -149,3 +149,27 @@ test('music-15 · the drawer waits to play, fills as the record goes and empties
   await expect(pads).toHaveCount(at[0].pads);
   await expect.poll(() => page.locator('#said li:visible').count()).toBeLessThan(said);
 });
+
+test('music-16 · the baths stay quiet until asked, and the words stay folded away', async ({ page, browserName }) => {
+  const requested = [];
+  await page.route('**/somebodys-lost-a-dog.mp3', route => {
+    requested.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/labs/somebodys-lost-a-dog/');
+  await expect(page.locator('#a')).toHaveJSProperty('paused', true);
+  await expect(page.locator('#marks button')).toHaveCount(5);
+  await expect(page.locator('#lines button').first()).toBeHidden();
+  await expect(page.locator('#cap')).toBeEmpty();
+  expect(requested).toEqual([]);
+  // WebKit on Windows may pass media straight to the OS, outside page.route.
+  await page.locator('#a').evaluate(a => {
+    a.addEventListener('play', () => { a.dataset.started = a.getAttribute('src'); }, {once:true});
+  });
+  await page.locator('#marks button').nth(2).click();
+  await expect(page.locator('#marks button').nth(2)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#a')).toHaveAttribute('data-started', '/media/music/somebodys-lost-a-dog.mp3');
+  if (browserName !== 'webkit' || process.platform !== 'win32') {
+    await expect.poll(() => requested.length).toBeGreaterThan(0);
+  }
+});

@@ -37,7 +37,7 @@ test('A new visitor can reach a show, choose a room and play a song', async ({ p
   await page.locator('#next').click();
   await expect(page.locator('#record')).toHaveAttribute('href','/labs/bless-you-in-advance/');
   await expect(page.locator('#tracks button')).toHaveText([
-    /Bless You in Advance/, /The Professional Audience/, /Please Take a Number/, /Hold That Floor/, /Keep Warm/, /Leave It In/
+    /Bless You in Advance/, /The Professional Audience/, /Please Take a Number/, /Hold That Floor/, /Keep Warm/, /Leave It In/, /Somebody’s Lost a Dog/
   ]);
   await page.locator('#next').click();
   await expect(page.locator('#film')).toHaveClass(/active/, { timeout: 25_000 });

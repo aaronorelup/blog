@@ -1,4 +1,5 @@
 {
+  "baths": {"ratio":2.3331,"large":2000,"small":1400,"wall":"#1b363c","depth":true},
   "boiler": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#172925","depth":true},
   "class": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5d5443","depth":true},
   "cold-room": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5e5057","depth":true},

@@ -9,7 +9,7 @@ const { track, label, number, class: extra } = Astro.props;
 const { sky, clips } = pressed[track.audio] ?? {};
 const cover = track.art || '/labs/strange-signals/media/music/racer.webp';
 // What a voice says after Play or Pause (music-footer.js). A visible label comes first in it.
-const say = (label ? 'set, ' : '') + track.title + (track.style ? ', ' + track.style : '');
+const say = (label ? label.replace(/^Play /, '') + ', ' : '') + track.title + (track.style ? ', ' + track.style : '');
 ---
 <a class:list={['mu-play', extra]} href={track.audio} data-title={track.title}
   data-cover={thumbOf(cover)} data-say={say} aria-label={'Play ' + say}
