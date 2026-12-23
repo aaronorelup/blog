@@ -17,6 +17,7 @@
 .ail-job__else dd { color: var(--ail-fg-2); }
 .ail-job__test { color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
 .ail-job__test a { color: var(--ail-fg); }
+.ail:not(.ail-gl) .ail-if3d, .ail-gl .ail-iftext { display: none; }
 .ail-job__test ol { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; }
 .ail-more summary { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; text-decoration: underline 1px; text-underline-offset: .25em; }
 .ail-more summary::before { content: '+'; font-weight: 700; }

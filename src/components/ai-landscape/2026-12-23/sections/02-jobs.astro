@@ -38,7 +38,7 @@ const lid = (id) => (ORDER.includes(id) ? world(id).marks.icon : null);
           </details>
           {j.test && (
             <div class="ail-job__test">
-              <p><b>{J.heights}</b> {J.heightsNote} <a href={j.test.url} rel="noopener">{j.test.name}</a>, {J.of} {j.test.by}. {j.test.what}{out(j).length > 0 && ` ${list(out(j))} ${out(j).length > 1 ? J.absents : J.absent}`}</p>
+              <p><b class="ail-if3d">{J.heights}</b><b class="ail-iftext">{J.order}</b> {J.heightsNote} <a href={j.test.url} rel="noopener">{j.test.name}</a>, {J.of} {j.test.by}. {j.test.what}{out(j).length > 0 && ` ${list(out(j))} ${out(j).length > 1 ? J.absents : J.absent}`}</p>
               <ol>{ORDER.map((id) => [id, RANK(j)[id]]).filter(([, r]) => r).sort((a, b) => a[1].place - b[1].place).map(([id, r]) => <li><b>{place(r.place)}</b> {r.name} ({NAME[id]}), {r.score}</li>)}</ol>
             </div>
           )}

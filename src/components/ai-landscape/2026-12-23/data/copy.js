@@ -19,7 +19,7 @@ export const COPY = {
   },
   jobs: {
     chapter: 'Pick a job', title: 'What do you want to do?', open: 'Open', untested: 'Not tested',
-    second: 'Or', cheap: 'For free', cheapest: 'Cheapest', heights: 'How tall they stand', heightsNote: 'is their place among these five on this test:', absent: 'is not on it.', absents: 'are not on it.', changed: 'New since November',
+    second: 'Or', cheap: 'For free', cheapest: 'Cheapest', heights: 'How tall they stand', order: 'The order below', heightsNote: 'is their place among these five on this test:', absent: 'is not on it.', absents: 'are not on it.', changed: 'New since November',
     verdict: { clear: 'Clear winner', close: 'Close call', untested: 'Nobody has tested this' }, noTest: 'no test yet',
     more: 'What else the tests say', of: 'by',
     tab: { write: 'Writing', picture: 'Pictures', research: 'Research', everyday: 'Questions', documents: 'Big files', code: 'Code', handoff: 'Whole tasks', now: 'News', talk: 'Talking', see: 'Camera', video: 'Video', hard: 'Math, science' },
