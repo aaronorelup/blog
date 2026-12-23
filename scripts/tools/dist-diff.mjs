@@ -1,7 +1,8 @@
 // Compares two builds of the site, page by page, for refactors that must change nothing a reader sees.
 // `node scripts/tools/dist-diff.mjs <old-dist> <new-dist>` prints TEXT (visible words), MARKUP (the element tree),
 // ASSETS (the set of script and link tags, wherever they sit), CHANGED (other files), ADDED and REMOVED. _astro
-// hashes, Astro's scoped-style ids and whitespace are ignored; live paths and version.json are left out.
+// hashes, Astro's scoped-style ids, the page's build commit and whitespace are ignored; live paths and version.json are
+// left out.
 // Build both sides from the same src/content (P step 1). Exits 1 on any difference but ASSETS.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,9 +44,13 @@ const squash = (node) => {
   });
 };
 
-// A page as three comparable parts: its words, its element tree, and its script and link tags as a sorted list.
+// A page as three comparable parts: its words, its element tree, and its script and link tags as a sorted list. A
+// stylesheet the build wrote into the page (scripts/build/inline-css.mjs) counts as the link it was; the commit a page
+// names (ao-build) is left out.
+const INLINED = /<style data-href="([^"]+)">[\s\S]*?<\/style>/g;
+const BUILD = /(<meta name="ao-build" content=")[^"]*/;
 function pageOf(html) {
-  const tree = fromHtml(unhash(html));
+  const tree = fromHtml(unhash(html.replace(INLINED, '<link rel="stylesheet" href="$1">').replace(BUILD, '$1')));
   const assets = [];
   squash(tree);
   visit(tree, 'element', (el, i, parent) => {
