@@ -38,6 +38,9 @@
   padding: var(--space-4) 14px; margin: 0 -14px; border-bottom: 1px solid var(--pc-line); border-radius: var(--radius-m);
   transition: background 180ms ease;
 }
+/* The rows out of sight wait until the page is up (views/ledger.js sets data-whole once the browser is idle): a tall
+   list costs a phone the first paint of its top. 165px, 153px on a phone: what a row is (two lines of summary). */
+.ledger:not([data-whole]) .row { content-visibility: auto; contain-intrinsic-height: auto 165px; }
 .row:hover { background: var(--pc-hover); }
 .row[hidden] { display: none; }
 .row > :not(.row-icon) { grid-column: 2; }
@@ -105,6 +108,7 @@
   .start-cards { --card-icon: 56px; }
   .start-cards .post-card-link { font-size: 14px; }
   .row { column-gap: var(--space-3); padding: var(--space-3) 10px; margin: 0 -10px; }
+  .ledger:not([data-whole]) .row { contain-intrinsic-height: auto 153px; }
   .row-link { font-size: 16.5px; }
   .row-summary { font-size: 15px; }
 }
