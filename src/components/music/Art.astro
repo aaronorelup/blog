@@ -4,6 +4,6 @@
 import { musicArt, picture } from '../../lib/picture.js';
 const { src, slot, eager = false, ...rest } = Astro.props;
 const art = musicArt(src);
-const from = await picture(art, (eager ? '' : 'auto, ') + slot, { original: art.startsWith('/music/art/') });
+const from = await picture(art, (eager ? '' : 'auto, ') + slot, { widths: [480, 960], original: art.startsWith('/music/art/') });
 ---
 <img {...from} alt="" loading={eager ? undefined : 'lazy'} decoding="async" {...rest} />
