@@ -191,7 +191,8 @@ One subject run through a grid of settings (a method per row, a target per colum
 
 ## <ao-model>
 
-A GLB the reader can turn around. Attributes: `src`, `poster`, `size`, `label`, `ratio="wide"`.
+A GLB the reader can turn around. Attributes: `src`, `poster`, `size`, `label`, `ratio="wide"`. Nothing loads before
+the click; then the model and one script come together. It draws only while it is on screen and something moved.
 
 ```html
 <ao-model src="/media/x/model.glb" poster="/media/x/model.webp" size="2.1 MB" label="X, in 3D"></ao-model>

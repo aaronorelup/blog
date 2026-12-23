@@ -5,7 +5,9 @@
 // own test may take a name that is one of today's files: the hero's would be tests/unit/tea-room-hero.test.mjs.
 // The swap (6a) and the removal (6b) are the only pieces that change this list, with this file. One change came
 // before them: on 2026-11-13 the owner had the hero lab (/tea-lab/) removed, so tea-16 in tests/e2e/tea.spec.mjs
-// and the lab's lines in docs/TEA_HERO.md say it is gone, and their two hashes here are those files' new ones.
+// and the lab's lines in docs/TEA_HERO.md say it is gone, and their two hashes here are those files' new ones. A second:
+// on 2026-12-23 the hero's three.js became a list of names, so the site ships only the parts of three it uses
+// (the owner asked for a lighter site); its hash and docs/TEA_HERO.md's are the new ones.
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
