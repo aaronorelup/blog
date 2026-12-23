@@ -93,7 +93,7 @@ export async function bundle(pub, dist) {
   }
   swap(/<script type="importmap">.*?<\/script>\n/, '');
   for (const [i, m] of scripts.entries()) {
-    swap(m[0], (i ? '' : [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('')) + `<script type="module" src="${entries[i]}"></script>\n`);
+    swap(m[0], (i ? '' : [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('')) + `<script type="module" src="${entries[i]}" onerror="startAgain()"></script>\n`);
   }
   write(dist, '/tea-room/index.html', html);
   return { files: files.length + Object.keys(css).length, bytes: files.reduce((n, f) => n + f.file.contents.length, 0) };

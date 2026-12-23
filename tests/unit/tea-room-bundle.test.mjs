@@ -25,6 +25,10 @@ test('the Tea Room is bundled: one page, its own hashed files, three only in the
   for (const url of asked) assert.ok(files.includes(path.basename(url)) && url.startsWith('/_astro/tea-room/'), url);
   assert.doesNotMatch(html, /importmap|(?:src|href)="[^"/#]*\.(?:js|css)"/);
 
+  // a script whose code did not come has a way back (startAgain, in the page itself: nothing else would be there to run)
+  assert.match(html, /function startAgain\(/);
+  for (const [tag] of html.matchAll(/<script type="module"[^>]*>/g)) assert.match(tag, /^<script type="module" src="[^"]+" onerror="startAgain\(\)">$/);
+
   const first = asked.filter((url) => url.endsWith('.js'));
   assert.ok(!first.some((url) => read(url).includes('WebGLRenderer')), 'three is loaded up front');
   assert.ok(first.reduce((n, url) => n + zlib.gzipSync(read(url)).length, 0) < 45_000, 'the code before the first room');

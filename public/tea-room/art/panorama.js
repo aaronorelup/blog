@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { late } from '../late.js'
 
 // CNDY-090, canal night market. Original source positions in degrees, distances
 // in metres and loop lengths in seconds. Set the listener in the sphere's frame.
@@ -134,7 +135,7 @@ async function openLoop(bytes,signal) {
       }
     }
   }
-  const {patchLoop} = await import('./panorama-webp.js')
+  const {patchLoop} = await late(()=>import('./panorama-webp.js'))
   return patchLoop(bytes)
 }
 

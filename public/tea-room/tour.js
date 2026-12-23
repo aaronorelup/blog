@@ -1,7 +1,7 @@
 import { createJourney, glideLength, travel } from './journey.js'
 import { POSTS, MORE } from 'scenes/learning/posts.js'
 import { makeGarden } from 'scenes/toybox-garden.js'
-import { collections, musicPart, images, setupDialogs, number, enlarge, pictures, wake } from './collections.js'
+import { collections, musicPart, images, setupDialogs, number, enlarge, pictures, wake, reopen } from './collections.js'
 import { sheets } from './sheets.js'
 
 const $ = selector => document.querySelector(selector)
@@ -275,19 +275,29 @@ function fallback(c,error) {
   c.scene = null
   if (c.id==='toybox') {c.section.classList.remove('unpacked'); opened=false; $('#again').disabled=true; $('#again').textContent='Open the box'}
 }
-// A new version of the site takes away the files an open tab still points at. If the room
-// in front of the visitor is one of them, start again there, once; one that is still
-// ahead is asked for again when the visitor comes closer.
+// A new version of the site takes away the files an open tab still points at. If the room in
+// front of the visitor (or the one they are walking to) is missing one, the page starts again
+// there; one that is still ahead is asked for again when the visitor comes closer.
+const ahead=c=>c!==stops[current].c && c!==motion?.b.c
+function again() {
+  if (motion) address(motion.to)
+  return startAgain()
+}
 function outOfDate(c) {
   styles.delete(c.id)
   c.pending=null
-  if (c!==stops[current].c && c!==motion?.b.c) return true
-  try {
-    if (!navigator.onLine || sessionStorage.getItem('ao-reloaded')) return false
-    sessionStorage.setItem('ao-reloaded','1')
-  } catch { return false }
-  location.reload()
-  return true
+  return ahead(c) || again()
+}
+// The same for what a scene fetches by itself once it stands (the toys, the arena). It falls
+// back to its own still picture only when starting again has been tried.
+function inner(c,host,load) {
+  return load().catch(error=>{
+    if (c.scene && c.host===host) {
+      if (ahead(c)) dispose(c)
+      else if (!again()) throw error
+    }
+    return new Promise(()=>{})
+  })
 }
 async function mount(c) {
   const ticket = c.pending = {}
@@ -318,7 +328,8 @@ async function mount(c) {
         desk:{title:'The Ledger',sub:'The writing desk',href:'/ledger/'},
         table:{title:'Right now',sub:'The tea table',href:'#now'}
       },
-      pictures:pictures.slice(0,3),still:reduced,onChange:draw
+      pictures:pictures.slice(0,3),still:reduced,onChange:draw,
+      load:load=>inner(c,host,load)
     })
     c.pending = null
     c.scene.resize()
@@ -356,6 +367,13 @@ function preparePart({c,i,pose}) {
   }
   c.section.classList.toggle('looking-up',pose===3)
   c.section.classList.toggle('caption-right',pose===1)
+}
+function address(index) {
+  const url=new URL(location.href)
+  url.searchParams.delete('c')
+  url.searchParams.delete('q')
+  url.hash=index?stops[index].slug:''
+  history.replaceState(null,'',url)
 }
 function activate(index) {
   const prev = stops[current]?.c
@@ -433,11 +451,7 @@ function activate(index) {
     $('#site-extra').href=href
     $('#site-extra').textContent=extra
   }
-  const url=new URL(location.href)
-  url.searchParams.delete('c')
-  url.searchParams.delete('q')
-  url.hash=index?s.slug:''
-  history.replaceState(null,'',url)
+  address(index)
 }
 function draw() {
   if (!frameId) frameId=requestAnimationFrame(render)
@@ -607,6 +621,7 @@ sheet('toybox')
 const painted=Promise.all(garden.imgs.map(im=>im.decode().catch(()=>{})))
 layout()
 go(lookup(new URLSearchParams(location.search).get('c')||location.hash.slice(1)),true)
+reopen()
 painted.then(()=>{layout();draw()})
 window.addEventListener('resize',()=>{layout();if(!motion) restore();draw()})
 document.addEventListener('visibilitychange',pauseScenes)

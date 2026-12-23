@@ -14,6 +14,30 @@
 <meta property="og:image" content="https://aaronorelup.com/tea-room/evening.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
+<script>
+// Some of this page's own code did not come. Either a deploy took it from under an open tab, or the browser has kept
+// the answer from a moment when it was missing. Ask the server itself for each lost file, then start the page again,
+// once for each build of it. `open` is what the visitor had just asked for (collections.js opens it again).
+// Returns false when there is nothing left to try.
+let leaving=-1e4, starting=false
+addEventListener('beforeunload',()=>{leaving=performance.now()})
+performance.setResourceTimingBufferSize(2000)
+function startAgain(open) {
+  if (!navigator.onLine) return false
+  // (a page on its way out may drop its loads: see whether it is still here in a while)
+  if (!starting && performance.now()-leaving<4000) {setTimeout(startAgain,4000,open);return true}
+  const lost=performance.getEntriesByType('resource').filter(r=>r.name.includes('/_astro/') && !(r.responseStatus<400))
+  const asked=Promise.all(lost.map(r=>fetch(r.name,{cache:'reload'}).catch(()=>{})))
+  try {
+    const build=document.querySelector('script[type="module"]').src, tried=sessionStorage.getItem('tea-restarts')||''
+    if (!starting && tried.includes(build)) return false
+    sessionStorage.setItem('tea-restarts',tried+' '+build)
+    if (open) sessionStorage.setItem('tea-open',open)
+  } catch { return false }
+  if (!starting) asked.then(()=>location.reload())
+  return starting=true
+}
+</script>
 <link rel="stylesheet" href="/labs/tea-room/working/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/labs/tea-room/working/assets/css/diorama.css">
 <link rel="stylesheet" href="room.css" data-room>

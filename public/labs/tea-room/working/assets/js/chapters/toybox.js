@@ -49,6 +49,7 @@ var PACK = 0.315;
 
 export function mount(host, options) {
   var RM = options.reduced, HELD = options.held, section = options.section, top = options.top, marks = options.marks;
+  var late = options.load || function (load) { return load(); };   // (the public tour asks again for code that is gone)
   var root = document.documentElement, alive = true, active = false;
 
   host.innerHTML =
@@ -73,7 +74,7 @@ export function mount(host, options) {
   var play = null, glFailed = false, flatIn = false;
   flatRoom.addEventListener('load', function () { flatIn = true; options.redraw(); }, { once: true });
   if (flatRoom.complete && flatRoom.naturalWidth) flatIn = true;
-  import('./toybox/play.js').then(function (m) {
+  late(function () { return import('./toybox/play.js'); }).then(function (m) {
     if (!alive) return;
     try {
       play = m.mountPlay({

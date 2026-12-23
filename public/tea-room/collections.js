@@ -3,6 +3,7 @@
 import { PROJECTS } from 'scenes/projects/data.js'
 import { pictures, skyGroups, shuffleSky } from './art/selection.js'
 import { mountExperiment } from './art/experiment.js'
+import { late } from './late.js'
 export { pictures }
 
 const $ = selector => document.querySelector(selector)
@@ -37,6 +38,7 @@ let releaseArt
 function show(html, type) {
   releaseArt?.()
   releaseArt=null
+  delete viewer.dataset.picture
   inside.innerHTML = html
   viewer.className = type
   if (!viewer.open) viewer.showModal()
@@ -297,6 +299,7 @@ function experiment(p) {
         <button class="circle" aria-label="Next experiment" id="next-art">${icon('right')}</button>
       </nav>
     </div>`, 'lightbox experiment')
+  viewer.dataset.picture = p.src
   releaseArt = mountExperiment($('.experiment-media'),p)
   $('#prev-art').onclick = () => enlarge(start+(index-start+count-1)%count)
   $('#next-art').onclick = () => enlarge(start+(index-start+1)%count)
@@ -312,6 +315,7 @@ export function enlarge(i) {
   const p = pictures[index]
   if (p.experiment) return experiment(p)
   show('<img src="'+p.src+'" alt="'+p.title+'"><nav><button class="circle" aria-label="Previous artwork" id="prev-art">'+icon('right')+'</button><div><h3>'+p.title+'</h3><small>'+number(index+1)+' / '+pictures.length+'</small> &nbsp; '+(p.slug ? '<a href="'+route(p.slug)+'">How I made it</a> &nbsp; ' : '')+'<button id="all-art" class="link">All art</button></div><button id="next-art" aria-label="Next artwork" class="circle">'+icon('right')+'</button></nav>', 'lightbox')
+  viewer.dataset.picture = p.src
   if (p.motion) {
     const img=inside.querySelector('img')
     const stage=document.createElement('div')
@@ -328,7 +332,7 @@ export function enlarge(i) {
     stage.append(mount)
     let clearWallpaper,clearCast
     releaseArt=()=>{clearWallpaper?.();clearCast?.()}
-    import('./art/wallpapers.js').then(({mountWallpaper})=>{
+    late(()=>import('./art/wallpapers.js')).then(({mountWallpaper})=>{
       if (mount.isConnected) clearWallpaper=mountWallpaper(mount,p.motion)
     }).catch(()=>{controls.firstChild?.remove()})
     stage.onpointermove=e=>{
@@ -347,7 +351,7 @@ export function enlarge(i) {
         enter.disabled=true
         enter.textContent='Setting the stage…'
         try {
-          const {stageCast}=await import('./cast.js')
+          const {stageCast}=await late(()=>import('./cast.js'))
           if (!stage.isConnected) return
           const release=await stageCast(stage,controls,calm)
           if (!stage.isConnected) {release();return}
@@ -431,10 +435,27 @@ export function collections() {
   }
   $('#film').addEventListener('watch-film', e => watchFilm(e.detail))
   $('#films').onclick = async () => {
-    const { films } = await import('scenes/film-selection.js')
+    // (the room's own code holds the list, so in the room it is here already)
+    let films
+    try { ({ films } = await late(()=>import('scenes/film.js'),'films')) }
+    catch {
+      show('<h2>Garden cinema</h2><p>The list of films couldn’t load. <a class="link" href="/ledger/every-ai-film-so-far/">Read about them in The Ledger</a></p>','collection')
+      return
+    }
     show('<h2>Garden cinema</h2><div class="grid">'+films.map(c =>
       '<button><img src="'+images+'film/poster/'+c.file+'.webp" alt=""><strong>'+c.title+
       (c.excerpt?' · Excerpt':'')+'</strong><span>'+c.what+'</span></button>').join('')+'</div>', 'collection')
     inside.querySelectorAll('button').forEach((b,i) => b.onclick = () => watchFilm(films[i]))
   }
+}
+// What the visitor had opened when the page had to start again (late.js).
+export function reopen() {
+  let open
+  try {
+    open=sessionStorage.getItem('tea-open')
+    sessionStorage.removeItem('tea-open')
+  } catch { return }
+  if (open==='films') $('#films').click()
+  const i=pictures.findIndex(p=>p.src===open)
+  if (i>=0) enlarge(i)
 }

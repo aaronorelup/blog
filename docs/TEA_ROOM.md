@@ -54,6 +54,12 @@ media and the two aliases. The local static preview has no Worker redirects.
 - **Pictures wait too.** All rooms are stacked on one another, so `loading="lazy"` never waits. A picture outside the
   garden takes `data-src` in `index.html`, or `picture()` in `collections.js`; `wake()` turns it into `src`. The TV
   preview streams only when the visitor walks in.
+- **Lost code comes back.** Hashed files go with the next deploy, and a tab may still be open. `startAgain()`, inline in
+  `index.html` because the tour itself can be what is missing, asks the server for each lost file past the browser's
+  own copy and reloads the page, once for each build. A room ahead of the visitor waits until they come to it. So no
+  `import()` stands bare: a room's goes in `tour.js`'s map, what a scene fetches for itself through `options.load`,
+  and what a click opens through `late()` (`late.js`), which has the same thing open after the reload. Each keeps an
+  answer for when that did not help: a still picture, or a line of text.
 - **Models are light copies.** Everything in `assets/models/toys/` and the two fighters in `assets/models/games/` are
   meshopt compressed (`EXT_meshopt_compression`, `KHR_mesh_quantization`) with WebP textures: 1024 px for a big
   character's base colour, 512 for its other maps and for props. A loader for them needs `setMeshoptDecoder`.
