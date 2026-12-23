@@ -62,6 +62,8 @@ def play():
     X['relay']=C('relay',SC.RELAY,lambda:lift(None,L)); X['doors']=C('doors',[SC.DOORS,2],lambda:doors(None,L)); X['ding']=C('ding',SC.DING,lambda:ding(None,L)); X['back']=C('back',SC.BACK,lambda:back(None,L))
     ld=lambda n:(lambda y:np.pad(y[:n_(L)],((0,max(0,n_(L)-len(y))),(0,0))))(soxr.resample(np.fromfile(f'stems/vox_{n}.f32','<f4').reshape(-1,2),28000,48000).astype(np.float32))
     X['singer']=ld('dry')+1.9*ld('cons')+.4*ld('room'); X['echo']=ld('echo1')+ld('echo2')+.7*ld('echoroom')
+    # recorded players speak a little after they are asked: put them back on the beat
+    for k,ms in (('lead',22),('tenor',14),('mute',10),('strings',18),('pad',20),('brass',7)): n=n_(ms/1000); X[k]=np.concatenate([X[k][n:],np.zeros((n,2),np.float32)])
     return X
 if __name__=='__main__':
     X=play()

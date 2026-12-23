@@ -1,17 +1,30 @@
-JOB after-you-art, for Aaron. Run unattended: never ask, decide, and say what you decided in your HQ report.
-File on HQ: project music, work after-you, take remaster. Report with cc_project_report, started_by aaron.
+JOB after-you, for Aaron. Run unattended: do not ask, decide, and say what you decided in your HQ report.
+You take over from HQ session cse_01H1qqxuZ2CXtWGZbxJVoYAG, which wrote the song, page and film on a box with no
+Infisical login. You have the keys. You make the pictures, film the page with them, upload, publish and file.
+HQ: project music, work after-you, take remaster. Report with cc_project_report, started_by aaron.
 
-WHY YOU: another Claude session (HQ session cse_01H1qqxuZ2CXtWGZbxJVoYAG) writes the song, page and video on a box with
-no Infisical login. You have the keys, so you make the pictures and do the uploads. Do not write the song, page or video.
-Do not push to main and do not change the live site.
+FIRST: fetch, and read work/after-you/CLAIM on the branch after-you-work. If it is less than 6 hours old, another session
+has this job: report that and stop. Otherwise write your session id and the time in it, commit and push.
+
+HIS RULES FOR THIS JOB, in his words
+- "Generate every asset separately with ComfyUI on RunPod." "Follow the RunPod cost rule in the skill, and shut your pod
+  down when done." "Use your own folder, branch and RunPod pod".
+- "This is my OK to publish the page. When everything above passes, put it live at the same address."
+- "Keep the original. Give the new audio a new file name, leave the old MP3 where it is".
+- "Do not upload to YouTube. I will do that." "Do not claim a person listened." "Never give me a markdown file to read."
+- His brief also says: put it live only when every check has passed. If one fails and you cannot fix it, do not publish.
 
 LOAD: comfyui (references/runpod.md, references/prompting/qwen-image-21.md), runpod-render, studio-library, projects.
+In the blog repo read CLAUDE.md and docs/MEDIA.md first.
 
-STEP 1, PICTURES (Aaron asked for ComfyUI on RunPod for every one of these)
-- Work on the branch after-you-work. The list is work/after-you/art.json: 90 assets with id, size, prompt, refs and how
-  many seeds. Qwen-Image 2.1, 25 steps.
+TWO BRANCHES
+- after-you-work: work/after-you/ only: art.json, finish.py, the page's film camera, the song's scripts. Never merged.
+- after-you-live: the site change itself, from origin/main: page, catalogue, music page, video entry, test. It becomes main.
+
+STEP 1, PICTURES
+- The list is work/after-you/art.json: 90 assets with id, size, prompt, refs and how many seeds. Qwen-Image 2.1, 25 steps.
 - Rent ONE pod of your own as runpod-render says (L40S, US-MO-1), --max-hours 3. Cost cap 4 dollars in all, under his 5
-  dollar line, so no yes is needed. Another session may be rendering for his song High Bid: never touch its pod or files.
+  dollar line, so no yes is needed; tell him the amount. Never touch another session's pod or files.
 - Order: the four *_full figures first. Pick the best of each, then everything that has it as a ref. Then props, rooms,
   textures.
 - Look at every picture before you accept it. What matters most:
@@ -28,14 +41,44 @@ STEP 1, PICTURES (Aaron asked for ComfyUI on RunPod for every one of these)
   5. No readable writing anywhere. Rooms have no people in them.
 - You may change a prompt when it fails. Never put the name of a YouTube channel or artist in a prompt.
 - Clean the alpha as qwen-image-21.md says, trim empty borders to 8 px.
-- Save each accepted picture as WebP: public/labs/strange-signals/play/12/art/<id>.webp, longest side at most 1400 px
-  (rooms 2048 wide, no alpha), quality about 86, under 400 KB. Write art/index.json: {"<id>": {"w","h","seed","note"}}.
-- Commit and push to after-you-work in batches as they are ready (figures, parts, props, rooms). Pull with rebase before
-  each push: the other session pushes to the same branch in other folders.
-- File all PNG originals with studio push under project music with NOTES (rejected ones as reference) and attach the run
-  to work after-you, take remaster. Then pull_and_wipe, terminate your pod, check it is gone, note the cost.
+- On after-you-live, save each as public/labs/strange-signals/play/12/art/<id>.webp, longest side at most 1400 px (rooms
+  2048 wide, no alpha), quality about 86, under 400 KB, and list it in art/index.json: {"<id>": {"w","h"}}. The page uses
+  a picture as soon as its id is in that file, and its drawn stand-in until then. Keep the page's first load reasonable on
+  a phone: if art/ passes 8 MB, make the big ones smaller. Push in batches.
+- studio push the PNG originals under project music (rejected ones as reference). Then pull_and_wipe, terminate your pod,
+  check it is gone, note the cost.
 
-STEP 2, UPLOADS
-- Then look in work/after-you/ on the branch for uploads.json every few minutes, for up to 3 hours. It will name the
-  finished files with links: studio push the ones marked library, npm run media:push the ones marked site, and write
-  work/after-you/uploads-done.json with the library ids and live URLs. Upload only what that file names.
+STEP 2, SEE IT TOGETHER
+- Open the page and look at all twelve chapters, at 1440x810 and at 390x844: joints that show a gap, parts at the wrong
+  scale, a head that jumps when the mouth changes, a figure that does not match its room. Fix them in the art, or in
+  ride.js / scene.js (the anchor numbers sit next to each part). Nothing on the page may read as a missing picture.
+
+STEP 3, FILM AND SITE FILES
+- The finished audio cannot be in git. It is on Aaron's laptop in C:\Users\soulo\Videos\After You\audio\ (master wav and
+  flac, mp3, cue file, 14 stems, the matched before and after pair). If it is not there and you cannot get it, stop after
+  step 2, report "waiting" and say that the audio folder is missing.
+- python work/after-you/finish.py <checkout of after-you-live> <that audio folder> <an out folder>. It films the page
+  frame by frame, makes the 1080p60 film, the thumbnail and the share picture, and puts the site's copies in public/.
+- Watch the film in stills, at least four per chapter, and check three hits against the sound: 0:36, 1:00, 1:55.
+
+STEP 4, FILE IT
+- studio push under project music: lossless master, MP3, 14 stems, cue file, the film, the thumbnail, before.wav and
+  after.wav. Attach the run to work after-you, take remaster; film, song and a page screenshot are its main files.
+- Copy the film and the thumbnail over the drafts in C:\Users\soulo\Videos\After You\.
+- One review card on HQ, before and after side by side (columns: before.wav with the old page's picture, after.wav with
+  the film). Withdraw review #142.
+
+STEP 5, LIVE
+- On after-you-live: npm run music:press -- --again --only after-you, then npm run music:press once more with no
+  arguments (it makes the film's small cover), then npm run media:push. Commit public/music, music-art.json, the
+  manifest and music-pressed.json, rebase on origin/main. All of this ran clean here with stand-ins, 557 of 557 tests; the
+  play test in after-you.spec.mjs only passes once the song is in R2.
+- npm run check && npm run build && npm test, then npm run e2e -- after-you tape. All green, or do not go on.
+- Squash to one commit, "Remaster After You and rebuild its page as an elevator ride", and push it to main (never force).
+  version.json must show it within 10 minutes; then npm run media:verify. Broken: git revert at once.
+- Look at the live page on a desktop and a phone size: it loads, plays, seeks, and the music page shows song and video.
+- after-you.mp3 stays in R2 and in the manifest. Undo is: git revert <commit>, push.
+
+LAST: tell Aaron in a few plain sentences what was wrong, what changed, what is still weak, what it cost and how to undo
+it. Known weak spots of the song: "floor", "nine" and "higher" are hard to make out without the words on screen, and no
+person has listened to it.

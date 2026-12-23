@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a140a">
 <title>After You · Aaron Orelup</title>
-<meta name="description" content="Ride a hotel lift to the rooftop while two house bands try to steal a four-second jingle, and everyone stays very polite.">
+<meta name="description" content="Ride a hotel elevator to the rooftop while two house bands try to steal a four-second jingle, and everyone stays very polite.">
 <link rel="canonical" href="https://aaronorelup.com/labs/strange-signals/play/12/">
 <meta property="og:title" content="After You">
-<meta property="og:description" content="A hotel lift, two rival house bands and one four-second jingle.">
+<meta property="og:description" content="A hotel elevator, two rival house bands and one four-second jingle.">
 <meta property="og:image" content="https://aaronorelup.com/og/play/12.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,10 +34,10 @@ canvas{display:block;width:100%;height:100%}
 </head>
 <body>
 <h1 class="sr">After You, a song by Aaron Orelup</h1>
-<div id="wait" role="status">The lift is on its way.</div>
+<div id="wait" role="status">The elevator is on its way.</div>
 <div id="lift" hidden>
-<canvas id="c" role="img" aria-label="The inside of an old hotel lift, looking out through the open doors. A lift attendant in a mustard uniform calls the floors, an old man reads a newspaper, and two house bands in red and blue keep taking a brass arch with eleven bulbs from each other."></canvas>
-<div id="ctl" role="group" aria-label="Lift buttons"></div>
+<canvas id="c" role="img" aria-label="The inside of an old hotel elevator, looking out through the open doors. An elevator attendant in a mustard uniform calls the floors, an old man reads a newspaper, and two house bands in red and blue keep taking a brass arch with eleven bulbs from each other."></canvas>
+<div id="ctl" role="group" aria-label="Elevator buttons"></div>
 </div>
 <a id="out" href="../#work/12">GALLERY</a>
 <p class="sr" id="say" aria-live="polite"></p>
@@ -59,11 +59,11 @@ const T=()=>Math.min(DUR-.001,Math.max(0,now()))
 const play=()=>{if(a.currentTime>=DUR-.05||a.ended)a.currentTime=0;document.dispatchEvent(new Event('ao-tape-pause'));a.play().catch(()=>{say.textContent='The song did not start. Press ride again.'});tilt()}
 const toggle=()=>a.paused?play():a.pause(),seek=t=>{a.currentTime=Math.max(0,Math.min(DUR-.02,t));base=a.currentTime;at=performance.now()/1000;dirty=true}
 const go=i=>{seek(CH[i][1]);if(a.paused)play()},next=()=>go((chapterAt(T())+1)%12)
-document.addEventListener('ao-tape-play',()=>a.pause());for(const e of ['play','pause','ended','seeked','loadeddata'])a.addEventListener(e,()=>{dirty=true;const b=$('#play');if(b)b.setAttribute('aria-label',a.paused?(a.ended||a.currentTime>=DUR-.1?'Ride again':'Ride'):'Hold the lift')})
+document.addEventListener('ao-tape-play',()=>a.pause());for(const e of ['play','pause','ended','seeked','loadeddata'])a.addEventListener(e,()=>{dirty=true;const b=$('#play');if(b){b.title=a.paused?(a.ended||a.currentTime>=DUR-.1?'Ride again':'Ride'):'Hold the elevator';b.setAttribute('aria-label',b.title)}})
 a.addEventListener('error',()=>{say.textContent='The song could not be loaded.'})
 const setVol=v=>{vol=Math.max(0,Math.min(1,v));a.volume=vol;$('#vol').value=vol;dirty=true;try{localStorage.setItem('after-you:volume',vol)}catch{}}
 const full=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{}}
-document.addEventListener('fullscreenchange',()=>{dirty=true;const b=$('#full');b.setAttribute('aria-label',document.fullscreenElement?'Leave full screen':'Full screen')})
+document.addEventListener('fullscreenchange',()=>{dirty=true;const b=$('#full');b.title=document.fullscreenElement?'Leave full screen':'Full screen';b.setAttribute('aria-label',b.title)})
 function build(){const mk=(id,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;for(const e of['pointerenter','focus'])b.addEventListener(e,()=>{hot=id;dirty=true});for(const e of['pointerleave','blur'])b.addEventListener(e,()=>{hot=null;dirty=true});ctl.append(b);return b}
  mk('play','Ride',toggle);CH.forEach(([n],i)=>mk('f'+i,(i===0?'Ground floor':i===10?'Roof':i===11?'Last stop':'Floor '+i)+': '+n,()=>go(i)));mk('next','Next floor',next);mk('replay','Back to the lobby',()=>{seek(0);play()})
  const rg=(id,label,max,step,val,fn)=>{const r=document.createElement('input');Object.assign(r,{type:'range',id,min:0,max,step});r.value=val;r.setAttribute('aria-label',label);r.oninput=()=>fn(+r.value);for(const e of['pointerenter','focus'])r.addEventListener(e,()=>{hot=id;dirty=true});for(const e of['pointerleave','blur'])r.addEventListener(e,()=>{hot=null;dirty=true});ctl.append(r)}
@@ -81,7 +81,7 @@ let slow=0,last=0;function tick(n){requestAnimationFrame(tick);if(document.hidde
  const c=chapterAt(t);if(c!==shown){shown=c;if(!a.paused)say.textContent=CH[c][0];ctl.querySelectorAll('[id^=f]').forEach(b=>b.id==='f'+c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}const ps=$('#pos');if(document.activeElement!==ps||!a.paused){ps.value=t;ps.setAttribute('aria-valuetext',`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}, ${CH[c][0]}`)}
  const ms=performance.now()-z;slow=slow*.95+ms*.05;if(slow>17&&q>.35&&n-last>1500){q*=.8;last=n;size()}}
 window.__ride={seek,play,T,get ride(){return ride}}
-load().catch(()=>{$('#wait').textContent='The lift is out of order. Please reload the page.'})
+load().catch(()=>{$('#wait').textContent='The elevator is out of order. Please reload the page.'})
 </script>
 </body>
 </html>
