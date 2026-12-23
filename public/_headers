@@ -14,6 +14,12 @@
 /ledger/touch-move/board-14/*
   X-Robots-Tag: noindex, nofollow
 #
+# The room at the bottom of the teacup in the Tea Room is only found by clicking the cup. Same two rules.
+/tea-room/cup/
+  X-Robots-Tag: noindex, nofollow
+/tea-room/cup/*
+  X-Robots-Tag: noindex, nofollow
+#
 # Caching. /_astro/ and /fonts/ files carry a content hash in their names, so a changed file is a new URL: keep them
 # for a year without asking again. Pagefind's index is rebuilt with every deploy; icons are remade rarely.
 /_astro/*

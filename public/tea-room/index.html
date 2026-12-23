@@ -23,11 +23,13 @@
 <link rel="stylesheet" href="art/candy.css">
 <link rel="stylesheet" href="art/studies.css">
 <link rel="stylesheet" href="art/strike.css">
+<link rel="stylesheet" href="cuppa.css">
 <link rel="preload" as="image" href="/labs/tea-room/working/assets/img/garden-ground.webp">
 <link rel="preload" as="image" href="/labs/tea-room/working/assets/img/room.webp">
 <link rel="modulepreload" href="/labs/tea-room/working/assets/lib/three.module.min.js">
 <script type="importmap">{"imports":{"three":"/labs/tea-room/working/assets/lib/three.module.min.js","scenes/":"/labs/tea-room/working/assets/js/chapters/"}}</script>
 <script type="module" src="tour.js"></script>
+<script type="module" src="cuppa.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -133,6 +135,11 @@
         <div class="record-links"><a class="link" id="record"></a><a href="/music/" class="link">All music <svg><use href="#out"/></svg></a></div>
       </div>
     </div>
+    <button id="cuppa" aria-label="A cup of tea on the floor. Something in it is looking at you.">
+      <img src="cup/art/cup.webp" alt="" loading="lazy">
+      <span class="well"><span><img src="cup/art/scope.webp" alt="" loading="lazy"></span></span>
+      <img class="guest" src="cup/art/soggy.webp" alt="" loading="lazy">
+    </button>
   </section>
   <section id="film" data-title="Film" data-guide="Watch the garden cinema reel">
     <div class="caption film-caption">
@@ -263,7 +270,7 @@
   <button class="close circle" aria-label="Close rooms"><svg><use href="#close"/></svg></button>
   <p class="eyebrow">The Tea Room</p><h2 id="rooms-title">Where to next?</h2>
   <nav aria-label="All rooms"></nav>
-  <div class="settings"><label><input type="checkbox" id="reduce"> Reduce motion</label><a href="/ledger/">Read The Ledger</a></div>
+  <div class="settings"><label><input type="checkbox" id="reduce"> Reduce motion</label><p id="no-tea">There is nothing in the tea.</p><a href="/ledger/">Read The Ledger</a></div>
 </dialog>
 <dialog id="viewer" aria-label="Viewer">
   <button class="close circle" aria-label="Close viewer"><svg><use href="#close"/></svg></button>
