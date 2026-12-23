@@ -72,10 +72,10 @@ const vertexShader=`
 const fragmentShader=`
   uniform sampler2D map,rest;uniform vec2 grid;uniform float cell,awake,fog,lit,time,alpha,top,ripple;uniform vec3 haze;varying vec2 v;varying vec2 w;
   void main(){
-    vec2 u=v;
+    vec2 u=v;float edge=grid.x>1.5?.004:0.;
     u.x+=ripple*(1.-v.y)*sin(time*2.1+v.y*11.)*.018;
     vec2 i=vec2(mod(cell,grid.x),grid.y-1.-floor(cell/grid.x));
-    vec4 c=texture2D(map,(clamp(u,.004,.996)+i)/grid);
+    vec4 c=texture2D(map,(clamp(u,edge,1.-edge)+i)/grid);
     if(awake<.999) c=mix(texture2D(rest,u),c,awake);
     float l=.90+.22*sin(w.x*1.9+time*.8+sin(w.y*1.7-time*.6)*1.6)*sin(w.y*1.3+time*.5);
     c.rgb*=l*lit;
