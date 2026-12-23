@@ -2,7 +2,7 @@
 // the arrows, Home/End and the side buttons page, wheel, keys, a click, a double tap and a pinch zoom, Esc and Back
 // close it, data-full is fetched, and pictures in links and components keep their own click.
 import { test, expect } from './fixtures.mjs';
-import { open, openFirst, targets } from './helpers.mjs';
+import { open, openFirst, pagesWith, targets } from './helpers.mjs';
 
 const fullPages = targets.dataFull.filter((p) => !targets.pages[p].live);
 const url = fullPages[0];
@@ -217,6 +217,8 @@ test('viewer-9 a picture with data-full shows that file', async ({ page }) => {
 });
 
 test('viewer-10 pictures in links and in components with their own click are left alone', async ({ page }) => {
+  // The first page with a data-full picture need not have a slider.
+  await openFirst(page, pagesWith('ao-slider'), (p) => p.locator('ao-slider img').count().then((n) => n > 0));
   const excluded = await page.locator('[data-post-article]').evaluate((art) => [...art.querySelectorAll('img')]
     .filter((i) => i.closest('a[href], button, ao-slider, ao-pan, ao-model, ao-game, ao-listen, [data-no-zoom]'))
     .map((i) => i.getAttribute('role')));

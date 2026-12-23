@@ -5,7 +5,7 @@
 // are reached by their anchors, never by pixel offsets, so this holds once the 3D hero pins the top. INVENTORY tea-*.
 import fs from 'node:fs';
 import matter from 'gray-matter';
-import { test, expect } from './fixtures.mjs';
+import { LIVE, MEDIA, test, expect } from './fixtures.mjs';
 import { START_HERE } from '../../src/data/picks.js';
 import { NAV } from '../../src/data/site.js';
 import { TOPICS } from '../../src/data/taxonomy.js';
@@ -147,7 +147,7 @@ test('tea-4 every internal link and picture on /tea/ resolves in the build', asy
   for (const r of inside.filter((r) => !r.startsWith('#'))) {
     const u = new URL(r, 'http://tea.test');
     if (!fetched.has(u.pathname)) {
-      const res = await request.get(u.pathname);
+      const res = await request.get((MEDIA.test(u.pathname) ? LIVE : '') + u.pathname);
       const html = (res.headers()['content-type'] || '').includes('text/html');
       fetched.set(u.pathname, { status: res.status(), body: html ? await res.text() : '' });
     }
