@@ -5,6 +5,8 @@
 import { NAV } from '../../../data/site.js';
 
 const VIEWS = new Map(NAV.filter((n) => n.overlay).map((n) => [n.href.replace(/\/$/, ''), n.key]));
+// The same links, as a selector: ahead.js leaves them to the overlay, with the way back to the scene.
+export const OPENED = [...VIEWS.keys()].map((path) => `[href="${path}/"]`).concat('[href^="/ledger/"]', '[data-panel-home]').join(',');
 const POST = /^\/ledger\/[^/]+(?:\/notes)?$/;
 
 export function routeOf(href) {

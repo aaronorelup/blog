@@ -497,6 +497,8 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | `/now` shows the newest snapshot of `src/content/now/`, lit in the nav; its History links every snapshot by date, newest first; each `/now/<date>/` shows that snapshot, marks its own row unlinked and points back to `/now` | pages-8 |
 | The note for agents (`chrome/AgentNote.astro`) on `/`, `/ledger/` and a post: an HTML comment first in `<body>` and one `.ao-agent`, `aria-hidden`, at most 1×1 px, nothing focusable in it, never hidden by `display` or `visibility`, outside every `[data-panel-view]`, article and search body; the overlay never mounts a fetched page's (overlay-2) | pages-9 |
 | `/llms.txt` names every listed post's Markdown twin (the live notebook by its page); a post's head links its `.md` twin and `/llms.txt`, and the twin is that post | pages-10 |
+| Every script a post and the ledger run up front is named in the page's head (`scripts/build/page-scripts.mjs`); hovering a link fetches nothing, pressing it fetches the page the click opens (`scripts/ahead.js`) | pages-11 (the press: desktop) |
+| A page drawn ahead or kept for Back opens in the day/night mode chosen on another page meanwhile, its switch's `aria-pressed` with it; a page in view keeps its own (`scripts/mode.js`) | pages-13 |
 
 ## The post page (`post.spec.mjs`)
 
@@ -651,7 +653,7 @@ picks (`src/data/tea-picks.json`), the registry and `COPY.room`. The live notebo
 | A window fetches only its own composition's pictures, the scene on screen first, and the other after a turn | tea-next-27 |
 | Book mode fetches no picture only the stage draws | tea-next-28 |
 | On a slow network the first paint is a picture and nothing shifts from load to settled | tea-next-29 |
-| One button: an embed shows one paper button and nothing of the thing before a press; a game mounts with none of its own; a machine opens in a sheet, the wheel over its paper or its machine never scrolls the page, and Esc closes it | tea-next-30 (two tests) |
+| One button: an embed shows one paper button and nothing of the thing before a press; a game mounts with none of its own and brings no post hover card; a machine opens in a sheet, the wheel over its paper or its machine never scrolls the page, and Esc closes it | tea-next-30 (two tests) |
 | One thing plays: a film pauses a running game; with `?still=1` no video plays (loops: added with the first loop) | tea-next-31 |
 | Weight: the top of the page fetches only 2.9's list; the bytes printed | tea-next-32 |
 | 3D stays lazy: no `three`, GLTFLoader or `.glb` at load, live, reduced motion, Save-Data, no WebGL | tea-next-33 |

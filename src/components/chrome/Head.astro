@@ -91,5 +91,7 @@ const ogCard = !!shareImage && new URL(shareImage).pathname.startsWith('/og/');
   })();
 </script>
 {seasonShips(CHRISTMAS) && <script is:inline set:html={seasonScript(CHRISTMAS, seasonCss)}></script>}
-<script is:inline defer src="/joy/resume.js"></script>
+<script>
+  import '../../scripts/resume.js';
+</script>
 {data && <script is:inline type="application/ld+json" set:html={scriptText(data)} />}
