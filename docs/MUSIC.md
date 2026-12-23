@@ -58,7 +58,7 @@ window.aoCarryOn?.({ audio });
 That is all an `<audio>` needs. Give `seek`, `play`, `volume` and the rest beside it when the page has its own functions
 for them. The top of `carry-on.js` lists them, and the attributes for older takes, several tapes on one page and
 addresses that open on something else. A player that makes its sound as it goes, or a slow one, sets `data-bridge`: the
-recording sounds by itself at once, and the page's player takes over when it is ready (`play/12`, the training run). One
+recording sounds by itself at once, and the page's player takes over when it is ready (`play/11`, the training run). One
 in a sandboxed frame uses `carry-on-frame.js` (`records/sleeve.js`). Nothing is fetched unless a session says so.
 A browser that wants a press first (Safari, on every new page) leaves the player standing at that second.
 

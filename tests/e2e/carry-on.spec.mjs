@@ -108,22 +108,16 @@ test('carry-3 · a record plays on by itself while its page opens, and the pictu
   await back(page, 'night', t - 1);
 });
 
-test('carry-4 · After You, which its page makes as it goes, is heard from its second at once and handed over when it is made', async ({ page }) => {
-  const song = '/media/music/gallery/after-you.mp3';
+test('carry-4 · After You goes on at its second in the elevator, and a session from its first take still counts', async ({ page }) => {
+  const song = '/media/music/gallery/after-you-remaster.mp3';
   await press(page, song, 120);
   await open(page, { song, title: 'After You', link: '/labs/strange-signals/play/12/', at: 60 });
-  const frame = page.frameLocator('iframe[data-tape-player]').locator('body');
-  // eslint-disable-next-line no-undef -- the frame's own names
-  const now = () => frame.evaluate(() => ({ t: current(), own: playing && !!audio && audio.state === 'running' && scheduled > 0 }));
-  // The recording carries it, and the elevator is already at that floor.
-  await expect.poll(async () => (await now()).t).toBeGreaterThan(58);
-  await expect.poll(async () => (await now()).own, { timeout: 30_000 }).toBe(true);
-  const { t } = await now();
-  expect(t).toBeGreaterThan(60);
-  expect(t).toBeLessThan(80);
-  await expect.poll(async () => (await now()).t).toBeGreaterThan(t + 1);
-  await expect(page.locator('#tea-tape')).toHaveCount(0);
-  await back(page, 'songs', t);
+  const t = await playing(page, page.locator('#a'), 60);
+  await back(page, 'songs', t - 1);
+  await page.evaluate(([k, track]) => sessionStorage.setItem(k, JSON.stringify({ track, t: 33, v: 0.5, side: 'left', play: false, view: 'slim' })),
+    [KEY, '/media/music/gallery/after-you.mp3']);
+  await page.goto('/labs/strange-signals/play/12/');
+  await expect.poll(() => page.locator('#a').evaluate((a) => a.currentTime)).toBeGreaterThan(32);
 });
 
 // The set pages: each one's own player, whose place used to be kept by six copies of the same code.
