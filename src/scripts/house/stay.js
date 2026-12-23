@@ -14,11 +14,14 @@ export function stay(house, dock, button, hold) {
       view.parentElement.style.minHeight = '';
     }
     view = next;
+    dock.removeAttribute('popover');
     if (!view) return hold(null);
     view.parentElement.style.minHeight = view.parentElement.offsetHeight + 'px'; // the page keeps its length
     view.setAttribute('popover', 'manual');
     view.classList.add('is-stay');
     view.showPopover();
+    dock.setAttribute('popover', 'manual');
+    dock.showPopover();   // over the painting, with the notes that come up behind it
     // It is larger than it hung, so it asks for its largest picture. The one on screen stays until that is here.
     view.querySelector('source[media]')?.remove();
     for (const s of view.querySelectorAll('source')) s.sizes = '2000px';
@@ -33,7 +36,7 @@ export function stay(house, dock, button, hold) {
     button.setAttribute('aria-label', on ? 'Leave this room' : 'Stay in this room');
     button.title = button.getAttribute('aria-label');
     document.documentElement.classList.toggle('mu-stay', on);
-    if (on) navigator.wakeLock?.request('screen').then((l) => { if (on) lock = l; else l.release(); }).catch(() => {});
+    if (on) navigator.wakeLock?.request('screen').then((l) => { if (on && (!lock || lock.released)) lock = l; else l.release(); }).catch(() => {});
     else { lock?.release(); lock = null; }
     left?.scrollIntoView({ block: 'center' }); // the songs moved on, so the page stands at the room that plays
     still();

@@ -113,6 +113,7 @@
 .part::before { content:''; position:absolute; left:0; bottom:0; height:4px; width:100%; background:#f0c06a; transform:scaleX(var(--done,0)); transform-origin:0 0; }
 .part:hover, .part.is-on, .part.is-heard { background:#25233a; }
 .mu .part.is-on, .mu .part.is-heard { color:#fff1cf; }
+.mu .part:focus-visible { outline-offset:-4px; }
 .part.is-on b, .part.is-heard b { color:#f0c06a; }
 
 /* What you hear, and the door. It stays at the foot of the window while you walk past the rooms. */
@@ -160,6 +161,7 @@
 @property --fx { syntax:'<number>'; inherits:true; initial-value:.5; }
 .view.is-stay { position:fixed!important; inset:0 0 var(--dock,77px)!important; width:auto; height:auto!important; max-height:none; margin:0; padding:0; border:0; aspect-ratio:auto!important; overflow:hidden; -webkit-mask:none!important; mask:none!important; animation:mu-arrive 1.1s var(--ease-panel); }
 .view.is-stay::after { opacity:0!important; }
+.mu-player[popover] { position:fixed; inset:auto 0 0; margin:0; padding:0; border:0; background:none; overflow:visible; }
 @keyframes mu-arrive { from { opacity:0; } }
 .mu-stay .mu-stay-here { color:#f0c06a!important; }
 .mu-still, .mu-still .view.is-stay { cursor:none; }

@@ -31,7 +31,8 @@ export async function hang(name, png) {
   try {
     const raw = file('-depth.png');
     const run = (python) => execFileSync(python, [path.join(HERE, 'depth.py'), png, raw], { stdio: 'pipe' });
-    try { run('python3'); } catch (e) { if (e.code !== 'ENOENT') throw e; run('python'); }   // Windows has only python
+    // On Windows python3 is missing, or only a link to the Store.
+    try { run('python3'); } catch (e) { try { run('python'); } catch (x) { throw x.code === 'ENOENT' ? e : x; } }
     await sharp(raw).resize(wide ? 640 : 480).blur(.8).webp({ quality: 82 }).toFile(file('-depth.webp'));
     fs.rmSync(raw);
     depth = true;

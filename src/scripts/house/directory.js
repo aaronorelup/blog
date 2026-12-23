@@ -1,7 +1,7 @@
 // The board in the lobby: every recording in the building, with its floor, in white letters on black felt. It is made
 // from the page's own play buttons the first time somebody asks, so a new release needs no line here. A part of a set
 // can be looked up too, and starts there.
-const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘']/g, '').toLowerCase();
 
 // pick(file, t): play this, from here. visit(element): only go there.
 export function directory(house, pick, visit) {
@@ -40,7 +40,11 @@ export function directory(house, pick, visit) {
     });
     // A film's song that is nowhere else in the building is at the cinema.
     const films = [...house.querySelectorAll('.reel')].filter((reel) => !songs.some((s) => s.button.querySelector('span').firstChild.data === reel.querySelector('h3').textContent))
-      .map((reel) => row(reel.closest('.floor').dataset.floor, reel.querySelector('h3').textContent, { style: 'Music video', find: 'films cinema' }, () => visit(reel)));
+      .map((reel) => row(reel.closest('.floor').dataset.floor, reel.querySelector('h3').textContent, { style: 'Music video', find: 'films cinema' }, () => {
+        reel.parentElement.scrollLeft = reel.offsetLeft - 20;
+        reel.querySelector('.ticket').focus({ preventScroll: true });   // and its film is on the screen
+        visit(reel);
+      }));
     rows = [...songs, ...films];
     const above = rows.findIndex((r) => r.button.firstChild.textContent === '1');   // floors run down the board
     if (films.length && above > 0) rows.splice(above, 0, ...rows.splice(-films.length));
@@ -61,8 +65,12 @@ export function directory(house, pick, visit) {
       count.textContent = !words.length ? '' : found === 1 ? '1 song' : `${found || 'No'} songs`;
     });
     find.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && find.value.trim()) { e.preventDefault(); rows.find((r) => !r.line.hidden)?.button.click(); }
+      if (e.key !== 'Enter' || !find.value.trim()) return;
+      e.preventDefault();
+      const left = rows.filter((r) => !r.line.hidden);
+      (left.find((r) => !r.at) ?? left[0])?.button.click();   // a song by this name before a part by this name
     });
+    board.addEventListener('close', () => { find.value = ''; find.dispatchEvent(new Event('input')); });
     board.querySelector('header button').addEventListener('click', () => board.close());
     board.addEventListener('click', (e) => { if (e.target === board) board.close(); });
     // On a phone the search box would bring the keyboard up over the board.

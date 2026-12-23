@@ -72,7 +72,7 @@ async function press(track) {
     const parts = track.movements ?? [[0]];
     const length = track.movements ? CLIP.movement : CLIP.song;
     const clips = parts.map(([from], i) => liveliest(loud, from, parts[i + 1]?.[0] ?? duration, length));
-    const mine = new RegExp(`^${slug.replace(/[^\\w-]/g, '\\$&')}-\\d+-\\d+\\.mp3$`);
+    const mine = new RegExp(`^${slug.replace(/[^\w-]/g, '\\$&')}-\\d+-\\d+\\.mp3$`);
     for (const f of fs.readdirSync(WALLS)) if (mine.test(f)) fs.rmSync(path.join(WALLS, f));
     await Promise.all(clips.map((start, i) => run('ffmpeg', ['-v', 'error', '-y', '-ss', String(start), '-t', String(length),
       '-i', file, '-ac', '1', '-ar', '32000', '-b:a', '56k', '-map_metadata', '-1',

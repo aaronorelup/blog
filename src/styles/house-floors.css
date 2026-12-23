@@ -131,6 +131,7 @@
 .tv { position:absolute; overflow:hidden; border-radius:14% / 16%; }
 .tv img { width:100%; height:100%; object-fit:cover; display:block; opacity:.92; }
 .ground { background:linear-gradient(#2a1d16,#17100d); padding:30px 40px 46px calc(var(--shaft) + 40px); }
+.house:has(.hearing:not([hidden])) .ground { padding-bottom:104px; }
 .mu .ground .mu-more { color:#f7a587; }
 :root[data-mode='day'] .mu .ground .mu-more { color:#ffe3cf; }
 
