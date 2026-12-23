@@ -1,133 +1,52 @@
-// The world's colours and light between day (mix 0) and night (mix 1). P is the palette the world is built from,
-// lerped in place between DAY and NIGHT; every material that changes with the time of day is registered (s.reg,
-// world/kit.js), and paint(s, mix) repaints them, the sky, the lamps and the light rig. home/theme.js calls it each
-// frame of a day/night tween. The page's own colours are tokens.css's, not these.
-import { AmbientLight, Color, DirectionalLight, HemisphereLight } from 'three';
-import { syncLamps } from './world/lamps.js';
-import { tintSky } from './world/sky.js';
-
-export const P = {
-  cream: 0xFBF3E8, skyTop: 0x6FB4E8, skyLow: 0xCDE9F7, cloud: 0xFFFFFF, cloudLow: 0xE4EEF6,
-  wall: 0xF0A6B8, wallDeep: 0xE8909F, shoji: 0xF6DFA8, shojiLit: 0xFCEFC4,
-  wood: 0xC4874F, woodDark: 0x9A5F36, beam: 0xB2703F, tatami: 0xE8C98A,
-  grass: 0x9DB863, grassDark: 0x7E9A4A, leaf: 0x8FAE55, leafDark: 0x6E8B3D,
-  trunk: 0xB4643C, stone: 0xCBC0AE, clay: 0x7A5B52, tea: 0xE08A5F,
-  vermilion: 0xC2603F, ink: 0x3A3A42, petal: 0xF7B7C8, paper: 0xF3E7D2,
-  hillNear: 0x8FA96E, hillMid: 0x9BB07A, hillFar: 0xA8BA86, hillBack: 0x6E8B3D,
-  roof: 0x9BA1B8, roofRidge: 0x848AA3, cushion: 0x6E7A9B, tataki: 0x9C8B78,
-  mtnNear: 0x5C6B8A, mtnFar: 0x7B89A6,
-  lampPaper: 0xEFE2C2, lampGlow: 0xF4EAD0, flame: 0xE9DCB4,
-  shojiEmis: 0x000000, shojiLitEmis: 0x000000,
+// The world's colours and light between day (mix 0) and night (mix 1), as plain numbers: no engine in here, so the
+// baker (scripts/tools/tea-house/) reads the same file as the browser. TABLE holds one [day, night] pair a key;
+// colourAt(key, mix) lerps the pair and gives it in linear light, which is what the shaders work in. lightAt(mix) is the
+// light rig: the sky's and the ground's fill, the sun that becomes the moon, the lamps. The page's own colours are
+// tokens.css's, not these.
+export const TABLE = {
+  cream: [0xFBF3E8, 0x6A6880], skyTop: [0x5FA9E6, 0x070B24], skyLow: [0xD6EDF8, 0x2C3563], cloud: [0xFFFFFF, 0x454C7C], cloudLow: [0xC9DDF0, 0x232A50],
+  wall: [0xF0A6B8, 0x8A5467], shoji: [0xFBEBC6, 0x7A644C], shojiEmis: [0x8A744A, 0xD69245],
+  wood: [0xC4874F, 0x7A5136], woodDark: [0x9A5F36, 0x56392A], beam: [0xB2703F, 0x68442F], tatami: [0xE8CF96, 0x8F7A56], heri: [0x5F7350, 0x35422F],
+  ceil: [0xD9AE7A, 0x74543A], plank: [0xC99563, 0x6E4D38],
+  grass: [0x9DC063, 0x2C4A40], grassDark: [0x7E9F4A, 0x25402F], grassTip: [0xBBD67C, 0x3F6350], leaf: [0x8FB455, 0x3E5B3E], leafDark: [0x6E8F3D, 0x2E4A33],
+  gravel: [0xE9DDC4, 0x4C5268], trunk: [0x8C5540, 0x3D2A2C], stone: [0xCBC4B6, 0x5E667A], stoneDark: [0x9E9A94, 0x434A5E],
+  clay: [0x7A5B52, 0x4A3835], iron: [0x4E4E5C, 0x2C2D3A], tea: [0xB9793A, 0x7A4A28], glaze: [0x7FA79B, 0x476660], porcelain: [0xF5EFE4, 0xA79C8E],
+  vermilion: [0xD1553A, 0x8C3E30], ink: [0x3A2E36, 0x0A0C1A], petal: [0xF9BCCD, 0xB67E9E], petalLit: [0xFFE1E8, 0xE3AEC4], petalLow: [0xE58FAB, 0x6E4A78],
+  paper: [0xF3E7D2, 0xC7B28D], indigo: [0x3F5487, 0x2A3764], noren: [0xF6EEDD, 0xB9A88C],
+  hillNear: [0x8FAF6E, 0x243449], hillMid: [0x9DBB86, 0x2B3957], hillFar: [0xAFC9B4, 0x35436A], hillBack: [0x7FA35A, 0x1E2C40], ridge: [0xA9C6DA, 0x3A4776],
+  roof: [0x8E97B4, 0x3E4768], roofRidge: [0x737C9C, 0x323A58], cushion: [0x6E7DA6, 0x434E74], cushion2: [0xC96F62, 0x7C4544], tataki: [0xAA9A87, 0x554B49],
+  mtnNear: [0x5C6B8A, 0x4A5573], mtnFar: [0x8796B4, 0x5F6B8A],
+  lampPaper: [0xF3E8CC, 0xFFD892], lampGlow: [0xF4EAD0, 0xFFF0C8], flame: [0xE9DCB4, 0xFFE6A8],
+  water: [0x6FB3B8, 0x14284A], waterDeep: [0x3F8795, 0x0B1530], lily: [0x7FA94C, 0x2F5240], koi: [0xF2641F, 0xD0602A],
+  catCream: [0xFFF4E4, 0xB9A493], catOrange: [0xE9A255, 0x9A6236], catDark: [0x4D4247, 0x2C2630], nose: [0xE88C94, 0x9A5A66],
+  // the winter's own (scripts/tools/tea-house/winter/index.js says why each is what it is)
+  snow: [0xFFFFFF, 0xCCCDE2], snowEmis: [0x000000, 0x4A4A58], flake: [0xFFFFFF, 0x9197C2], xgold: [0xBE7A10, 0xF0C06A], xberry: [0xC2603F, 0xE2795C],
+  xfir: [0x6E8B3D, 0x8FAE55], xclump: [0x546A2E, 0x2C3B29], xgiftRE: [0x000000, 0x783825], xgiftSE: [0x000000, 0x3A435D], xslate: [0x6E7A9B, 0x39425F],
+  xred: [0xC2603F, 0x803D2C], black: [0x000000, 0x000000],
 };
 
-const DAY = { ...P };
-
-// night: moonlit outside, lantern-lit paper inside — the shoji become the light source
-const NIGHT = {
-  cream: 0x151726, skyTop: 0x0B1030, skyLow: 0x2A3157, cloud: 0x39406B, cloudLow: 0x272E52,
-  wall: 0x6B4453, wallDeep: 0x573746, shoji: 0x424A66, shojiLit: 0x4E5678,
-  wood: 0x5B3A26, woodDark: 0x3F2918, beam: 0x4E3120, tatami: 0x7C6647,
-  grass: 0x31453C, grassDark: 0x25352D, leaf: 0x3B4E38, leafDark: 0x2C3B29,
-  trunk: 0x492E20, stone: 0x565B63, clay: 0x3A2C29, tea: 0x8B4C34,
-  vermilion: 0x803D2C, ink: 0x0E1019, petal: 0xCE8CA4, paper: 0xC7B28D,
-  // hills are unlit basic material, so they need their own night values or they glow
-  hillNear: 0x243043, hillMid: 0x2A3550, hillFar: 0x33405E, hillBack: 0x1C2637,
-  roof: 0x363E56, roofRidge: 0x2C3346, cushion: 0x39425F, tataki: 0x4A4038,
-  mtnNear: 0x39435C, mtnFar: 0x4A5670,
-  lampPaper: 0xFFD892, lampGlow: 0xFFF0C8, flame: 0xFFE6A8,
-  shojiEmis: 0x8A5E28, shojiLitEmis: 0xA0703A,
-};
-
-// A season's own colours (scene/xmas/, from mount before the world is built): new keys, or an existing one it changes,
-// in both palettes. Every key must have both, or the time of day could not repaint it.
-export function addColours(day, night) {
-  const odd = Object.keys(day).filter(k => !(k in night)).concat(Object.keys(night).filter(k => !(k in day)));
-  if (odd.length) throw new Error(`addColours: ${odd.join(', ')} needs a day and a night value`);
-  Object.assign(DAY, day);
-  Object.assign(NIGHT, night);
+const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+export function colourAt(key, m) {
+  const [d, n] = TABLE[key];
+  return [16, 8, 0].map((s) => { const a = (d >> s) & 255; return lin((a + (((n >> s) & 255) - a) * m) / 255); });
 }
 
-// The day and night rigs used to be six lights cross-faded against each other,
-// all six resident and all six evaluated by every fragment shader even when
-// half of them sat at zero intensity. They are one rig now, lerped in place.
+const mix = (a, b, m) => a.map((v, i) => v + (b[i] - v) * m);
+const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+
+// What lights the world, each [day, night]. sun and room are directions toward the light: the garden's sun, and the
+// low one that comes in at the back windows. fill is what shade still gets from above, floor from below,
+// inside the same in a room, where all of it has bounced off wood and straw.
 const RIG = {
-  amb:  { day: { c: 0xFFFFFF, i: 1.5 },  night: { c: 0xA8B4E4, i: 0.34 } },
-  hemi: { day: { c: 0xFFF6EA, g: 0xF2DFC6, i: 1.1 }, night: { c: 0x8C9FDC, g: 0x232839, i: 0.42 } },
-  dir:  { day: { c: 0xFFF4E4, i: 0.35, p: [6, 12, 9] }, night: { c: 0xD8E2FF, i: 0.3, p: [-7, 14, 8] } },
+  sun: [[7, 11, 9], [-8, 12, 7]], room: [[-0.42, 0.42, -0.8], [-0.36, 0.5, -0.78]],
+  sunC: [[0.62, 0.53, 0.38], [0.2, 0.25, 0.42]], roomC: [[0.72, 0.56, 0.34], [0.09, 0.13, 0.26]],
+  fill: [[0.62, 0.64, 0.72], [0.17, 0.2, 0.36]], floor: [[0.52, 0.47, 0.44], [0.08, 0.08, 0.14]],
+  inside: [[1.22, 1.08, 0.92], [0.15, 0.16, 0.27]],
+  lamp: [[0, 0, 0], [2.3, 1.28, 0.56]],
 };
-
-// straight channel lerp between two packed hex colours
-const lerpHex = (a, b, t) => {
-  const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
-  const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
-  const l = Math.round((a & 255) + ((b & 255) - (a & 255)) * t);
-  return (r << 16) | (g << 8) | l;
-};
-
-// P at mix m: before the world is built from it, and on every repaint.
-export function setPalette(m) {
-  for (const k of Object.keys(DAY)) P[k] = lerpHex(DAY[k], NIGHT[k], m);
-}
-
-// The one light rig, for the scene's root. Flat, bright, illustrated: mostly ambient with a soft key so pastels
-// stay pastel.
-export function makeRig(s) {
-  s.rig = {
-    amb: new AmbientLight(0xFFFFFF, 1.5),
-    hemi: new HemisphereLight(0xFFF6EA, 0xF2DFC6, 1.1),
-    dir: new DirectionalLight(0xFFF4E4, 0.35),
-  };
-  s.rig.dir.position.set(6, 12, 9);
-  return [s.rig.amb, s.rig.hemi, s.rig.dir];
-}
-
-// the whole look is one number: 0 = midday, 1 = night. Everything reads off it.
-export function paint(s, m) {
-  s.mix = m;
-  setPalette(m);
-  for (const { mat, key, prop } of s.reg) mat[prop].setHex(P[key]);
-  s.ink.uniforms.uC.value.setHex(P.ink);
-  s.renderer.setClearColor(P.cream, 1);
-  tintSky(s);
-  for (const l of s.lampLights) l.intensity = l.userData.base * m;
-  applyRig(s, m);
-  syncLamps(s);
-  s.lastProgress = -9;                    // draw the next frame, even with the camera still
-}
-
-// Cross-fading two lights is just adding their contributions, so one light can
-// stand in for the pair exactly: sum the (intensity x colour) vectors and split
-// the result back into an intensity and a unit colour. Ambient and hemisphere
-// are exact at every value of m. The key light is exact at m=0 and m=1 and
-// merely swings across the sky in between, which is the only place the two
-// directions could ever have disagreed.
-export function applyRig(s, m) {
-  const split = (light, vecs) => {
-    let i = 0;
-    for (const v of vecs) i = Math.max(i, v.r, v.g, v.b);
-    light.intensity = i;
-    return i > 1e-6 ? 1 / i : 0;
-  };
-  const mixVec = (dayHex, dayI, nightHex, nightI) => {
-    const a = new Color(dayHex).multiplyScalar(dayI * (1 - m));
-    const b = new Color(nightHex).multiplyScalar(nightI * m);
-    return a.add(b);
-  };
-  const { amb, hemi, dir } = s.rig;
-
-  const av = mixVec(RIG.amb.day.c, RIG.amb.day.i, RIG.amb.night.c, RIG.amb.night.i);
-  let inv = split(amb, [av]);
-  amb.color.setRGB(av.r * inv, av.g * inv, av.b * inv);
-
-  const hs = mixVec(RIG.hemi.day.c, RIG.hemi.day.i, RIG.hemi.night.c, RIG.hemi.night.i);
-  const hg = mixVec(RIG.hemi.day.g, RIG.hemi.day.i, RIG.hemi.night.g, RIG.hemi.night.i);
-  inv = split(hemi, [hs, hg]);
-  hemi.color.setRGB(hs.r * inv, hs.g * inv, hs.b * inv);
-  hemi.groundColor.setRGB(hg.r * inv, hg.g * inv, hg.b * inv);
-
-  const dv = mixVec(RIG.dir.day.c, RIG.dir.day.i, RIG.dir.night.c, RIG.dir.night.i);
-  inv = split(dir, [dv]);
-  dir.color.setRGB(dv.r * inv, dv.g * inv, dv.b * inv);
-  const dp = RIG.dir.day.p, np = RIG.dir.night.p;
-  dir.position.set(dp[0] + (np[0] - dp[0]) * m, dp[1] + (np[1] - dp[1]) * m, dp[2] + (np[2] - dp[2]) * m);
+export function lightAt(m) {
+  const at = {};
+  for (const k in RIG) at[k] = mix(RIG[k][0], RIG[k][1], m);
+  at.sun = unit(at.sun); at.room = unit(at.room);
+  return at;
 }

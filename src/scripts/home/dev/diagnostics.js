@@ -3,8 +3,10 @@
 // camera along the real path at each rung and report the frame pacing the visitor would actually get, and what does
 // the drawing. A scene this small running slowly usually means it is not drawn by a GPU at all, and no tuning of the
 // scene can fix that, so the renderer string comes first. The report also goes to the console and window.__diagText.
-import { WAYPOINTS } from '../scene/camera.js';
+import { place } from '../scene/camera.js';
 import { QUALITY, applyTier } from '../scene/quality.js';
+import { render } from '../scene/view.js';
+import { WAYPOINTS } from '../scene/waypoints.js';
 
 export function start(s, query) {
   const el = document.createElement('div');
@@ -95,14 +97,8 @@ function spin(s, ms) {
     const step = () => {
       started = true;
       const now = performance.now();
-      const u = ((now - t0) / 2500) % 1;
-      s.posCurve.getPoint(u, s._p);
-      s.tgtCurve.getPoint(u, s._q);
-      s.camera.position.copy(s._p);
-      s.camera.lookAt(s._q);
-      s.camera.updateProjectionMatrix();
-      if (s.petalCount > 0) s.fx.update(s, now / 1000);
-      s.renderer.render(s.scene, s.camera);
+      place(s, (((now - t0) / 2500) % 1) * (WAYPOINTS.length - 1));
+      render(s, now);
       if (now - t0 > 250) gaps.push(now - last);   // ignore the warm-up frames
       last = now;
       if (now - t0 < ms) requestAnimationFrame(step);

@@ -1,8 +1,8 @@
 // The staging tool (backtick on the homepage): fly the camera and place the floor lamp, then copy the numbers into
-// WAYPOINTS and the andon. A tool for Aaron, loaded only when asked for; it builds its own panel. While it is on,
-// the frame loop runs s.staging.step instead of the walk.
-import { Vector3 } from 'three';
-import { WAYPOINTS } from '../scene/camera.js';
+// waypoints.js and lamps.js (tools/tea-house), and bake: the lamp's light is baked, so it follows it only then. A tool
+// for Aaron, loaded only when asked for; it builds its own panel. While it is on, the frame loop runs s.staging.step
+// instead of the walk.
+import { WAYPOINTS } from '../scene/waypoints.js';
 
 const BTN = 'padding:6px 0;border:2px solid #3A3A42;border-radius:8px;background:#FBF3E8;font:inherit;cursor:pointer;flex:1';
 const PANEL = `
@@ -14,11 +14,12 @@ const PANEL = `
     <button type="button" data-stage="cam" style="${BTN}">Camera (1)</button>
     <button type="button" data-stage="lamp" style="${BTN}">Lamp (2)</button>
   </div>
-  <div style="color:#6B5E52;margin-bottom:10px">WASD move · Q/E down/up · ←→ turn · ↑↓ pitch · [ ] fov · drag to look · Shift = fast<br>Press 2 for the lamp: WASD slides it, Q/E raises it, ←→ or drag spins it</div>
+  <div style="color:#6B5E52;margin-bottom:10px">WASD move · Q/E down/up · ←→ turn · ↑↓ pitch · [ ] fov · drag to look · Shift = fast<br>Press 2 for the lamp: WASD slides it, Q/E raises it, ←→ or drag spins it. Its light follows at the next bake</div>
   <pre id="staging-readout" style="margin:0 0 10px;white-space:pre-wrap;word-break:break-all;background:#F3E7D2;border-radius:8px;padding:8px"></pre>
   <button type="button" id="staging-copy" style="width:100%;padding:8px 0;border:2px solid #3A3A42;border-radius:8px;background:#F7C9D4;font:inherit;font-weight:700;cursor:pointer">Copy values</button>`;
 
 let box = null;
+const STOOD = [-5.42, 0.36, 4.26];         // where the lamp was baked (lamps.js)
 
 function panel() {
   if (box) return box;
@@ -38,7 +39,8 @@ export function toggle(s) {
 }
 
 function on(s) {
-  const st = { focus: 'cam', keys: {}, fov: s.camera.fov, yaw: 0, pitch: 0 };
+  const c = s.camera, lamp = s.lampAt ??= lampOf(s);
+  const st = { focus: 'cam', keys: {}, yaw: 0, pitch: 0 };
   const el = panel();
   const readout = el.querySelector('#staging-readout');
   el.style.display = 'block';
@@ -46,13 +48,11 @@ function on(s) {
   s.canvas.style.cursor = 'grab';
 
   // start from the current waypoint so you are always adjusting, never starting blind
-  const wp = WAYPOINTS[s.cards[s.stopIdx].wp];
-  s.camera.position.set(wp.pos[0], wp.pos[1], wp.pos[2]);
-  s.camera.lookAt(new Vector3(wp.target[0], wp.target[1], wp.target[2]));
-  s.camera.rotation.order = 'YXZ';
-  st.yaw = s.camera.rotation.y;
-  st.pitch = s.camera.rotation.x;
-  st.fov = wp.fov;
+  const wp = WAYPOINTS[s.cards[s.stopIdx].wp], [dx, dy, dz] = wp.target.map((v, k) => v - wp.pos[k]);
+  c.position = [...wp.pos];
+  c.fov = wp.fov;
+  st.yaw = Math.atan2(-dx, -dz);
+  st.pitch = Math.atan2(dy, Math.hypot(dx, dz));
 
   const focus = (f) => {
     st.focus = f;
@@ -75,7 +75,8 @@ function on(s) {
       st.yaw -= dx * 0.004;
       st.pitch = Math.max(-1.4, Math.min(1.4, st.pitch - dy * 0.004));
     } else {
-      s.lampGroup.rotation.y -= dx * 0.006;
+      lamp.turn -= dx * 0.006;
+      lamp.stand();
     }
   };
   const onUp = () => { drag = null; s.canvas.style.cursor = 'grab'; };
@@ -119,44 +120,59 @@ function on(s) {
 }
 
 function values(s) {
-  const n = (v) => (Math.round(v * 100) / 100).toFixed(2);
-  const dir = new Vector3();
-  s.camera.getWorldDirection(dir);
-  const t = s.camera.position.clone().add(dir.multiplyScalar(2.5));
-  const d = s.lampGroup;
-  return 'camera pos [' + n(s.camera.position.x) + ', ' + n(s.camera.position.y) + ', ' + n(s.camera.position.z) + ']' +
-    '\ncamera target [' + n(t.x) + ', ' + n(t.y) + ', ' + n(t.z) + ']' +
-    '\nfov ' + Math.round(s.camera.fov) +
-    '\nlamp andon(' + n(d.position.x) + ', ' + n(d.position.z) + ')  y ' + n(d.position.y) +
-    '\nlamp rotY ' + n(d.rotation.y);
+  const n = (v) => (Math.round(v * 100) / 100).toFixed(2), list = (v) => `[${v.map(n).join(', ')}]`;
+  const { position, target, fov } = s.camera, { at, turn } = s.lampAt;
+  return `camera pos ${list(position)}\ncamera target ${list(target)}\nfov ${Math.round(fov)}` +
+    `\nlamp andon(${n(at[0])}, ${n(at[2])})  y ${n(at[1])}\nlamp rotY ${n(turn)}`;
+}
+
+// The lamp, moved by hand: its corners are read back from the GPU once, and written again turned round its own foot.
+function lampOf(s) {
+  const { gl, sets } = s.view, set = sets.find(({ name }) => name === 'andon');
+  const ids = new Uint16Array(set.count);
+  gl.bindVertexArray(set.vao);
+  gl.getBufferSubData(gl.ELEMENT_ARRAY_BUFFER, set.start * 2, ids);
+  const first = ids.reduce((a, b) => Math.min(a, b)), was = new Int16Array((ids.reduce((a, b) => Math.max(a, b)) - first + 1) * 8), now = was.slice();
+  gl.bindBuffer(gl.ARRAY_BUFFER, set.buffer);
+  gl.getBufferSubData(gl.ARRAY_BUFFER, first * 16, was);
+  now.set(was);
+  const foot = STOOD.map((v) => v / set.scale), lamp = { at: [...STOOD], turn: 0 };
+  lamp.stand = () => {
+    const sin = Math.sin(lamp.turn), cos = Math.cos(lamp.turn);
+    for (let i = 0; i < was.length; i += 8) {
+      const x = was[i] - foot[0], z = was[i + 2] - foot[2];
+      now[i] = foot[0] + x * cos + z * sin; now[i + 2] = foot[2] - x * sin + z * cos;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, set.buffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, first * 16, now);
+    set.at = lamp.at.map((v, k) => v - STOOD[k]);
+    s.view.shadowMix = -9;                 // and its shadow
+  };
+  return lamp;
 }
 
 function step(s, st, dt) {
-  const k = st.keys;
+  const k = st.keys, c = s.camera, lamp = s.lampAt;
   const fast = k['Shift'] ? 4 : 1;
   const sp = 2.4 * dt * fast, rot = 1.1 * dt * fast;
   const f = (a) => k[a] ? 1 : 0;
-  const mx = f('d') - f('a'), mz = f('w') - f('s'), my = f('e') - f('q');
+  const mx = f('d') - f('a'), mz = f('w') - f('s'), my = f('e') - f('q'), spin = (f('ArrowLeft') - f('ArrowRight')) * rot;
 
   if (st.focus === 'cam') {
-    st.yaw += (f('ArrowLeft') - f('ArrowRight')) * rot;
+    st.yaw += spin;
     st.pitch = Math.max(-1.4, Math.min(1.4, st.pitch + (f('ArrowUp') - f('ArrowDown')) * rot));
-    st.fov = Math.max(20, Math.min(90, st.fov + (f(']') - f('[')) * 24 * dt));
+    c.fov = Math.max(20, Math.min(90, c.fov + (f(']') - f('[')) * 24 * dt));
     const sin = Math.sin(st.yaw), cos = Math.cos(st.yaw);
-    s.camera.position.x += (-sin * mz + cos * mx) * sp;
-    s.camera.position.z += (-cos * mz - sin * mx) * sp;
-    s.camera.position.y += my * sp;
-  } else {
-    const d = s.lampGroup;
-    d.position.x += mx * sp;
-    d.position.z += -mz * sp;
-    d.position.y += my * sp;
-    d.rotation.y += (f('ArrowLeft') - f('ArrowRight')) * rot;
-    s.lampLight.position.set(d.position.x, d.position.y + 0.69, d.position.z);
+    c.position[0] += (-sin * mz + cos * mx) * sp;
+    c.position[2] += (-cos * mz - sin * mx) * sp;
+    c.position[1] += my * sp;
+  } else if (mx || my || mz || spin) {
+    lamp.at[0] += mx * sp;
+    lamp.at[2] -= mz * sp;
+    lamp.at[1] += my * sp;
+    lamp.turn += spin;
+    lamp.stand();
   }
-
-  s.camera.rotation.order = 'YXZ';
-  s.camera.rotation.set(st.pitch, st.yaw, 0);
-  s.camera.fov = st.fov;
-  s.camera.updateProjectionMatrix();
+  const flat = Math.cos(st.pitch) * 2.5;
+  c.target = [c.position[0] - Math.sin(st.yaw) * flat, c.position[1] + Math.sin(st.pitch) * 2.5, c.position[2] - Math.cos(st.yaw) * flat];
 }

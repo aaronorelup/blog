@@ -6,6 +6,7 @@ import { closePanel } from '../overlay/panel.js';
 import { routeOf } from '../overlay/routes.js';
 import { cardState } from './cards.js';
 import { syncRail } from './rail.js';
+import { render } from './view.js';
 
 // a link out of the site (or to a page outside the panel) flies out through the gate first
 export function bindOutbound(s) {
@@ -41,10 +42,9 @@ export function startExit(s, dest = 'restart') {
   s.exitDest = dest;
   s.locked = true;
   // leave from wherever the camera actually is, so a click mid-scene doesn't cut
-  const pos = s.camera.position, tgt = s._q;
   s.exit = {
     t0: performance.now(), dur: dest === 'link' ? 1500 : 2100,
-    from: [pos.x, pos.y, pos.z], target: [tgt.x, tgt.y, tgt.z], fov: s.camera.fov,
+    from: [...s.camera.position], target: [...s.camera.target], fov: s.camera.fov,
     to: [0, 2.6, 62],                      // always turn to face the torii on the way out
   };
   s.flash.style.transition = 'none';
@@ -59,22 +59,17 @@ export function exitStep(s, ts) {
   const e = s.exit;
   const p = Math.min(1, (ts - e.t0) / e.dur);
   const acc = p * p;                       // holds, then gathers speed through the gate
-  const lerp = (a, b) => a + (b - a) * acc;
+  const lerp = (a, b) => a.map((v, i) => v + (b[i] - v) * acc);
 
-  s.camera.position.set(lerp(e.from[0], 0), lerp(e.from[1], 2.9), lerp(e.from[2], 40));
-  s._q.set(lerp(e.target[0], e.to[0]), lerp(e.target[1], e.to[1]), lerp(e.target[2], e.to[2]));
-  s.camera.lookAt(s._q);
+  s.camera.position = lerp(e.from, [0, 2.9, 40]);
+  s.camera.target = lerp(e.target, e.to);
   s.camera.fov = e.fov + acc * 14;
-  s.camera.updateProjectionMatrix();
 
   const fade = Math.max(0, 1 - p / 0.22);
   s.cards.forEach((c, i) => cardState(c.el, i === s.stopIdx ? fade : 0, 0, 0));
   s.flash.style.opacity = Math.max(0, Math.min(1, (p - 0.62) / 0.34)).toFixed(3);
 
-  if (!document.hidden) {
-    if (!s.reduced && s.petalCount > 0) s.fx.update(s, ts / 1000);
-    s.renderer.render(s.scene, s.camera);
-  }
+  if (!document.hidden) render(s, ts);
   if (p >= 1) endExit(s);
 }
 
