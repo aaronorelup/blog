@@ -3,17 +3,19 @@
 // post's icon, or its topic glyph), the verdict stamp, title, summary and AO id · date · topic. The title is the
 // link, stretched over the card; a notes link sits above it where the post has its full making-of, as on a row.
 import { COPY } from '../../data/tea.js';
+import { picture } from '../../lib/picture.js';
 import Glyph from '../chrome/Glyph.astro';
 
 interface Props { row: any; size?: 'feature' | 'half' | 'small'; heading?: 'h3' | 'h4' }
 const { row, size = 'half', heading = 'h4' } = Astro.props;
 const H = heading;
+const pic = row.image && await picture(row.image.src, 'auto, 360px', { widths: [400] });
 ---
 
 <li class:list={['tea-card', `is-${size}`]}>
   <div class:list={['tea-card-plate', { 'is-icon': !row.image }]}>
     {row.image
-      ? <img src={row.image.src} alt={row.image.alt} width="640" height="360" loading="lazy" decoding="async" />
+      ? <img {...pic} alt={row.image.alt} width="640" height="360" loading="lazy" decoding="async" />
       : row.icon
         ? <img src={row.icon.s256} alt="" width="256" height="256" loading="lazy" decoding="async" />
         : <Glyph name={row.glyph} />}

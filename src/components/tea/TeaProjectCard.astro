@@ -2,6 +2,7 @@
 // A project with its picture (Play and Watch): state chip, name as the one stretched link (its main link, else its
 // write-up, lib/tea.js projectHref), its line, and the write-up below when the main link goes elsewhere.
 import { COPY } from '../../data/tea.js';
+import { picture } from '../../lib/picture.js';
 import { projectHref } from '../../lib/tea.js';
 import Glyph from '../chrome/Glyph.astro';
 
@@ -10,12 +11,13 @@ const { card, size = 'half' } = Astro.props;
 const go = projectHref(card);
 const out = go.external ? { target: '_blank', rel: 'noreferrer noopener' } : {};
 const post = card.posts?.[0];
+const pic = card.picture && await picture(card.picture.src, 'auto, 360px', { widths: [400] });
 ---
 
 <li class:list={['tea-card', `is-${size}`, 'is-project']}>
   <div class:list={['tea-card-plate', { 'is-icon': card.picture?.icon || !card.picture }]}>
     {card.picture
-      ? <img src={card.picture.src} alt={card.picture.alt} width={card.picture.icon ? 256 : 640} height={card.picture.icon ? 256 : 360} loading="lazy" decoding="async" />
+      ? <img {...pic} alt={card.picture.alt} width={card.picture.icon ? 256 : 640} height={card.picture.icon ? 256 : 360} loading="lazy" decoding="async" />
       : <Glyph name="book" />}
   </div>
   <div class="tea-card-body">
