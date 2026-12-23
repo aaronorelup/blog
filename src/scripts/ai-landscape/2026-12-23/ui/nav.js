@@ -18,6 +18,7 @@ export function createNav() {
   return {
     mark(sec) {
       const id = sec ? sec.id : '';
+      bar.dataset.at = id;
       here = links.find((a) => a.hash === `#${id}`) || null;
       last = -1;
       for (const a of links) a.setAttribute('aria-current', String(a === here));

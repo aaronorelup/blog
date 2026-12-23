@@ -3,7 +3,7 @@ export const SITE = 'https://aaronorelup.com/ai-landscape/';
 
 export const COPY = {
   title: 'The AI landscape',
-  description: 'Which AI to open for each job, what it costs and what is inside. Five companies compared, every fact with its source.',
+  description: 'Which AI to open, and why. A walk through the nine layers of an AI and the rooms of Claude, ChatGPT, Gemini, Meta AI and Grok.',
   nav: {
     label: 'Chapters', open: 'Contents', close: 'Close', checked: 'Checked', answers: 'Just the answers', short: 'Answers', sources: 'Sources',
     essays: 'Visual essays', skip: 'Read this as plain text',

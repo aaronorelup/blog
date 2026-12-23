@@ -16,7 +16,7 @@ void main() {
   vec2 P = vW.xz;
   vec2 ib = irisAt();
   float dist = length(P - cameraPosition.xz * 0.15);
-  vec3 base = mix(mix(uNear, uFar, smoothstep(4.0, 34.0, dist)), uWorld, ib.x);
+  vec3 base = mix(mix(uNear, uFar, smoothstep(4.0, 34.0, dist)), uWorld, ib.x), pane = vec3(0.0), hearth = vec3(0.0); float deep = 1.0;
   if (uMats > 0.0 && uKind > 0.5 && uKind < 1.5) {
     // boards laid across the room, each its own shade, with a dark line between them and grain along them
     float wide = 1.7, r = P.y / wide + 0.3, id = floor(r), f = abs(fract(r) - 0.5) * wide, joint = P.x / 13.0 + fract(sin(id * 91.7) * 437.5);
@@ -51,6 +51,12 @@ void main() {
     straw = mix(straw, uEdgeCol * (0.93 + 0.14 * step(0.5, fract(P.y * 4.0)) * fine), cloth * 0.86);
     straw *= 1.0 - 0.3 * seam * (1.0 - cloth);
     base = mix(base, straw, uMats * (1.0 - ib.x));
+    // by night the paper screens at both sides lay their lit panes across the mats, and the middle of the room goes blue
+    vec2 c = vec2(P.x, 19.0 - P.y); float r = length(c), a = abs(atan(c.x, c.y)) - 0.5;
+    vec2 g = abs(fract(vec2(a / 0.0483, (40.0 - r) / 2.6)) - 0.5);
+    float soft = 0.03 + 0.012 * (40.0 - r), lattice = (1.0 - smoothstep(0.44 - soft, 0.46 + soft * 0.4, g.x)) * (1.0 - smoothstep(0.45 - soft, 0.47 + soft * 0.4, g.y));
+    pane = vec3(1.0, 0.56, 0.22) * lattice * smoothstep(-0.02, 0.1, a) * smoothstep(19.0, 39.0, r) * step(r, 40.5) * 0.95 * uMats;
+    deep = mix(1.0, mix(0.2, 1.0, smoothstep(24.0, 39.5, r)), uMats);
   }
   vec3 lit = vec3(1.0);
   vec2 S = -uLight.xz / max(uLight.y, 0.1);
@@ -72,6 +78,7 @@ void main() {
     I *= mix(1.0, uFloorH / cell, gapVis) * amt * (1.0 - t * 0.4);       // a stack pulled apart lets light through: a paler shadow, never a striped one
     lit *= mix(vec3(1.0), uTCol[i] * 0.9 + 0.06, I * 0.86);
     lit *= 1.0 - (1.0 - smoothstep(uHalf * 0.7, uHalf * 1.9, length(P - T))) * 0.14 * amt;
+    if (deep < 1.0) { vec2 e = P - T; float q = 1.0 / (1.0 + dot(e, e) / (uHalf * uHalf * 6.0)); hearth += (uTCol[i] * 0.5 + vec3(0.62, 0.36, 0.14)) * amt * (1.0 - deep) * 1.9 * q * q; }      // a stack of lit glass warms the mats around it
     // a polished floor: mirror the view ray and see whether it meets this caster
     vec2 o = P - T;
     float tb = -dot(o, Rr.xz) / max(dot(Rr.xz, Rr.xz), 1e-5);
@@ -90,7 +97,7 @@ void main() {
   float n = darkAt(vW);
   vec3 night = vec3(0.0030, 0.0036, 0.0050) + glowAt(vW) * (base * 0.75 + 0.05) + refl * F * 0.4 * (0.2 + dot(glowAt(vW), vec3(0.4)));
   float nh = nightAt() * (1.0 - n);
-  if (nh > 0.0) { vec3 g = glowAt(vW); day = mix(day, mix(base, day, 0.45) * (MOON * 1.5 + g * 1.15) + refl * F * (0.3 + dot(g, vec3(0.35))), nh); }
+  if (nh > 0.0) { vec3 g = glowAt(vW), d = mix(base, day, 0.45); day = mix(day, mix(vec3(dot(d, vec3(0.3, 0.55, 0.15))), d, smoothstep(0.2, 1.0, deep) * 0.7 + 0.3) * MOON * 1.5 * deep + d * (g * mix(0.2, 1.15, deep) + pane + hearth) + refl * F * (0.3 + dot(g, vec3(0.35))), nh); }
   vec3 col = mix(day, night, n) + uIrisTint * ib.y * 1.5;
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>

@@ -8,7 +8,7 @@
 .ail-stop [data-ink='voice'] { margin-top: .5em; font: italic 400 clamp(20px, 1.9vw, 27px)/1.2 var(--ail-serif); }
 .ail-stop [data-ink='roman'] { margin-top: .5em; font: 400 clamp(19px, 1.7vw, 25px)/1.22 var(--ail-serif); }
 @media (min-width: 900px) {
-  .ail-gl .ail-stage > .ail-stop, .ail-gl .ail-stage > .ail-mark { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .ail-gl .ail-stage > .ail-stop { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 899px) {
   .ail-gl .ail-stage > .ail-stop { position: absolute; inset: auto 0 0; padding: 0 22px max(26px, env(safe-area-inset-bottom)); }
@@ -17,3 +17,11 @@
 .ail-touch { display: none; }
 .ail-gl .ail-touch { display: block; }
 .ail-gl .ail-spot { position: absolute; left: 0; top: 0; border-radius: 14px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* the small rows, and the lists a scene hangs on its things (what is said, what stands on each floor) */
+.ail-stop [data-ink='label'] { font: 400 clamp(20px, 1.6vw, 26px)/1 var(--ail-display); letter-spacing: .05em; margin-bottom: .35em; }
+.ail-stop [data-ink='price'] { font: 400 clamp(18px, 1.5vw, 23px)/1.24 var(--ail-serif); }
+.ail-stop [data-ink='small'] { margin-top: .5em; font: 600 14px/1.3 var(--ail-ui); }
+.ail-stop :is(.ail-said, .ail-has) { margin-top: .5em; font: 400 clamp(17px, 1.5vw, 22px)/1.28 var(--ail-serif); }
+.ail-stop .ail-said { display: flex; flex-wrap: wrap; gap: .1em 1.1em; font-style: italic; }
+.ail-stop .ail-has i { color: var(--ail-second, #B4532A); }
+.ail-gl .ail-stage > .ail-mark { display: none; }              /* in the scene the mark is on the stack itself */

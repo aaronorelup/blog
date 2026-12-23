@@ -8,7 +8,7 @@ const COME_IN = 1.5;                              // seconds the doors take, onc
 export function create(ctx, el, sec) {
   const { rig, row, house, studio } = ctx;
   let age = ctx.reduced || window.scrollY > 40 ? 99 : -0.35;
-  const near = ctx.phone ? { pos: [-0.5, 2.6, 33], look: [-0.5, 2.3, 0], fov: 24, fit: 24.4, cy: 0.27 } : { pos: [-3.2, 4.1, 33], look: [-0.9, 3.55, 0], fov: 24, fit: 25.5 };
+  const near = ctx.phone ? { pos: [-0.6, 4.4, 33], look: [-0.1, 2.0, 0], fov: 24, fit: 22.6, cy: 0.42 } : { pos: [-3.2, 4.1, 33], look: [-0.9, 3.55, 0], fov: 24, fit: 25.5 };
   const far = { ...near, pos: [near.pos[0] * 2.6, near.pos[1] + 1.4, near.pos[2] + 9] };
   const walk = createWalk(ctx, el, sec, [{ cam: () => near, note: { x: 0.2, y: 0.115, w: 0.36, depth: 40, order: -4 } }], { to: () => rig.stops.row, arc: false });
   const branch = house.prop('branch', { w: 8.6, pivot: [1, 0], sway: 0.012, order: 12 });

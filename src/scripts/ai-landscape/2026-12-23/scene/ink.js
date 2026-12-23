@@ -56,7 +56,7 @@ export function createInk(ctx) {
   }
 
   const ink = {
-    faces: FACES,
+    faces: FACES, notes,
     // rows: [{ t, face, size?, w?, gap? }] or an element holding [data-ink] rows. spec: { x, y, w, depth, align, turn, plane }
     //   x, y      where its top left (or its right, or its middle, by align) stands in the window at its stop, 0 to 1
     //   w         the width of a line, in window widths
@@ -126,11 +126,13 @@ export function createInk(ctx) {
         if (!stopRef) return note;
         draw();
         const p = ctx.rig.pose(typeof stopRef === 'function' ? stopRef() : stopRef), at = s.at && s.at();
-        const far = at ? new Vector3().subVectors(p.look, p.pos).normalize().dot(new Vector3().subVectors(at, p.pos)) : s.depth;
-        const H = 2 * far * Math.tan((p.fov * Math.PI) / 360), W = H * ctx.camera.aspect;
         const f = new Vector3().subVectors(p.look, p.pos).normalize(), r = new Vector3().crossVectors(f, new Vector3(0, 1, 0)).normalize(), u = new Vector3().crossVectors(r, f);
-        const top = s.valign === 'bottom' ? s.y - note.h : s.valign === 'middle' ? s.y - note.h / 2 : s.y;
-        group.position.copy(p.pos).addScaledVector(f, s.depth).addScaledVector(r, (s.x - p.cx) * W).addScaledVector(u, -(top - p.cy) * H);
+        const top = s.valign === 'bottom' ? s.y - note.h : s.valign === 'middle' ? s.y - note.h / 2 : s.y, tall = 2 * Math.tan((p.fov * Math.PI) / 360);
+        // a note whose last line would stand under the floor comes nearer, along the line of sight, until it clears it
+        const fall = f.y - u.y * (top + note.h + 0.015 - p.cy) * tall, clear = fall < 0 && s.depthTest !== false ? (p.pos.y - 0.3) / -fall : Infinity;
+        const depth = Math.min(s.depth, Math.max(3, clear)), far = at ? f.dot(new Vector3().subVectors(at, p.pos)) : depth;
+        const H = tall * far, W = H * ctx.camera.aspect;
+        group.position.copy(p.pos).addScaledVector(f, depth).addScaledVector(r, (s.x - p.cx) * W).addScaledVector(u, -(top - p.cy) * H);
         if (at) group.position.copy(at).addScaledVector(u, (note.h / 2) * H);
         if (s.plane === 'wall') group.quaternion.setFromAxisAngle(new Vector3(0, 1, 0), s.turn);
         else group.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(r, u, f.clone().negate())).multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), s.turn));

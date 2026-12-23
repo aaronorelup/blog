@@ -9,7 +9,7 @@ const mark = (id) => world(id).marks.icon;
 const rows = CHAPTERS.flatMap((c) => (c === 'rooms' ? FIVE.map((f) => ({ id: f.id, name: f.brand, mark: mark(f.id) })) : [{ id: c[0], name: c[1] }]));
 ---
 <a class="ail-skip" href="#ail-main" data-ail-text>{WORDS.skip}</a>
-<header class="ail-bar">
+<header class="ail-bar" data-at="top">
   <h1><a href="#top">{WORDS.title}</a> <time datetime={DATE}>{day(DATE)}</time></h1>
   <button type="button" class="ail-bar__menu" aria-expanded="false" aria-controls="ail-nav"><span data-now>{WORDS.menu}</span></button>
   <nav class="ail-nav" id="ail-nav" aria-label={WORDS.chapters}>

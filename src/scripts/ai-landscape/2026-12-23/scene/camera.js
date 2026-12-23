@@ -37,7 +37,7 @@ export function createRig(ctx) {
 
   const rig = {
     camera, stops: STOPS, cur,
-    yaw: 0.1, pitch: 0.04,                    // how far the pointer may swing it, in radians
+    yaw: 0.08, pitch: 0.035,                    // how far the pointer may swing it, in radians
     nudge: 0,                                   // -1..1, from the guide
     push: null,                                 // { point: Vector3, k: 0..1 } while a floor is pushed in on
     phone: ctx.phone,
@@ -84,7 +84,7 @@ export function createRig(ctx) {
       want.pos.copy(want.look).addScaledVector(a, width / (2 * Math.tan(fov * RAD / 2)));
       want.fov = fov; want.fit = lerp(A.fit, B.fit, e); want.cx = 0.5; want.cy = lerp(A.cy, B.cy, e);
     },
-    reset() { rig.yaw = 0.1; rig.pitch = 0.04; rig.push = null; },
+    reset() { rig.yaw = 0.08; rig.pitch = 0.035; rig.push = null; },
     // Jump to the wanted pose with no easing (first frame, reduced motion, a cut).
     cut() { first = true; },
     resize(w, h) { size.w = w; size.h = h; camera.aspect = w / h; },
