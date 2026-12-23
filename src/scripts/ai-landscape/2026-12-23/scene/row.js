@@ -29,7 +29,7 @@ export function createRow(ctx) {
     tower.shadow = pale(owner(id).prism ? owner(id).prism[2] : owner(id).glass);
     scene.add(tower.group);
 
-    // the lid plate: the official mark on its plate. It never tilts: it is always turned to the camera
+    // the lid plate: the official mark on its plate, turned to the camera over the stack, or stuck flat to its front
     const plate = new Mesh(new PlaneGeometry(1, 1), mats.paper(null, { side: 0, blended: true, self: true }));
     plate.visible = false; plate.renderOrder = 8;
     scene.add(plate);
@@ -152,7 +152,11 @@ export function createRow(ctx) {
         lid.mesh.quaternion.copy(cam.quaternion);
         lid.mesh.position.set(tw.x + tw.shift + lid.dx, tw.height + tw.lift + 0.02 + lid.lift * (lid.size * 0.5 + 0.42), tw.z);
         // or, with a figure on the lid, a small plaque on the stack's own front
-        if (lid.front) lid.mesh.position.set(tw.x + tw.shift, tw.height * 0.52 + tw.lift, tw.z + FLOOR.w / 2 + 0.08);
+        // (a label stuck to the glass: it lies flat on that face, so no corner of it ever sinks into a slab)
+        if (lid.front) {
+          lid.mesh.quaternion.copy(tw.group.quaternion);
+          lid.mesh.position.set(0, 0, FLOOR.w / 2 + 0.03).applyQuaternion(tw.group.quaternion).add(b.set(tw.x + tw.shift, tw.height * 0.52 + tw.lift, tw.z));
+        }
         const depth = a.copy(lid.mesh.position).sub(cam.position).dot(cam.getWorldDirection(b));
         lid.px = (full * window.innerHeight) / (2 * Math.max(0.1, depth) * Math.tan((cam.fov * Math.PI) / 360));
         const cut = tw.side < 0 && (mats.irisOpen || 0) > 0.02;
