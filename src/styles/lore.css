@@ -47,7 +47,7 @@
   --warm-ink: #8e5c00;
   --t-steel: #4b6076;
   --t-fact: #3a3a42;
-  --t-egg: #9c6400;
+  --t-egg: #935e00;
   --t-running: #2b6592;
   --t-idea: #6a4cb2;
   --t-open: #b2462a;
@@ -118,6 +118,7 @@
 .lo-nav a:hover { color: var(--pc-strong); border-color: var(--pc-soft); }
 .lo-nav a[aria-current='page'] { color: #1a1408; background: var(--warm); border-color: var(--warm); font-weight: 600; }
 .lo-nav b { font-weight: 400; opacity: 0.85; margin-left: 4px; font-family: var(--mono); font-size: 11.5px; }
+:root[data-mode='day'] .lo-nav b { opacity: 1; }
 @media (min-width: 900px) {
   .lo-nav { flex-wrap: wrap; overflow: visible; margin: 0 0 30px; padding: 0; -webkit-mask-image: none; mask-image: none; }
 }

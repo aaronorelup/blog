@@ -82,7 +82,7 @@ ao-shots li img {
 }
 ao-shots li.is-current { color: var(--pc-strong); }
 ao-shots li.is-current img { border-color: var(--pc-head); box-shadow: 0 0 0 1px var(--pc-head); }
-ao-shots li.is-current .ao-shots-at { color: var(--pc-head); }
+ao-shots li.is-current .ao-shots-at { color: var(--pc-lit, var(--pc-head)); }
 ao-shots img { transition: border-color 180ms cubic-bezier(.4,0,.2,1); }
 ao-shots figcaption { margin-top: 6px; }
 @media (max-width: 640px) {

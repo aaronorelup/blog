@@ -112,3 +112,6 @@
 .pc-home:hover { color: var(--pc-head) !important; }
 .pc-foot:hover { color: var(--pc-accent) !important; }
 .pc-link-accent:hover { color: var(--pc-strong) !important; }
+
+/* Without JavaScript these would do nothing when pressed. */
+@media (scripting: none) { :root :is(.mode-toggle, .ledger-copy) { display: none; } }
