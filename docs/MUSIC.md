@@ -50,6 +50,12 @@ The house style, so rooms belong to one building. References: the Keep Warm cove
 The title stands on that empty third. When the painting's own empty part is narrower, give the room a smaller `--copy`
 in `src/styles/house.css`.
 
+## Staying in a room
+
+The four corners in the player fill the window with the painting of the song that plays, down to the player
+(`src/scripts/house/stay.js`). When the next set starts the window moves to its room, the screen stays awake, and Escape
+leaves. It needs nothing from you: a room without a painting shows the empty flat.
+
 ## What it may cost
 
 No audio is asked for before somebody presses something. Only paintings near the window load, each under about 120 KB.

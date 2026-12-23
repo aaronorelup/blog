@@ -80,3 +80,29 @@ test('music-10 · a set heard to its end moves the clock, and one of them brings
   await expect(page.locator('.house-clock')).toHaveText('2:01');
   await expect(page.locator('.no-floor p')).toHaveText('The fourth floor is back. Somebody saved it for you.');
 });
+
+test('music-11 · staying fills the window with the room that plays and follows the next song', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/music/');
+  const say = (file) => page.evaluate((f) => document.querySelector('[data-panel-view="music"]')
+    .dispatchEvent(new CustomEvent('mu:sync', { detail: { file: f, playing: true } })), file);
+  await page.locator('#keep-warm .part').nth(2).click();
+  await say('/media/music/keep-warm.mp3');
+  const stay = page.locator('.mu-stay-here');
+  await stay.click();
+  await expect(stay).toHaveAttribute('aria-pressed', 'true');
+  const room = page.locator('.view.is-stay');
+  await expect(room).toHaveAttribute('data-stage', 'kitchen');
+  await expect(page.locator('.house')).toHaveJSProperty('inert', true);
+  const box = await room.boundingBox(), dock = await page.locator('.mu-player').boundingBox();
+  expect(box.width).toBeCloseTo(page.viewportSize().width, 0);
+  expect(Math.abs(box.y + box.height - dock.y)).toBeLessThan(2);
+  await say('/media/music/hold-that-floor.mp3');
+  await expect(room).toHaveCount(1);
+  await expect(room).toHaveAttribute('data-stage', 'landing');
+  await page.keyboard.press('Escape');
+  await expect(room).toHaveCount(0);
+  await expect(stay).toBeFocused();
+  await expect(page.locator('#hold-that-floor')).toBeInViewport();
+  await expect(page.locator('.house')).toHaveJSProperty('inert', false);
+});

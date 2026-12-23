@@ -342,6 +342,7 @@ the recording.
 | Listening at the walls plays a room's clip, names it, and Open the door starts the recording where the clip was. Choosing any song ends the listening. | `.ear`, `house/walls.js` | music-8 |
 | The directory lists every recording from the page's own buttons, filters without accents and plays the one chosen. | `.open-directory`, `house/directory.js` | music-9 |
 | A set heard to its end moves the roof clock a minute, and Please Take a Number brings back the fourth floor. | `house/night.js`, `localStorage ao:building` | music-10 |
+| Stay in this room fills the window with the painting of the song that plays and follows the next song to its room. | `house/stay.js` | music-11 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to

@@ -8,6 +8,7 @@ import { night } from './night.js';
 import { props } from './props.js';
 import { draw } from './skyline.js';
 import { stages } from './stages.js';
+import { stay } from './stay.js';
 import { walls } from './walls.js';
 
 const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
@@ -69,7 +70,7 @@ export function mount(root) {
   hearing.querySelector('.leave').addEventListener('click', () => { wall.stop(); ear.focus({ preventScroll: true }); });
 
   // ---- the lights ----
-  const lights = calm ? { wake() {}, end() {} } : stages(house, scroller, (view) => {
+  const lights = calm ? { wake() {}, hold() {}, end() {} } : stages(house, scroller, (view) => {
     if (on.playing && room?.view === view) return Object.assign(sample(levels, second()), { strength: 1 });
     const at = wall.on && wall.best?.view === view && wall.at(wall.best);
     return at ? Object.assign(sample(load(at.file), at.t), { strength: .6 }) : null;
@@ -79,6 +80,7 @@ export function mount(root) {
   const tapes = lobby(house, ask, plain);
   const slider = dock.querySelector('input'), canvas = dock.querySelector('canvas');
   const paper = night(house, dock);
+  const seat = stay(house, dock, dock.querySelector('.mu-stay-here'), lights.hold);
   function paint() {
     if (!room) return;
     const t = second(), part = partAt(t);
@@ -106,7 +108,7 @@ export function mount(root) {
       if (room.view) props(room.view, null);
     }
     const link = links.get(file);
-    if (!link) { room = null; return; }
+    if (!link) { room = null; seat.room(null); return; }
     const door = link.closest('.mu-set, .flat, .window, .floor');
     const parts = [...(link.closest('.mu-set')?.querySelectorAll('.part') ?? [])]
       .map((el) => ({ el, at: Number(el.dataset.at), end: Number(el.dataset.end), name: el.dataset.name }));
@@ -117,6 +119,7 @@ export function mount(root) {
     dock.querySelector('.mu-where').hash = link.closest('[id]').id;
     levels = calm ? null : load(file);
     for (const el of [room.view, door]) el?.classList.add('is-on');
+    seat.room(room.view);
     paper.enter(link.closest('.mu-set'));
   }
   const sync = ({ detail }) => {
@@ -156,7 +159,7 @@ export function mount(root) {
     b.hidden = false;
     b.addEventListener('click', () => board.open(on.file));
   }
-  const ends = [elevator(house, scroller, () => board.open(on.file)), cinema(house, calm), paper.end, wall.end, lights.end];
+  const ends = [elevator(house, scroller, () => board.open(on.file)), cinema(house, calm), paper.end, seat.end, wall.end, lights.end];
   return () => {
     clearTimeout(beat);
     street.disconnect();

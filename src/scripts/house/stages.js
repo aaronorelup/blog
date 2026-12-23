@@ -15,6 +15,7 @@ export function stages(house, scroller, levelsOf) {
   let scale = Math.min(2, devicePixelRatio || 1);
   let frame = 0, last = 0, slow = 0, still = !gl, moved = 0;
   const pointer = [0, 0];
+  let held = null;     // the room somebody stays in: lifted out of the scroller, so no observer sees it
 
   function hopsOf(hops) {
     const out = new Float32Array(16);
@@ -26,6 +27,7 @@ export function stages(house, scroller, levelsOf) {
     if (s.set || s.hanging || !gl) return;
     s.hanging = true;
     try {
+      await null; // a picture that was just given another size says so first
       const img = s.view.querySelector('picture img');
       if (!img.complete) await new Promise((ok) => { img.onload = img.onerror = ok; });
       const bitmap = (url) => fetch(url).then((r) => r.blob()).then((b) => createImageBitmap(b));
@@ -54,13 +56,13 @@ export function stages(house, scroller, levelsOf) {
   const near = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const s = byView.get(e.target);
-      s.seen = e.isIntersecting;
+      s.seen = e.isIntersecting || s === held;
       if (s.seen) hang(s); else drop(s);
     }
     wake();
   }, { root: scroller, rootMargin: '120px 0px' });
   const lit = new IntersectionObserver((entries) => {
-    for (const e of entries) e.target.classList.toggle('lit', e.intersectionRatio > .34 || e.intersectionRect.height > scroller.clientHeight * .4);
+    for (const e of entries) e.target.classList.toggle('lit', e.target === held?.view || e.intersectionRatio > .34 || e.intersectionRect.height > scroller.clientHeight * .4);
   }, { root: scroller, threshold: [0, .2, .35, .5, .7] });
   for (const { view } of list) { near.observe(view); lit.observe(view); }
   house.classList.add('js-lights');
@@ -70,7 +72,7 @@ export function stages(house, scroller, levelsOf) {
   function tick(now) {
     frame = 0;
     if (gl.lost) return stop();
-    const awake = list.filter((s) => s.set);
+    const awake = list.filter((s) => s.set && (!held || s === held));
     const music = awake.some((s) => levelsOf(s.view));
     const moving = now - moved < 700;
     if (!awake.length || (!music && !moving && awake.every((s) => s.on < .01))) return;
@@ -131,6 +133,16 @@ export function stages(house, scroller, levelsOf) {
   }
   return {
     wake,
+    hold(view) {
+      const before = held;
+      held = byView.get(view) ?? null;
+      if (before && before !== held) for (const o of [near, lit]) { o.unobserve(before.view); o.observe(before.view); }
+      if (!held || still) return;
+      held.seen = true;
+      held.view.classList.add('lit');
+      drop(held);
+      hang(held);
+    },
     end() {
       near.disconnect();
       lit.disconnect();
