@@ -4,6 +4,7 @@ import statsPages from './scripts/build/stats-pages.mjs';
 import devStatsFixture from './scripts/build/dev-stats-fixture.mjs';
 import loreThumbs from './scripts/lore-thumbs.mjs';
 import media from './scripts/media/integration.mjs';
+import inlineCss from './scripts/build/inline-css.mjs';
 import pagefind from './scripts/build/pagefind.mjs';
 import verifyDist from './scripts/build/verify-dist.mjs';
 import glsl from './scripts/build/glsl.mjs';
@@ -29,7 +30,8 @@ if (ciBranch && ciBranch !== 'main') {
 export default defineConfig({
   site: 'https://aaronorelup.com',
   publicDir,
-  // Every stylesheet is a <link>, never inlined: a file the homepage overlay can adopt from a fetched page.
+  // Astro links every stylesheet; inlineCss() below writes them all into the pages, each under its file's name, which
+  // the homepage overlay needs (Astro's own inlining drops the name).
   build: { inlineStylesheets: 'never' },
   // Whitespace between inline elements kept as one space (the default, 'jsx', drops it).
   compressHTML: true,
@@ -37,8 +39,9 @@ export default defineConfig({
   // loreThumbs: small copies of the lore course's pictures for its index cards (scripts/lore-thumbs.mjs).
   // media: no video or audio in public/ outside courses/, nothing over 25 MiB (docs/MEDIA.md).
   // pagefind: the ledger's words index, dist/pagefind/ (scripts/build/pagefind.mjs).
+  // inlineCss: each page's stylesheets in its head, no trip of their own before first paint (scripts/build/inline-css.mjs).
   // verifyDist: the frozen contracts over dist/, last so every file is written (scripts/build/verify-dist.mjs).
-  integrations: [statsPages(), loreThumbs(), media(), pagefind(), verifyDist()],
+  integrations: [statsPages(), loreThumbs(), media(), pagefind(), inlineCss(), verifyDist()],
   markdown: {
     // Both themes, emitted as CSS custom properties rather than a baked-in
     // background — prose.css picks one based on the day/night mode. A single

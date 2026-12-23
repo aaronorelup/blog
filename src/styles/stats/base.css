@@ -134,9 +134,7 @@
   top: -34px;
   z-index: 5;
   padding: 0;
-  background: var(--pc-bg);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(var(--pc-bg), var(--pc-bg)), var(--pc-page);   /* opaque: no blur to redraw at every scrolled frame */
   /* full bleed without widening anything: a spread shadow paints the bar's background out to
      the panel's edges (shadows never add scrollable overflow), and clip-path keeps it one bar
      tall. When stuck, a second shadow one pixel lower is the hairline. */

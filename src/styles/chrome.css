@@ -79,11 +79,12 @@
   .pc-bar-foot .pc-bar-row { row-gap: 5px; }
 }
 
-/* The day/night switch (chrome/ModeToggle.astro): the knob and its icon follow data-mode. */
+/* The day/night switch (chrome/ModeToggle.astro): the knob and its icon follow data-mode. Its ground is the
+   panel's, 96% opaque: a backdrop blur behind it would be drawn again at every scrolled frame, and not be seen. */
 .mode-toggle {
   position: fixed; top: 20px; right: 22px; z-index: var(--z-toggle); box-sizing: border-box; width: 72px;
   height: 36px; flex: none; padding: 0; border: 2px solid var(--pc-line2); border-radius: var(--radius-pill);
-  background: var(--pc-bg); cursor: pointer; backdrop-filter: blur(6px);
+  background: var(--pc-bg); cursor: pointer;
   transition: background 300ms ease, border-color 300ms ease;
 }
 .mode-knob {

@@ -1,8 +1,9 @@
-// views.css (the ledger, search, projects, about and research rules) is linked only by the pages that show those views
-// and the homepage; a post page links site.css alone, which is what keeps its weight down. Over the dist/ the last
-// npm run build wrote: the homepage links views.css, every page that links it does so after site.css, and no other
-// page that links site.css has an element a views.css rule styles (all of a selector's classes on the page; what a
+// views.css (the ledger, search, projects, about and research rules) is carried only by the pages that show those views
+// and the homepage; a post page carries site.css alone, which is what keeps its weight down. Over the dist/ the last
+// npm run build wrote: the homepage carries views.css, every page that has it has it after site.css, and no other
+// page with site.css has an element a views.css rule styles (all of a selector's classes on the page; what a
 // script adds later is not seen). A hit means the rule belongs in parts.css, or the page should import views.css.
+// A page's sheets are the <style data-href> of its head (scripts/build/inline-css.mjs), none left a <link>.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +36,7 @@ function selectors(css) {
   return out;
 }
 
-const sheetsOf = (html) => [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+const sheetsOf = (html) => [...html.matchAll(/<style data-href="([^"]+)"/g)].map((m) => m[1]);
 const classesOf = (html) => new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
 
 test('selectors() reads each selector and the classes it needs', () => {
@@ -45,7 +46,7 @@ test('selectors() reads each selector and the classes it needs', () => {
     ['.d:not(.e, .f) > i', ['d']], ['mark.hl', ['hl']]]);
 });
 
-test('a post page links site.css alone; views.css is linked after it, by the homepage and the views that use it', (t) => {
+test('a post page carries site.css alone; views.css comes after it, on the homepage and the views that use it', (t) => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   const read = (rel) => fs.readFileSync(path.join(dist, rel), 'utf8');
   if (!fs.existsSync(path.join(dist, 'ledger', 'index.html'))) return t.skip('no build: run npm run build first');
@@ -53,9 +54,9 @@ test('a post page links site.css alone; views.css is linked after it, by the hom
     .find((e) => e.isDirectory() && fs.existsSync(path.join(dist, 'ledger', e.name, 'index.html'))).name;
   const site = sheetsOf(read(`ledger/${post}/index.html`));
   const views = sheetsOf(read('ledger/index.html')).filter((h) => !site.includes(h));
-  assert.equal(site.length, 1, `a post page links one stylesheet, site.css: ${site}`);
-  assert.equal(views.length, 1, `/ledger/ links one more, views.css: ${views}`);
-  assert.ok(sheetsOf(read('index.html')).includes(views[0]), 'the homepage links views.css, so its overlay adopts none');
+  assert.equal(site.length, 1, `a post page carries one stylesheet, site.css: ${site}`);
+  assert.equal(views.length, 1, `/ledger/ carries one more, views.css: ${views}`);
+  assert.ok(sheetsOf(read('index.html')).includes(views[0]), 'the homepage carries views.css, so its overlay adopts none');
 
   const rules = [...fs.readFileSync(path.join(root, 'src/styles/views.css'), 'utf8').matchAll(/@import '\.\/([\w-]+\.css)'/g)].map((m) => m[1])
     .flatMap((f) => selectors(fs.readFileSync(path.join(root, 'src/styles', f), 'utf8')).map((s) => ({ ...s, file: f })))
@@ -65,15 +66,16 @@ test('a post page links site.css alone; views.css is linked after it, by the hom
   const stray = [];
   for (const file of walk(dist).filter((f) => f.endsWith('.html'))) {
     const html = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(html, /<link rel="stylesheet" href="\/_astro\//, `${path.relative(dist, file)} still waits for a stylesheet`);
     const sheets = sheetsOf(html);
     if (!sheets.includes(site[0])) continue;
     const rel = path.relative(dist, file).replace(/\\/g, '/');
     if (sheets.includes(views[0])) {
-      assert.ok(sheets.indexOf(views[0]) > sheets.indexOf(site[0]), `${rel} links views.css before site.css`);
+      assert.ok(sheets.indexOf(views[0]) > sheets.indexOf(site[0]), `${rel} has views.css before site.css`);
       continue;
     }
     const has = classesOf(html);
     for (const r of rules) if (r.classes.every((c) => has.has(c))) stray.push(`${rel}: ${r.file} ${r.sel}`);
   }
-  assert.deepEqual(stray, [], 'pages that use a views.css rule without linking it');
+  assert.deepEqual(stray, [], 'pages that use a views.css rule without carrying it');
 });

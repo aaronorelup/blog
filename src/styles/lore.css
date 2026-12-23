@@ -181,8 +181,7 @@
 .lo-legend {
   /* #panel-scroll has 34px of top padding (PanelChrome), and a sticky box keeps clear of it: -34px puts it flush */
   position: sticky; top: -34px; z-index: 5; margin: 0 -18px 26px; padding: 9px 18px 9px;
-  background: color-mix(in srgb, var(--pc-bg) 94%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: linear-gradient(var(--pc-bg), var(--pc-bg)), var(--pc-page);   /* opaque: no blur to redraw at every scrolled frame */
   border-bottom: 1px solid var(--pc-line);
 }
 @media (min-width: 900px) { .lo-legend { margin: 0 0 30px; padding: 10px 0; } }
@@ -380,7 +379,6 @@
   display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px;
   font: 700 10px/1 Karla, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
   background: rgba(10, 11, 16, 0.82); color: #f2e7d5; border: 1px solid rgba(242, 231, 213, 0.35);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
 .ibadge.is-steel { color: #dfe7f0; border: 3px double #cfd8e3; padding: 2px 7px; }
 .ibadge.is-placeholder { color: #ffc870; border: 1.5px dashed #ffc870; background: rgba(10, 11, 16, 0.88); }
