@@ -1,7 +1,7 @@
 // The post page (src/components/post/, src/scripts/views/post.js, src/scripts/post/): the short version, the
 // contents list, folded details and deep links, Read next, older and newer, the byline, the share card, the RSS
-// categories, pictures and components holding their place, Reload and Back keeping the reader's place, and the Copy button on code
-// blocks. INVENTORY rows post-*.
+// categories, pictures and components holding their place, Reload and Back keeping the reader's place, and the Copy
+// button on code blocks. INVENTORY rows post-*.
 import fs from 'node:fs';
 import matter from 'gray-matter';
 import sharp from 'sharp';

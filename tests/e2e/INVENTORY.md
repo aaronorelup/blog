@@ -439,6 +439,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | A post link on `/stats` opens its card (`stats.astro` imports `cards/hover.js`) | ledger-13 (desktop) |
 | RSS: one item per listed post, guid = the post URL | pages-1 |
 | `/version.json`'s shape | pages-2 |
+| The first Space, Page Down, End or arrow scrolls a panel page (`#panel-scroll`) before anything was clicked (`scripts/keys.js`); a key typed in a field stays there | pages-12 (desktop) |
 | `/stats` draws the snapshot (`/api/stats` 200) | pages-3 |
 | `/stats` says the numbers aren't connected (503) | pages-4 |
 | The doorway's sort counts each pile up as its dots land, every frame, in its own text node: over the whole sort (watched from the page's first script, since the sort can start as the page loads) the pile buttons never have a node replaced (listen-5), and their figures change | pages-6 |
@@ -447,7 +448,6 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | `/now` shows the newest snapshot of `src/content/now/`, lit in the nav; its History links every snapshot by date, newest first; each `/now/<date>/` shows that snapshot, marks its own row unlinked and points back to `/now` | pages-8 |
 | The note for agents (`chrome/AgentNote.astro`) on `/`, `/ledger/` and a post: an HTML comment first in `<body>` and one `.ao-agent`, `aria-hidden`, at most 1×1 px, nothing focusable in it, never hidden by `display` or `visibility`, outside every `[data-panel-view]`, article and search body; the overlay never mounts a fetched page's (overlay-2) | pages-9 |
 | `/llms.txt` names every listed post's Markdown twin (the live notebook by its page); a post's head links its `.md` twin and `/llms.txt`, and the twin is that post | pages-10 |
-| The first Space, Page Down, End or arrow scrolls a panel page (`#panel-scroll`) before anything was clicked (`scripts/keys.js`); a key typed in a field stays there | pages-11 (desktop) |
 
 ## The post page (`post.spec.mjs`)
 
