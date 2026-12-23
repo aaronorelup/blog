@@ -1,0 +1,24 @@
+---
+// The player at the foot of the page. music-footer.js runs it; the skyline behind the slider is the song's own
+// loudness, and its windows light up as far as you have heard (scripts/house/skyline.js).
+---
+<aside class="mu-player" hidden aria-label="Now playing">
+  <audio preload="none"></audio>
+  <div class="slip" hidden></div>
+  <div class="mu-deck">
+    <a class="mu-where" href="#roof" aria-label="Go to the room that is playing"><img alt="" width="52" height="52" /></a>
+    <div class="mu-name"><strong aria-live="polite"></strong><span class="mu-part"></span></div>
+    <div class="mu-controls">
+      <button class="mu-unmute" hidden aria-label="Unmute" title="Unmute"><svg viewBox="0 0 20 20"><path d="M1 7h4l5-4v14l-5-4H1zM12 8l1-1 2 2 2-2 1 1-2 2 2 2-1 1-2-2-2 2-1-1 2-2z" /></svg></button>
+      <button aria-label="Previous track" data-step="-1"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3L6 10l11 7Z" /></svg></button>
+      <button aria-label="Play" class="mu-toggle"><span class="mu-glyph"></span></button>
+      <button aria-label="Next track" data-step="1"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7Z" /></svg></button>
+    </div>
+    <div class="mu-seek">
+      <time>0:00</time>
+      <div class="skyline"><canvas aria-hidden="true"></canvas><input type="range" aria-label="Seek" min="0" step=".1" value="0" /></div>
+      <time></time>
+    </div>
+    <button aria-label="Close player" class="mu-stop">×</button>
+  </div>
+</aside>

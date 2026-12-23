@@ -1,9 +1,16 @@
 ---
-// Stream links still work without scripting. The music view promotes them to controls.
-const { track, label, number } = Astro.props;
+// Stream links still work without scripting. The music view promotes them to controls. data-clip is what the
+// neighbours hear of it through the wall, data-sky its loudness as a skyline (src/data/music-pressed.json).
+import pressed from '../../data/music-pressed.json';
+import { clipUrl } from '../../lib/music/tracks.js';
+
+const { track, label, number, class: extra } = Astro.props;
+const { sky, clips } = pressed[track.audio] ?? {};
 ---
-<a class="mu-play" href={track.audio} data-title={track.title}
-  data-cover={track.art || '/labs/strange-signals/media/music/racer.webp'} aria-label={'Play ' + track.title}>
+<a class:list={['mu-play', extra]} href={track.audio} data-title={track.title}
+  data-cover={track.art || '/labs/strange-signals/media/music/racer.webp'} aria-label={'Play ' + track.title}
+  data-sky={sky} data-clip={clips && !track.movements ? clipUrl(track, clips, 0) : undefined}
+  data-from={clips && !track.movements ? clips[0] : undefined}>
   {number && <span class="mu-index">{number}</span>}
   <span class="mu-glyph" aria-hidden="true"></span>
   {label && <span class="mu-label">{label}</span>}

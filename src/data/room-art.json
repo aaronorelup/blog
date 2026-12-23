@@ -1,0 +1,20 @@
+{
+  "boiler": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#172925","depth":true},
+  "class": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5d5443","depth":true},
+  "cold-room": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5e5057","depth":true},
+  "garage": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#212433","depth":true},
+  "hall": {"ratio":1.5059,"large":1100,"small":760,"wall":"#333846","depth":true},
+  "hotel": {"ratio":1.5059,"large":1100,"small":760,"wall":"#462a2f","depth":true},
+  "kitchen": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#1f2f54","depth":true},
+  "landing": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#0d2d34","depth":true},
+  "lobby": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#31382a","depth":true},
+  "roof": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#3e4059","depth":true},
+  "roof-day": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#ddba98","depth":true},
+  "screening": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#441924","depth":true},
+  "seats": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#131724","depth":true},
+  "station": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#461d15","depth":true},
+  "studio": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#32152e","depth":true},
+  "study": {"ratio":1.5059,"large":1100,"small":760,"wall":"#7e4428","depth":true},
+  "tickets": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#142245","depth":true},
+  "vacant": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#353f56","depth":true}
+}

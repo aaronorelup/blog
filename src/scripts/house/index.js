@@ -1,0 +1,167 @@
+// The building on the music page, once a reader's browser can run it: lights that follow the music, thin walls, an
+// elevator, a street for a slider and neighbours who write notes. What plays belongs to music-footer.js; the two talk
+// through mu:sync and mu:tick (what is on), mu:play (please play this, from here) and mu:hello (what did I miss).
+import { directory } from './directory.js';
+import { cinema, elevator, lobby } from './floors.js';
+import { load, sample } from './levels.js';
+import { night } from './night.js';
+import { props } from './props.js';
+import { draw } from './skyline.js';
+import { stages } from './stages.js';
+import { walls } from './walls.js';
+
+const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+
+export function mount(root) {
+  const house = root.querySelector('.house');
+  const scroller = root.closest('.pc-scroll') ?? document.scrollingElement;
+  const dock = document.querySelector('.mu-player');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData === true;
+  const ask = (file, t) => root.dispatchEvent(new CustomEvent('mu:play', { detail: { file, t } }));
+  const links = new Map([...house.querySelectorAll('.mu-play')].map((a) => [a.pathname, a]));
+  const on = { file: null, playing: false, t: 0, at: 0, duration: 1 };   // the recording in the dock
+  let room = null;     // { link, door, view, parts, marks, sky } of that recording
+  let levels = null;
+  let beat = 0;
+
+  const second = () => (on.playing ? Math.min(on.t + (performance.now() - on.at) / 1000, on.t + .6) : on.t);
+  const partAt = (t) => { let i = room.parts.length - 1; while (i > 0 && t < room.parts[i].at) i--; return i; };
+
+  // ---- the walls ----
+  const doors = [...house.querySelectorAll('.mu-set, .flat, .window, #tapes .room, #race .room, #music-box .room')].map((el, at) => ({
+    el, at, view: el.querySelector('.view') ?? el,
+    clips: [...el.querySelectorAll('[data-clip]')].map((a) => ({
+      el: a, url: a.dataset.clip, from: Number(a.dataset.from), file: a.pathname, name: a.dataset.name ?? a.dataset.title,
+      length: a.dataset.name ? 8.6 : 12.6,
+    })),
+  })).filter((d) => d.clips.length);
+  const ear = house.querySelector('.ear');
+  const hearing = document.createElement('div');
+  hearing.className = 'hearing';
+  hearing.hidden = true;
+  hearing.innerHTML = '<p><small>Through the wall</small><b></b></p><button type="button" class="door">Open the door</button><button type="button" class="leave" aria-label="Stop listening">×</button>';
+  house.append(hearing);
+  let through = null;
+  const wall = walls({
+    doors, scroller, join: ask,
+    onHear(what) {
+      through?.door.el.classList.remove('is-heard');
+      through?.clip?.el.classList.remove('is-heard');
+      through = what;
+      ear.setAttribute('aria-pressed', String(wall.on));
+      ear.querySelector('span').textContent = wall.on ? 'Stop listening' : 'Listen at the walls';
+      hearing.hidden = !wall.on;
+      hearing.querySelector('b').textContent = what?.clip?.name ?? 'Somebody is humming';
+      hearing.querySelector('.door').disabled = !what?.clip;
+      what?.door.el.classList.add('is-heard');
+      what?.clip?.el.classList.add('is-heard');
+      if (what?.clip && !calm) load(what.clip.file);
+      lights.wake();
+    },
+  });
+  ear.hidden = !(window.AudioContext || window.webkitAudioContext) || !doors.length;
+  ear.addEventListener('click', () => {
+    if (wall.on) return wall.stop();
+    if (on.playing) document.dispatchEvent(new Event('ao-tape-pause'));
+    wall.start();
+  });
+  hearing.querySelector('.door').addEventListener('click', () => wall.open());
+  hearing.querySelector('.leave').addEventListener('click', () => { wall.stop(); ear.focus({ preventScroll: true }); });
+
+  // ---- the lights ----
+  const lights = calm ? { wake() {}, end() {} } : stages(house, scroller, (view) => {
+    if (on.playing && room?.view === view) return Object.assign(sample(levels, second()), { strength: 1 });
+    const at = wall.on && wall.best?.view === view && wall.at(wall.best);
+    return at ? Object.assign(sample(load(at.file), at.t), { strength: .6 }) : null;
+  });
+
+  // ---- what is on ----
+  const tapes = lobby(house, ask, plain);
+  const slider = dock.querySelector('input'), canvas = dock.querySelector('canvas');
+  const paper = night(house, dock);
+  function paint() {
+    if (!room) return;
+    const t = second(), part = partAt(t);
+    draw(canvas, room.sky, on.duration ? t / on.duration : 0, room.marks);
+    room.parts.forEach(({ el, at, end }, i) => {
+      if (!el) return;
+      el.classList.toggle('is-on', i === part);
+      el.style.setProperty('--done', Math.max(0, Math.min(1, (t - at) / (end - at))).toFixed(4));
+    });
+    dock.querySelector('.mu-part').textContent = room.parts[part].name;
+  }
+  function pulse() {
+    clearTimeout(beat);
+    if (room?.view) {
+      const t = second();
+      props(room.view, on.playing ? { t, duration: on.duration, levels: sample(levels, t), part: partAt(t), parts: room.parts.length, calm } : null);
+    }
+    if (on.playing) beat = setTimeout(pulse, calm ? 1000 : 60);
+  }
+
+  function enter(file) {
+    if (room) {
+      for (const el of [room.view, room.door, room.link]) el?.classList.remove('is-on');
+      for (const { el } of room.parts) { el?.classList.remove('is-on'); el?.style.removeProperty('--done'); }
+      if (room.view) props(room.view, null);
+    }
+    const link = links.get(file);
+    if (!link) { room = null; return; }
+    const door = link.closest('.mu-set, .flat, .window, .floor');
+    const parts = [...(link.closest('.mu-set')?.querySelectorAll('.part') ?? [])]
+      .map((el) => ({ el, at: Number(el.dataset.at), end: Number(el.dataset.end), name: el.dataset.name }));
+    const floor = link.closest('.floor').dataset.floor;
+    room = { link, door, view: door.querySelector('.view'), sky: link.dataset.sky ?? 'cfdhfgcehdgf',
+      marks: parts.map((p) => p.at / (parts.at(-1)?.end ?? 1)),
+      parts: parts.length ? parts : [{ at: 0, end: 1, name: /^\d/.test(floor) ? `Floor ${floor}` : `Basement ${floor.slice(1)}` }] };
+    dock.querySelector('.mu-where').hash = link.closest('[id]').id;
+    levels = calm ? null : load(file);
+    for (const el of [room.view, door]) el?.classList.add('is-on');
+    paper.enter(link.closest('.mu-set'));
+  }
+  const sync = ({ detail }) => {
+    if (detail.playing && wall.on) wall.stop(true);
+    if (detail.file !== on.file) {
+      enter(detail.file);   // its first tick came just before this
+    }
+    if (detail.playing) tapes.drop(detail.file);
+    Object.assign(on, detail, { at: performance.now() });
+    house.toggleAttribute('data-playing', on.playing);
+    for (const el of house.querySelectorAll('[data-play]')) el.classList.toggle('is-playing', on.playing && el.dataset.play === on.file);
+    pulse();
+    paint();
+    lights.wake();
+  };
+  const tick = ({ detail: { t, duration } }) => {
+    if (room) paper.hear(on.file, on.playing ? on.t : t, t, duration);
+    Object.assign(on, { t, duration, at: performance.now() });
+    paint();
+  };
+  root.addEventListener('mu:sync', sync);
+  root.addEventListener('mu:tick', tick);
+  root.dispatchEvent(new Event('mu:hello'));
+  slider.addEventListener('input', paint);
+  const street = new ResizeObserver(paint);
+  street.observe(canvas);
+
+  // ---- everything that starts something ----
+  for (const a of house.querySelectorAll('.part')) {
+    const go = () => { if (!(wall.playing(a.dataset.clip) && wall.open())) ask(a.pathname, Number(a.dataset.at)); };
+    a.setAttribute('role', 'button');
+    a.addEventListener('click', (e) => { if (plain(e)) { e.preventDefault(); go(); } });
+    a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
+  }
+  const board = directory(house, ask);
+  for (const b of house.querySelectorAll('.open-directory')) {
+    b.hidden = false;
+    b.addEventListener('click', () => board.open(on.file));
+  }
+  const ends = [elevator(house, scroller, () => board.open(on.file)), cinema(house, calm), paper.end, wall.end, lights.end];
+  return () => {
+    clearTimeout(beat);
+    street.disconnect();
+    root.removeEventListener('mu:sync', sync);
+    root.removeEventListener('mu:tick', tick);
+    for (const end of ends) end();
+  };
+}

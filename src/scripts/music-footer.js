@@ -1,4 +1,5 @@
-// The library uses the same player as the floating deck, with the album art and controls in the footer.
+// The library uses the same player as the floating deck, with the album art and controls in the footer. The building
+// around it (scripts/house/) hears what is on through mu:sync and mu:tick on the view, and asks with mu:play.
 import { startDeck } from './tape.js';
 
 export function mount(root) {
@@ -12,10 +13,14 @@ export function mount(root) {
   const panel = root.closest('.pc-inner');
   panel.insertBefore(deck, panel.querySelector('.pc-bar-foot'));
   let current;
+  const tell = (type, detail) => root.dispatchEvent(new CustomEvent(type, { detail }));
 
+  let last = { file: null, playing: false };
   function sync(song, playing, message) {
     current = song && tracks.find(track => track.pathname === song.audio);
     deck.hidden = !current;
+    last = { file: current ? song.audio : null, playing: !!current && playing };
+    tell('mu:sync', last);
     for (const track of tracks) {
       const active = track === current && playing;
       track.classList.toggle('is-playing', active);
@@ -36,6 +41,7 @@ export function mount(root) {
     slider.max = duration;
     slider.value = t;
     slider.setAttribute('aria-valuetext', elapsed.textContent + ' of ' + length.textContent);
+    tell('mu:tick', { t, duration });
   }
 
   const unmute = deck.querySelector('.mu-unmute');
@@ -55,6 +61,11 @@ export function mount(root) {
       if (e.key === ' ') { e.preventDefault(); if (!e.repeat) player.select(track.pathname); }
     });
   }
+  root.addEventListener('mu:play', ({ detail }) => player.select(detail.file, detail.t));
+  root.addEventListener('mu:hello', () => {
+    tell('mu:sync', last);
+    if (current) tell('mu:tick', { t: Number(slider.value), duration: Number(slider.max) });
+  });
   toggle.addEventListener('click', player.toggle);
   slider.addEventListener('input', () => player.seek(Number(slider.value)));
   for (const button of deck.querySelectorAll('[data-step]')) {

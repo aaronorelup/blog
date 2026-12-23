@@ -38,7 +38,7 @@ the code; `WRITING.md` is how a post is written.
 `npm run new-post "Title"` (never pick an `AO-###` by hand; it claims the id at once with a one-line commit to
 `main` in `scripts/tools/claimed-ids.txt`, and says so when offline it could not), `npm run check [-- <paths>] [-- --strict]`,
 `npm run build`, `npm test` (also checks the last build's `dist/`), `npm run e2e`, `npm run media:push` /
-`media:verify`, `npm run never-publish:hash -- <list>`. An agent's `npm run dev` / `preview` runs in the background:
+`media:verify`, `npm run music:press` (after any change to `src/data/music.json`), `npm run never-publish:hash -- <list>`. An agent's `npm run dev` / `preview` runs in the background:
 `npx astro dev stop` ends it.
 
 `npm run e2e` on a box without Playwright's pinned Chromium runs the desktop projects on one the box has (cloud
@@ -52,4 +52,4 @@ say the phone projects were not run.
 
 `WRITING.md`, `PREVIEWS.md` (posts and their hover card), `docs/COMPONENTS.md` (the `<ao-*>` tags),
 `docs/MEDIA.md`, `docs/WORKER.md` (routes, crons, bindings, secrets, flags), `docs/ASK.md` (RAG Goobie),
-`docs/TEA_ROOM.md`, `docs/TEA_HERO.md`.
+`docs/MUSIC.md` (the music page: adding a set or a song), `docs/TEA_ROOM.md`, `docs/TEA_HERO.md`.
