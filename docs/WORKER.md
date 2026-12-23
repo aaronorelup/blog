@@ -84,3 +84,5 @@ npx wrangler deploy --dry-run     # after npm run build: bundles and lists every
   `src/data/public-keys.js`).
 - The zone has DNSSEC on: before the domain or its DNS ever leaves Cloudflare, turn DNSSEC off and wait a day.
   Bot Fight Mode stays off: it challenges the agents' own checks.
+- One Compression Rule on the zone (ruleset `Compression`, phase `http_response_compression`) sends `.glb` models
+  compressed, which Cloudflare's default list leaves out. Deleting the ruleset puts it back.
