@@ -14,15 +14,18 @@ const route = slug => '/ledger/' + slug + '/'
 // picture in all of them as on screen. A room that has not been woken keeps its pictures'
 // addresses in data-src; tour.js wakes it when it is next, or when the visitor sets off for it.
 const awake = new WeakSet()
+// (The set stands in the garden's doorway, tv.js, and still belongs to the television room.)
+const roomOf = el => el.closest('#tv-set') ? $('#tv') : el.closest('main > section')
 const from = section => awake.has($(section)) ? 'src' : 'data-src'
 function picture(img,src) {
-  if (awake.has(img.closest('main > section'))) img.src = src
+  if (awake.has(roomOf(img))) img.src = src
   else img.dataset.src = src
 }
 export function wake(section) {
   if (awake.has(section)) return
   awake.add(section)
-  for (const img of section.querySelectorAll('img[data-src]')) {
+  for (const img of document.querySelectorAll('main img[data-src]')) {
+    if (roomOf(img) !== section) continue
     img.src = img.dataset.src
     delete img.dataset.src
   }

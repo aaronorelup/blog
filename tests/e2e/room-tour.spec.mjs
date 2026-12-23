@@ -301,3 +301,23 @@ test('The tour explains the work in one place and opens the relevant entries', a
   await page.goto(url+'#now');
   await expect(page.locator('#now .latest')).toHaveAttribute('href', '/labs/bless-you-in-advance/');
 });
+
+test('A room opened at its own address has its pictures', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [room, pictures] of [['tv', '#still, #parlor > img'], ['music', '#sleeves img, #cover'], ['projects', '#sample img'], ['now', '#now .latest img']]) {
+    await page.goto('about:blank');
+    await page.goto(url + '#' + room);
+    await expect(page.locator('#' + room)).toHaveClass(/active/);
+    for (const img of await page.locator(pictures).all()) await expect(img, room).toHaveAttribute('src', /./);
+  }
+});
+
+test('The garden fetches the room next door and nothing further in', async ({ page }) => {
+  const asked = [];
+  page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+  await page.goto(url);
+  await expect(page.locator('#still')).toHaveAttribute('src', /./);
+  await page.waitForTimeout(1500);
+  expect(asked.filter((path) => /\.glb$|\/three|scenes?\/|art\/|film|(toybox|agents|site|learning|games)\S*\.js/.test(path) && !/crimson-coil/.test(path))).toEqual([]);
+  await expect(page.locator('#now .latest img')).not.toHaveAttribute('src', /./);
+});
