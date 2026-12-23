@@ -67,6 +67,7 @@ test('music-9 · the directory finds a song without its accents and plays it', a
 test('music-10 · a set heard to its end moves the clock, and one of them brings back the fourth floor', async ({ page }) => {
   await quiet(page);
   await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();   // the script is up
   await expect(page.locator('.house-clock')).toHaveText('2:00');
   await page.evaluate(() => {
     const root = document.querySelector('[data-panel-view="music"]');
