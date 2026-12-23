@@ -187,3 +187,18 @@ test('tape-7 · the Voices link enters the lyric sheet with the saved mix paused
   await expect(page.locator('#translations')).toBeHidden();
   await expect(page.locator('#songs')).toBeVisible();
 });
+
+test('tape-8 · the Bless You meter asks for its levels once a play, not on every frame, when they cannot be had', async ({ page }) => {
+  const body = silence();
+  await page.route('**/bless-you-in-advance-v4.mp3', route => route.fulfill({
+    status: 206, contentType: 'audio/wav', body,
+    headers: { 'accept-ranges': 'bytes', 'content-range': 'bytes 0-' + (body.length - 1) + '/' + body.length },
+  }));
+  let asked = 0;
+  await page.route('**/levels.js', route => { asked += 1; return route.fulfill({ status: 404, contentType: 'text/html', body: 'gone' }); });
+  await page.goto('/labs/bless-you-in-advance/');
+  expect(asked).toBe(0);
+  await page.locator('#toggle').click();
+  await expect.poll(() => page.locator('#audio').evaluate(a => a.currentTime)).toBeGreaterThan(2);
+  expect(asked).toBe(1);
+});

@@ -755,14 +755,14 @@ function eighths(t){
  return true
 }
 // The meter and the label turn while the set plays. Paused, the bars fall and the drawing stops: refresh() starts it
-// again when anything moves.
-let drawn=-1
+// again when anything moves. Levels that can't be had (offline, a file gone since) are asked for again after 30 s.
+let drawn=-1,askLevels=0
 function draw(ms){
  if(ms-lastTime<(reduce.matches?160:32)){requestAnimationFrame(draw);return}
  const t=preview?+seek.value:a.currentTime
  if(!live&&t===drawn&&prevLevels.every(v=>v*9.2<1)){drawing=false;return}
  requestAnimationFrame(draw)
- if(live&&!spectrum)need('./levels.js').catch(()=>{})
+ if(live&&!spectrum&&ms>askLevels){askLevels=ms+30000;need('./levels.js').catch(()=>{})}
  drawn=live?-1:t
  if(live&&!reduce.matches){
   angle=(angle+Math.min(70,ms-lastTime)/5)%360;label.style.transform='rotate('+angle+'deg)'

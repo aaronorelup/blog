@@ -339,6 +339,7 @@ the recording.
 | A double-click on "leaves" in the hero line peels a leaf off the word, washes the page to its ground and opens `/leaves/`; the room strips the `#from=` hash | the same, on `pointerup` | leaves-2 (desktop: a phone long-presses; `@timing`: within 3 s, in `desktop-timing`) |
 | A peek at “chair” loads no player or media. Enter or a second tap plays tape 01. Tape 00 survives a reader view and navigation. Eject forgets it on Back. | `tape-door.js`, `/joy/tape.js`, Head's loader | tape-1 |
 | A Music queue advances on another page. Pause, mute and close survive history navigation. Choosing the chair or a library song replaces the other queue. | `deck.js`, `tape.js`, `music-footer.js` | tape-2, tape-3 |
+| The Bless You in Advance meter asks for its levels once a play when they can't be had, never on every frame. | `draw()` in its `index.html` | tape-8 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
