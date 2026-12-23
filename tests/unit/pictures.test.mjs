@@ -21,8 +21,8 @@ fs.writeFileSync(path.join(pub, 'a/mark.svg'), '<svg xmlns="http://www.w3.org/20
 
 test('copies are offered below 80% of the original, which ends the list', async () => {
   const set = await smaller(pub, '/a/big.webp');
-  assert.deepEqual([set.width, set.height, set.widths], [1600, 900, [480, 720, 1080]]);
-  assert.match(set.srcset, /^\/_astro\/pic\/480-[0-9a-f]{8}\/a\/big\.webp 480w, .* 720w, .* 1080w, \/a\/big\.webp 1600w$/);
+  assert.deepEqual([set.width, set.height, set.widths], [1600, 900, [480, 800, 1120]]);
+  assert.match(set.srcset, /^\/_astro\/pic\/480-[0-9a-f]{8}\/a\/big\.webp 480w, .* 800w, .* 1120w, \/a\/big\.webp 1600w$/);
   assert.ok(!(await smaller(pub, '/a/big.webp', { original: false })).srcset.includes(' /a/big.webp'));
 });
 
@@ -32,8 +32,8 @@ test('a slot gets a copy exactly as wide as itself, at the fine screens\' scales
   assert.deepEqual(widthsFor(692 / 3), [231, 462, 1080]);                       // never under 2x of a slot between pixels
   const of = async (sizes) => (await smaller(pub, '/a/big.webp', { sizes })).widths;
   assert.deepEqual(await of('(max-width: 760px) calc(100vw - 48px), 280px'), [280, 560, 1080]);
-  assert.deepEqual(await of('400px'), [400, 800, 1080]);
-  assert.deepEqual(await of('min(100vw - 24px, 88vh)'), [480, 720, 1080]);
+  assert.deepEqual(await of('80px'), [80, 160, 240]);                            // the same on a phone: 3x of it is enough
+  assert.deepEqual(await of('min(100vw - 24px, 88vh)'), [480, 800, 1120]);
 });
 
 test('nothing to gain, or nothing sharp can read, is null', async () => {
@@ -44,7 +44,7 @@ test('nothing to gain, or nothing sharp can read, is null', async () => {
 
 test('an address leads back to its file, and make() writes that width once', async () => {
   const set = await smaller(pub, '/a/shot.png', { asWebp: true });
-  assert.deepEqual(set.widths, [480, 720, 900]);                                    // the PNG's full size, as WebP
+  assert.deepEqual(set.widths, [480, 900]);                                     // the PNG's full size, as WebP
   const [copy] = copiesIn(`<img srcset="${set.srcset}">`);
   assert.equal(copy.name, 'a/shot.png.webp');
   assert.equal(sourceOf(pub, copy.name), path.join(pub, 'a/shot.png'));

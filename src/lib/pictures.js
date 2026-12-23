@@ -14,12 +14,12 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const V = 2;                                   // the encoder's settings below: bump it to make every copy again
-const WINDOW = [480, 720, 1080];               // a slot as wide as the window
+const WINDOW = [480, 800, 1120];               // a slot as wide or as high as the window: no width is exact
 // The copies of a slot `slot` px wide on a wide screen: exactly that wide, because a browser that shrinks a copy by a
 // little blurs it (in a 720 px column an 800 px copy keeps 0.7 of the original's fine detail, a 720 px one all of it),
 // then for a screen at 125% and 150% (a small slot: at 200%), 1080 being also a phone's whole column. A column at 200%
-// takes the original.
-export const widthsFor = (slot) => [slot, slot * (slot < 500 ? 2 : 1.25), Math.max(1080, slot * 1.5)].map(Math.ceil);
+// takes the original. phone: the most pixels the slot fills on a phone.
+export const widthsFor = (slot, phone = 1080) => [slot, slot * (slot < 500 ? 2 : 1.25), Math.max(phone, slot * 1.5)].map(Math.ceil);
 const slotIn = (sizes) => Number(/(?:^|, )(\d+)px$/.exec(sizes)?.[1]);
 const WORTH = 0.8;                             // a copy is made only below this share of the original's width
 export const PREFIX = '/_astro/pic/';
@@ -54,7 +54,7 @@ export const fileOf = (publicDir, src) => {
 // the file's place in the set (the tag's src still names the file).
 export async function smaller(publicDir, src, { sizes = '', widths, original = true, asWebp = false } = {}) {
   const slot = slotIn(sizes);
-  widths ??= slot ? widthsFor(slot) : WINDOW;
+  widths ??= !slot ? WINDOW : widthsFor(slot, sizes === `${slot}px` ? slot * 3 : 1080);   // one size on every screen
   const at = fileOf(publicDir, src);
   const pic = at && await info(at.file);
   if (!pic?.still || /[\s,]/.test(src)) return null;
