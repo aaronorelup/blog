@@ -11,7 +11,7 @@ const OUT = path.join(HERE, '../../public/music/rooms');
 const SIZES = path.join(HERE, '../../src/data/room-art.json');
 
 export async function hang(name, png) {
-  if (!/^[a-z][a-z-]*$/.test(name ?? '') || !fs.existsSync(png ?? '')) throw new Error('npm run music:press -- --room <name> <picture.png>');
+  if (!/^[a-z][a-z0-9-]*$/.test(name ?? '') || !fs.existsSync(png ?? '')) throw new Error('npm run music:press -- --room <name> <picture.png>');
   fs.mkdirSync(OUT, { recursive: true });
   const source = sharp(png).removeAlpha();
   const { width, height } = await source.metadata();
@@ -30,7 +30,8 @@ export async function hang(name, png) {
   let depth = false;
   try {
     const raw = file('-depth.png');
-    execFileSync('python3', [path.join(HERE, 'depth.py'), png, raw], { stdio: 'pipe' });
+    const run = (python) => execFileSync(python, [path.join(HERE, 'depth.py'), png, raw], { stdio: 'pipe' });
+    try { run('python3'); } catch (e) { if (e.code !== 'ENOENT') throw e; run('python'); }   // Windows has only python
     await sharp(raw).resize(wide ? 640 : 480).blur(.8).webp({ quality: 82 }).toFile(file('-depth.webp'));
     fs.rmSync(raw);
     depth = true;

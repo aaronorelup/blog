@@ -11,6 +11,7 @@ import { stages } from './stages.js';
 import { stay } from './stay.js';
 import { walls } from './walls.js';
 
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
 export function mount(root) {
@@ -40,34 +41,68 @@ export function mount(root) {
   const hearing = document.createElement('div');
   hearing.className = 'hearing';
   hearing.hidden = true;
-  hearing.innerHTML = '<p><small>Through the wall</small><b></b></p><button type="button" class="door">Open the door</button><button type="button" class="leave" aria-label="Stop listening">×</button>';
-  house.append(hearing);
+  hearing.innerHTML = '<p aria-hidden="true"><small></small><b></b></p><button type="button" class="door">Open the door</button><button type="button" class="leave" aria-label="Stop listening">×</button>';
+  // Which room it is, for somebody who cannot see it. The pieces change every few seconds and are not worth a word.
+  const heard = document.createElement('p');
+  heard.className = 'unseen';
+  heard.setAttribute('role', 'status');
+  house.append(hearing, heard);
+  // Brings the room of a song on screen, unless most of it is there.
+  function visit(el) {
+    const room = el.closest('.mu-set, .flat, .window, .floor'), r = room.getBoundingClientRect(), box = scroller.getBoundingClientRect();
+    if (Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top) > Math.min(r.height, box.height) * .6) return;
+    room.scrollIntoView({ block: room.matches('.flat, .window') ? 'center' : 'start', behavior: calm ? 'instant' : 'smooth' });
+  }
+  // A rail of parts that is wider than its room keeps the one that matters in the middle.
+  function centre(el) {
+    const rail = el?.closest('.parts');
+    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+    const r = el.getBoundingClientRect(), box = rail.getBoundingClientRect();
+    rail.scrollTo({ left: rail.scrollLeft + r.left - box.left - (box.width - r.width) / 2, behavior: calm ? 'instant' : 'smooth' });
+  }
   let through = null;
   const wall = walls({
     doors, scroller, join: ask,
     onHear(what) {
       through?.door.el.classList.remove('is-heard');
       through?.clip?.el.classList.remove('is-heard');
+      if (what && what.door !== through?.door) {
+        const floor = what.door.el.closest('.floor').dataset.floor;
+        hearing.querySelector('small').textContent = `Through the wall, floor ${floor}`;
+        heard.textContent = `Through the wall, floor ${floor}: ${what.door.el.querySelector('h2,h3').textContent}`;
+      }
       through = what;
       ear.setAttribute('aria-pressed', String(wall.on));
-      ear.querySelector('span').textContent = wall.on ? 'Stop listening' : 'Listen at the walls';
       hearing.hidden = !wall.on;
+      if (!wall.on) heard.textContent = '';
       hearing.querySelector('b').textContent = what?.clip?.name ?? 'Somebody is humming';
-      hearing.querySelector('.door').disabled = !what?.clip;
+      hearing.querySelector('.door').setAttribute('aria-disabled', String(!what?.clip));
       what?.door.el.classList.add('is-heard');
       what?.clip?.el.classList.add('is-heard');
+      centre(what?.clip?.el);
       if (what?.clip && !calm) load(what.clip.file);
       lights.wake();
     },
   });
+  ear.classList.remove('waiting');
   ear.hidden = !(window.AudioContext || window.webkitAudioContext) || !doors.length;
-  ear.addEventListener('click', () => {
+  ear.addEventListener('click', (e) => {
     if (wall.on) return wall.stop();
-    if (on.playing) document.dispatchEvent(new Event('ao-tape-pause'));
-    wall.start();
+    document.dispatchEvent(new Event('ao-tape-pause'));
+    // Whoever pressed a key goes on by keyboard, and the door is at the other end of the page.
+    if (wall.start() && !e.detail) hearing.querySelector('.door').focus({ preventScroll: true });
   });
-  hearing.querySelector('.door').addEventListener('click', () => wall.open());
-  hearing.querySelector('.leave').addEventListener('click', () => { wall.stop(); ear.focus({ preventScroll: true }); });
+  hearing.querySelector('.door').addEventListener('click', () => {
+    const link = links.get(through?.clip?.file);
+    if (!wall.open()) return;
+    link?.focus({ preventScroll: true });
+    if (link) visit(link);
+  });
+  hearing.querySelector('.leave').addEventListener('click', () => {
+    const link = wall.best?.el.querySelector('.mu-play');
+    wall.stop();
+    (link ?? ear).focus({ preventScroll: true });
+  });
 
   // ---- the lights ----
   const lights = calm ? { wake() {}, hold() {}, end() {} } : stages(house, scroller, (view) => {
@@ -77,7 +112,7 @@ export function mount(root) {
   });
 
   // ---- what is on ----
-  const tapes = lobby(house, ask, plain);
+  const tapes = lobby(house);
   const slider = dock.querySelector('input'), canvas = dock.querySelector('canvas');
   const paper = night(house, dock);
   const seat = stay(house, dock, dock.querySelector('.mu-stay-here'), lights.hold);
@@ -85,6 +120,13 @@ export function mount(root) {
     if (!room) return;
     const t = second(), part = partAt(t);
     draw(canvas, room.sky, on.duration ? t / on.duration : 0, room.marks);
+    slider.setAttribute('aria-valuetext', `${clock(t)} of ${clock(on.duration)}, ${room.parts[part].name}`);
+    if (part !== room.part) {
+      room.parts[room.part]?.el?.removeAttribute('aria-current');
+      room.parts[part].el?.setAttribute('aria-current', 'true');
+      centre(room.parts[part].el);
+      room.part = part;
+    }
     room.parts.forEach(({ el, at, end }, i) => {
       if (!el) return;
       el.classList.toggle('is-on', i === part);
@@ -104,7 +146,7 @@ export function mount(root) {
   function enter(file) {
     if (room) {
       for (const el of [room.view, room.door, room.link]) el?.classList.remove('is-on');
-      for (const { el } of room.parts) { el?.classList.remove('is-on'); el?.style.removeProperty('--done'); }
+      for (const { el } of room.parts) { el?.classList.remove('is-on'); el?.removeAttribute('aria-current'); el?.style.removeProperty('--done'); }
       if (room.view) props(room.view, null);
     }
     const link = links.get(file);
@@ -123,14 +165,10 @@ export function mount(root) {
     paper.enter(link.closest('.mu-set'));
   }
   const sync = ({ detail }) => {
-    if (detail.playing && wall.on) wall.stop(true);
-    if (detail.file !== on.file) {
-      enter(detail.file);   // its first tick came just before this
-    }
+    if (detail.file !== on.file) enter(detail.file);   // its first tick came just before this
     if (detail.playing) tapes.drop(detail.file);
     Object.assign(on, detail, { at: performance.now() });
     house.toggleAttribute('data-playing', on.playing);
-    for (const el of house.querySelectorAll('[data-play]')) el.classList.toggle('is-playing', on.playing && el.dataset.play === on.file);
     pulse();
     paint();
     lights.wake();
@@ -154,9 +192,12 @@ export function mount(root) {
     a.addEventListener('click', (e) => { if (plain(e)) { e.preventDefault(); go(); } });
     a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
   }
-  const board = directory(house, ask);
+  const board = directory(house, (file, t) => {
+    if (t !== undefined || file !== on.file || !on.playing) ask(file, t);
+    visit(links.get(file));
+  }, visit);
   for (const b of house.querySelectorAll('.open-directory')) {
-    b.hidden = false;
+    b.classList.remove('waiting');
     b.addEventListener('click', () => board.open(on.file));
   }
   const ends = [elevator(house, scroller, () => board.open(on.file)), cinema(house, calm), paper.end, seat.end, wall.end, lights.end];

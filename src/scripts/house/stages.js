@@ -24,7 +24,7 @@ export function stages(house, scroller, levelsOf) {
   }
 
   async function hang(s) {
-    if (s.set || s.hanging || !gl) return;
+    if (s.set || s.hanging || still) return;
     s.hanging = true;
     try {
       await null; // a picture that was just given another size says so first
@@ -48,7 +48,10 @@ export function stages(house, scroller, levelsOf) {
     s.hanging = false;
   }
   function drop(s) {
-    s.pen?.canvas.remove();
+    if (s.pen) {   // phones count the memory of every canvas, also one that is off the page
+      s.pen.canvas.remove();
+      s.pen.canvas.width = s.pen.canvas.height = 0;
+    }
     s.set?.free();
     s.set = null;
   }
@@ -86,21 +89,28 @@ export function stages(house, scroller, levelsOf) {
     }
     last = now;
     const box = scroller.getBoundingClientRect();
+    // By the clock and not by the frame: a fast screen must not make the lamps nervous.
+    const ease = (share, frames = 33) => 1 - (1 - share) ** (Math.min(gap, 100) / frames);
     for (const s of awake) {
       const r = s.stage.getBoundingClientRect();
       const heard = levelsOf(s.view);
       const want = heard || DARK;
-      s.on += ((heard ? heard.strength ?? 1 : 0) - s.on) * .09;
-      for (let b = 0; b < 3; b++) s.level[b] += (want[b] - s.level[b]) * (want[b] > s.level[b] ? .62 : .2);
+      s.on += ((heard ? heard.strength ?? 1 : 0) - s.on) * ease(.09);
+      for (let b = 0; b < 3; b++) s.level[b] += (want[b] - s.level[b]) * ease(want[b] > s.level[b] ? .62 : .2);
       const down = Math.max(-1, Math.min(1, (r.top + r.height / 2 - box.top - box.height / 2) / box.height * 1.4));
       const to = [pointer[0], pointer[1] * .4 - down];
+      let turned = false;
       for (const k of [0, 1]) {
         if (Math.abs(to[k] - s.lean[k]) > .004) moved = Math.max(moved, now - 500);
-        s.lean[k] += (to[k] - s.lean[k]) * .1;
+        const step = (to[k] - s.lean[k]) * ease(.1, 17);
+        if (Math.abs(step) > .0003) turned = true;
+        s.lean[k] += step;
       }
       const ratio = Math.min(1, Math.sqrt(1.9e6 / (r.width * r.height * scale * scale)));
       const width = Math.round(r.width * scale * ratio), height = Math.round(r.height * scale * ratio);
       if (!width || !height) continue;
+      const { canvas } = s.pen;
+      if (!heard && s.on < .01 && !turned && !s.fresh && canvas.width === width && canvas.height === height) continue;   // at rest
       const lean = [s.lean[0] * LEAN[0], s.lean[1] * LEAN[1]];
       gl.draw(s.pen, s.set, { width, height, lean, level: s.level, on: s.on, t: now / 1000 % 3600, hops: s.hops });
       s.stage.style.setProperty('--dx', (lean[0] * r.width).toFixed(1) + 'px');
@@ -112,6 +122,7 @@ export function stages(house, scroller, levelsOf) {
 
   function stop() {
     still = true;
+    near.disconnect();
     cancelAnimationFrame(frame);
     frame = 0;
     for (const s of list) {

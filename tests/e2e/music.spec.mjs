@@ -1,7 +1,10 @@
 // The music library works with an empty cache and never starts the secret tape deck.
+import fs from 'node:fs';
 import { test, expect } from './fixtures.mjs';
 
-test('music-1 · a tab on every panel, no eager streams and a direct path to all six DJ sets', async ({ page }) => {
+const music = JSON.parse(fs.readFileSync(new URL('../../src/data/music.json', import.meta.url), 'utf8'));
+
+test('music-1 · a tab on every panel, no eager streams and a direct path to every DJ set', async ({ page }) => {
   const requests = [];
   page.on('request', r => { if (/\.(mp3|mp4)$/.test(r.url())) requests.push(r.url()); });
   await page.goto('/about/');
@@ -11,23 +14,21 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to all
   await expect(page.locator('.mu-play').first()).toHaveRole('button');
   await expect(page.locator('.mu-player')).toBeHidden();
   await expect(page.locator('#tea-tape')).toHaveCount(0);
-  await expect(page.locator('#night .mu-play')).toHaveCount(9);
+  await expect(page.locator('#night .mu-play')).toHaveCount(music.night.length);
   await expect(page.locator('.mu-top a[href="#gallery"]')).toBeVisible();
-  await expect(page.locator('#gallery .mu-play')).toHaveCount(3);
-  await expect(page.locator('#tapes .mu-play')).toHaveCount(4);
-  await expect(page.locator('#films .mu-art')).toHaveCount(12);
+  await expect(page.locator('#gallery .mu-play')).toHaveCount(music.gallery.length);
+  await expect(page.locator('#tapes .mu-play')).toHaveCount(music.tapes.length);
+  await expect(page.locator('#films .mu-art')).toHaveCount(music.films.length);
   await expect(page.locator('#normal-wear')).toHaveAttribute('href', '/music/normal-wear/');
   await expect(page.locator('#songs .mu-play[href="/media/music/normal-wear/normal-wear.mp3"]')).toHaveCount(1);
-  await expect(page.locator('#race .mu-play')).toHaveCount(21);
+  await expect(page.locator('#race .mu-play')).toHaveCount(music.racer.length);
   await expect(page.locator('#music-box .mu-play')).toHaveAttribute('href', '/media/three-ai-experiments/fable-training-run.mp3');
   await expect(page.locator('#music-box h3 a').last()).toHaveAttribute('href', '/labs/quiet-hour/');
-  await expect(page.locator('.mu-feature .mu-more')).toHaveAttribute('href','/labs/keep-warm/');
-  await expect(page.locator('.mu-feature .mu-play')).toHaveAttribute('href','/media/music/keep-warm.mp3');
-  await expect(page.locator('.mu-actions .mu-more').nth(1)).toHaveAttribute('href','/labs/hold-that-floor/');
-  await expect(page.locator('.mu-actions .mu-more').nth(2)).toHaveAttribute('href','/labs/please-take-a-number/');
-  await expect(page.locator('.mu-actions .mu-more').nth(3)).toHaveAttribute('href','/labs/bless-you-in-advance/');
-  await expect(page.locator('.mu-actions .mu-more').nth(4)).toHaveAttribute('href','/labs/the-professional-audience/');
-  await expect(page.locator('.mu-actions .mu-more').last()).toHaveAttribute('href','/labs/all-six-lines/');
+  await expect(page.locator('#sets .mu-actions .mu-more')).toHaveCount(music.sets.length);
+  for (const [i, set] of music.sets.entries()) {
+    await expect(page.locator('#sets .mu-actions .mu-more').nth(i)).toHaveAttribute('href', set.page);
+    await expect(page.locator('#sets .mu-actions .mu-play').nth(i)).toHaveAttribute('href', set.audio);
+  }
   expect(requests).toEqual([]);
 });
 

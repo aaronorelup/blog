@@ -23,10 +23,10 @@
     {"title": "The Last Projectionist", "page": "/labs/strange-signals/records/09/", "audio": "/labs/strange-signals/media/records/09-master-v1.mp3", "duration": 139.286, "art": "/labs/strange-signals/media/records/09-poster-v1.webp", "context": "A projectionist returns the machine that lit the night sky for forty years."}
   ],
   "tapes": [
-    {"title": "The Airborne Slipper Cup", "page": "/labs/strange-signals/slipper-cup.html", "audio": "/labs/strange-signals/media/audio/slipper-mix-v1.mp3", "duration": 24, "art": "/labs/strange-signals/stills/slipper-cup-50e4038895f7.webp"},
-    {"title": "Chair Folding Finals", "page": "/labs/strange-signals/ep/#01", "audio": "/labs/strange-signals/media/audio/chair-mix-v1.mp3", "duration": 120, "art": "/labs/strange-signals/media/audio/chair-v1.webp"},
-    {"title": "Half Price at 7:59", "page": "/labs/strange-signals/ep/#02", "audio": "/labs/strange-signals/media/audio/bento-mix-v1.mp3", "duration": 105.88236, "art": "/labs/strange-signals/media/audio/bento-v1.webp"},
-    {"title": "The Platform Is Leaving", "page": "/labs/strange-signals/ep/#03", "audio": "/labs/strange-signals/media/audio/platform-mix-v1.mp3", "duration": 121, "art": "/labs/strange-signals/media/audio/platform-v1.webp"}
+    {"title": "The Airborne Slipper Cup", "label": "SLIPPER CUP", "page": "/labs/strange-signals/slipper-cup.html", "audio": "/labs/strange-signals/media/audio/slipper-mix-v1.mp3", "duration": 24, "art": "/labs/strange-signals/stills/slipper-cup-50e4038895f7.webp"},
+    {"title": "Chair Folding Finals", "label": "FINALS", "page": "/labs/strange-signals/ep/#01", "audio": "/labs/strange-signals/media/audio/chair-mix-v1.mp3", "duration": 120, "art": "/labs/strange-signals/media/audio/chair-v1.webp"},
+    {"title": "Half Price at 7:59", "label": "HALF PRICE", "page": "/labs/strange-signals/ep/#02", "audio": "/labs/strange-signals/media/audio/bento-mix-v1.mp3", "duration": 105.88236, "art": "/labs/strange-signals/media/audio/bento-v1.webp"},
+    {"title": "The Platform Is Leaving", "label": "LAST TRAIN", "page": "/labs/strange-signals/ep/#03", "audio": "/labs/strange-signals/media/audio/platform-mix-v1.mp3", "duration": 121, "art": "/labs/strange-signals/media/audio/platform-v1.webp"}
   ],
   "musicBox": {"title": "A training run you can hear", "page": "/labs/training-run/", "audio": "/media/three-ai-experiments/fable-training-run.mp3", "duration": 92.55, "art": "/media/three-ai-experiments/fable-training-run-lab-poster.webp"},
   "racer": [

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { clipUrl, hashOf, slugOf, tracksOf } from '../../src/lib/music/tracks.js';
+import { artOf, clipUrl, hashOf, slugOf, tracksOf } from '../../src/lib/music/tracks.js';
 import { roomOf } from '../../src/lib/music/rooms.js';
 import { ROOMS } from '../../src/data/rooms.js';
 
@@ -31,6 +31,16 @@ test('every release is pressed: if this fails, run npm run music:press and npm r
   }
 });
 
+test('every cover has its small copy: if this fails, run npm run music:press', () => {
+  const small = json('src/data/music-art.json');
+  assert.deepEqual(artOf(music).filter((a) => !small[a] || !has(`public/music/art/${small[a]}.webp`)), []);
+});
+
+test('the tea room has every twenty minute set too (public/tea-room/collections.js)', () => {
+  const shelf = fs.readFileSync(new URL('public/tea-room/collections.js', root), 'utf8');
+  assert.deepEqual(music.sets.filter((s) => s.duration > 900 && !shelf.includes(`"${s.audio}"`)).map((s) => s.title), []);
+});
+
 test('levels are 20 frames of three bands a second, as long as the recording', () => {
   for (const t of tracks) {
     const { size } = fs.statSync(new URL(`public/music/levels/${slugOf(t)}.bin`, root));
@@ -51,7 +61,8 @@ test('no two recordings share a slug, parts run forward and notes fall inside th
 test('a release with no painting moves into the empty room', () => {
   assert.equal(roomOf({}).name, 'vacant');
   assert.equal(roomOf({ room: 'not-painted-yet' }).name, 'vacant');
-  assert.equal(roomOf(music.sets[0]).name, music.sets[0].room);
+  const painted = music.sets.find((s) => art[s.room]);
+  assert.equal(roomOf(painted).name, painted.room);
 });
 
 test('every painting has its files, and every room with moving things has a painting', () => {

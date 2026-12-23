@@ -10,4 +10,7 @@ export function hashOf({ audio, duration, movements = [] }) {
   return h.toString(36);
 }
 
+// Every picture the page shows small. An SVG is small already.
+export const artOf = (m) => [...new Set([...tracksOf(m), ...m.films].map((t) => t.art).filter((a) => a && !a.endsWith('.svg')))];
+
 export const clipUrl = (track, clips, i) => `/media/music/walls/${slugOf(track)}-${i}-${clips[i]}.mp3`;
