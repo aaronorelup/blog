@@ -5,6 +5,7 @@ import devStatsFixture from './scripts/build/dev-stats-fixture.mjs';
 import loreThumbs from './scripts/lore-thumbs.mjs';
 import media from './scripts/media/integration.mjs';
 import inlineCss from './scripts/build/inline-css.mjs';
+import pageScripts, { CHUNKS } from './scripts/build/page-scripts.mjs';
 import pagefind from './scripts/build/pagefind.mjs';
 import verifyDist from './scripts/build/verify-dist.mjs';
 import glsl from './scripts/build/glsl.mjs';
@@ -38,10 +39,11 @@ export default defineConfig({
   // statsPages: dist/stats-pages.txt, the public pages /api/stats may name (worker/stats/index.js).
   // loreThumbs: small copies of the lore course's pictures for its index cards (scripts/lore-thumbs.mjs).
   // media: no video or audio in public/ outside courses/, nothing over 25 MiB (docs/MEDIA.md).
+  // pageScripts: every script a page will ask for, preloaded from its head (scripts/build/page-scripts.mjs).
   // pagefind: the ledger's words index, dist/pagefind/ (scripts/build/pagefind.mjs).
   // inlineCss: each page's stylesheets in its head, no trip of their own before first paint (scripts/build/inline-css.mjs).
   // verifyDist: the frozen contracts over dist/, last so every file is written (scripts/build/verify-dist.mjs).
-  integrations: [statsPages(), loreThumbs(), media(), pagefind(), inlineCss(), verifyDist()],
+  integrations: [statsPages(), loreThumbs(), media(), pageScripts(), pagefind(), inlineCss(), verifyDist()],
   markdown: {
     // Both themes, emitted as CSS custom properties rather than a baked-in
     // background — prose.css picks one based on the day/night mode. A single
@@ -62,6 +64,8 @@ export default defineConfig({
     // CSS minified by esbuild, as before Vite 8: its default, Lightning CSS, rewrites custom properties' colours
     // (rgba(240, 192, 106, .2) to #f0c06a33), and the /stats canvas reads those tokens as rgba() strings.
     build: { cssMinify: 'esbuild' },
+    // The browser's small shared modules in two chunks, not a dozen (scripts/build/page-scripts.mjs).
+    environments: { client: { build: { rolldownOptions: { output: { codeSplitting: { groups: CHUNKS } } } } } },
     define: { __PUBLIC_DIR__: JSON.stringify(publicDir) },
     plugins: [glsl(), devStatsFixture()],
   },
