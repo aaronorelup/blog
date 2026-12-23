@@ -34,7 +34,7 @@ ao-shots > ol.ao-shots-strip,
 /* The strip's one row from first paint where a script will run (it adds a line under each: the shot's time). */
 @media (scripting: enabled) {
   ao-shots > ol:not(.ao-shots-strip),
-  .pc-prose ao-shots > ol:not(.ao-shots-strip) { flex-wrap: nowrap; overflow: hidden; padding: 4px 2px 24px; }
+  .pc-prose ao-shots > ol:not(.ao-shots-strip) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: 4px 2px 24px; }
 }
 ao-shots > ol > li,
 .pc-prose ao-shots > ol > li {

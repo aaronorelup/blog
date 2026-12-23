@@ -273,6 +273,18 @@ test('post-13 a slider, a comparison and a shot strip take their place before th
     await page.route('**/_astro/*.js', noScripts);
     await page.goto(url, { waitUntil: 'load' });
     const before = await heights();
+    if (tag === 'ao-slider') {
+      // Both pictures are fetched and shown without the script, each on its own side; if it never comes they stack.
+      const el = page.locator(tag).first();
+      await el.scrollIntoViewIfNeeded();
+      await expect.poll(() => el.evaluate((e) => [...e.querySelectorAll('img')].map((i) => i.checkVisibility() && i.naturalWidth > 0))).toEqual([true, true]);
+      const tops = () => el.evaluate((e) => [...e.querySelectorAll('img')].map((i) => Math.round(i.getBoundingClientRect().top)));
+      const [a, b] = await tops();
+      expect(Math.abs(a - b)).toBeLessThan(2);
+      await el.evaluate((e) => e.getAnimations({ subtree: true }).forEach((x) => x.finish()));
+      const [c, d] = await tops();
+      expect(d - c).toBeGreaterThan(100);
+    }
     await page.unroute('**/_astro/*.js', noScripts);
     await page.reload({ waitUntil: 'load' });
     await allDefined(page);

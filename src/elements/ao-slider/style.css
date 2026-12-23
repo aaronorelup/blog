@@ -1,5 +1,6 @@
-/* <ao-slider>: before/after wipe. Without JS the images and caption stack; where a script will run, the first image
-   stands in the stage's box until it does, so the page doesn't move when the slider is made. */
+/* <ao-slider>: before/after wipe. Without JS the images and caption stack. Where a script will run the pair is laid out
+   as the stage from first paint, each picture on its own side of the divider, so nothing moves when the slider is made
+   and both are fetched at once; if no script has come after ten seconds they stack, as without JS. */
 ao-slider {
   --ao-aspect: 16/9;
   --ao-pos: 50%;
@@ -14,9 +15,16 @@ ao-slider:not(.ao-slider-ready) > img {
   border-radius: 8px;
 }
 @media (scripting: enabled) {
-  ao-slider:not(.ao-slider-ready) > img { box-sizing: border-box; border: 1px solid transparent; margin: 0; aspect-ratio: var(--ao-aspect); object-fit: contain; }
-  ao-slider:not(.ao-slider-ready) > img ~ img { display: none; }
+  ao-slider:not(.ao-slider-ready) > img {
+    width: calc(100% - 2px); aspect-ratio: var(--ao-aspect); object-fit: contain; margin: 0;
+    border: 1px solid var(--pc-line); background: #15141f;
+    clip-path: inset(0 calc(100% - var(--ao-pos)) 0 0);
+    animation: ao-slider-stack 0s 10s forwards;
+  }
+  /* Pulled up over the first by the height of that box. */
+  ao-slider:not(.ao-slider-ready) > img ~ img { margin-top: calc((2px - 100%) / (var(--ao-aspect)) - 2px); clip-path: inset(0 0 0 var(--ao-pos)); }
 }
+@keyframes ao-slider-stack { to { margin: 0 0 10px; clip-path: none; } }
 .ao-slider-stage {
   position: relative;
   aspect-ratio: var(--ao-aspect);
@@ -34,6 +42,8 @@ ao-slider:not(.ao-slider-ready) > img {
   object-fit: contain;
   margin: 0;
   border: 0;
+  /* Each picture keeps to its side: while one is still loading its half is empty, never the other picture. */
+  clip-path: inset(0 calc(100% - var(--ao-pos)) 0 0);
 }
 .ao-slider-stage > img.ao-slider-b { clip-path: inset(0 0 0 var(--ao-pos)); }
 .ao-slider-line {

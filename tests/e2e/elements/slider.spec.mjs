@@ -22,6 +22,10 @@ test('slider-2 the keys move the divider', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   expect(await pos(el)).toBeGreaterThan(before);
+  // Each picture keeps to its own side, so one that is still loading leaves its half empty, never the other's picture.
+  await range.fill('30');
+  const clips = await el.locator('.ao-slider-stage > img').evaluateAll((imgs) => imgs.map((i) => getComputedStyle(i).clipPath));
+  expect(clips).toEqual(['inset(0px 70% 0px 0px)', 'inset(0px 0px 0px 30%)']);
   await page.keyboard.press('Home');
   expect(await pos(el)).toBe(0);
 });
