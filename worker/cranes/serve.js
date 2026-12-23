@@ -8,7 +8,7 @@ import { buildJson } from '../lib/build-files.js';
 import { flags, spend, today } from '../lib/flags.js';
 import { json, readJson, sameOrigin, status } from '../lib/http.js';
 import { memo } from '../lib/memo.js';
-import { ensure } from '../lib/sql.js';
+import { read as query } from '../lib/sql.js';
 import SCHEMA from './cranes.sql';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/;   // SLUG, MAX_BODY and BOTS as in reads/serve.js
@@ -18,8 +18,8 @@ const listed = async (env) => (await buildJson(env, '/ledger/previews.json')).po
 
 // The thousand that starts at `start` (left out, the one with the newest crane), as GET answers it.
 async function read(env, start) {
-  await ensure(env.DB, SCHEMA);
-  const [posts, newest] = await Promise.all([listed(env), env.DB.prepare('SELECT MAX(n) AS n FROM cranes').first('n')]);
+  const [posts, newest] = await Promise.all([listed(env),
+    query(env.DB, SCHEMA, () => env.DB.prepare('SELECT MAX(n) AS n FROM cranes').first('n'))]);
   const total = newest ?? 0, from = start ?? thousandOf(Math.max(1, total));
   const { results } = await env.DB.prepare('SELECT n, slug, day FROM cranes WHERE n BETWEEN ?1 AND ?2 ORDER BY n')
     .bind(from, from + 999).all();
@@ -42,8 +42,8 @@ export async function fold(request, env) {
   if (!(await env.CRANES_ALL.limit({ key: 'all' })).success) return status(429);
   const day = today();
   if (!(await spend(env, 'cranes', 1, f.cranes_daily, day))) return status(429);
-  await ensure(env.DB, SCHEMA);
-  const n = await env.DB.prepare('INSERT INTO cranes (slug, day) VALUES (?1, ?2) RETURNING n').bind(slug, day).first('n');
+  const n = await query(env.DB, SCHEMA, () => env.DB.prepare('INSERT INTO cranes (slug, day) VALUES (?1, ?2) RETURNING n')
+    .bind(slug, day).first('n'));
   current = memo(5e3, (e) => read(e));
   return json({ n, day }, 201);
 }

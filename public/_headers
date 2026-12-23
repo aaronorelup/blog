@@ -1,5 +1,10 @@
 # Response headers for static assets (Cloudflare Workers static assets read this file; it is not served).
 #
+# Cloudflare sorts the rules by their path before it applies them: the order in this file means nothing ('*' sorts
+# before every letter, so /x/* comes before /x/y/*). Every rule that matches a path applies, and a second value for a
+# header is joined to the first ("a, b") unless that rule clears it with '!'. One block a path, 100 at most.
+# tests/unit/headers.test.mjs works out what every file ends up with.
+#
 # Episode 3 of I Love My Evening Television (AO-061) has a page that nothing on the site links to: its address
 # appears only on five frames of the film. Its HTML already says noindex, nofollow; this says it again in the
 # header, for crawlers that read headers and not pages. Two rules because a splat may not match the folder itself.
@@ -20,8 +25,14 @@
 /tea-room/cup/*
   X-Robots-Tag: noindex, nofollow
 #
-# Caching. /_astro/ and /fonts/ files carry a content hash in their names, so a changed file is a new URL: keep them
-# for a year without asking again. Pagefind's index is rebuilt with every deploy; icons are remade rarely.
+# Caching. What no rule names is checked with the server every time it is used (the default: max-age=0,
+# must-revalidate): pages, feeds, the scripts and styles that go by a plain name, which must match their page, and
+# pictures by a plain name, which get replaced under it. The checks travel together over HTTP/2: letting the browser use
+# its picture first (stale-while-revalidate) was measured on return visits and saved no time worth an old picture shown
+# after it was fixed. A path with no file never gets these headers: misses go to the Worker (worker/media/not-found.js).
+#
+# /_astro/ and /fonts/ files carry a content hash in their names, so a changed file is a new URL: keep them for a year
+# without asking again. So do Pagefind's index files; its loader is rebuilt with every deploy. Icons are remade rarely.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
@@ -35,17 +46,21 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /pagefind/*
   Cache-Control: public, max-age=300
+/pagefind/index/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/fragment/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 /media/icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 #
 # The agent layer (src/lib/agent-text.js). Static assets type a file by its extension and drop the charset the page
-# set, and Python clients then read text/* as Latin-1, so every .txt and .md is typed again here, after every other
-# rule (rules apply in file order; '!' removes only what is already set). The .md twins say noindex: the HTML page is
-# the canonical copy. /ledger/*.md covers the notes twins too: a splat matches across folders, and a second rule
-# would join a second Content-Type onto the first. The public machine files may be read cross-origin: one rule per
-# path sets the CORS header, or it would be sent as "*, *". /api/* is the Worker's, and is not opened here.
-# A rule cannot tell a miss from a hit: a missing .md under these paths (an unlisted post's) gets the 404 page typed as
-# Markdown. Accepted: the status is still 404, and a Worker route for *.md would cost more than it saves.
+# set, and Python clients then read text/* as Latin-1, so every .txt and .md is typed again here. The .md twins say
+# noindex: the HTML page is the canonical copy. /ledger/*.md covers the notes twins too: a splat matches across
+# folders, and a second rule would join a second Content-Type onto the first. The public machine files may be read
+# cross-origin: one rule per path sets the CORS header, or it would be sent as "*, *". /api/* is the Worker's, and is
+# not opened here.
 /llms.txt
   ! Content-Type
   Content-Type: text/plain; charset=utf-8
@@ -70,15 +85,15 @@
   Access-Control-Allow-Origin: *
 /ledger/previews.json
   Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
 /rss.xml
   Access-Control-Allow-Origin: *
 /sitemap.xml
   Access-Control-Allow-Origin: *
 #
 # Every page is an index.html (dist/404.html aside, served for any missing path), and /about redirects to /about/, so
-# every page URL ends in '/': it is typed again with its charset, for the same Python clients. '/' gets its own lines
-# in case a splat does not match the bare root; where both match, the later '!' clears the first value, so it is sent
-# once. / and /ledger/ point agents at /llms.txt in a Link header too.
+# every page URL ends in '/': it is typed again with its charset, for the same Python clients. '/' gets its own lines,
+# as /*/ does not match the bare root. / and /ledger/ point agents at /llms.txt in a Link header too.
 /*/
   ! Content-Type
   Content-Type: text/html; charset=utf-8

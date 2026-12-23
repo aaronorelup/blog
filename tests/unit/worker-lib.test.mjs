@@ -9,7 +9,7 @@ import test from 'node:test';
 import { json, readJson, sameOrigin, status } from '../../worker/lib/http.js';
 import { normalize, scrub, sha256 } from '../../worker/lib/text.js';
 import { memo } from '../../worker/lib/memo.js';
-import { ensure } from '../../worker/lib/sql.js';
+import { ensure, read } from '../../worker/lib/sql.js';
 import { asset, buildJson } from '../../worker/lib/build-files.js';
 
 const SITE = 'https://aaronorelup.com';
@@ -112,6 +112,19 @@ test('ensure: a schema runs once, without its comments, and a failed run is trie
   await ensure(down, other);
   await ensure(down, other);
   assert.equal(runs, 2);
+});
+
+test('read: asked at once, and the schema runs only for a database that has not got the tables', async () => {
+  const asked = [];
+  const db = new DatabaseSync(':memory:');
+  const d1 = { prepare: (sql) => sql, batch: async (list) => { asked.push('schema'); for (const sql of list) db.exec(sql); } };
+  const rows = () => read(d1, 'CREATE TABLE IF NOT EXISTS r (x TEXT);', async () => { asked.push('rows'); return db.prepare('SELECT x FROM r').all(); });
+  assert.deepEqual(await rows(), []);
+  assert.deepEqual(await rows(), []);
+  assert.deepEqual(asked, ['rows', 'schema', 'rows', 'rows']);
+  let tries = 0;
+  await assert.rejects(read(d1, 'x', async () => { tries += 1; throw new Error('D1_ERROR: overloaded'); }), /overloaded/);
+  assert.equal(tries, 1, 'any other failure is the caller\'s, and is not asked twice');
 });
 
 test('buildJson: a build file is read once, a missing one rejects and is tried again', async () => {

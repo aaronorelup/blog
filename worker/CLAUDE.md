@@ -10,7 +10,8 @@ Map, routes, crons, bindings, secrets, tables and flags: `docs/WORKER.md`.
 - Every paid call (Workers AI, DeepSeek, ElevenLabs) has a cap (`spend()` in `lib/flags.js`), a timeout, no retry and
   a `flags` switch.
 - Tables are only ever added (`CREATE TABLE IF NOT EXISTS` in the feature's `.sql`, run by `ensure()`): never alter
-  or drop one. Deploys have no migration step.
+  or drop one. Deploys have no migration step. A query someone waits for goes through `read()`, which skips `ensure()`'s
+  trip to D1 unless the table is missing.
 - A route: a line in `ROUTES` (`index.js`) and its path under `run_worker_first` in `wrangler.jsonc` if not `/api/*`.
   A cron: a named entry in `CRONS`, one bounded step a run.
 
