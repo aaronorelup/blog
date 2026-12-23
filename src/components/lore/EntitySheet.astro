@@ -98,7 +98,7 @@ const firstImg = images[0]?.url;
       )}
 
       <div class="panel">
-        <h3>At a glance</h3>
+        <h2>At a glance</h2>
         <dl class="facts">
           <dt>Kind</dt><dd>{kind}</dd>
           {born && (<><dt>{bornWord}</dt><dd>{born.year.text}{born.tier && <Fragment set:html={chip(born.tier)} />}{born.src && <span class="lb-m"> {`{${born.src}}`}</span>}</dd></>)}
@@ -148,7 +148,7 @@ const firstImg = images[0]?.url;
     <div class="sheet-bot">
       {mentions.length > 0 && (
         <div class="panel">
-          <h3>Mentioned on {mentions.length} other {mentions.length === 1 ? 'page' : 'pages'}</h3>
+          <h2>Mentioned on {mentions.length} other {mentions.length === 1 ? 'page' : 'pages'}</h2>
           <div class="mentions">
             {mentions.map((m) => <a href={urlOf(m.id)}>{titleOf(m.id)}<b>{m.n}</b></a>)}
           </div>
@@ -156,7 +156,7 @@ const firstImg = images[0]?.url;
       )}
       {lessons.length > 0 && (
         <div class="panel">
-          <h3>In these lessons</h3>
+          <h2>In these lessons</h2>
           <div class="mentions">{lessons.map((l) => <a href={l.url}>{l.title}</a>)}</div>
         </div>
       )}

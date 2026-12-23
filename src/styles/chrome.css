@@ -39,7 +39,8 @@
 @media (max-width: 400px) {
   .pc-navs, .pc-navs-o { font-size: 12px; gap: 7px; }
 }
-.pc-nav { color: var(--pc-quiet); text-decoration: none; }
+/* The links are 14px tall; the padding, taken back by the margin, makes each a finger's height and moves nothing. */
+.pc-nav { color: var(--pc-quiet); text-decoration: none; padding-block: 9px; margin-block: -9px; }
 /* The lit item is the panel's data-active-view (src/data/site.js NAV keys). */
 [data-active-view='stats'] .pc-nav[data-nav='stats'],
 [data-active-view='ledger'] .pc-nav[data-nav='ledger'],
@@ -47,7 +48,7 @@
 [data-active-view='projects'] .pc-nav[data-nav='projects'],
 [data-active-view='music'] .pc-nav[data-nav='music'],
 [data-active-view='about'] .pc-nav[data-nav='about'],
-[data-active-view='now'] .pc-nav[data-nav='now'] { color: var(--pc-head); }
+[data-active-view='now'] .pc-nav[data-nav='now'] { color: var(--pc-lit, var(--pc-head)); }
 
 .pc-scroll {
   flex: 1; min-height: 0; display: flex; justify-content: center; padding: 34px clamp(18px, 4vw, 44px) 0;
@@ -72,7 +73,7 @@
 
 .pc-copy { margin: 0; font-size: var(--text-sm); color: var(--pc-quiet); }
 .pc-foots { display: flex; gap: 20px; font-size: var(--text-sm); }
-.pc-foot { color: var(--pc-quiet); text-decoration: none; }
+.pc-foot { color: var(--pc-quiet); text-decoration: none; padding-block: 9px; margin-block: -9px; }
 /* On a phone the footer is two short lines, its links all kept: it stays on screen under every view. */
 @media (max-width: 480px) {
   .pc-bar-foot { padding-top: 9px; padding-bottom: 9px; }
