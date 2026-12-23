@@ -16,6 +16,9 @@ pages from `tests/e2e/targets.json`, which `scripts/tools/element-usage.mjs` rew
 and never pick a live notebook (AO-073, `src/data/exempt.js`). A row whose behaviour is broken on `main` is a
 `test.fail()` and says why under "Broken on main". No row is loosened to get green (P step 9).
 
+A page carries its CSS in its HTML (`scripts/build/inline-css.mjs`), so a spec that fetches a page and looks for a class
+or attribute name in the text takes the `<style>` blocks out first, or it finds the rule and not the element.
+
 ## Core: one player at a time (`core.spec.mjs`)
 
 Pages: any post with media; groups are `ao-compare[sync]`, `ao-cues`, `ao-listen`, `ao-game`; the iframes are the
