@@ -1,10 +1,11 @@
 import * as T from 'three'
 import {GLTFLoader} from '/labs/tea-room/working/assets/lib/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from '/labs/tea-room/working/assets/lib/libs/meshopt_decoder.module.js'
 
 // A second look at the painting, using the two rigs and their recorded
 // motions from Aaron's fighting game. The pointer orbits the characters.
 export async function stageCast(stage,controls,calm) {
-  const loader=new GLTFLoader()
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   const files=await Promise.all(['jefrie','bloodtailor'].map(id=>loader.loadAsync('/labs/tea-room/working/assets/models/games/'+id+'.glb')))
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(34,16/9,.01,60)
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true})

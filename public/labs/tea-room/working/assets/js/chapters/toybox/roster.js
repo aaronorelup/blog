@@ -1,9 +1,11 @@
 /* What is in the toy box. One line per toy: where its model file lives, how big it stands, and the words on the
    small card that names it when it is picked up.
+   The files are light copies, meshopt compressed with WebP textures sized for a toy (docs/TEA_ROOM.md, "Weight"); the
+   posts keep their own full ones.
    The words are DRAFTS in plain language, Aaron's to rewrite: `from` is the experiment or project, `how` is how the
-   model was made. Models the site serves under /media/ and /tea/ are loaded from their own addresses; the others are copies in
-   the working copy's assets/models/ (the fighter is the games chapter's own file; how the light copies were made is
-   in the toy box test's models/README.txt).
+   model was made. The television comes from /tea/hero/, the fighter is the games chapter's own file, and the rest are
+   in the working copy's assets/models/toys/ (how they were first made light is in the toy box test's
+   models/README.txt).
    h: standing height in metres (the paper lamp in the room is about 0.55). face: turn, in degrees, that makes the
    model look at the camera. shape: how it is held up in the physics (fig = two stacked balls, box = four or eight balls, ball = one).
    cx, cz: where its feet are, in parts of its own width and depth, when that is not the middle of the model.
@@ -31,12 +33,12 @@ export const ROSTER = [
     how: 'The whole character in 3,000 triangles and one tiny texture, light enough to drop into someone else’s game.',
   },
   {
-    id: 'v2', url: '/media/jefrie-3d/jefrie-v2.glb', h: 0.34, jefrie: true,
+    id: 'v2', url: TEA + 'jefrie-v2.glb', h: 0.34, jefrie: true,
     name: 'Jefrie, second build', from: 'Jefrie in 3D · AO-018',
     how: 'Generated from one picture, then rebuilt by an agent with a new tail, cape and ears so she could bend.',
   },
   {
-    id: 'headmerge', url: '/media/jefrie-3d/jefrie-headmerge.glb', h: 0.36, jefrie: true,
+    id: 'headmerge', url: TEA + 'jefrie-headmerge.glb', h: 0.36, jefrie: true,
     name: 'Head-swap Jefrie', from: 'Jefrie in 3D · AO-018',
     how: 'Generated from one picture. The first head came out wrong, so a better one was grafted on.',
   },
@@ -91,12 +93,12 @@ export const ROSTER = [
     how: 'Made from one drawing. The glass is a separate material so it can glow.',
   },
   {
-    id: 'crate-3k', side: -1, back: 0.34, url: '/media/props-three-budgets/crate-3k.glb', h: 0.115, shape: 'box',
+    id: 'crate-3k', side: -1, back: 0.34, url: TEA + 'crate-3k.glb', h: 0.115, shape: 'box',
     name: 'Crate, 3,000 triangles', from: 'Props on three budgets · AO-059',
     how: 'A generated crate cut down in Blender to 3,000 triangles. This one held together.',
   },
   {
-    id: 'crate-300', desk: true, side: 1, back: 0.34, url: '/media/props-three-budgets/crate-300.glb', h: 0.115, shape: 'box',
+    id: 'crate-300', desk: true, side: 1, back: 0.34, url: TEA + 'crate-300.glb', h: 0.115, shape: 'box',
     name: 'Crate, 300 triangles', from: 'Props on three budgets · AO-059',
     how: 'The same crate at 300 triangles. Charming from here, rough up close.',
   },
