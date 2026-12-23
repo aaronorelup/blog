@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:07.600
+[The recording: You Raise Me Up,
+played by Gareth Evans]
+
+2
+00:00:08.200 --> 00:00:11.399
+Gareth Evans plays You Raise Me Up.
+
+3
+00:00:11.497 --> 00:00:16.356
+He also published the tab,
+so every note has a known string and fret:
+
+4
+00:00:16.455 --> 00:00:18.899
+more than seven hundred of them.
+
+5
+00:00:19.249 --> 00:00:21.159
+The tab is cut out of the picture.
+
+6
+00:00:21.176 --> 00:00:23.742
+What's left goes to two
+versions of Claude,
+
+7
+00:00:23.742 --> 00:00:27.887
+Opus 5.5 and the new Opus 5.6,
+
+8
+00:00:27.887 --> 00:00:30.923
+with one job: write the tab back.
+
+9
+00:00:31.223 --> 00:00:32.802
+Each does it twice over.
+
+10
+00:00:32.802 --> 00:00:34.578
+Once with a plain computer,
+
+11
+00:00:34.578 --> 00:00:39.228
+and once with the tools Aaron's
+guitar tab app is built from.
+
+12
+00:00:41.117 --> 00:00:42.467
+[An E on a piano]
+
+13
+00:00:42.567 --> 00:00:45.302
+A piano has one key for this note.
+
+14
+00:00:45.469 --> 00:00:50.851
+A guitar has at least four places for it,
+and they sound nearly the same.
+
+15
+00:00:50.567 --> 00:00:54.367
+[The same E on a guitar,
+plucked in four places]
+
+16
+00:00:55.001 --> 00:00:56.621
+The app only listened.
+
+17
+00:00:56.638 --> 00:01:00.441
+So for every note it heard,
+it had to guess the string.
+
+18
+00:01:00.945 --> 00:01:04.347
+On eight songs with known tabs it guessed
+
+19
+00:01:04.347 --> 00:01:07.604
+right eighty-one times in a hundred.
+
+20
+00:01:08.054 --> 00:01:10.440
+Opus 5.5 built it that way.
+
+21
+00:01:10.608 --> 00:01:13.499
+In earlier tests the picture did help,
+
+22
+00:01:13.499 --> 00:01:16.512
+but only after a Claude
+had pointed at the frets.
+
+23
+00:01:16.680 --> 00:01:22.004
+So the first job for Opus 5.6 was
+to give the app eyes of its own.
+
+24
+00:01:23.267 --> 00:01:25.367
+[The recording: Three Little Boats]
+
+25
+00:01:25.467 --> 00:01:27.702
+First it finds both hands.
+
+26
+00:01:27.801 --> 00:01:29.943
+Then it holds the guitar still,
+
+27
+00:01:29.995 --> 00:01:35.098
+by pinning the picture to the
+guitar instead of the room.
+
+28
+00:01:35.448 --> 00:01:40.760
+Over this video, every part of the
+neck is uncovered at some point.
+
+29
+00:01:40.928 --> 00:01:45.241
+So it keeps what's there
+when no hand is in the way,
+
+30
+00:01:45.340 --> 00:01:49.908
+and ends up with a picture of the
+bare neck that nobody ever took.
+
+31
+00:01:50.558 --> 00:01:55.225
+On that picture it finds the six strings,
+then the fret wires,
+
+32
+00:01:55.225 --> 00:01:58.471
+which always sit closer
+together by the same ratio.
+
+33
+00:01:59.121 --> 00:02:02.181
+Now every fingertip has
+a string and a fret.
+
+34
+00:02:02.279 --> 00:02:06.279
+One thing is missing:
+which wire is the first fret.
+
+35
+00:02:06.296 --> 00:02:08.966
+So it slides the numbers
+along the neck until
+
+36
+00:02:08.966 --> 00:02:12.931
+the fingers explain the notes it hears.
+
+37
+00:02:13.681 --> 00:02:15.545
+Nobody has to point at anything.
+
+38
+00:02:15.713 --> 00:02:21.454
+With the fingers, the right string goes
+from eighty-one in a hundred to ninety.
+
+39
+00:02:21.667 --> 00:02:23.367
+[The recording: Three Little Boats]
+
+40
+00:02:23.604 --> 00:02:25.305
+Then it looks at the strings.
+
+41
+00:02:25.613 --> 00:02:29.218
+The one that was just plucked shakes,
+and the others don't.
+
+42
+00:02:29.386 --> 00:02:31.284
+That makes it ninety-five.
+
+43
+00:02:32.034 --> 00:02:33.608
+It still gets some wrong.
+
+44
+00:02:33.706 --> 00:02:37.026
+And on a ninth video,
+full of cuts and zooms,
+
+45
+00:02:37.026 --> 00:02:40.829
+it said it couldn't see the neck
+and went by the sound alone.
+
+46
+00:02:43.567 --> 00:02:49.297
+Every pairing gets three tries,
+because one good run can be luck.
+
+47
+00:02:49.547 --> 00:02:51.532
+Nobody tells them the song,
+
+48
+00:02:51.532 --> 00:02:56.206
+the tuning or the capo,
+and they can't go online.
+
+49
+00:02:56.556 --> 00:02:58.739
+They had fifty-five minutes each.
+
+50
+00:02:58.739 --> 00:03:01.543
+The slowest one needed twenty-one.
+
+51
+00:03:01.893 --> 00:03:07.530
+At API prices,
+a run cost between two and six dollars.
+
+52
+00:03:09.067 --> 00:03:11.964
+Here's how much of the tab
+came out exactly right.
+
+53
+00:03:12.214 --> 00:03:18.362
+Opus 5.5 with a plain computer got
+fifty-four, seventy-one, and fifty-six.
+
+54
+00:03:18.712 --> 00:03:21.737
+Opus 5.6, with the same plain computer,
+
+55
+00:03:21.789 --> 00:03:25.464
+got over ninety all three times.
+
+56
+00:03:25.814 --> 00:03:29.924
+With the tools,
+Opus 5.5 gets to ninety-six,
+
+57
+00:03:29.924 --> 00:03:33.866
+and Opus 5.6 to ninety-eight.
+
+58
+00:03:34.316 --> 00:03:39.314
+The tools hand Claude a
+first draft to work from.
+
+59
+00:03:39.622 --> 00:03:44.133
+That draft alone scores ninety-three.
+
+60
+00:03:44.483 --> 00:03:47.287
+And the app by itself,
+with no Claude in it?
+
+61
+00:03:47.513 --> 00:03:52.721
+It got eighty-six before that night,
+and ninety-four with its new eyes.
+
+62
+00:03:52.971 --> 00:03:56.767
+So Opus 5.6 on a plain computer beat
+
+63
+00:03:56.767 --> 00:04:00.408
+the app the way Opus 5.5 had left it.
+
+64
+00:04:00.715 --> 00:04:03.531
+The new one is back in front.
+
+65
+00:04:04.581 --> 00:04:06.956
+Hearing the notes is
+where they come apart.
+
+66
+00:04:07.367 --> 00:04:12.215
+Once a note is heard, putting it in
+the right place is the easy half.
+
+67
+00:04:14.767 --> 00:04:15.905
+Six seconds of it.
+
+68
+00:04:15.905 --> 00:04:19.382
+First the recording,
+over the published tab.
+
+69
+00:04:19.567 --> 00:04:25.567
+[The recording]
+
+70
+00:04:25.867 --> 00:04:29.646
+Opus 5.5 on a plain computer, played back.
+
+71
+00:04:30.058 --> 00:04:33.872
+Orange is wrong, and gold is missed.
+
+72
+00:04:34.167 --> 00:04:40.167
+[Played back on a synth guitar:
+Opus 5.5, plain computer]
+
+73
+00:04:40.467 --> 00:04:44.386
+Opus 5.6 on a plain computer.
+
+74
+00:04:44.567 --> 00:04:50.567
+[Played back on a synth guitar:
+Opus 5.6, plain computer]
+
+75
+00:04:50.817 --> 00:04:53.389
+Opus 5.5 with the tools.
+
+76
+00:04:53.567 --> 00:04:59.567
+[Played back on a synth guitar:
+Opus 5.5, with the tools]
+
+77
+00:04:59.867 --> 00:05:02.857
+And Opus 5.6 with the tools.
+
+78
+00:05:02.967 --> 00:05:08.967
+[Played back on a synth guitar:
+Opus 5.6, with the tools]
+
+79
+00:05:13.767 --> 00:05:18.092
+All of this now runs in the app,
+with no Claude in it.
+
+80
+00:05:18.504 --> 00:05:22.283
+Click a note, and it tells you
+what it saw your fingers do.
+
+81
+00:05:23.933 --> 00:05:25.843
+It helps with something else too.
+
+82
+00:05:26.627 --> 00:05:30.760
+If you didn't know your tuning,
+the app guessed by ear,
+
+83
+00:05:30.760 --> 00:05:33.332
+and got one song right out of eight.
+
+84
+00:05:33.836 --> 00:05:38.719
+Now it checks every guess against your
+fingers, and that gets all eight.
+
+85
+00:05:40.469 --> 00:05:41.752
+It isn't perfect.
+
+86
+00:05:42.385 --> 00:05:44.776
+On this video the app
+still misses some notes,
+
+87
+00:05:44.776 --> 00:05:48.173
+makes up a few,
+and puts others on the wrong string.
+
+88
+00:05:48.805 --> 00:05:54.674
+With the app's own tools,
+Opus 5.6 gets almost every string right.
+
+89
+00:05:54.726 --> 00:05:57.298
+So that's the next thing to teach the app.
