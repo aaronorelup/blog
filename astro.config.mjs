@@ -6,6 +6,7 @@ import loreThumbs from './scripts/lore-thumbs.mjs';
 import media from './scripts/media/integration.mjs';
 import inlineCss from './scripts/build/inline-css.mjs';
 import pageScripts, { CHUNKS } from './scripts/build/page-scripts.mjs';
+import pictures from './scripts/build/pictures.mjs';
 import pagefind from './scripts/build/pagefind.mjs';
 import teaRoom from './scripts/build/tea-room.mjs';
 import verifyDist from './scripts/build/verify-dist.mjs';
@@ -42,10 +43,11 @@ export default defineConfig({
   // media: no video or audio in public/ outside courses/, nothing over 25 MiB (docs/MEDIA.md).
   // pageScripts: every script a page will ask for, preloaded from its head (scripts/build/page-scripts.mjs).
   // teaRoom: /tea-room/'s modules and sheets bundled into /_astro/tea-room/ (scripts/build/tea-room.mjs).
+  // pictures: the smaller copies the pages' srcsets name, /_astro/pic/ (scripts/build/pictures.mjs).
   // pagefind: the ledger's words index, dist/pagefind/ (scripts/build/pagefind.mjs).
   // inlineCss: each page's stylesheets in its head, no trip of their own before first paint (scripts/build/inline-css.mjs).
   // verifyDist: the frozen contracts over dist/, last so every file is written (scripts/build/verify-dist.mjs).
-  integrations: [statsPages(), loreThumbs(), media(), pageScripts(), teaRoom(), pagefind(), inlineCss(), verifyDist()],
+  integrations: [statsPages(), loreThumbs(), media(), pictures({ publicDir }), pageScripts(), teaRoom(), pagefind(), inlineCss(), verifyDist()],
   markdown: {
     // Both themes, emitted as CSS custom properties rather than a baked-in
     // background — prose.css picks one based on the day/night mode. A single

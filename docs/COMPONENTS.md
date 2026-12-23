@@ -7,6 +7,9 @@ with no tag. `npm run check` reports an element folder with no section here.
 Keep each block free of blank lines, or Markdown ends the HTML block early. Captions carry facts, not scores. Without
 JS every component falls back to its plain children (the table, the videos, the list).
 
+Write `poster` and `preload` on a video as usual. The build holds them back on every video below the post's opening, and
+the page puts them back a screen before the reader gets there (`_core/later.js`). Without JS such a video shows no still.
+
 ## <ao-ask>
 
 Questions put to an AI agent, each with the tool call it became and what came back, so a reader sees what a connection can answer and can take the question for their own.

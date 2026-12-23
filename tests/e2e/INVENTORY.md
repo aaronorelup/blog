@@ -514,6 +514,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | Every listed post shares an absolute `/og/<slug>.jpg?v=` card, 1200×630 JPEG under 150 KB, as `og:type article` | post-7 (desktop: built files) |
 | RSS categories are the topic label, then the project labels | post-8 (desktop: built files) |
 | A wide picture in `<ao-compare>` holds its ratio before it loads, so the page doesn't jump | post-9 |
+| A post's pictures come as wide as their slot needs (`srcset`), and a video below the opening gets its poster and its preload as the reader comes within a screen of it (`_core/later.js`) | post-14 |
 | Reload, and Back with and without the page cache, put `#panel-scroll` back where the reader was, on a long post with components | post-10 |
 | The notes page is the post view without the short version, Read next or older/newer; its way back is the short version | post-11 |
 | Every fenced code block in a post or notes page gets a Copy button beside it (not in the `<pre>`, not in a component) that puts the code on the clipboard (`scripts/post/copy.js`) | post-12 (Chromium) |

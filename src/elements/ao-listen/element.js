@@ -2,6 +2,7 @@
 // picking another clip keeps the playhead where it was, so the reader hears the same word under each treatment, and
 // A/B flips to the reference clip and back. It stops when the homepage swaps posts or closes the reader. Without JS
 // the figures stack with native controls. Attribute ref, markup and keys: docs/COMPONENTS.md.
+import { whenNear } from '../_core/later.js';
 import { AO_LISTEN_PLAY, claim } from '../_core/player.js';
 import { h } from '../_lib/dom.js';
 import { fmtTime } from '../_lib/time.js';
@@ -132,7 +133,6 @@ class AoListen extends HTMLElement {
     for (const c of clips) {
       const a = c.audio;
       a.removeAttribute('controls');
-      a.preload = 'metadata';
       a.addEventListener('seeked', () => { if (holding(a)) held.set(a, performance.now() + HOLD); });
       a.addEventListener('play', () => {
         if (c !== cur || holding(a)) a.pause();
@@ -143,6 +143,8 @@ class AoListen extends HTMLElement {
       a.addEventListener('ended', () => { if (c === cur) draw(); });
       c.fig.hidden = true;
     }
+    // Each clip's length is one request: asked for as the reader nears the player, not as the post opens.
+    whenNear([this], () => { for (const { audio } of clips) if (audio.preload !== 'auto') audio.preload = 'metadata'; });
     spec.addEventListener('pointerdown', (e) => {
       const r = spec.getBoundingClientRect();
       seekTo((e.clientX - r.left) / r.width);
