@@ -44,6 +44,11 @@ test('an address leads back to its file, and make() writes that width once', asy
   assert.deepEqual([m.format, m.width, m.height], ['webp', 480, 320]);
   const made = fs.statSync(out).mtimeMs;
   assert.equal(fs.statSync(await make(cache, set.file, 480)).mtimeMs, made);
+  // asked for twice at once, and by a second file with the same bytes
+  fs.copyFileSync(set.file, path.join(pub, 'a/twin.png'));
+  const all = await Promise.all([set.file, set.file, path.join(pub, 'a/twin.png')].map((f) => make(cache, f, 300)));
+  assert.equal(new Set(all).size, 1);
+  assert.equal((await sharp(all[0]).metadata()).width, 300);
 });
 
 test('a hand-built page gets srcset for data-copies, and nothing else changes', async () => {

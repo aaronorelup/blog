@@ -69,17 +69,23 @@ export function sourceOf(publicDir, name) {
 }
 
 // One copy, from the cache or made into it → the cached file. Never heavier than the original: an original that was
-// already squeezed harder than this stands in for its own copy.
+// already squeezed harder than this stands in for its own copy. Two calls for one copy (the queue and the end of the
+// build, or the same picture at two paths) share the work.
+const making = new Map();
 export async function make(cacheDir, file, width) {
   const pic = await info(file);
   const out = path.join(cacheDir, `${pic.h8}-${width}.webp`);
+  if (!making.has(out)) making.set(out, encode(file, width, out).finally(() => making.delete(out)));
+  return making.get(out);
+}
+async function encode(file, width, out) {
   if (fs.existsSync(out)) return out;
   let bytes = await sharp(file).resize({ width }).webp({ quality: 80, effort: 4 }).toBuffer();
   if (isWebp(file)) {
     const own = await fs.promises.readFile(file);
     if (own.length <= bytes.length) bytes = own;
   }
-  await fs.promises.mkdir(cacheDir, { recursive: true });
+  await fs.promises.mkdir(path.dirname(out), { recursive: true });
   const part = `${out}.${process.pid}.part`;
   await fs.promises.writeFile(part, bytes);
   await fs.promises.rename(part, out);
