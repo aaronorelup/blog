@@ -21,13 +21,14 @@ bindChair();
 
 requestAnimationFrame(() => requestAnimationFrame(() => {
   if (!window.WebGL2RenderingContext || !window.DecompressionStream) { flat('no webgl'); return; }
-  // The world's file comes beside the code that draws it. In season (data/season.js set data-season) so does the winter,
-  // a chunk of its own; if it fails to load the garden is simply in blossom.
+  // The world's file comes beside the code that draws it, which starts compiling without waiting for it. In season
+  // (data/season.js set data-season) so does the winter, a chunk of its own; if it fails the garden is simply in blossom.
   const world = fetch(worldUrl).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`${r.status} for the world`))));
   const winter = root.dataset.season === 'christmas' ? import('./scene/xmas/winter.js').then((w) => w.load(), () => null) : null;
-  Promise.all([lazy(() => import('./scene/scene.js')), world, winter]).then(async ([{ mount }, bytes, w]) => {
-    // the e2e hook, and handy from the console when tuning waypoints; a scene that throws on start (a context
-    // refused after all) gives the flat page at once, not a staged first frame left pending
-    try { window.__homeScene = await mount(bytes, w); } catch (e) { flat(`the scene failed to start: ${e?.message || e}`); }
+  world.catch(() => {});                   // heard in mount(), or not needed
+  Promise.all([lazy(() => import('./scene/scene.js')), winter]).then(async ([{ mount }, w]) => {
+    // the e2e hook, and handy from the console when tuning waypoints; a scene that throws on start (its file lost, a
+    // context refused after all) gives the flat page at once, not a staged first frame left pending
+    try { window.__homeScene = await mount(world, w); } catch (e) { isLeaving() || flat(`the scene failed to start: ${e?.message || e}`); }
   }, () => isLeaving() || flat('the scene failed to load'));   // a page on its way out (the leaves door) stays staged
 }));

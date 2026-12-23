@@ -117,6 +117,7 @@ function frame(s, ts) {
   s.lastProgress = at;
   place(s, at);
   render(s, ts);
+  s.canvas.dataset.drawn ??= '';            // the first picture fades in (home.css)
   s.readout?.(at);
 }
 

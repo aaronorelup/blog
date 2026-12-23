@@ -83,7 +83,9 @@
 .home-viewport {
   position: sticky; top: 0; height: 100vh; width: 100%; z-index: 0; pointer-events: none; overflow: hidden;
 }
-.home-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.home-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.home-canvas[data-drawn] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .home-canvas { transition: opacity 500ms ease; } }
 /* The cards' page lets every click through to what is under it (the rail, the canvas) but the cards themselves;
    a card the scene hides is inert, so it takes none either. */
 .home-main { display: block; margin-top: -100vh; position: relative; z-index: 1; pointer-events: none; }
