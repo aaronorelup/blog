@@ -15,6 +15,12 @@ let reduced = prefers.matches
 try { reduced = JSON.parse(localStorage.getItem('tea-motion')) ?? reduced } catch {}
 $('#reduce').checked = reduced
 root.classList.toggle('still',reduced)
+// Setting up thirteen rooms takes a slow phone half a second. Let it paint the words first.
+// (A tab in the background draws no frames, so there it does not wait for one.)
+await new Promise(done=>{
+  requestAnimationFrame(()=>setTimeout(done))
+  setTimeout(done,document.hidden?0:250)
+})
 
 const agents = [
   ['Working with AI agents', 'I write about what it’s like to work with AI agents. An agent can use tools, try an idea and check the result. Once I could ask one to build a game, I wanted to know what a whole team could do.', 'What a session costs', 'what-drives-claude-code-cost'],

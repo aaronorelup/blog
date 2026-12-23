@@ -95,7 +95,6 @@ export async function bundle(pub, dist) {
   for (const [i, m] of scripts.entries()) {
     swap(m[0], (i ? '' : [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('')) + `<script type="module" src="${entries[i]}"></script>\n`);
   }
-  html = html.replace(/(<link rel="preload" as="font"[^>]* href=")([^"]+)"/g, (_, tag, url) => `${tag}${sharedFont(url, pub)}"`);
   write(dist, '/tea-room/index.html', html);
   return { files: files.length + Object.keys(css).length, bytes: files.reduce((n, f) => n + f.file.contents.length, 0) };
 }

@@ -47,6 +47,8 @@ media and the two aliases. The local static preview has no Worker redirects.
   hashed under `/_astro/tea-room/`. So a room's file is reached through the map of `import()`s in `tour.js` and its
   sheet through `sheets.js`; `THREE` is imported by each file that uses it and never passed as a value (that keeps
   the whole library); and `import.meta.url` still means the source file's own address.
+- **The words are painted first.** `tour.js` waits for the page's first frame before it sets the rooms up, and the
+  garden's three nearest pictures are preloaded so they are there when it does.
 - **Only the next room is fetched.** `preload()` in `tour.js` wakes and mounts the next room once the visitor stands
   still, and fetches the code of the one after. A link in the directory fetches its room when it is pointed at.
 - **Pictures wait too.** All rooms are stacked on one another, so `loading="lazy"` never waits. A picture outside the
