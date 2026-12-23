@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Archivo Black";src:url(sign.woff2);font-weight:400 900}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script type=module>
+import {Ride} from './scene.js';import {camera} from './film.js'
+const cues=await (await fetch('cues.json')).json(),art={};try{const ix=await (await fetch('art/index.json')).json();await Promise.all(Object.keys(ix).map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{art[id]=i;r()};i.onerror=r;i.src='art/'+id+'.webp'})))}catch{}
+await document.fonts.load('900 40px "Archivo Black"');const R=new Ride(cues,art),c=document.getElementById('c'),g=c.getContext('2d',{alpha:false});window.frame=(t,q=.94)=>{R.draw(g,1920,1080,t,{film:true,playing:true,...camera(t)});return c.toDataURL('image/jpeg',q)};window.ready=1
+</script>

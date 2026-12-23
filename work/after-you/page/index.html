@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a140a">
+<title>After You · Aaron Orelup</title>
+<meta name="description" content="Ride a hotel lift to the rooftop while two house bands try to steal a four-second jingle, and everyone stays very polite.">
+<link rel="canonical" href="https://aaronorelup.com/labs/strange-signals/play/12/">
+<meta property="og:title" content="After You">
+<meta property="og:description" content="A hotel lift, two rival house bands and one four-second jingle.">
+<meta property="og:image" content="https://aaronorelup.com/og/play/12.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="sign.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo Black";src:url(sign.woff2) format("woff2");font-weight:400 900;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1a0c07;overflow:hidden;overscroll-behavior:none}
+#lift{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+#lift button,#lift input{position:absolute;margin:0;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;transform:translate(-50%,-50%);color:transparent;font-size:0}
+#lift button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 9px #b3301c}
+#lift input{opacity:0;border-radius:6px}
+#lift input:focus-visible{opacity:.55;outline:4px solid #fff}
+#full{border-radius:6px!important}
+#out{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));font:900 12px/1 "Archivo Black",Arial,sans-serif;letter-spacing:.06em;color:#2b1a0a;background:linear-gradient(100deg,#b98737,#fff0bd 35%,#c4923f 70%,#8a5f22);border:2px solid #5d3e14;border-radius:6px;padding:11px 13px;text-decoration:none;min-height:36px}
+#out:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wait{position:fixed;inset:0;display:grid;place-content:center;font:900 22px "Archivo Black",Arial,sans-serif;color:#e9c77d;text-align:center;padding:20px}
+@media(max-aspect-ratio:9/10){#out{top:max(8px,env(safe-area-inset-top));bottom:auto;left:8px;padding:8px 9px;font-size:10px;min-height:0;opacity:.92}}
+@media print{#lift{position:static}}
+</style>
+</head>
+<body>
+<h1 class="sr">After You, a song by Aaron Orelup</h1>
+<div id="wait" role="status">The lift is on its way.</div>
+<div id="lift" hidden>
+<canvas id="c" role="img" aria-label="The inside of an old hotel lift, looking out through the open doors. A lift attendant in a mustard uniform calls the floors, an old man reads a newspaper, and two house bands in red and blue keep taking a brass arch with eleven bulbs from each other."></canvas>
+<div id="ctl" role="group" aria-label="Lift buttons"></div>
+</div>
+<a id="out" href="../#work/12">GALLERY</a>
+<p class="sr" id="say" aria-live="polite"></p>
+<div class="sr"><h2>What she sings</h2><p>After you. Floor, four. After you. After. Floor, nine. Higher, higher. After you, after you, after you. Floor. After you.</p></div>
+<audio id="a" preload="auto" src="/media/music/gallery/after-you-remaster.mp3"></audio>
+<noscript>This page needs JavaScript. The song: <a href="/media/music/gallery/after-you-remaster.mp3">After You</a></noscript>
+<script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
+<script type="module">
+import {Ride,CH,layout,chapterAt} from './scene.js'
+const $=s=>document.querySelector(s),a=$('#a'),cv=$('#c'),g=cv.getContext('2d',{alpha:false}),lift=$('#lift'),ctl=$('#ctl'),say=$('#say'),DUR=120
+const calm=matchMedia('(prefers-reduced-motion: reduce)');let L,ride,hot=null,vol=1,q=1,dirty=true,shown=-1
+const load=async()=>{
+ const [cues,index]=await Promise.all([fetch('cues.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('art/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})),document.fonts.load('900 40px "Archivo Black"').catch(()=>{})])
+ const art={};await Promise.all(Object.keys(index).map(id=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>{art[id]=i;r()};i.onerror=r;i.src='art/'+id+'.webp'})))
+ ride=new Ride(cues,art);$('#wait').remove();lift.hidden=false;build();size();requestAnimationFrame(tick)}
+// a clock that follows the sound but moves smoothly between its updates
+let base=0,at=0,pt=0;const now=()=>{if(a.paused)return a.currentTime;const n=performance.now()/1000,c=a.currentTime;let e=base+(n-at)*a.playbackRate;if(abs(e-c)>.09||c<pt-.01){base=c;at=n;e=c}else base+=(c-e)*.02;pt=c;return e},abs=Math.abs
+const T=()=>Math.min(DUR-.001,Math.max(0,now()))
+const play=()=>{if(a.currentTime>=DUR-.05||a.ended)a.currentTime=0;document.dispatchEvent(new Event('ao-tape-pause'));a.play().catch(()=>{say.textContent='The song did not start. Press ride again.'});tilt()}
+const toggle=()=>a.paused?play():a.pause(),seek=t=>{a.currentTime=Math.max(0,Math.min(DUR-.02,t));base=a.currentTime;at=performance.now()/1000;dirty=true}
+const go=i=>{seek(CH[i][1]);if(a.paused)play()},next=()=>go((chapterAt(T())+1)%12)
+document.addEventListener('ao-tape-play',()=>a.pause());for(const e of ['play','pause','ended','seeked','loadeddata'])a.addEventListener(e,()=>{dirty=true;const b=$('#play');if(b)b.setAttribute('aria-label',a.paused?(a.ended||a.currentTime>=DUR-.1?'Ride again':'Ride'):'Hold the lift')})
+a.addEventListener('error',()=>{say.textContent='The song could not be loaded.'})
+const setVol=v=>{vol=Math.max(0,Math.min(1,v));a.volume=vol;$('#vol').value=vol;dirty=true;try{localStorage.setItem('after-you:volume',vol)}catch{}}
+const full=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{}}
+document.addEventListener('fullscreenchange',()=>{dirty=true;const b=$('#full');b.setAttribute('aria-label',document.fullscreenElement?'Leave full screen':'Full screen')})
+function build(){const mk=(id,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;for(const e of['pointerenter','focus'])b.addEventListener(e,()=>{hot=id;dirty=true});for(const e of['pointerleave','blur'])b.addEventListener(e,()=>{hot=null;dirty=true});ctl.append(b);return b}
+ mk('play','Ride',toggle);CH.forEach(([n],i)=>mk('f'+i,(i===0?'Ground floor':i===10?'Roof':i===11?'Last stop':'Floor '+i)+': '+n,()=>go(i)));mk('next','Next floor',next);mk('replay','Back to the lobby',()=>{seek(0);play()})
+ const rg=(id,label,max,step,val,fn)=>{const r=document.createElement('input');Object.assign(r,{type:'range',id,min:0,max,step});r.value=val;r.setAttribute('aria-label',label);r.oninput=()=>fn(+r.value);for(const e of['pointerenter','focus'])r.addEventListener(e,()=>{hot=id;dirty=true});for(const e of['pointerleave','blur'])r.addEventListener(e,()=>{hot=null;dirty=true});ctl.append(r)}
+ rg('vol','Volume',1,.05,1,setVol);rg('pos','Position in the song, in seconds',DUR,1,0,seek);mk('full','Full screen',full);if(!document.documentElement.requestFullscreen)$('#full').hidden=true;try{const v=parseFloat(localStorage.getItem('after-you:volume'));if(v>=0)setVol(v)}catch{}
+ if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'After You',artist:'Aaron Orelup',artwork:[{src:'/og/play/12.jpg',sizes:'1200x630',type:'image/jpeg'}]});navigator.mediaSession.setActionHandler('nexttrack',next);navigator.mediaSession.setActionHandler('previoustrack',()=>go(Math.max(0,chapterAt(T())-1)))}}
+function size(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,Math.sqrt(2.9e6*q/(w*h)));cv.width=Math.round(w*d);cv.height=Math.round(h*d);L=layout(w,h);const s=L.s,put=(id,x,y,ww,hh)=>{const e=document.getElementById(id);if(e)e.style.cssText=`left:${x*s}px;top:${y*s}px;width:${Math.max(ww*s,0)}px;height:${Math.max(hh*s,0)}px`}
+ L.btn.forEach((b,i)=>put('f'+i,b.x,b.y,b.r*2.4,b.r*2.4));for(const k of['play','next','replay']){const b=L.ctl[k];put(k,b.x,b.y,b.r*2.25,b.r*2.25)}const v=L.ctl.vol,f=L.ctl.full;put('vol',v.x,v.y-8,v.w+20,46);put('full',f.x,f.y,f.w,f.h);const r=L.port?64:122;put('pos',L.D.x+L.D.w/2,L.D.y-26-r/2,r*2.1,r*1.1);dirty=true}
+addEventListener('resize',size)
+// where you are looking: everything shifts, the heads turn, and the lump under the carpet comes to see
+const P={x:0,y:0,tx:0,ty:0,lx:0,ly:0,k:0,tk:0};lift.addEventListener('pointermove',e=>{P.tx=e.clientX/innerWidth*2-1;P.ty=e.clientY/innerHeight*2-1;P.lx=e.clientX;P.ly=e.clientY;P.tk=1});document.addEventListener('pointerleave',()=>{P.tx=P.ty=0;P.tk=0})
+let tiltOn=false;function tilt(){if(tiltOn||!matchMedia('(pointer:coarse)').matches||calm.matches||!('DeviceOrientationEvent'in window))return;tiltOn=true;const on=()=>addEventListener('deviceorientation',e=>{if(e.gamma==null)return;P.tx=Math.max(-1,Math.min(1,e.gamma/24));P.ty=Math.max(-1,Math.min(1,(e.beta-45)/32));P.lx=(P.tx+1)/2*innerWidth;P.ly=(P.ty+1)/2*innerHeight;P.tk=1});if(DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>r==='granted'&&on()).catch(()=>{});else on()}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const el=document.activeElement,rng=el&&el.type==='range';if(e.code==='Space'&&el?.tagName!=='BUTTON'&&el?.tagName!=='A'){e.preventDefault();toggle()}else if(!rng&&e.key==='ArrowRight')seek(T()+5);else if(!rng&&e.key==='ArrowLeft')seek(T()-5);else if(!rng&&e.key==='ArrowUp'){e.preventDefault();next()}else if(!rng&&e.key==='ArrowDown'){e.preventDefault();go(Math.max(0,chapterAt(T())-1))}else if(/^[0-9]$/.test(e.key))go(+e.key);else if(e.key==='Home')seek(0);else if(e.key==='f'||e.key==='F')full();else if(e.key==='m'||e.key==='M')a.muted=!a.muted})
+let slow=0,last=0;function tick(n){requestAnimationFrame(tick);if(document.hidden)return;const mv=calm.matches?0:1,ez=.09;P.x+=(P.tx*mv-P.x)*ez;P.y+=(P.ty*mv-P.y)*ez;P.k+=((mv?P.tk:0)-P.k)*.06;const still=a.paused&&abs(P.tx*mv-P.x)<.002&&abs(P.ty*mv-P.y)<.002&&abs((mv?P.tk:0)-P.k)<.01;if(still&&!dirty)return;dirty=false
+ const t=T(),z=performance.now(),d=cv.width/innerWidth;ride.draw(g,cv.width,cv.height,t,{px:P.x,py:P.y,look:P.k>.01?{x:P.lx,y:P.ly,k:P.k}:null,playing:!a.paused,hot,vol:a.muted?0:vol,full:!!document.fullscreenElement,calm:calm.matches,dpr:d})
+ const c=chapterAt(t);if(c!==shown){shown=c;if(!a.paused)say.textContent=CH[c][0];ctl.querySelectorAll('[id^=f]').forEach(b=>b.id==='f'+c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}const ps=$('#pos');if(document.activeElement!==ps||!a.paused){ps.value=t;ps.setAttribute('aria-valuetext',`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}, ${CH[c][0]}`)}
+ const ms=performance.now()-z;slow=slow*.95+ms*.05;if(slow>17&&q>.35&&n-last>1500){q*=.8;last=n;size()}}
+window.__ride={seek,play,T,get ride(){return ride}}
+load().catch(()=>{$('#wait').textContent='The lift is out of order. Please reload the page.'})
+</script>
+</body>
+</html>

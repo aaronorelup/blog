@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import {Ride} from './scene.js'
+const cues=await (await fetch('cues.json')).json();let art={};try{const ix=await (await fetch('art/index.json')).json();await Promise.all(Object.keys(ix).map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{art[id]=i;r()};i.onerror=r;i.src='art/'+id+'.webp'})))}catch{}
+const R=new Ride(cues,art);window.shot=(w,h,t,o)=>{const c=document.getElementById('c');c.width=w;c.height=h;R.draw(c.getContext('2d'),w,h,t,o||{});return 1};window.ready=1
+</script>
