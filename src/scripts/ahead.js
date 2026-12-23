@@ -5,7 +5,7 @@
 // music, a lab, a game) is only fetched, and a drawn one keeps quiet until it is shown (document.prerendering).
 // ahead(skip): skip, a selector, names the links this page opens itself.
 const READ = ['/ledger/*', '/research/*', '/now/*', '/projects/', '/about/', '/courses/'];
-const FETCH = ['/', '/stats/', '/music/', '/tea-room/', '/leaves/', '/ai-landscape/*', '/courses/*', '/labs/*'];
+const FETCH = ['/', '/stats/', '/music/', '/tea/', '/leaves/', '/ai-landscape/*', '/courses/*', '/labs/*'];
 
 export function ahead(skip) {
   if (!HTMLScriptElement.supports?.('speculationrules') || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;

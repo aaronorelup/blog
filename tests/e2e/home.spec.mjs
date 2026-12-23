@@ -26,7 +26,7 @@ async function compact(page, cls) {
   await expect(page.locator('section.home-spacer')).toBeHidden();
   expect(await page.locator('section.home-stop').evaluateAll((ss) =>
     ss.filter((s) => s.offsetHeight > s.firstElementChild.offsetHeight + 81).length)).toBe(0);
-  for (const href of ['/projects/', '/ledger/', '/about/', '/tea-room/']) {
+  for (const href of ['/projects/', '/ledger/', '/about/', '/tea/']) {
     await expect(page.locator(`section[data-wp] a[href="${href}"]`).first()).toBeVisible();
   }
 }
@@ -319,7 +319,7 @@ test('home-16 reduced motion and ?tier=static never stage the page: every stop s
     await expect.poll(() => page.evaluate(() => window.__homeScene?.reduced), { timeout: 20_000 }).toBe(true);
     expect(await page.evaluate(() => [!!window.__pended, document.documentElement.hasAttribute('data-stage-pending'),
       getComputedStyle(document.getElementById('content')).position])).toEqual([false, false, 'relative']);
-    for (const href of ['/projects/', '/ledger/', '/about/', '/tea-room/']) {
+    for (const href of ['/projects/', '/ledger/', '/about/', '/tea/']) {
       const link = page.locator(`section[data-wp] a[href="${href}"]`).first();
       await link.scrollIntoViewIfNeeded();
       await expect(link).toBeVisible();
