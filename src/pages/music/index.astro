@@ -132,7 +132,7 @@ const directions = [['#sets', 'DJ sets', `${top}–7`], ['#songs', 'Singles', 6]
             <Fragment slot="props">
               <div class="tapes" style="--z:-.17">{music.tapes.slice(0, 6).map((t, i) => <a class="tape" tabindex="-1" href={t.audio} data-play={t.audio} title={t.title}
                 style={`left:${51.9 + (i % 2) * 6.2}%;bottom:${[65.2, 48.6, 38.6][i >> 1]}%;--drop:${[495, 290, 168][i >> 1]}%`}><span>{t.label ?? t.title}</span><i><em></em><em></em></i></a>)}</div>
-              {music.tapes.slice(0, 4).map((t, i) => <i class="vend-button" data-play={t.audio} style={`left:${66.75}%;top:${57.25 + i * 3.63}%;--z:.07`}></i>)}
+              {music.tapes.slice(0, 4).map((t, i) => <i class="vend-button" data-play={t.audio} style={`left:65.95%;top:${55.45 + i * 3.63}%;--z:.07`}></i>)}
             </Fragment>
           </Stage>
           <div class="room-copy">

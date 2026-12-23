@@ -47,11 +47,16 @@ export function mount(root) {
   heard.className = 'unseen';
   heard.setAttribute('role', 'status');
   house.append(hearing, heard);
-  // Brings the room of a song on screen, unless most of it is there.
+  // Brings the room of a song on screen, or its strip on the jukebox, unless most of it is there.
   function visit(el) {
-    const room = el.closest('.mu-set, .flat, .window, .floor'), r = room.getBoundingClientRect(), box = scroller.getBoundingClientRect();
+    const room = el.closest('.jukebox .mu-play, .mu-set, .flat, .window, .floor'), r = room.getBoundingClientRect(), box = scroller.getBoundingClientRect();
     if (Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top) > Math.min(r.height, box.height) * .6) return;
-    room.scrollIntoView({ block: room.matches('.flat, .window') ? 'center' : 'start', behavior: calm ? 'instant' : 'smooth' });
+    room.scrollIntoView({ block: room.matches('.flat, .window, .mu-play') ? 'center' : 'start', behavior: calm ? 'instant' : 'smooth' });
+  }
+  // The same on foot: Tab goes on from there.
+  function go(link) {
+    link?.focus({ preventScroll: true });
+    if (link) visit(link);
   }
   // A rail of parts that is wider than its room keeps the one that matters in the middle.
   function centre(el) {
@@ -94,9 +99,7 @@ export function mount(root) {
   });
   hearing.querySelector('.door').addEventListener('click', () => {
     const link = links.get(through?.clip?.file);
-    if (!wall.open()) return;
-    link?.focus({ preventScroll: true });
-    if (link) visit(link);
+    if (wall.open()) go(link);
   });
   hearing.querySelector('.leave').addEventListener('click', () => {
     const link = wall.best?.el.querySelector('.mu-play');
@@ -115,7 +118,10 @@ export function mount(root) {
   const tapes = lobby(house);
   const slider = dock.querySelector('input'), canvas = dock.querySelector('canvas');
   const paper = night(house, dock);
-  const seat = stay(house, dock, dock.querySelector('.mu-stay-here'), lights.hold);
+  const corners = dock.querySelector('.mu-stay-here');
+  const seat = stay(house, dock, corners, lights.hold);
+  corners.addEventListener('click', () => wall.stop());   // one room at a time
+  dock.querySelector('.mu-where').addEventListener('click', (e) => { if (room && plain(e)) { e.preventDefault(); go(room.link); } });
   function paint() {
     if (!room) return;
     const t = second(), part = partAt(t);
@@ -161,7 +167,12 @@ export function mount(root) {
     dock.querySelector('.mu-where').hash = link.closest('[id]').id;
     levels = calm ? null : load(file);
     for (const el of [room.view, door]) el?.classList.add('is-on');
+    const staying = house.inert, held = document.activeElement === corners;
     seat.room(room.view);
+    if (!room.view) {   // a window on the Night Shift has no room to stay in
+      if (staying) visit(link);
+      if (held) dock.querySelector('.mu-toggle').focus({ preventScroll: true });
+    }
     paper.enter(link.closest('.mu-set'));
   }
   const sync = ({ detail }) => {
@@ -194,7 +205,7 @@ export function mount(root) {
   }
   const board = directory(house, (file, t) => {
     if (t !== undefined || file !== on.file || !on.playing) ask(file, t);
-    visit(links.get(file));
+    go(links.get(file));
   }, visit);
   for (const b of house.querySelectorAll('.open-directory')) {
     b.classList.remove('waiting');

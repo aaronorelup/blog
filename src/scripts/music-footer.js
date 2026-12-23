@@ -92,7 +92,8 @@ export function mount(root) {
     button.addEventListener('click', () => player.skip(Number(button.dataset.step)));
   }
   deck.querySelector('.mu-stop').addEventListener('click', () => {
-    current?.focus({ preventScroll: true });
-    player.close();
+    const link = current;
+    player.close();   // first: while somebody stays in a room the building takes no focus
+    link?.focus({ preventScroll: true });
   });
 }

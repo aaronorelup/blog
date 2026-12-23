@@ -70,14 +70,22 @@ test('music-9 · the directory finds a song without its accents and plays it', a
   await expect(board).toBeHidden();
   await expect(page.locator('.mu-where')).toHaveAttribute('href', /#night$/);
   await expect(page.locator('.window.is-on')).toBeInViewport();
-  // A part of a set can be looked up, and Enter plays the first line.
+  // A part of a set can be looked up, and Enter plays it. The board forgets the last search.
   await page.getByRole('button', { name: 'Directory', exact: true }).click();
+  await expect(board.locator('li:visible')).toHaveCount(songs + films);
   await expect(board.locator('[aria-current=true]')).toContainText('Ne quittez pas');
   await board.getByRole('searchbox').fill('toast');
   await expect(board.locator('li:visible')).toHaveText([/Keep WarmToast/]);
   await board.getByRole('searchbox').press('Enter');
   await expect(page.locator('.mu-part')).toHaveText('Toast');
   await expect(page.locator('#keep-warm')).toBeInViewport({ ratio: .5 });
+  await expect(page.locator('#keep-warm .mu-play')).toBeFocused();
+  // A song by its whole name comes before a part of a set with nearly the same one.
+  await page.locator('.car').click();
+  await board.getByRole('searchbox').fill('draw by ear');
+  await board.getByRole('searchbox').press('Enter');
+  await expect(page.locator('.mu-player strong')).toHaveText(/Draw by Ear|Could not load|Press Play/);
+  await expect(page.locator('.mu-where')).toHaveAttribute('href', /#songs$/);
 });
 
 test('music-10 · a set heard to its end moves the clock, and one of them brings back the fourth floor', async ({ page }) => {
@@ -115,6 +123,7 @@ test('music-11 · staying fills the window with the room that plays and follows 
   const box = await room.boundingBox(), dock = await page.locator('.mu-player').boundingBox();
   expect(box.width).toBeCloseTo(page.viewportSize().width, 0);
   expect(Math.abs(box.y + box.height - dock.y)).toBeLessThan(2);
+  await expect(page.locator('.mu-player:popover-open')).toHaveCount(1);   // over the painting, so its notes can be read
   await say('/media/music/hold-that-floor.mp3');
   await expect(room).toHaveCount(1);
   await expect(room).toHaveAttribute('data-stage', 'landing');
@@ -123,6 +132,13 @@ test('music-11 · staying fills the window with the room that plays and follows 
   await expect(stay).toBeFocused();
   await expect(page.locator('#hold-that-floor')).toBeInViewport();
   await expect(page.locator('.house')).toHaveJSProperty('inert', false);
+  await expect(page.locator('.mu-player')).not.toHaveAttribute('popover');
+  // The Night Shift has windows and no rooms: staying ends in front of the one that plays.
+  await stay.click();
+  await say(await page.locator('#night .mu-play').last().getAttribute('href'));
+  await expect(room).toHaveCount(0);
+  await expect(page.locator('.window.is-on')).toBeInViewport();
+  await expect(page.locator('.mu-toggle')).toBeFocused();
 });
 
 test('music-12 · a neighbour’s note comes up in front of the page, and no strip of parts is wider than its room', async ({ page }) => {
@@ -167,4 +183,18 @@ test('music-13 · by keyboard: into the walls, through the door, and the slider 
   await slider(page).press('PageDown');
   expect(Math.round(Number(await slider(page).inputValue()))).toBe(577);
   await expect(slider(page)).toHaveAttribute('aria-valuetext', '9:36 of 20:33, The Bath Is Ready');
+});
+
+test('music-14 · the red buttons painted on the vending machine sell the tape beside them', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  await page.locator('#tapes').scrollIntoViewIfNeeded();
+  const tapes = await page.locator('#tapes .rack .mu-play').evaluateAll((all) => all.slice(0, 4).map((a) => a.pathname));
+  for (const [i, tape] of tapes.entries()) {
+    // Where the paint is, not where the page's own button is.
+    const picture = await page.locator('#tapes .stage').boundingBox();
+    await page.mouse.click(picture.x + picture.width * .6675, picture.y + picture.height * (.572 + i * .0363));
+    await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem('ao:tape:v1') ?? '{}').track)).toBe(tape);
+  }
 });

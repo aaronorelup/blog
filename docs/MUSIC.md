@@ -62,7 +62,8 @@ in `src/styles/house.css`.
 
 The four corners in the player fill the window with the painting of the song that plays, down to the player
 (`src/scripts/house/stay.js`). When the next set starts the window moves to its room, the screen stays awake, and Escape
-leaves. It needs nothing from you: a room without a painting shows the empty flat.
+leaves. It needs nothing from you: a room without a painting shows the empty flat. The Night Shift's windows are no
+rooms, so when one of its songs comes up the page goes there instead.
 
 ## What it may cost
 

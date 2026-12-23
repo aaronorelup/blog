@@ -345,6 +345,7 @@ the recording.
 | Stay in this room fills the window with the painting of the song that plays and follows the next song to its room. | `house/stay.js` | music-11 |
 | A neighbour's note is in front of the page, and the strips of parts fit at every width. | `.slip`, `.parts` | music-12 |
 | The walls, the door and the slider work by keyboard: 5 seconds an arrow, 30 a page, and focus never falls off the page. | `house/index.js`, `music-footer.js` | music-13 |
+| The painted buttons of the vending machine play the tape beside them. | `.vend-button`, `music-footer.js` | music-14 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to
