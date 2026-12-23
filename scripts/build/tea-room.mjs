@@ -28,7 +28,7 @@ export default function teaRoom() {
   };
 }
 
-// The files under pub/tea-room/, bundled into dist (which already holds a copy of public/).
+// The files under pub/tea-room/, bundled into dist.
 export async function bundle(pub, dist) {
   const page = path.join(pub, 'tea-room/index.html');
   let html = fs.readFileSync(page, 'utf8');
@@ -42,7 +42,7 @@ export async function bundle(pub, dist) {
   const at = (href) => local(href.startsWith('/') ? href : '/tea-room/' + href);
   const { sheets: rooms } = await import(new URL(`file://${path.join(pub, 'tea-room/sheets.js')}`));
   const css = await styles({ first: links.slice(0, split).map((m) => at(m[1])), room: links.slice(split).map((m) => at(m[1])),
-    ...Object.fromEntries(Object.entries(rooms).map(([id, url]) => [`room-${id}`, [local(url)]])) }, { site, dist });
+    ...Object.fromEntries(Object.entries(rooms).map(([id, url]) => [`room-${id}`, [local(url)]])) }, { site, pub, dist });
 
   // ---- the modules
   const js = await build({
@@ -91,13 +91,13 @@ export async function bundle(pub, dist) {
   swap(/<script type="importmap">.*?<\/script>\n/, '');
   swap('<script type="module" src="tour.js"></script>',
     [...first].map((url) => `<link rel="modulepreload" href="${url}">\n`).join('') + `<script type="module" src="${tour}"></script>`);
-  html = html.replace(/(<link rel="preload" as="font"[^>]* href=")([^"]+)"/g, (_, tag, url) => `${tag}${sharedFont(url, dist)}"`);
-  fs.writeFileSync(path.join(dist, 'tea-room/index.html'), html);
+  html = html.replace(/(<link rel="preload" as="font"[^>]* href=")([^"]+)"/g, (_, tag, url) => `${tag}${sharedFont(url, pub)}"`);
+  write(dist, '/tea-room/index.html', html);
   return { files: files.length + Object.keys(css).length, bytes: files.reduce((n, f) => n + f.file.contents.length, 0) };
 }
 
 // { name: [file, ...] } -> { name: the address of one sheet holding them in that order }
-async function styles(sets, { site, dist }) {
+async function styles(sets, { site, pub, dist }) {
   const out = await build({
     entryPoints: Object.keys(sets).map((name) => ({ in: `set:${name}`, out: name })),
     bundle: true, minify: true, outdir: path.join(dist, OUT), entryNames: '[name].[hash]', write: false, metafile: true, logLevel: 'silent',
@@ -110,7 +110,7 @@ async function styles(sets, { site, dist }) {
         if (a.kind !== 'url-token') return null;
         if (/^(data|https?):|^#/.test(a.path)) return { path: a.path, external: true };
         const url = a.path.startsWith('/') ? a.path : site(path.resolve(path.dirname(a.importer), a.path));
-        return { path: sharedFont(url, dist), external: true };
+        return { path: sharedFont(url, pub), external: true };
       });
     } }],
   });
@@ -124,9 +124,9 @@ async function styles(sets, { site, dist }) {
 }
 
 // A font the whole site serves is taken from there: a visitor who came from another page already has it.
-function sharedFont(url, dist) {
+function sharedFont(url, pub) {
   const shared = '/fonts/' + path.basename(url);
-  return url.endsWith('.woff2') && fs.existsSync(path.join(dist, shared)) ? shared : url;
+  return url.endsWith('.woff2') && fs.existsSync(path.join(pub, shared)) ? shared : url;
 }
 
 function write(dist, url, contents) {
