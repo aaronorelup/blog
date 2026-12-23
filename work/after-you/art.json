@@ -1,0 +1,900 @@
+{
+ "model": "Qwen-Image 2.1, 25 steps, cfg 1 (workflow 27 text to image, 28 edit with refs)",
+ "note": "refs are ids in this list, passed in order as <image1>, <image2>. seeds = how many to render; keep the best one.",
+ "assets": [
+  {
+   "id": "singer_full",
+   "w": 1024,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Full figure from head to shoes, seen exactly from the front, facing the viewer, standing straight with both arms held straight out and slightly down, well away from the body, legs a little apart: a calm woman in her late forties, about seven and a half heads tall, narrow shoulders, long neck. Her hair is one smooth solid helmet of very dark bottle green, cut in a short rounded bell shape that ends at the jaw, straight, like a polished lacquer bowl, with no curls. A small flat round pale-yellow pillbox hat sits on top. Small mouth with plain coral lipstick. She wears a mustard-yellow lift attendant's uniform: a fitted single-breasted jacket with five round brass buttons and a low stand collar, a straight knee-length skirt of the same mustard cloth, white cotton gloves and flat brown shoes. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 3,
+   "for_": "reference for every other part of this person; pick the best and use it as <image1> below"
+  },
+  {
+   "id": "singer_head",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the head and the whole neck of the person in <image1>, seen exactly from the front, mouth closed, eyes open looking straight ahead. Keep exactly the person of <image1>, same clothes, same colours, same light. Remove the body, the collar and everything below the neck. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_head_blink",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is, change only the eyes: both eyelids are gently closed. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_torso",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the upper body of the person in <image1> from the collar to the hips, seen exactly from the front, with no head, no neck and no arms: the empty shoulders end in smooth round closed caps of the same cloth. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_upperarm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one upper arm in its sleeve, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the shoulder end and at the elbow end. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_forearm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one forearm in its sleeve with the cuff, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the elbow end and a clean open cuff at the wrist end, with no hand. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_hand_rest",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one relaxed hand from the person in <image1>, seen from the back of the hand, hanging straight down, fingers slightly curled, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_hand_open",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one open hand from the person in <image1>, palm toward the viewer and turned up, fingers together and pointing sideways to the right in a polite 'please go first' gesture, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_skirt",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the straight knee-length mustard skirt of the woman in <image1>, seen from the front, empty, closed at the waist. Keep the same cloth, colour and light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_shin",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one lower leg in a plain skin-coloured stocking from the knee to the flat brown shoe, from the woman in <image1>, perfectly straight and vertical, seen from the front. Keep the same colours and light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_full",
+   "w": 1024,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Full figure from head to shoes, seen exactly from the front, facing the viewer, standing straight with both arms held straight out and slightly down, well away from the body, legs a little apart: a heavyset man in his fifties with broad shoulders, a thick neck, a square jaw and thin black hair combed flat to one side. He wears a tomato-red hotel porter's jacket closed with black buttons, a white shirt collar with no necktie, black trousers and polished black shoes. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 3,
+   "for_": "reference for every other part of this person; pick the best and use it as <image1> below"
+  },
+  {
+   "id": "red_head",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the head and the whole neck of the person in <image1>, seen exactly from the front, mouth closed, eyes open looking straight ahead. Keep exactly the person of <image1>, same clothes, same colours, same light. Remove the body, the collar and everything below the neck. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_head_blink",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is, change only the eyes: both eyelids are gently closed. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "red_torso",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the upper body of the person in <image1> from the collar to the hips, seen exactly from the front, with no head, no neck and no arms: the empty shoulders end in smooth round closed caps of the same cloth. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_upperarm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one upper arm in its sleeve, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the shoulder end and at the elbow end. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_forearm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one forearm in its sleeve with the cuff, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the elbow end and a clean open cuff at the wrist end, with no hand. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_hand_rest",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one relaxed hand from the person in <image1>, seen from the back of the hand, hanging straight down, fingers slightly curled, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_hand_open",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one open hand from the person in <image1>, palm toward the viewer and turned up, fingers together and pointing sideways to the right in a polite 'please go first' gesture, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_thigh",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one trouser leg from hip to knee, from the person in <image1>, perfectly straight and vertical, with smooth round closed caps of the same cloth at both ends. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "red_shin",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one lower trouser leg from knee to ankle with its shoe, from the person in <image1>, perfectly straight and vertical, seen from the front, with a smooth round closed cap of cloth at the knee. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "red_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_full",
+   "w": 1024,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Full figure from head to shoes, seen exactly from the front, facing the viewer, standing straight with both arms held straight out and slightly down, well away from the body, legs a little apart: a tall, very thin woman in her thirties with a long face and pale ash-blonde hair pulled into a tight flat bun. She wears a powder-blue waistcoat over a white shirt with long white sleeves, a small navy bow tie, navy trousers and white shoes. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 3,
+   "for_": "reference for every other part of this person; pick the best and use it as <image1> below"
+  },
+  {
+   "id": "blue_head",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the head and the whole neck of the person in <image1>, seen exactly from the front, mouth closed, eyes open looking straight ahead. Keep exactly the person of <image1>, same clothes, same colours, same light. Remove the body, the collar and everything below the neck. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_head_blink",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is, change only the eyes: both eyelids are gently closed. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "blue_torso",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the upper body of the person in <image1> from the collar to the hips, seen exactly from the front, with no head, no neck and no arms: the empty shoulders end in smooth round closed caps of the same cloth. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_upperarm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one upper arm in its sleeve, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the shoulder end and at the elbow end. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_forearm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one forearm in its sleeve with the cuff, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the elbow end and a clean open cuff at the wrist end, with no hand. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_hand_rest",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one relaxed hand from the person in <image1>, seen from the back of the hand, hanging straight down, fingers slightly curled, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_hand_open",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one open hand from the person in <image1>, palm toward the viewer and turned up, fingers together and pointing sideways to the right in a polite 'please go first' gesture, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_thigh",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one trouser leg from hip to knee, from the person in <image1>, perfectly straight and vertical, with smooth round closed caps of the same cloth at both ends. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_shin",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one lower trouser leg from knee to ankle with its shoe, from the person in <image1>, perfectly straight and vertical, seen from the front, with a smooth round closed cap of cloth at the knee. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "blue_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_full",
+   "w": 1024,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Full figure from head to shoes, seen exactly from the front, facing the viewer, standing straight with both arms held straight out and slightly down, well away from the body, legs a little apart: a thin elderly man of about seventy-five, bald on top with short white hair at the sides, large ears and round spectacles low on his nose. He wears a brown checked three-piece suit and brown shoes. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 3,
+   "for_": "reference for every other part of this person; pick the best and use it as <image1> below"
+  },
+  {
+   "id": "paper_head",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the head and the whole neck of the person in <image1>, seen exactly from the front, mouth closed, eyes open looking straight ahead. Keep exactly the person of <image1>, same clothes, same colours, same light. Remove the body, the collar and everything below the neck. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_head_blink",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is, change only the eyes: both eyelids are gently closed. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "paper_torso",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only the upper body of the person in <image1> from the collar to the hips, seen exactly from the front, with no head, no neck and no arms: the empty shoulders end in smooth round closed caps of the same cloth. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_upperarm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one upper arm in its sleeve, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the shoulder end and at the elbow end. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_forearm",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one forearm in its sleeve with the cuff, from the person in <image1>, hanging perfectly straight down and vertical, with a smooth round cap of the same cloth at the elbow end and a clean open cuff at the wrist end, with no hand. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_hand_rest",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one relaxed hand from the person in <image1>, seen from the back of the hand, hanging straight down, fingers slightly curled, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_hand_open",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. Only one open hand from the person in <image1>, palm toward the viewer and turned up, fingers together and pointing sideways to the right in a polite 'please go first' gesture, cut off cleanly at the wrist. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_thigh",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one trouser leg from hip to knee, from the person in <image1>, perfectly straight and vertical, with smooth round closed caps of the same cloth at both ends. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "paper_shin",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Only one lower trouser leg from knee to ankle with its shoe, from the person in <image1>, perfectly straight and vertical, seen from the front, with a smooth round closed cap of cloth at the knee. Keep exactly the person of <image1>, same clothes, same colours, same light. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "paper_full"
+   ],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_oo",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: lips pushed forward into a small round 'oo'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_aw",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: mouth open in a tall narrow oval for 'aw'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_ah",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: mouth open wide and relaxed for 'ah'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_er",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: mouth slightly open, lips a little rounded, for 'er'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_ee",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: mouth slightly open and wide with the edges of the upper teeth showing for 'ee'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "singer_mouth_f",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. Keep <image1> exactly as it is: the same head, hair, hat, eyes, eyebrows, position and light. Change only the mouth: upper teeth resting on the lower lip for the sound 'f'. The rest of the face does not move. The image has alpha channel and the background is transparent.",
+   "refs": [
+    "singer_head"
+   ],
+   "seeds": 1,
+   "for_": ""
+  },
+  {
+   "id": "red_head_b",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Only the head and whole neck, seen exactly from the front, mouth closed, looking straight ahead, of a lean man in his forties who is completely bald with a neat black moustache. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "blue_head_b",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. Only the head and whole neck, seen exactly from the front, mouth closed, looking straight ahead, of a young man in his twenties with short sandy hair, large ears and square clear glasses. The face is a real modelled face with soft cheeks that join the jaw, small dark eyes, still straight eyebrows and natural skin; it is not a mask and nobody wears a mask. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "trunk",
+   "w": 1280,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: a large old brown leather travelling trunk with brass corners and two straps, seen exactly from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "necktie",
+   "w": 512,
+   "h": 1280,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one long plain necktie with wide diagonal black and cream stripes, already knotted, hanging perfectly straight down, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "cloche_lid",
+   "w": 1024,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one shiny silver dome-shaped serving cover with a round knob on top, seen from the side at eye level. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "cloche_tray",
+   "w": 1024,
+   "h": 512,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one flat round shiny silver tray seen from the side at eye level, very slightly from above. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "inside_hand",
+   "w": 768,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one polite human hand in a white cuff rising straight up with one finger raised, cut off cleanly at the cuff. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "inside_phone",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one very small beige push-button telephone, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "inside_egg",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one peeled boiled egg standing upright with small closed human eyelids and a small calm nose modelled on it. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "key_a",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one old brass hotel room key hanging from a plain oval red plastic tag, no writing or numbers on it, hanging straight down. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "key_b",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one old steel hotel room key hanging from a plain long green plastic bar tag, no writing or numbers on it, hanging straight down. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "key_c",
+   "w": 512,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one small brass key hanging from a plain round white plastic tag, no writing or numbers on it, hanging straight down. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "lamp",
+   "w": 768,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one ordinary hotel wall lamp with a pleated cream fabric shade on a small brass arm, switched off, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "curtain",
+   "w": 1024,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one long heavy hotel curtain panel in plain dusty pink cloth with regular vertical folds, seen exactly from the front, hanging straight. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "newspaper_open",
+   "w": 1280,
+   "h": 896,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one broadsheet newspaper held wide open, seen from the front so only the outer pages show, with grey blurred lines instead of any readable writing. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "newspaper_shut",
+   "w": 640,
+   "h": 896,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one broadsheet newspaper folded flat in half, upright, with grey blurred lines instead of any readable writing. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bulb",
+   "w": 512,
+   "h": 512,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one round frosted glass light bulb in a small brass socket, switched off, bulb pointing straight up. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "lift_lamp",
+   "w": 1536,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one wide shallow hotel ceiling lampshade in cream cloth with a long fringe of straight gold tassels around its lower edge, seen from slightly below. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "lift_gate",
+   "w": 768,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one tall folding brass scissor gate of an old hotel lift, closed, a flat lattice of diamond shapes, seen exactly from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "lift_panel",
+   "w": 512,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one tall brass lift button panel with twelve round unlit cream buttons in one vertical column and no numbers or writing, seen exactly from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "counterweight",
+   "w": 768,
+   "h": 1792,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one tall rectangular iron counterweight frame of a lift filled with stacked grey iron blocks, open window in the upper half, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "desk_bell",
+   "w": 1280,
+   "h": 896,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one enormous polished brass hotel reception bell, seen from the side at eye level. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "toast_bed",
+   "w": 1536,
+   "h": 896,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one single hotel bed whose mattress is one giant slice of golden toast and whose blanket is one giant fried egg, with a normal white pillow, seen from the side. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "dark_block",
+   "w": 1280,
+   "h": 1280,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one large rectangular block of glossy black jelly, slightly wobbly edges, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "chair",
+   "w": 768,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one plain wooden restaurant chair with a red seat, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "table_one",
+   "w": 1024,
+   "h": 1024,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one very small round restaurant table with a white tablecloth, one plate, one fork, one knife and one glass, seen from the side at eye level. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "moon_lamp",
+   "w": 1024,
+   "h": 1536,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one very large round frosted glass ceiling lamp, switched on and glowing soft warm white, with a thin metal ring around it and a long thin pull cord hanging down. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "water_tank",
+   "w": 1024,
+   "h": 1280,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one ordinary grey rooftop water tank on short steel legs with a small ladder, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "laundry",
+   "w": 1792,
+   "h": 768,
+   "prompt": "This is an RGBA image with transparency. A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A single object: one washing line with six white hotel towels pegged side by side, hanging straight, seen from the front. Isolated, standing on nothing, nothing else in the image, no shadow on the ground, no writing. The image has alpha channel and the background is transparent.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_lobby",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary, slightly worn 1980s business hotel lobby: beige marble tiles, a long dark wood reception desk, a row of beige armchairs, a rubber plant, a rack for keys.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_breakfast",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary hotel breakfast room in weak morning light: patterned beige carpet, a buffet counter with steel jugs, a wide window with net curtains.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_power",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary hotel corridor with closed brown doors at night, all the lamps switched off, only faint blue emergency light along the skirting board.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_table",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary, empty hotel restaurant with dark red wallpaper, a dark carpet, small wall mirrors and a serving door, warm dim light.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_fourth",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary hotel corridor with green striped wallpaper, closed white doors and a dark red carpet.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_battle",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary, large hotel banquet hall set up for a meeting: folding walls, a patterned orange-brown carpet, rows of stackable gold chairs along the back, square ceiling lights.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_between",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is the inside of a building between two floors, cut open: a thick raw concrete slab above and below, bundles of grey pipes and cables, and between them one extremely low office, only knee high, with tiny desks, a tiny potted plant and square ceiling lights.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_skybridge",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary glass-walled hotel skybridge corridor with a grey carpet; through the big windows there is, instead of the sky, a huge carpeted room with rows of square ceiling lights stretching away to the horizon.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_express",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary small hotel bedroom with one single bed, one bedside table, one lamp and one brown curtain, plain cream wallpaper.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_ninth",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary tiled hotel indoor swimming pool hall with white tiles, a steel pool ladder, plastic loungers and a wall clock without numbers, but the pool is filled to the edge with thick dark red carpet instead of water.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "bg_roof",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is an ordinary flat hotel rooftop at midnight: grey concrete, a low railing, ventilation boxes, and behind it a wide dark blue city with thousands of small warm windows.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "sky_tiles",
+   "w": 2048,
+   "h": 1152,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. A wide, straight, front-on view of one long wall of a room, like a stage set, camera exactly level at chest height, floor visible as a strip along the bottom, ceiling as a strip along the top. No people. No writing or numbers anywhere. The room is a night sky above a city that is made of an office suspended ceiling: square white ceiling tiles in a metal grid receding into the distance, with several tiles missing and deep blue starry sky showing through the holes.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "tex_carpet",
+   "w": 1536,
+   "h": 768,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. a flat, evenly lit top view of plain deep-red hotel carpet with two thin gold lines along the long edges. No people, no writing.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "tex_shaft",
+   "w": 1536,
+   "h": 1536,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. a flat, evenly lit front view of the raw inside wall of a lift shaft: old grey-brown bricks with two vertical steel rails. No people, no writing.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  },
+  {
+   "id": "lift_back",
+   "w": 1536,
+   "h": 1536,
+   "prompt": "A still frame from a cheap, glossy hobbyist 3D computer animation: smooth plastic-looking CG surfaces with small simple highlights, plain even fluorescent light, slightly too clean materials, adult human proportions, completely deadpan and ordinary. Not a photograph, not a drawing, not a cute cartoon, no outlines. a flat, evenly lit front view of the inside back wall of an old hotel lift: warm brown wood panels with one handrail and one plain mirror. No people, no writing.",
+   "refs": [],
+   "seeds": 2,
+   "for_": ""
+  }
+ ]
+}
