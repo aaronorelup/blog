@@ -1,7 +1,9 @@
 ---
 // A sleeve or a poster on /music/, in the smallest copy that fills its slot (lib/picture.js). slot: what `sizes` says.
+// The file itself is offered only from public/music/art/ (960 px at most): a cover elsewhere is a full-size one.
 import { musicArt, picture } from '../../lib/picture.js';
 const { src, slot, eager = false, ...rest } = Astro.props;
-const from = await picture(musicArt(src), (eager ? '' : 'auto, ') + slot, { original: false });
+const art = musicArt(src);
+const from = await picture(art, (eager ? '' : 'auto, ') + slot, { original: art.startsWith('/music/art/') });
 ---
 <img {...from} alt="" loading={eager ? undefined : 'lazy'} decoding="async" {...rest} />
