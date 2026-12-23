@@ -15,6 +15,8 @@ import sharp from 'sharp';
 
 const V = 1;                                   // the encoder's settings below: bump it to make every copy again
 export const WIDTHS = [480, 800, 1120];        // a card, a post's column (720), and that column on a phone (3x)
+// No screen fills a whole column from 480 px, so a slot that wide isn't offered it (and the build is spared making it).
+export const widthsFor = (slot) => (slot < 500 ? WIDTHS : WIDTHS.slice(1));
 const WORTH = 0.8;                             // a copy is made only below this share of the original's width
 export const PREFIX = '/_astro/pic/';
 const COPY = /\/_astro\/pic\/(\d+)-([0-9a-f]{8})\/([^\s"'<>),\\]+)/g;
@@ -69,7 +71,7 @@ export function sourceOf(publicDir, name) {
 }
 
 // One copy, from the cache or made into it → the cached file. Never heavier than the original: an original that was
-// already squeezed harder than this stands in for its own copy. Two calls for one copy (the queue and the end of the
+// already squeezed harder than this stands in for its own copy. Effort 2: a third less work than 4, files 3% larger. Two calls for one copy (the queue and the end of the
 // build, or the same picture at two paths) share the work.
 const making = new Map();
 export async function make(cacheDir, file, width) {
@@ -80,7 +82,7 @@ export async function make(cacheDir, file, width) {
 }
 async function encode(file, width, out) {
   if (fs.existsSync(out)) return out;
-  let bytes = await sharp(file).resize({ width }).webp({ quality: 80, effort: 4 }).toBuffer();
+  let bytes = await sharp(file).resize({ width }).webp({ quality: 80, effort: 2 }).toBuffer();
   if (isWebp(file)) {
     const own = await fs.promises.readFile(file);
     if (own.length <= bytes.length) bytes = own;

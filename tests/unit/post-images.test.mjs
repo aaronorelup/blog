@@ -48,7 +48,8 @@ test('a picture offers smaller copies and ends with itself, at the width of its 
     '<img src="/media/earthlight/desk.webp" alt="one">', '',
     '<ao-compare cols="3"><img src="/media/earthlight/dinner.webp" alt="two"></ao-compare>'].join('\n')));
   const set = attr(plain, 'srcset').split(', ');
-  assert.match(set[0], /^\/_astro\/pic\/480-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 480w$/);
+  assert.match(set[0], /^\/_astro\/pic\/800-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 800w$/);
+  assert.match(attr(half, 'srcset'), /^\/_astro\/pic\/480-/);
   assert.equal(set.at(-1), `/media/earthlight/desk.webp ${attr(plain, 'width')}w`);
   assert.equal(attr(plain, 'src'), '/media/earthlight/desk.webp');
   assert.equal(attr(plain, 'sizes'), '(max-width: 760px) calc(100vw - 36px), 720px');       // it opens the post: no "auto"

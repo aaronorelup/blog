@@ -34,7 +34,7 @@ never deleted (a rolled-back deploy still finds its audio), not in the manifest.
 640x360, 60 KB, from the project's own media. Share cards (`/og/<slug>.jpg`) are drawn by the build
 (`src/lib/og/`); a new design bumps `V` in `src/lib/og/image.js`.
 
-Commit the full-size picture only: the build makes the smaller copies (480, 800 and 1120 px wide, WebP) and the browser
+Commit the full-size picture only: the build makes the smaller copies (480, 800 or 1120 px wide, WebP) and the browser
 picks one. A post's pictures get them with no markup. An `.astro` component asks with `picture(src, sizes)`
 (`src/lib/picture.js`), a page built by hand in `public/` with `<img src="a/x.webp" data-copies="<sizes>">`. The viewer
 opens the original. `public/music/art/` holds the one set made by hand: 960 px copies of covers whose originals are in

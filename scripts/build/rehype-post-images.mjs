@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import rehypeRaw from 'rehype-raw';
 import { isLive } from '../../src/data/exempt.js';
-import { fileOf, info, smaller } from '../../src/lib/pictures.js';
+import { fileOf, info, smaller, widthsFor } from '../../src/lib/pictures.js';
 import { warm } from './pictures.mjs';
 
 const FULL_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.avif'];
@@ -69,11 +69,12 @@ export default function rehypePostImages({ publicDir: pub }) {
       }
       if (live || !pic || p.srcSet != null || pic.width / pic.height > WIDE || classes(img).includes('pixelated')
         || parents.some((n) => n.tagName === 'ao-pan')) return;
-      const set = await smaller(pub, p.src);
+      const slot = slotOf(parents);
+      const set = await smaller(pub, p.src, { widths: widthsFor(slot) });
       if (!set) return;
       p.srcSet = set.srcset;
       if (p.sizes == null) {
-        p.sizes = `${p.loading === 'lazy' && p.width != null && p.height != null ? 'auto, ' : ''}(max-width: 760px) calc(100vw - 36px), ${slotOf(parents)}px`;
+        p.sizes = `${p.loading === 'lazy' && p.width != null && p.height != null ? 'auto, ' : ''}(max-width: 760px) calc(100vw - 36px), ${slot}px`;
       }
       warm(set.file, set.widths);
     };
