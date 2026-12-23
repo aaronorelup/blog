@@ -2,7 +2,7 @@
 // top. The same tower is used for the five companies, the neutral specimen and any product behind a door.
 // Sections set the plain fields (open, dim, lift, floors[i].lit ...) every frame. row.js resets them first.
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LineDashedMaterial, LineSegments, Mesh, Shape, SphereGeometry, Vector3 } from 'three';
-import { lerp, smooth, span } from '../core/clock.js';
+import { lerp, smooth } from '../core/clock.js';
 
 export const FLOOR = { n: 9, w: 2.4, h: 0.26, r: 0.28, gap0: 0.045, gap1: 0.36 };
 export const CLOSED = FLOOR.n * FLOOR.h + (FLOOR.n - 1) * FLOOR.gap0;      // 2.70
@@ -65,7 +65,7 @@ const coreGeo = new SphereGeometry(0.082, 20, 14);
 export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink = '#0C0D10' }) {
   const group = new Group();
   group.position.set(x, 0, z);
-  const tower = { id, x, z, group, owner, floors: [], open: 0, spread: 0, dim: 0, show: 1, lift: 0, side: 0, shift: 0, height: CLOSED, night: 0 };
+  const tower = { id, x, z, group, owner, floors: [], open: 0, spread: 0, dim: 0, show: 1, lift: 0, side: 0, shift: 0, tell: 0, height: CLOSED, night: 0 };
   const v = new Vector3();
 
   for (let i = 0; i < FLOOR.n; i++) {
@@ -154,16 +154,16 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
       const dotted = f.target.dash > 0.5 || f.frost > 0.5;
       f.line.material.dashSize = dotted ? 0.034 : 1;
       f.line.material.gapSize = dotted ? 0.062 : 0;
-      // "not disclosed" on a floor its company does not explain, wherever the stack is near enough to read it
-      const tall = ctx.phone ? FLOOR.h : 0.2, legible = span(tall * (ctx.rig ? ctx.rig.unit : 0), ctx.phone ? 9 : 11.5, ctx.phone ? 11 : 13.5);
-      if (f.cur.mark > 0.02 && !f.mark && ctx.textures && legible > 0) {
-        f.mark = ctx.textures.label(ctx.data.say.untold, tall);
+      // "not disclosed" on a floor its company does not explain, in that company's own room only: over a price or a
+      // test it would seem to speak of those
+      if (f.cur.mark > 0.02 && !f.mark && ctx.textures && tower.tell > 0) {
+        f.mark = ctx.textures.label(ctx.data.say.untold, ctx.phone ? FLOOR.h : 0.2);
         group.add(f.mark);
       }
       if (f.mark) {
-        f.mark.visible = f.cur.mark > 0.02 && legible > 0 && tower.show > 0.5;
+        f.mark.visible = f.cur.mark > 0.02 && tower.tell > 0.02 && tower.show > 0.5;
         f.mark.position.set(f.slide, y, FLOOR.w / 2 + 0.01);
-        f.mark.material.uniforms.uOpacity.value = legible * f.cur.mark * (1 - tower.dim) * Math.max(0, 1 - 2 * (tower.named || 0));
+        f.mark.material.uniforms.uOpacity.value = tower.tell * f.cur.mark * (1 - tower.dim) * Math.max(0, 1 - 2 * (tower.named || 0));
         f.mark.material.uniforms.uSide.value = tower.side;
       }
       f.guests.forEach((g) => {
@@ -191,7 +191,7 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
     }
     return { x: side * best, y: project(v.set(x, y, tower.z)).y };
   };
-  tower.reset = () => { tower.open = 0; tower.spread = 0; tower.dim = 0; tower.show = 1; tower.lift = 0; tower.side = 0; tower.shift = 0; };
+  tower.reset = () => { tower.open = 0; tower.spread = 0; tower.dim = 0; tower.show = 1; tower.lift = 0; tower.side = 0; tower.shift = 0; tower.tell = 0; };
   tower.dispose = () => {
     tower.floors.forEach((f) => { f.mat.dispose(); f.line.material.dispose(); f.guests.forEach((g) => g.material.dispose()); });
     group.removeFromParent();

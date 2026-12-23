@@ -40,7 +40,6 @@ export function createRig(ctx) {
     yaw: 0.06, pitch: 0.025,                    // how far the pointer may swing it, in radians
     push: null,                                 // { point: Vector3, k: 0..1 } while a floor is pushed in on
     phone: ctx.phone,
-    unit: 0,                                    // CSS pixels to one world unit where the camera looks
 
     // The two stops of a world for a stack at x. On a phone the stack is centred in the top 55 percent.
     world(x, kind) {
@@ -119,7 +118,6 @@ export function createRig(ctx) {
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       cur.dist = cur.pos.distanceTo(cur.look);
-      rig.unit = size.h / (2 * Math.tan(cur.fov * RAD / 2) * Math.max(0.1, cur.dist));
     },
   };
   return rig;
