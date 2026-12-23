@@ -77,12 +77,14 @@ grandfather list that only shrinks (`scripts/check/grandfathered.mjs`).
 3. **Markdown** (posts, notes, research) goes through the unified (remark/rehype) pipeline, `markdown.processor:
    unified()` from `@astrojs/markdown-remark` (Astro 7's default, Sätteri, runs no rehype plugins): Shiki with both
    themes as CSS variables, then the rehype plugins in `scripts/build/markdown.mjs`, in order: `rehype-post-images`
-   (raw HTML parsed; every picture gets its width, height and its `data-full` copy), `rehype-heading-ids`
+   (raw HTML parsed; every picture gets its width, height, its `data-full` copy and a `srcset` of smaller copies, all
+   but an opening one load lazily; a video below the opening waits for its poster), `rehype-heading-ids`
    (github-slugger ids, pinned; an id the page uses gets `-1`) and `rehype-post-text`, the one extraction every
    feature reads (below). A Markdown file that fails to render fails the build as Astro reads it; a live notebook's
    renders blank instead (`markdownProcessor` in `markdown.mjs`), with Astro's logged error.
 4. **Integrations** (`astro.config.mjs`), in order: `statsPages`, `loreThumbs`, `media` (no file over 25 MiB,
-   no video or audio in `public/` outside `STAYS_IN_GIT`), `pagefind` (the words index of the listed posts and
+   no video or audio in `public/` outside `STAYS_IN_GIT`), `pictures` (writes every smaller copy the pages name),
+   `pagefind` (the words index of the listed posts and
    notes, `dist/pagefind/`; lenient until a main build has written it), `verifyDist` (the frozen contracts over
    `dist/`, then the budgets, printed). The config also defines `__PUBLIC_DIR__` (read by `src/lib/paths.js`) and, for
    `astro dev` only, the `/api/stats` fixture.
@@ -101,7 +103,8 @@ grandfather list that only shrinks (`scripts/check/grandfathered.mjs`).
 | `/media-sizes.json` | `src/pages/media-sizes.json.js` | `worker/media/serve.js`, for media still in git |
 | `/rss.xml`, `/sitemap.xml` | `src/pages/rss.xml.js`, `sitemap.xml.js` (with `src/lib/sitemap.js`) | feed readers, search engines |
 | `/llms.txt`, `/llms-full.txt`, `/ledger/<slug>.md`, `/ledger/<slug>/notes.md` | `src/pages/llms.txt.js`, `llms-full.txt.js`, `ledger/[slug].md.js`, `ledger/[slug]/notes.md.js`, from `src/lib/agent-text.js`: listed posts only, a live notebook by its summary and no twin; `/llms.txt` also names each course with its counts and every published lesson whose page is built (`publishedLessons`), Now, About (no email) and the projects (a link to a hidden post, a download or an anchor falls back to `/projects/`), and `/llms-full.txt`'s size (`src/lib/agent-corpus.js`, which the note for agents gives too) | agents and crawlers (llmstxt.org); each twin is linked from its page's head (`rel="alternate" type="text/markdown"`), and every page links `/llms.txt` |
-| `/courses/i-love-my-evening-television/**/thumbs/` | `scripts/lore-thumbs.mjs` | the lore course's index cards |
+| `/courses/i-love-my-evening-television/**/thumbs/` | `scripts/lore-thumbs.mjs` | the lore course's index cards, entity sheets and episode pages |
+| `/_astro/pic/<width>-<h8>/<path>` | `scripts/build/pictures.mjs`, addressed by `src/lib/pictures.js` | every `srcset` of posts, `picture()` and `data-copies`: WebP copies of pictures in `public/`, kept in `node_modules/.astro/pic/` between builds |
 | `/search/manifest.json`, `/search/docs/<kind>-<slug>.json` | `src/pages/search/`, from `src/lib/search/` | `worker/search/sync.js`, which embeds the docs whose hash moved |
 | `/ask/manifest.json`, `/ask/{pack,doc,catalog,overview}-<h8>.txt` | `src/pages/ask/`, from `src/lib/ask/` (checked by `scripts/build/ask-dist.mjs`) | `worker/ask/`: RAG Goobie's prompt, pre-escaped fragments the Worker sends as they are (`docs/ASK.md`) |
 | `/read/index.json`, `/read/<slug>.json` | `src/pages/read/`, from `src/lib/read/`, for the posts it records (listed, never a live notebook) | `worker/read/step.js`, which records the sections whose hash isn't in R2 yet |
@@ -197,6 +200,7 @@ fails the build, or only warns in a live notebook.
 | `src/lib/text/rules.js`, `hash.js` | what a reader reads (shared with the browser's read-aloud), content hashes |
 | `src/lib/text/minutes.js` | reading minutes from `text.words` (the post header's, the card's and the ledger row's) |
 | `src/lib/og/` | `card.js` draws a share card with sharp (1200×630 JPEG: icon or glyph, id and topic, the title in Zen Maru Gothic from `src/assets/fonts/`, the verdict); `image.js` names it by hash, keeps it in `node_modules/.astro/og/`, and fails the build on a card that can't be drawn, except a live notebook's, which falls back to `public/og/default.jpg`; `pages.js` lists the listed pages that aren't posts or notes pages (`data/pages.js`, each Now snapshot and research document) and gives each the same card with its own title and, under it, its description (`pageImage`), which both layouts ask for by the page's address |
+| `src/lib/pictures.js`, `picture.js` | `smaller()`: a picture's smaller WebP copies as a `srcset` ending in the original (null when there is nothing to gain), their addresses, and `make()`, which encodes one into the cache; `picture(src, sizes)` gives an `.astro` component's `<img>` its attributes, and `musicArt()` a cover's copy in `public/music/art/` |
 | `src/lib/build.js` | `COMMIT`, the commit a build is made from (the `ao-build` meta) |
 | `src/lib/agent-text.js` | the agent layer, pure: `twinPosts`/`twinNotes` (listed, never a live notebook), `postTwin`, `notesTwin`, `stripComments`, `absolutize`, `llmsTxt` (with its courses, Now, About and projects sections, `clip`, `projectLink`), `llmsFullTxt`, `sizeOf`, `agentNote` (the text of `chrome/AgentNote`, with `/llms-full.txt`'s size) |
 | `src/lib/agent-corpus.js` | `/llms-full.txt`'s text (`corpusText`, which its page writes) and its size in bytes, made once a build (`corpusBytes`, for `/llms.txt` and the note for agents) |
@@ -241,7 +245,7 @@ fails the build, or only warns in a live notebook.
 
 | Path | What |
 |---|---|
-| `src/elements/` | the post components (`src/elements/CLAUDE.md`), one folder per tag (`ao-x/element.js`, `ao-x/style.css`): `enhance.js` (viewer hook, frames, `upgrade`), `registry.js` (a tag's `element.js` loads when a post has it), `_core/` (one player at a time, the now-playing bar, the viewer hook; the viewer and its zoom load on the first open), `_lib/` (times, tables, `h()`) |
+| `src/elements/` | the post components (`src/elements/CLAUDE.md`), one folder per tag (`ao-x/element.js`, `ao-x/style.css`): `enhance.js` (viewer hook, frames, `upgrade`), `registry.js` (a tag's `element.js` loads when a post has it), `_core/` (one player at a time, the now-playing bar, the viewer hook; the viewer and its zoom load on the first open; `later.js`, which gives a waiting video its poster and preload as the reader nears it), `_lib/` (times, tables, `h()`) |
 | `src/scripts/ai-landscape/<YYYY-MM-DD>/`, `src/styles/ai-landscape/<YYYY-MM-DD>/`, `src/assets/ai-landscape/<YYYY-MM-DD>/` | the AI landscape's browser half: `index.js` (the entry: rung, story clock, chrome, then the scene after first paint; `window.__landscape`, the e2e hook; no WebGL, `?tier=static` or the skip link keep the text version), `scene/` (one three.js renderer, its own chunk on the shared `three`), `sections/` and `signatures/` (one module each, loaded near its section), `worlds/` (each company's looks, no facts); `ui/` (proof card, drawer, editions, expiry dates, wide tables), `access.css` (loaded last: unlit stages unreachable, the 44 px finger floor, print); its own stylesheets and fonts, art and marks (a mark the page does not draw waits in `marks/<company>/source/`, never emitted), hashed into `/_astro/`. A short window (under 540 px), a lost context, a slow machine or a chunk lost twice falls back to the text version at the reader's section |
 | `src/scripts/lazy.js` | `lazy(load, fallbackUrl)`: every dynamic import; a lost chunk (a deploy since the page loaded) navigates to `fallbackUrl` or reloads once; `leaving()` (the leaves door) marks a page leaving on purpose, so the loads it abandons reload nothing |
 | `src/styles/elements.css` | the viewer, the now-playing bar, `.visually-hidden`, the components' caption convention: part of `site.css`; an element's own CSS is inlined into its articles by `components/post/ElementStyles.astro` |
@@ -292,6 +296,7 @@ fails the build, or only warns in a live notebook.
 | `scripts/tools/tea-picks.mjs` | `npm run tea:picks -- <file>`: the picker's saved document into `src/data/tea-picks.json`, checked by `readPicks()`, the private fields left out, keys in a fixed order; prints what changed and the posts each auto shelf shows (the page's ledger order, which the picker's preview may not match) |
 | `scripts/build/contracts.mjs` | pure checks of the frozen contracts over `dist/` |
 | `scripts/build/stats-pages.mjs`, `dev-stats-fixture.mjs` | `/stats-pages.txt`; `/api/stats` for `astro dev` |
+| `scripts/build/pictures.mjs` | at `astro:build:done`: finds the smaller copies every page of `dist/` names and writes them there, after giving a hand-built page's `<img data-copies="<sizes>">` its `srcset`; encodes ahead while Astro renders (`warm()`), and in `astro dev` answers a copy's address with the original |
 | `scripts/build/pagefind.mjs` | at `astro:build:done`: Pagefind's index of `dist/ledger/**/*.html` into `dist/pagefind/`; a failure fails the build |
 | `scripts/build/markdown.mjs` + `rehype-{post-images,heading-ids,post-text}.mjs` | the Markdown plugins (step 3 of "A build"); `markdown.mjs` knows the post components by `src/elements/`'s folders and hashes the plugins' code into the config, so Astro's content cache re-renders when they change |
 | `scripts/lore-thumbs.mjs` | the lore thumbnails. It stays at this path: the series repo's `lore.py publish` may run it by name, and W4 could not read that repo to rule it out |

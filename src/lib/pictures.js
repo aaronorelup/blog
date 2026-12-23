@@ -1,0 +1,87 @@
+// Smaller copies of the site's own pictures, so a phone or a small card never downloads the full-size file.
+//
+// smaller(publicDir, src) → { width, height, srcset } for a picture in public/: WebP copies at WIDTHS, then the file
+// itself, so srcset's largest entry is always the original (the image viewer opens it). Null: nothing to gain (an SVG,
+// an animation, a picture already small, one sharp can't read), and the tag keeps its plain src.
+// A copy's address is /_astro/pic/<width>-<h8>/<path of the original>, h8 the hash of the file's bytes and of V: it
+// never changes under its name, so _headers' rule for /_astro/ lets a browser keep it for a year. The files are written
+// by scripts/build/pictures.mjs, which reads the addresses out of the built pages; make() keeps each in
+// node_modules/.astro/pic/ beside the share cards (Workers Builds restores that folder when its build cache is on).
+// Used by scripts/build/rehype-post-images.mjs (posts) and, through picture(), by .astro components.
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const V = 1;                                   // the encoder's settings below: bump it to make every copy again
+export const WIDTHS = [480, 800, 1120];        // a card, a post's column (720), and that column on a phone (3x)
+const WORTH = 0.8;                             // a copy is made only below this share of the original's width
+export const PREFIX = '/_astro/pic/';
+const COPY = /\/_astro\/pic\/(\d+)-([0-9a-f]{8})\/([^\s"'<>),\\]+)/g;
+
+const infos = new Map();
+// → { width, height, h8, still } of a file, or null when it is missing or not a picture sharp reads.
+export function info(file) {
+  if (!infos.has(file)) {
+    infos.set(file, (async () => {
+      const bytes = await fs.promises.readFile(file);
+      const m = await sharp(bytes).metadata();
+      if (!m.width || !m.height) return null;
+      const h8 = createHash('sha256').update(`pic${V}\0`).update(bytes).digest('hex').slice(0, 8);
+      return { width: m.width, height: m.height, h8, still: !(m.pages > 1) && ['webp', 'png', 'jpeg'].includes(m.format) };
+    })().catch(() => null));
+  }
+  return infos.get(file);
+}
+
+const isWebp = (p) => /\.webp$/i.test(p);
+export const fileOf = (publicDir, src) => {
+  if (typeof src !== 'string' || !src.startsWith('/') || src.startsWith('//')) return null;
+  let rel;
+  try { rel = decodeURIComponent(src.split(/[?#]/)[0]); } catch { return null; }
+  const file = path.join(publicDir, rel);
+  return file.startsWith(publicDir) ? { file, rel: rel.slice(1) } : null;
+};
+
+// original: false leaves the file itself out of the set, for a slot no screen fills with it. asWebp: a PNG or a JPEG is
+// also copied at its full size, and that copy takes the file's place in the set (the tag's src still names the file).
+export async function smaller(publicDir, src, { widths = WIDTHS, original = true, asWebp = false } = {}) {
+  const at = fileOf(publicDir, src);
+  const pic = at && await info(at.file);
+  if (!pic?.still || /[\s,]/.test(src)) return null;
+  const name = at.rel.split('/').map(encodeURIComponent).join('/') + (isWebp(at.rel) ? '' : '.webp');
+  const use = widths.filter((w) => w <= pic.width * WORTH);
+  if (asWebp && !isWebp(at.rel)) { use.push(pic.width); original = false; }
+  if (!use.length) return null;
+  const set = use.map((w) => `${PREFIX}${w}-${pic.h8}/${name} ${w}w`);
+  if (original) set.push(`${src} ${pic.width}w`);
+  return { width: pic.width, height: pic.height, srcset: set.join(', '), widths: use, file: at.file };
+}
+
+// The copies a page names: [{ url, width, h8, rel }], rel the original's path under public/.
+export const copiesIn = (html) => [...html.matchAll(COPY)].map(([url, width, h8, name]) => ({ url, width: +width, h8, name }));
+export function sourceOf(publicDir, name) {
+  const rel = decodeURIComponent(name);
+  const file = path.join(publicDir, rel);
+  if (!file.startsWith(publicDir)) return null;
+  if (fs.existsSync(file)) return file;                   // a WebP keeps its own name
+  return isWebp(file) && fs.existsSync(file.slice(0, -5)) ? file.slice(0, -5) : null;   // photo.jpg.webp
+}
+
+// One copy, from the cache or made into it → the cached file. Never heavier than the original: an original that was
+// already squeezed harder than this stands in for its own copy.
+export async function make(cacheDir, file, width) {
+  const pic = await info(file);
+  const out = path.join(cacheDir, `${pic.h8}-${width}.webp`);
+  if (fs.existsSync(out)) return out;
+  let bytes = await sharp(file).resize({ width }).webp({ quality: 80, effort: 4 }).toBuffer();
+  if (isWebp(file)) {
+    const own = await fs.promises.readFile(file);
+    if (own.length <= bytes.length) bytes = own;
+  }
+  await fs.promises.mkdir(cacheDir, { recursive: true });
+  const part = `${out}.${process.pid}.part`;
+  await fs.promises.writeFile(part, bytes);
+  await fs.promises.rename(part, out);
+  return out;
+}
