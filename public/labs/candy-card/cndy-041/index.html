@@ -39,7 +39,7 @@ h1{font:700 24px/1.25 'Zen Maru Gothic',system-ui,sans-serif; color:var(--pc-hea
 @keyframes up{to{opacity:1; transform:none}}
 h2{font:700 16px/1.3 'Zen Maru Gothic',system-ui,sans-serif; color:var(--pc-head); margin:24px 0 8px}
 h3{font:700 13px/1.3 'Zen Maru Gothic',system-ui,sans-serif; color:var(--pc-strong); margin:14px 0 6px}
-video,img.full{display:block; width:100%; border-radius:14px; background:#000; border:1px solid var(--pc-line)}
+video,img.full{display:block; width:100%; height:auto; border-radius:14px; background:#000; border:1px solid var(--pc-line)}
 a.zoom{display:block}
 .cap{font-size:12.5px; color:var(--pc-quiet); margin:6px 2px 16px; max-width:100ch}
 .cap b{color:var(--pc-body)}
@@ -85,18 +85,18 @@ summary{cursor:pointer; font:600 11px/1.4 Karla,system-ui,sans-serif; letter-spa
 </div>
 
 <h2>The keyframes, kept and dropped</h2>
-<a class="zoom" href="/media/candy-machine/cndy-041/keyframes-sheet.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/keyframes-sheet.webp" alt="All keyframes of the four trials, kept and dropped"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/keyframes-sheet.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/keyframes-sheet.webp" width="1104" height="1150" loading="lazy" data-copies="calc(100vw - 44px)" alt="All keyframes of the four trials, kept and dropped"></a>
 <p class="look"><b>Look for</b>row 2: with no cast sentence, Qwen crossed the two characters (he swings her scythe, both figures are Jefrie, he has her tail). Row 1 adds one sentence up front naming who has the tail, mask and scythe, with a new seed (the two changes are not separated); roles were right in 6 of 6 stills made with it. Also note trial 4's dropped strike (no pierce) and the kept one (a straight blade).</p>
 
 <div class="trial">
 <h2>Trial 1 · Jefrie spars BloodTailor · orbit · 243 f · guides f60 / f121 / f181 · seed 4101</h2>
 <video controls loop playsinline preload="metadata" poster="/media/candy-machine/cndy-041/t1-guided-vs-unguided.webp" src="/media/candy-machine/cndy-041/t1-guided-vs-unguided.mp4"></video>
 <p class="look"><b>Look for</b>the left side matching the vault, the inverted hero frame and the clash on f60 / f121 / f181, with nearly still frames around each one. The orbit happens in blurred close passes of the camera at f75-90 and f135-150. The right side is another design (white helmet, white skull mask, silver tail), but it does put her upside down above him with a blood vortex at f85-135, from the words alone.</p>
-<a class="zoom" href="/media/candy-machine/cndy-041/t1-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-guides-pm2.webp" alt="Trial 1 keyframes and both arms at asked-2, asked, asked+2"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t1-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-guides-pm2.webp" width="1600" height="447" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 1 keyframes and both arms at asked-2, asked, asked+2"></a>
 <p class="cap">Each row: the keyframe, then guided and unguided at asked−2 / asked / asked+2, with each tile's MAE to the keyframe. Guided 6.65 / 5.98 / 6.11 at the asked frames; unguided 46.8 / 52.2 / 52.7.</p>
 <div class="two">
-<a class="zoom" href="/media/candy-machine/cndy-041/t1-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-mae.webp" alt="Trial 1 MAE to each keyframe and frame steps"></a>
-<a class="zoom" href="/media/candy-machine/cndy-041/t1-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-strip.webp" alt="Trial 1 every 20th frame, guided and unguided"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t1-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-mae.webp" width="1155" height="1008" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 1 MAE to each keyframe and frame steps"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t1-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t1-strip.webp" width="1600" height="519" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 1 every 20th frame, guided and unguided"></a>
 </div>
 <p class="cap">Left: MAE to each keyframe per frame, and the frame-to-frame step (snap floor dotted at 15). Held ±half-way: 26 / 40 / 32 frames. Steps near the guides 3.4 / 1.1 / 2.1 against a clip median of 8.2; largest 21.8 at f144 (2.6× the median). MAE at ±5 of the guides 6.7-10.3; CNDY-040 trial 2's whip-out had 53.3 / 37.4 there, with steps of 20-44. Right: every 20th frame, guided above unguided. GPU 1,257 s including a dropped keyframe set (408 s).</p>
 </div>
@@ -105,10 +105,10 @@ summary{cursor:pointer; font:600 11px/1.4 Karla,system-ui,sans-serif; letter-spa
 <h2>Trial 2 · BloodTailor flees demons at night · camera waypoints · 124 f · guides f40 / f95 · seed 4102</h2>
 <video controls loop playsinline preload="metadata" poster="/media/candy-machine/cndy-041/t2-guided-vs-unguided.webp" src="/media/candy-machine/cndy-041/t2-guided-vs-unguided.mp4"></video>
 <p class="look"><b>Look for</b>the guided camera holding the raised view to f48, a red wash over him at f48-63, then a push down and in that passes the f95 close-up without stopping (MAE 17.8 / 8.4 / 19.1 at f93 / 95 / 97) and ends on an extreme close-up of the grin. The unguided arm's high shot is steeper than the keyframe; both arms reach the close-up. This is the one trial where stills and words disagree: the words ask for a steep top-down and a road-level close-up, the stills are shallow and chest-height, and the guided arm keeps the stills' view.</p>
-<a class="zoom" href="/media/candy-machine/cndy-041/t2-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-guides-pm2.webp" alt="Trial 2 keyframes and both arms at asked-2, asked, asked+2"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t2-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-guides-pm2.webp" width="1600" height="303" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 2 keyframes and both arms at asked-2, asked, asked+2"></a>
 <div class="two">
-<a class="zoom" href="/media/candy-machine/cndy-041/t2-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-mae.webp" alt="Trial 2 MAE and steps"></a>
-<a class="zoom" href="/media/candy-machine/cndy-041/t2-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-strip.webp" alt="Trial 2 every 12th frame"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t2-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-mae.webp" width="1155" height="755" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 2 MAE and steps"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t2-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t2-strip.webp" width="1470" height="556" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 2 every 12th frame"></a>
 </div>
 <p class="cap">Closest frames 40 / 95 (MAE 6.33 / 8.36; unguided 35.3 / 52.3). Held 49 frames at f40 and 3 at f95 (MAE 20.3 / 21.6 at ±5: the closest thing to a whip-out in this run). No step over the snap rule (largest 29.6 at f123, the last frames).</p>
 </div>
@@ -117,19 +117,19 @@ summary{cursor:pointer; font:600 11px/1.4 Karla,system-ui,sans-serif; letter-spa
 <h2>Trial 3 · Teo's desk cam, hands only · VOID at 7 s · 243 f · guides f60 / f181 (CPU composites) · seed 4103</h2>
 <video controls loop playsinline preload="metadata" poster="/media/candy-machine/cndy-041/t3-guided-vs-unguided.webp" src="/media/candy-machine/cndy-041/t3-guided-vs-unguided.mp4"></video>
 <p class="look"><b>Look for</b>the Episode 2 sheet itself on the left after a settle (f0-50, two hands adjust it), the stamp hand from ~f115, and VOID appearing at f164-165, a few frames before the asked 7 s (f168). On the right is another sheet, with a small red stamp at f166.</p>
-<a class="zoom" href="/media/candy-machine/cndy-041/t3-ssim.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t3-ssim.webp" alt="Trial 3 SSIM of the VOID crop and the title block per frame"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t3-ssim.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t3-ssim.webp" width="1210" height="715" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 3 SSIM of the VOID crop and the title block per frame"></a>
 <p class="cap">The two keyframes differ only in the VOID patch, so whole-frame MAE is flat here. SSIM of the VOID crop to the VOID key against the no-VOID key, and of the title block (0.82 guided, 0.10-0.13 unguided). It dips at f120-163 while the hand covers the window detail and the arm crosses the title block.</p>
-<a class="zoom" href="/media/candy-machine/cndy-041/t3-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t3-strip.webp" alt="Trial 3 every 20th frame"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t3-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t3-strip.webp" width="1600" height="519" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 3 every 20th frame"></a>
 </div>
 
 <div class="trial">
 <h2>Trial 4 · the heart scene · 124 f · A unguided / B f40 + strike f84 / C = B + strike again f96 · seed 4104</h2>
 <video controls loop playsinline preload="metadata" poster="/media/candy-machine/cndy-041/t4-A-B-C.webp" src="/media/candy-machine/cndy-041/t4-A-B-C.mp4"></video>
 <p class="look"><b>Look for</b>C from f78 to f103: does the impact read as a held beat or as a frozen picture? Steps fall to 0.01-0.03 at f82-83, f91-92 and f95-96, and the picture changes on a four-frame cadence (steps of ~1 at f90 / f94 / f98, ~0.02-0.2 between); A and B bump on the same frames. B hits the strike at f84 and moves on (6 frames held). In A, the scythe reaches his back but no blade comes out of his chest.</p>
-<a class="zoom" href="/media/candy-machine/cndy-041/t4-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-guides-pm2.webp" alt="Trial 4 keyframes and A, B, C at asked-2, asked, asked+2"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t4-guides-pm2.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-guides-pm2.webp" width="1600" height="313" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 4 keyframes and A, B, C at asked-2, asked, asked+2"></a>
 <div class="two">
-<a class="zoom" href="/media/candy-machine/cndy-041/t4-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-mae.webp" alt="Trial 4 MAE and steps"></a>
-<a class="zoom" href="/media/candy-machine/cndy-041/t4-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-strip.webp" alt="Trial 4 every 12th frame, A B C"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t4-mae.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-mae.webp" width="1155" height="755" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 4 MAE and steps"></a>
+<a class="zoom" href="/media/candy-machine/cndy-041/t4-strip.webp" target="_blank"><img class="full" src="/media/candy-machine/cndy-041/t4-strip.webp" width="1470" height="834" loading="lazy" data-copies="calc(100vw - 44px)" alt="Trial 4 every 12th frame, A B C"></a>
 </div>
 <p class="cap">MAE to the strike at f84 / f96: A 44.2 / 44.3, B 6.16 / 11.2, C 5.96 / 5.76. All three arms jump 15-24 per frame at f72-78, the lunge; the unguided arm jumps most (23.8).</p>
 </div>

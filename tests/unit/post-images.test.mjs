@@ -1,5 +1,6 @@
 // rehype-post-images through Astro's own Markdown processor: every post picture but the first loads lazily, a loading
-// the post wrote wins, and a live notebook (AO-073) gets no loading attribute at all.
+// the post wrote wins, smaller copies are offered, a video below the opening waits for its poster, and a live notebook
+// (AO-073) gets neither a loading attribute nor copies.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -36,4 +37,45 @@ test('a live notebook gets no loading attribute', async () => {
   assert.equal(tags.length, 5);
   assert.deepEqual(tags.map(loadingOf), [null, null, 'eager', null, null]);
   for (const t of tags) assert.match(t, / width="\d+" height="\d+"/);
+});
+
+const page = async (body, file = 'src/content/posts/a-test-post.md') => (await md.render(body, { fileURL: new URL(file, ROOT), frontmatter: {} })).code;
+const attr = (tag, name) => tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1] ?? null;
+const LONG = 'A line of text above it. '.repeat(50);
+
+test('a picture offers smaller copies and ends with itself, at the width of its slot', async () => {
+  const [plain, half] = imgs(await page([
+    '<img src="/media/earthlight/desk.webp" alt="one">', '',
+    '<ao-compare cols="3"><img src="/media/earthlight/dinner.webp" alt="two"></ao-compare>'].join('\n')));
+  const set = attr(plain, 'srcset').split(', ');
+  assert.match(set[0], /^\/_astro\/pic\/800-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 800w$/);
+  assert.match(attr(half, 'srcset'), /^\/_astro\/pic\/480-/);
+  assert.equal(set.at(-1), `/media/earthlight/desk.webp ${attr(plain, 'width')}w`);
+  assert.equal(attr(plain, 'src'), '/media/earthlight/desk.webp');
+  assert.equal(attr(plain, 'sizes'), '(max-width: 760px) calc(100vw - 36px), 720px');       // it opens the post: no "auto"
+  assert.equal(attr(half, 'sizes'), 'auto, (max-width: 760px) calc(100vw - 36px), 240px');
+});
+
+test('a live notebook, a pixelated picture and one with its own srcset get no copies', async () => {
+  const one = '<img src="/media/earthlight/desk.webp" alt="one">';
+  assert.equal(attr(imgs(await page(one, 'src/content/posts/teardown-lab.md'))[0], 'srcset'), null);
+  assert.equal(attr(imgs(await page('<img src="/chibi.webp" class="pixelated" alt="">'))[0], 'srcset'), null);
+  assert.equal(attr(imgs(await page('<img src="/media/earthlight/desk.webp" srcset="/x.webp 2x" alt="">'))[0], 'srcset'), '/x.webp 2x');
+});
+
+test('a first picture far below the opening loads lazily too', async () => {
+  assert.equal(loadingOf(imgs(await page(`${LONG}\n\n<img src="/media/earthlight/desk.webp" alt="one">`))[0]), 'lazy');
+});
+
+test('a video waits for its poster and preload, unless the post opens with it or it is a live notebook\'s', async () => {
+  const video = '<video src="/media/x.mp4" poster="/media/earthlight/desk.webp" controls preload="metadata"></video>';
+  const tag = async (...a) => (await page(...a)).match(/<video\b[^>]*>/)[0];
+  const waiting = await tag(`${LONG}\n\n${video}`);
+  assert.equal(attr(waiting, 'data-poster'), '/media/earthlight/desk.webp');
+  assert.equal(attr(waiting, 'data-preload'), 'metadata');
+  assert.equal(attr(waiting, 'preload'), 'none');
+  assert.equal(attr(waiting, 'poster'), null);
+  assert.match(waiting, / width="\d+" height="\d+"/);
+  assert.equal(attr(await tag(video), 'poster'), '/media/earthlight/desk.webp');
+  assert.equal(await tag(`${LONG}\n\n${video}`, 'src/content/posts/teardown-lab.md'), video.replace('</video>', ''));
 });

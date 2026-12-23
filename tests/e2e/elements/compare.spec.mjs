@@ -24,6 +24,7 @@ test.describe('compare sync', () => {
 
   test('compare-3 a seek moves every video there', async ({ page }) => {
     const v = videos(page);
+    await v.first().scrollIntoViewIfNeeded();                  // a video far down waits for the reader (_core/later.js)
     await v.first().evaluate((m) => new Promise((r) => (m.readyState ? r() : m.addEventListener('loadedmetadata', r, { once: true }))));
     await v.first().evaluate((m) => { m.currentTime = Math.min(2, m.duration / 2); });
     await expect.poll(() => clock(v.first())).toBeGreaterThan(0.5);

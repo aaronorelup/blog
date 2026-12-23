@@ -3,6 +3,11 @@
 // locked slot for the next course (courses come out one at a time).
 import '../../styles/courses.css';
 import { COURSES, NEXT_COURSE, fmtMinutes, courseCounts } from '../../data/courses.js';
+import { picture } from '../../lib/picture.js';
+
+// Each course's art, by its path, in the copies its slot needs (.cv-art).
+const art = Object.fromEntries(await Promise.all([...COURSES, NEXT_COURSE].map(async ({ card }) =>
+  [card, await picture(card, 'auto, (max-width: 860px) calc(100vw - 36px), 340px')])));
 
 const lockPath = 'M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1Z';
 ---
@@ -45,7 +50,7 @@ const lockPath = 'M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1 1 0 0 1 1 1v8.5a1 1 0 0 1
             )}
             <span class="cv-go">Open the course →</span>
           </div>
-          <div class="cv-art"><img src={c.card} alt="" loading="lazy" decoding="async" width="1280" height="720" /></div>
+          <div class="cv-art"><img {...art[c.card]} alt="" loading="lazy" decoding="async" width="1280" height="720" /></div>
         </a>
       );
     })}
@@ -57,7 +62,7 @@ const lockPath = 'M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13a1 1 0 0 1 1 1v8.5a1 1 0 0 1
         <p class="cv-sum">{NEXT_COURSE.summary}</p>
       </div>
       <div class="cv-art is-locked">
-        <img src={NEXT_COURSE.card} alt="" loading="lazy" decoding="async" width="1920" height="1080" />
+        <img {...art[NEXT_COURSE.card]} alt="" loading="lazy" decoding="async" width="1920" height="1080" />
         <span class="cv-seal"><svg class="cs-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d={lockPath} /></svg>Not announced yet</span>
       </div>
     </div>

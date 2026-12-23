@@ -3,6 +3,7 @@
 // what you need, the main button, up to two small links and its posts. A private card links only to this site.
 // size: large (the first two of a section), compact, or mini (Highlights: picture, name, line and the button).
 import { PROJECTS } from '../../data/taxonomy.js';
+import { picture } from '../../lib/picture.js';
 import NeedsGlyph from './NeedsGlyph.astro';
 
 interface Props { card: any; size?: 'large' | 'compact' | 'mini' }
@@ -12,13 +13,14 @@ const { card, size = 'compact' } = Astro.props;
 const out = (l) => (l.external ? { target: '_blank', rel: 'noreferrer noopener' } : { 'data-no-fly': '' });
 const arrow = (l) => (l.external ? ' ↗' : ' →');
 const full = size !== 'mini';
+const pic = card.picture && await picture(card.picture.src, 'auto, 360px', { widths: [400] });
 ---
 
 <article class:list={['proj-card', `is-${size}`, { 'is-private': card.private }]}>
   <div class:list={['proj-pic', { 'is-icon': card.picture?.icon, 'is-empty': !card.picture }]}>
     {card.picture ? (
       <img
-        src={card.picture.src}
+        {...pic}
         alt={card.picture.alt}
         width={card.picture.icon ? 256 : 640}
         height={card.picture.icon ? 256 : 360}
