@@ -20,9 +20,11 @@ export default {
   backdrop: { y: -3.45, turn: -0.1 },                           // the room's own floor line meets the ground, the plain wall stands left
   props: [
     { file: 2, z: -3.5, x: 7.5, y: 0.42, w: 2.0 },              // prop-2: a plug on its cord, lying on the floor at the right
-    { file: 3, z: -8, x: -6.4, y: 0.8, w: 2.0 },                // prop-3: the folder of cards, on the floor at the left
+    { file: 3, z: -8.5, x: -8.6, y: 0.72, w: 1.8 },             // prop-3: the folder of cards, by the bookshelf
   ],
-  fore: { z: 3.2, x: 4.6, y: -0.55, w: 5 },
+  fore: null,
   dust: '#F3D9C4',
+  portrait: { x: -9.6, y: 5.0, z: -12.5, h: 4.4, turn: 0.16 },
+  notes: [{ x: 0.225, y: 0.2 }, { x: 0.225, y: 0.2 }, { x: 0.075, y: 0.2, w: 0.235 }],
   wall: { name: [16.5, 41, 42, 59], line: [16.8, 61.5, 40.5, 79] },
 };

@@ -94,15 +94,20 @@ export function createTextures(ctx) {
       return texture;
     },
 
-    // A portrait in its frame: a paper mat and an ink edge, drawn in code. One treatment for all five (SPEC 3.3).
-    async framed(url) {
+    // A portrait in its frame, drawn in code: wood, a paper mat, and the name lettered on the mat. One treatment for all five.
+    async framed(url, name = '', wood = '#8A5A33') {
       let img = null;
       try { img = await image(url); } catch { return null; }
-      const [c, g] = canvas(672, 872);
-      g.fillStyle = '#0C0D10'; g.fillRect(0, 0, 672, 872);
-      g.fillStyle = '#FFFFFF'; g.fillRect(8, 8, 656, 856);
-      g.drawImage(img, 36, 36, 600, 800);
-      g.strokeStyle = 'rgba(12,13,16,.35)'; g.lineWidth = 2; g.strokeRect(36, 36, 600, 800);
+      await document.fonts.load('italic 400 40px "Instrument Serif"').catch(() => {});
+      const [c, g] = canvas(740, 1010);
+      g.fillStyle = wood; g.fillRect(0, 0, 740, 1010);
+      g.fillStyle = 'rgba(255,240,210,.28)'; g.fillRect(0, 0, 740, 7); g.fillRect(0, 0, 7, 1010);
+      g.fillStyle = 'rgba(20,8,0,.35)'; g.fillRect(0, 1003, 740, 7); g.fillRect(733, 0, 7, 1010); g.fillRect(24, 24, 692, 5); g.fillRect(24, 24, 5, 962);
+      g.fillStyle = '#FBF6EA'; g.fillRect(29, 29, 682, 952);
+      g.fillStyle = 'rgba(40,24,8,.22)'; g.fillRect(66, 66, 608, 810);
+      g.drawImage(img, 70, 70, 600, 800);
+      g.fillStyle = '#2A2018'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 400 56px "Instrument Serif"';
+      g.fillText(name, 370, 928);
       return finish(new CanvasTexture(c));
     },
 

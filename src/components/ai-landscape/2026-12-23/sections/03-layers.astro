@@ -1,0 +1,17 @@
+---
+// What goes wrong when you start by talking, then the nine layers, walked down from where you talk to where the work
+// happens. sections/layers.js draws it.
+import Stop from '../Stop.astro';
+import { LAYERS, LAYERS_END, MISTAKE, SAID } from '../data/story.js';
+const first = 2.1, stops = [0.72, 1.42, ...LAYERS.map((_, i) => first + i * 0.62), first + 8 * 0.62 + 0.8].map((v) => v.toFixed(2));
+---
+<section id="layers" class="ail-sec" data-sec="layers" data-screens={(Number(stops.at(-1)) + 0.75).toFixed(2)} data-stops={stops.join(' ')} data-rail="Inside an AI" aria-labelledby="layers-h">
+  <div class="ail-stage">
+    <h2 id="layers-h" class="ail-vh">The nine layers of an AI</h2>
+    {MISTAKE.map((rows, i) => (
+      <Stop rows={rows} as={{ 'data-beat': `s${i}` }}><ul class="ail-said">{SAID.slice(i * 2, i * 2 + 2).map((t) => <li>{t}</li>)}</ul></Stop>
+    ))}
+    {LAYERS.map((l, i) => <Stop rows={[['number', `0${i + 1}`, 'p'], ['label', l.name.toUpperCase(), 'h3'], ['title', l.line, 'p'], ['voice', l.more]]} as={{ 'data-beat': `s${i + 2}` }} />)}
+    <Stop rows={LAYERS_END} as={{ 'data-beat': 's11' }} />
+  </div>
+</section>

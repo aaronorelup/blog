@@ -17,7 +17,7 @@ export function createWorlds(ctx) {
   const sh = mats.shared;
   const mounted = new Map();
   const v = new Vector3();
-  const HOUSE = new Color('#E6E8ED');
+  const HOUSE = new Color('#F1E8D4');
   const size = { w: 1, h: 1, ratio: 1 };
 
   function build(cfg, tower) {
@@ -95,6 +95,22 @@ export function createWorlds(ctx) {
     };
     inst.parts.props = cfg.props.slice(0, ctx.quality.props).map((p, k) => cut(cfg.art.props[(p.file || k + 1) - 1], p, -6 + k));
     if (cfg.fore && cfg.art.fore) inst.parts.fore = cut(cfg.art.fore, cfg.fore, 12);
+    // who runs it: the picture in its frame, on the room's own wall (cfg.portrait: x, y, z, h, turn)
+    if (cfg.portrait && cfg.art.portrait) {
+      const p = cfg.portrait;
+      textures.framed(cfg.art.portrait, cfg.alt.person, cfg.portrait.frame).then((tex) => {
+        if (!tex || !inst.group.parent) return;
+        const w = (p.h * tex.image.width) / tex.image.height;
+        const hang = new Group();
+        hang.position.set(p.x, p.y, p.z ?? -13); hang.rotation.y = p.turn || 0;
+        const shade = new Mesh(new PlaneGeometry(w * 1.42, p.h * 1.34), mats.paper(textures.soft(), { side: 1, blended: true, mask: true, tint: dusk, opacity: 0.3 }));
+        shade.position.set(w * 0.05, -p.h * 0.05, -0.08); shade.renderOrder = -7.2;
+        const pic = new Mesh(new PlaneGeometry(w, p.h), mats.paper(tex, { side: 1, blended: true }));
+        pic.renderOrder = -7;
+        hang.add(shade, pic); group.add(hang);
+        inst.parts.portrait = hang; inst.parts.portraitTex = tex;
+      });
+    }
     // dust: slow motes in the world's light colour
     if (ctx.quality.dust > 0) {
       const n = ctx.quality.dust;
@@ -116,6 +132,7 @@ export function createWorlds(ctx) {
     inst.dispose = () => {
       group.traverse((o) => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.dispose(); } });
       (inst.printed || []).forEach((p) => p.texture.dispose());
+      if (inst.parts.portraitTex) inst.parts.portraitTex.dispose();
       scene.remove(group);
       urls.forEach((u) => textures.release(u));
     };

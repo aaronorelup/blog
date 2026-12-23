@@ -69,8 +69,8 @@
 .ail-gl .ail-stage.is-on { visibility: visible; opacity: 1; }
 .ail-gl .ail-stage :is(a, button, summary, [data-hit]) { pointer-events: auto; }
 /* a block that belongs to some beats of its section stays hidden until the section's module lights it */
-.ail-gl [data-beat] { opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0); transition: opacity 160ms linear, transform var(--ail-t) var(--ail-ease), visibility 0s linear 160ms; }
-.ail-gl [data-beat].is-on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ail-t) var(--ail-ease) 90ms, transform var(--ail-t) var(--ail-ease) 90ms, visibility 0s; }
+.ail-gl [data-beat] { opacity: 0; visibility: hidden; transition: opacity 160ms linear, visibility 0s linear 160ms; }
+.ail-gl [data-beat].is-on { opacity: 1; visibility: visible; transition: opacity var(--ail-t) var(--ail-ease) 90ms, visibility 0s; }
 .ail-pin { position: fixed; left: 0; top: 0; z-index: 3; will-change: transform; }
 .ail-lidmark { position: fixed; left: 0; top: 0; z-index: 1; height: 100px; width: auto; max-width: none; opacity: 0; pointer-events: none; will-change: transform; display: none; }
 .ail-3d .ail-lidmark { display: block; }

@@ -124,8 +124,8 @@ export function createRow(ctx) {
       row.datum = 0;
       for (const tw of towers) {
         tw.reset();
-        tw.lid.lift = 1; tw.lid.show = 1; tw.lid.dx = 0;
-        tw.char.from = 'floor'; tw.char.to = 'floor'; tw.char.t = 1; tw.char.show = 1; tw.char.scale = 1; tw.char.step = 1.6;
+        tw.lid.lift = 1; tw.lid.show = 1; tw.lid.dx = 0; tw.lid.front = true;
+        tw.char.from = 'top'; tw.char.to = 'top'; tw.char.t = 1; tw.char.show = 1; tw.char.scale = 1; tw.char.step = 1.6;
       }
     },
     // The floor under a point of the screen: { tower, i } or null. `only` limits it to one tower.
@@ -147,11 +147,12 @@ export function createRow(ctx) {
 
         // the lid plate. It is wanted when its section shows it, its stack is there, it would be 28 px wide or
         // more, and no iris is about to cut across it. It leaves and returns by scale in 0.18 s, at full value
-        ctx.studio.bays[t].x = tw.x + tw.shift; ctx.studio.bays[t].tower = tw;      // its board of the house set follows it
         const lid = tw.lid;
-        const full = lid.size * (0.55 + 0.45 * lid.lift);
+        const full = lid.front ? 0.86 : lid.size * (0.55 + 0.45 * lid.lift);
         lid.mesh.quaternion.copy(cam.quaternion);
         lid.mesh.position.set(tw.x + tw.shift + lid.dx, tw.height + tw.lift + 0.02 + lid.lift * (lid.size * 0.5 + 0.42), tw.z);
+        // or, with a figure on the lid, a small plaque on the stack's own front
+        if (lid.front) lid.mesh.position.set(tw.x + tw.shift, tw.height * 0.52 + tw.lift, tw.z + FLOOR.w / 2 + 0.08);
         const depth = a.copy(lid.mesh.position).sub(cam.position).dot(cam.getWorldDirection(b));
         lid.px = (full * window.innerHeight) / (2 * Math.max(0.1, depth) * Math.tan((cam.fov * Math.PI) / 360));
         const cut = tw.side < 0 && (mats.irisOpen || 0) > 0.02;

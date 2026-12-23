@@ -4,6 +4,7 @@
 // `dated` is the permanent /ai-landscape/<date>/ page, `snapshots` the registry.
 import '../../../styles/ai-landscape/2026-12-23/tokens.css';
 import '../../../styles/ai-landscape/2026-12-23/base.css';
+import '../../../styles/ai-landscape/2026-12-23/stops.css';
 import displayFont from '../../../assets/ai-landscape/2026-12-23/fonts/LeagueGothic-Regular.woff2?url';
 import textFont from '../../../assets/ai-landscape/2026-12-23/fonts/Karla.woff2?url';
 import Chrome from './Chrome.astro';
@@ -16,7 +17,7 @@ import '../../../styles/ai-landscape/2026-12-23/access.css';      // last: the a
 
 const { dated = false, snapshots = [] } = Astro.props;
 const inOrder = (found) => Object.entries(found).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
-const sections = inOrder(import.meta.glob('./sections/*.astro', { eager: true }));
+const sections = inOrder(import.meta.glob(['./sections/*.astro', '!./sections/_*.astro'], { eager: true }));
 const overlays = inOrder(import.meta.glob('./overlays/*.astro', { eager: true }));
 const home = 'https://aaronorelup.com/ai-landscape/';
 const canonical = dated ? `${home}${DATE}/` : home;
@@ -44,7 +45,7 @@ const A = COPY.a11y;
     <meta property="og:url" content={canonical} />
     {hasOg && <meta property="og:image" content={`https://aaronorelup.com/${og}`} />}
     {hasOg && <meta name="twitter:card" content="summary_large_image" />}
-    <meta name="theme-color" content="#E6E8ED" />
+    <meta name="theme-color" content="#F4ECD9" />
     <meta name="color-scheme" content="light" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />

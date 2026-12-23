@@ -3,15 +3,18 @@
    Latin subsets, self-hosted beside this snapshot: League Gothic for big words, Karla for everything read. */
 @font-face { font-family: 'League Gothic'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/LeagueGothic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Karla'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/Karla.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 
 .ail {
-  --ail-paper: #E6E8ED;
-  --ail-floor: #F8F9FB;
-  --ail-ink: #0C0D10;
-  --ail-ink-2: #474B54;
+  --ail-paper: #F4ECD9;
+  --ail-floor: #FBF6EA;
+  --ail-ink: #1B1713;
+  --ail-ink-2: #5A4C3C;
   --ail-mid: #8C929C;
-  --ail-line: #C9CDD5;
+  --ail-line: #DCCDB0;
+  --ail-halo: rgba(255, 246, 226, .85);
+  --ail-second: #B4532A;
   --ail-night: #050608;
 
   /* what the words sit on right now: a dark room or lights-out flips these (sections/*.js set data-chrome) */
@@ -40,8 +43,10 @@
   --ail-t: 380ms;
 }
 .ail[data-chrome='dark'] {
-  --ail-fg: #F8F9FB;
-  --ail-fg-2: #B9BDC6;
+  --ail-fg: #FBE9C6;
+  --ail-fg-2: #D3BE98;
+  --ail-halo: rgba(16, 14, 32, .9);
+  --ail-second: #F5B45A;
   --ail-bg: var(--ail-night);
   --ail-hair: #33363D;
   --ail-veil: rgba(14, 15, 19, .92);

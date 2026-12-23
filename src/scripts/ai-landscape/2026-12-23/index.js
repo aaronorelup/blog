@@ -3,14 +3,13 @@
 // the three.js scene after first paint. With no WebGL, ?tier=static or the skip link, the text version stays.
 // window.__landscape { ready, tier, progress, frames, section, camera, world } is the hook the tests read.
 import { createClock } from './core/clock.js';
+import { createGuide } from './core/guide.js';
 import { $, $$, announce, lazy, readData, toggle } from './core/dom.js';
 import { createInput } from './core/input.js';
 import { remember, replaced, restore } from './core/markup.js';
 import { pickRung } from './core/quality.js';
-import { setupAnswers } from './ui/answers.js';
 import { markExpired } from './ui/expiry.js';
 import { createNav } from './ui/nav.js';
-import { setupProof } from './ui/proof.js';
 import { markWide } from './ui/wide.js';
 
 const root = document.documentElement;
@@ -37,6 +36,7 @@ let scene = null;
 let clock = null;
 let input = null;
 let nav = null;
+let guide = null;         // the guided scroll: one gesture, one stop (core/guide.js). ?guide=off and reduced motion leave the scroll free
 let running = false;
 let raf = 0;              // the one frame handle: a loop never runs twice
 let last = 0;
@@ -75,6 +75,7 @@ function focusHead(sec) {
 // loop, the lit stages, inline styles, the links it added, every attribute it changed. The page is what Astro built.
 function stop3D() {
   running = false;
+  if (guide) guide.unbind();
   if (raf) cancelAnimationFrame(raf);
   raf = 0; shown = null; pending = null; mounts++;
   if (scene) { scene.dispose(); scene = null; }
@@ -131,8 +132,8 @@ function land(hash, smooth) {
   const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
   const sec = el && clock.sections.find((x) => x.el === el || (el.dataset.at && x.el.contains(el)));
   if (!sec) return false;
-  const top = clock.pixels(sec.s0 + (Number(el.dataset.at || el.dataset.land) || 0));
-  window.scrollTo({ top, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  const s = sec.s0 + (Number(el.dataset.at) || parseFloat(sec.el.dataset.stops) || 0), top = clock.pixels(s);
+  if (!smooth || reduced || !guide.to(s)) window.scrollTo({ top, behavior: 'auto' });
   pending = { sec, top, at: performance.now() };
   return true;
 }
@@ -177,7 +178,7 @@ function step(now) {
   const real = Math.max(0, (now - last) / 1000);
   const dt = Math.min(0.05, real);
   last = now;
-  clock.update(dt);
+  clock.update(dt, guide.update(dt, now));
   input.update(dt);
   const cur = clock.current;
   if (cur !== shown) {
@@ -247,7 +248,7 @@ function load(token) {
   const fail = () => toText({ keep: true, say: true });
   lazy(() => import('./scene/index.js'))
     .then((m) => paced().then(() => m))
-    .then((m) => (mine() ? (remember(), m.mount({ canvas: used, clock, input, state, rung, phone, reduced, query, data: readData(), toText: fail, cadence: cadence() })) : null))
+    .then((m) => (mine() ? (remember(), m.mount({ canvas: used, clock, input, state, rung, phone, reduced, query, guide, data: readData(), toText: fail, cadence: cadence() })) : null))
     .then((mounted) => {
       if (!mounted) return;
       if (!mine()) { mounted.dispose(); if (!gl()) state.tier = 'static'; return; }
@@ -270,12 +271,13 @@ function enter3D(where) {
   if (canvasUsed) { const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh); replaced(canvas, fresh); canvas = fresh; canvasUsed = false; }
   root.classList.add('ail-gl');
   markWide(false);
-  clock.measure();
+  clock.measure(); guide.measure();
   size = { w: innerWidth, h: innerHeight };
   const sec = typeof where === 'string' && clock.sections.find((x) => x.id === where);
-  const s = sec ? sec.s0 + (Number(sec.el.dataset.land) || 0) : where;
+  const s = sec ? sec.s0 + (parseFloat(sec.el.dataset.stops) || 0) : where;
   if (typeof s === 'number') window.scrollTo(0, clock.pixels(s));
   clock.update(0); clock.jump();
+  guide.sync(); guide.bind();
   addNextLinks();
   state.tier = rung.name; state.ready = false;
   beats.length = 0;
@@ -308,7 +310,7 @@ function onResize() {
   // keep the place in the story: sections are measured in screens, the scroll position in pixels
   const s = clock.target;
   size = { w: innerWidth, h: innerHeight };
-  clock.measure();
+  clock.measure(); guide.stop(); guide.measure();
   window.scrollTo(0, clock.pixels(s));
   clock.update(0); clock.jump();
   if (scene) scene.resize();
@@ -317,8 +319,6 @@ function onResize() {
 function boot() {
   markExpired();
   nav = createNav();
-  setupAnswers();
-  setupProof();
   for (const skip of $$('[data-ail-text]')) {
     skip.addEventListener('click', (e) => {
       e.preventDefault();
@@ -342,6 +342,10 @@ function boot() {
   input = createInput({ reduced });
   clock = createClock({ touch: input.touch, reduced });
   clock.measure();
+  guide = createGuide({ clock, off: reduced || query.get('guide') === 'off' });
+  guide.onStop = (i) => guide.say(i);
+  guide.onCut = () => { root.classList.add('ail-cut'); setTimeout(() => root.classList.remove('ail-cut'), 420); };
+  state.guide = guide; state.clock = clock;
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     // Enter on a link (a click with no pointer) lands at once, so focus is in the new section before the next key

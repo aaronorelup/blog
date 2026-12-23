@@ -6,6 +6,9 @@ import { Scene, SRGBColorSpace, WebGLRenderer } from 'three';
 import { lazy } from '../core/dom.js';
 import { createWatchdog, RUNGS } from '../core/quality.js';
 import { createRig } from './camera.js';
+import { createDoors } from './doors.js';
+import { createHouse } from './house.js';
+import { createInk } from './ink.js';
 import { createLabels } from './labels.js';
 import { createMaterials } from './materials.js';
 import { createPrims } from './primitives.js';
@@ -17,10 +20,10 @@ import { createThread } from './thread.js';
 import { createWorlds } from './world.js';
 
 const SECTIONS = import.meta.glob('../sections/*.js');
-const FACES = ['400 120px "League Gothic"', '600 20px "Karla"', 'italic 400 30px "Instrument Serif"'];
+const FACES = ['400 120px "League Gothic"', '600 20px "Karla"', 'italic 400 30px "Instrument Serif"', '400 30px "Instrument Serif"'];
 
 export async function mount(boot) {
-  const { canvas, clock, input, state, rung, phone, reduced, query, data, toText, cadence = 0 } = boot;
+  const { canvas, clock, input, state, rung, phone, reduced, query, data, toText, guide = null, cadence = 0 } = boot;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.sortObjects = true;
@@ -32,7 +35,10 @@ export async function mount(boot) {
   ctx.textures = createTextures(ctx);
   ctx.rig = createRig(ctx);
   ctx.camera = ctx.rig.camera;
+  ctx.house = createHouse(ctx);
   ctx.studio = createStudio(ctx);
+  ctx.ink = createInk(ctx);
+  ctx.doors = createDoors(ctx);
   ctx.print = createPrint(ctx);
   ctx.labels = createLabels(ctx);
   ctx.row = createRow(ctx);
@@ -43,6 +49,7 @@ export async function mount(boot) {
   // Scroll the page to a section (by id), or to a point inside it: u screens from its start.
   ctx.scrollTo = (id, u = 0) => {
     const sec = clock.sections.find((x) => x.id === id);
+    if (sec && guide && guide.to(sec.s0 + u)) return;
     if (sec) window.scrollTo({ top: clock.pixels(sec.s0 + u), behavior: reduced ? 'auto' : 'smooth' });
   };
 
@@ -58,6 +65,7 @@ export async function mount(boot) {
     ctx.rig.resize(size.w, size.h);
     ctx.labels.resize(size.w, size.h);
     ctx.worlds.resize(size.w, size.h, renderer.getPixelRatio());
+    ctx.ink.resize();
   }
   let live = true;
   const giveUp = () => { if (live) toText(); };
@@ -97,6 +105,15 @@ export async function mount(boot) {
     return slot;
   }
 
+  // the title and the rail are ink by day and lamplight by night, or in a dark room
+  let dark = null;
+  const root = document.documentElement;
+  function tone() {
+    const w = ctx.worlds.active, on = w && w.open > 0.55 ? w.cfg.theme.chrome === 'dark' : ctx.doors.k < 0.5 && ctx.house.night > 0.5;
+    if (on === dark) return;
+    dark = on; if (on) root.dataset.chrome = 'dark'; else delete root.dataset.chrome;
+  }
+
   let active = null;
   let lastStop = null;
   // dt: the frame time clamped for the animation. real: the frame's true length, for the watchdog
@@ -104,7 +121,8 @@ export async function mount(boot) {
     if (!live) return;
     ctx.time = time; ctx.dt = dt;
     ctx.mats.shared.uTime.value = reduced ? 0 : time;          // reduced motion: the dust and the iris edge hold still
-    ctx.row.reset(); ctx.studio.reset(); ctx.rig.reset(); ctx.thread.reset(); ctx.worlds.reset();
+    ctx.row.reset(); ctx.studio.reset(); ctx.rig.reset(); ctx.thread.reset(); ctx.worlds.reset(); ctx.house.reset(); ctx.doors.reset();
+    ctx.rig.nudge = guide ? guide.nudge : 0;
 
     let slot = null;
     for (const sec of clock.sections) { const s = tend(sec); if (sec === clock.current) slot = s; }
@@ -131,10 +149,14 @@ export async function mount(boot) {
 
     ctx.rig.update(dt, input);
     ctx.row.update(dt, time, input);
+    ctx.house.update(dt, ctx.studio);
     ctx.studio.update(dt);
     ctx.worlds.update();
+    ctx.ink.update(dt);
+    ctx.doors.update();
     ctx.thread.update();
     ctx.labels.update();
+    tone();
     renderer.render(scene, ctx.camera);
     state.frames++;
     const c = ctx.camera.position;

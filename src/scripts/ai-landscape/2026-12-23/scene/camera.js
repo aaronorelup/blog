@@ -37,7 +37,8 @@ export function createRig(ctx) {
 
   const rig = {
     camera, stops: STOPS, cur,
-    yaw: 0.06, pitch: 0.025,                    // how far the pointer may swing it, in radians
+    yaw: 0.1, pitch: 0.04,                    // how far the pointer may swing it, in radians
+    nudge: 0,                                   // -1..1, from the guide
     push: null,                                 // { point: Vector3, k: 0..1 } while a floor is pushed in on
     phone: ctx.phone,
 
@@ -50,6 +51,21 @@ export function createRig(ctx) {
       return open ? { pos: [x - 1.6, 3.2, 17.6], look: [x + 1.05, 3.0, 0], fov: 24 } : { pos: [x - 0.9, 2.4, 13.5], look: [x + 0.5, 2.2, 0], fov: 24 };
     },
     to(stop) { read(stop, want); },
+    // Where the camera rests at a stop in this window, with no pointer: ink is hung by it (scene/ink.js)
+    pose(stop) {
+      const s = read(stop, { pos: new Vector3(), look: new Vector3() });
+      if (s.fit) { off.subVectors(s.pos, s.look); const d = Math.max(off.length(), s.fit / (2 * Math.tan(s.fov * RAD / 2) * camera.aspect)); s.pos.copy(s.look).addScaledVector(off.normalize(), d); }
+      return s;
+    },
+    // Around a middle: az degrees to the right of the front, r away, y up, looking at `look`. Two of these are joined by an arc
+    orbit(az, r, y, look = [0, y, 0], more = {}) { return { pos: [look[0] + r * Math.sin(az * RAD), y, look[2] + r * Math.cos(az * RAD)], look, fov: 24, polar: [az, r], ...more }; },
+    arc(from, to, e) {
+      if (!from.polar || !to.polar) { rig.mix(from, to, e); return; }
+      const m = (p, q) => lerp(p, q, e), look = from.look.map((v, k) => m(v, to.look[k]));
+      rig.mix(from, to, e);
+      const az = m(from.polar[0], to.polar[0]) * RAD, r = m(from.polar[1], to.polar[1]);
+      want.pos.set(look[0] + r * Math.sin(az), m(from.pos[1], to.pos[1]), look[2] + r * Math.cos(az));
+    },
     // Between two stops. `e` is already eased by the caller (easeIO for a scrubbed move).
     mix(from, to, e) {
       read(from, A); read(to, B);
@@ -68,7 +84,7 @@ export function createRig(ctx) {
       want.pos.copy(want.look).addScaledVector(a, width / (2 * Math.tan(fov * RAD / 2)));
       want.fov = fov; want.fit = lerp(A.fit, B.fit, e); want.cx = 0.5; want.cy = lerp(A.cy, B.cy, e);
     },
-    reset() { rig.yaw = 0.06; rig.pitch = 0.025; rig.push = null; },
+    reset() { rig.yaw = 0.1; rig.pitch = 0.04; rig.push = null; },
     // Jump to the wanted pose with no easing (first frame, reduced motion, a cut).
     cut() { first = true; },
     resize(w, h) { size.w = w; size.h = h; camera.aspect = w / h; },
@@ -103,6 +119,8 @@ export function createRig(ctx) {
         off.applyAxisAngle(right, -pitch);
       }
       p.copy(l).addScaledVector(off, dist);
+      // a push against the end of a stop's scroll is felt: the camera gives a little and comes back
+      if (rig.nudge) { p.y -= rig.nudge * dist * 0.02; l.y -= rig.nudge * dist * 0.014; }
 
       const k = first || ctx.reduced ? 1 : 1 - Math.exp(-9 * dt);
       first = false;
