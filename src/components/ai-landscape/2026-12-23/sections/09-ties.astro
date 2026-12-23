@@ -1,0 +1,28 @@
+---
+// Who needs whom: five islets on a pond at night, a red bridge for each thing one of them gets from another. Each stop's
+// ties are a real list here (who, what, whom). sections/ties.js builds the bridges and their slips from it.
+import Stop from '../Stop.astro';
+import { ROOMS, TIES, TIE_WORDS } from '../data/story.js';
+const name = (id) => ROOMS[id][0].find(([face]) => face === 'display')[1];
+const stops = [0.72, 1.46, 2.2, 2.94];
+// "rents computers" + the last word of its kind when that joins the two names: from, of
+const joins = (kind) => (/-(from|of)$/.test(kind) ? kind.split('-').at(-1) : '');
+---
+<section id="ties" class="ail-sec" data-sec="ties" data-screens={(stops.at(-1) + 0.6).toFixed(2)} data-stops={stops.join(' ')} data-rail="Who needs whom" aria-labelledby="ties-h">
+  <div class="ail-stage">
+    <h2 id="ties-h" class="ail-vh">Who needs whom</h2>
+    {TIES.map((stop, i) => (
+      <Stop rows={stop.rows} as={{ 'data-beat': `s${i}` }}>
+        <ul class="ail-ties" data-all={i === 0 ? '' : undefined}>
+          {stop.draws.map(([from, to, kind]) => <li data-from={from} data-to={to} data-kind={kind}><b>{name(from)}</b> <span>{TIE_WORDS[kind]}</span> {joins(kind)} <b>{name(to)}</b></li>)}
+        </ul>
+      </Stop>
+    ))}
+  </div>
+</section>
+<style>
+  .ail-ties { margin: .7em 0 0; padding: 0; list-style: none; font: 400 clamp(17px, 1.5vw, 21px)/1.35 var(--ail-serif); }
+  .ail-ties b { font-weight: 400; color: var(--ail-second, #B4532A); }
+  /* on a phone the first stop shows all six bridges: the picture says it, and the list stays for a screen reader */
+  @media (max-width: 899px) { :global(.ail-gl) .ail-ties[data-all] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>
