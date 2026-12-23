@@ -1,6 +1,7 @@
 ---
 // The listening library. Each release links to the original experience as well as its master.
 import PanelPage from '../../layouts/PanelPage.astro';
+import Art from '../../components/music/Art.astro';
 import Play from '../../components/music/Play.astro';
 import { PAGES } from '../../data/pages.js';
 import music from '../../data/music.json';
@@ -14,6 +15,10 @@ const releases = [
   { id:'gallery', name:'From the gallery', tracks:music.gallery }
 ];
 const songs = [...new Set(music.films.map(f => f.song))];
+// The slots of styles/music.css: the sleeves of the sets, then a card in the grid of three, two or one.
+const FEATURE = '(max-width: 580px) 204px, (max-width: 730px) 26vw, 280px';
+const SLEEVE = '(max-width: 580px) 85px, (max-width: 730px) 22vw, 140px';
+const CARD = '(max-width: 580px) calc(100vw - 36px), (max-width: 920px) 46vw, 340px';
 ---
 <PanelPage {...PAGES['/music/']} active="music" view="music" tagline="Music from the tea house.">
   <script slot="head" is:inline defer data-tape-loader src="/joy/tape.js"></script>
@@ -31,7 +36,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
         <article class:list={['mu-set',i===0 && 'mu-feature']}>
           <a class="mu-sleeve" href={t.page} aria-label={'Open the interactive set for '+t.title}>
             {!i && <span class="mu-record"></span>}
-            <img src={t.art} alt="" fetchpriority={i?'auto':'high'} />
+            <Art src={t.art} slot={i ? SLEEVE : FEATURE} eager={i < 2} fetchpriority={i ? 'auto' : 'high'} />
           </a>
           <div>
             <span class="mu-kicker">{i?'DJ set':'Latest DJ set'} / {t.edition} · {stamp(t.duration)}</span>
@@ -55,7 +60,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
         <div class:list={['mu-grid',id==='songs' && 'mu-pair']}>
           {tracks.map((t,i) => <article>
             <a class="mu-art" href={t.page} aria-label={'Open '+t.title}>
-              <img loading="lazy" src={t.art} alt="" />
+              <Art src={t.art} slot={CARD} />
               {id==='night' && <span>{number(i)}</span>}
             </a>
             <div class="mu-copy">
@@ -86,7 +91,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
         <div class="mu-grid">
           {music.films.filter(f=>f.song===song).map((f,i) =>
             <a href={'/music/'+f.name+'/'} id={f.name}>
-              <div class="mu-art"><img src={f.art} loading="lazy" alt=""/><span>▶ {stamp(f.duration)}</span></div>
+              <div class="mu-art"><Art src={f.art} slot={CARD} /><span>▶ {stamp(f.duration)}</span></div>
               <span class="mu-kicker">{f.animatic?'Animatic':'Cut '+number(i)}</span>
               <h4>{f.title}</h4><p>{f.description}</p>
             </a>)}
@@ -99,7 +104,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
           <h2>Jet Brigade Racers</h2>
           <p>Twenty tracks for the race, followed by the original theme.</p>
         </div>
-        <img loading="lazy" src="/labs/strange-signals/media/music/racer.webp" alt="" />
+        <Art src="/labs/strange-signals/media/music/racer.webp" slot="(max-width: 730px) calc(100vw - 36px), 450px" />
       </div>
       {music.racer.map((t,i) => <Play track={t} number={number(i)}>
         <b>{t.title}</b><span class="mu-style">{t.style}</span><time>{stamp(t.duration)}</time>
@@ -110,7 +115,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
       <div class="mu-grid mu-pair">
         <article>
           <a class="mu-art" href={music.musicBox.page} aria-label="Open the interactive music box">
-            <img src={music.musicBox.art} loading="lazy" alt="" />
+            <Art src={music.musicBox.art} slot={CARD} />
           </a>
           <div class="mu-copy">
             <div class="mu-row"><Play track={music.musicBox}/><h3><a href={music.musicBox.page}>{music.musicBox.title}</a></h3><time>{stamp(music.musicBox.duration)}</time></div>
@@ -120,7 +125,7 @@ const songs = [...new Set(music.films.map(f => f.song))];
         </article>
         <article>
           <a class="mu-art" href="/labs/quiet-hour/" aria-label="Watch The Quiet Hour">
-            <img src="/media/three-ai-experiments/fable-opus-quiet-hour-lab-poster.webp" loading="lazy" alt="" />
+            <Art src="/media/three-ai-experiments/fable-opus-quiet-hour-lab-poster.webp" slot={CARD} />
           </a>
           <div class="mu-copy">
             <span class="mu-kicker">Companion film · 1:40</span>

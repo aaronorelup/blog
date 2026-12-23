@@ -1,0 +1,7 @@
+---
+// A sleeve or a poster on /music/, in the smallest copy that fills its slot (lib/picture.js). slot: what `sizes` says.
+import { musicArt, picture } from '../../lib/picture.js';
+const { src, slot, eager = false, ...rest } = Astro.props;
+const from = await picture(musicArt(src), (eager ? '' : 'auto, ') + slot, { original: false });
+---
+<img {...from} alt="" loading={eager ? undefined : 'lazy'} decoding="async" {...rest} />

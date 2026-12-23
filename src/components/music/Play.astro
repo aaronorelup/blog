@@ -1,9 +1,12 @@
 ---
 // Stream links still work without scripting. The music view promotes them to controls.
+import { musicArt, picture } from '../../lib/picture.js';
 const { track, label, number } = Astro.props;
+// The footer player shows the cover at 48 px: the smallest copy there is.
+const cover = await picture(musicArt(track.art || '/labs/strange-signals/media/music/racer.webp'));
 ---
 <a class="mu-play" href={track.audio} data-title={track.title}
-  data-cover={track.art || '/labs/strange-signals/media/music/racer.webp'} aria-label={'Play ' + track.title}>
+  data-cover={cover.srcset?.split(' ')[0] || cover.src} aria-label={'Play ' + track.title}>
   {number && <span class="mu-index">{number}</span>}
   <span class="mu-glyph" aria-hidden="true"></span>
   {label && <span class="mu-label">{label}</span>}
