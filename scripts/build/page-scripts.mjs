@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const src = (files) => new RegExp(`[\\\\/]src[\\\\/](?:${files.join('|').replaceAll('/', '[\\\\/]')})\\.js$`);
 const PAGE = src(['scripts/lazy', 'scripts/ahead', 'scripts/views/index', 'scripts/post/target']);
-const POST = src(['scripts/views/(?:post|notes)', 'scripts/post/(?:contents|copy|details)', 'scripts/read-aloud/listen',
+const POST = src(['scripts/views/(?:post|notes)', 'scripts/post/(?:contents|copy|details|place)', 'scripts/read-aloud/listen',
   'elements/(?:enhance|registry)', 'elements/_core/(?:media|now-playing|player|viewer)', 'elements/_lib/time']);
 // page: what every panel page and the homepage run first. post: the post view, with the players and the viewer hook
 // the components share. A view, a component and a scene stay chunks of their own, and so do the bundler's runtime and
