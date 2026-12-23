@@ -22,7 +22,7 @@
 .ail-nav a[aria-current='true'] { color: var(--ail-fg); font-weight: 700; }
 .ail-nav a[aria-current='true']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ail-fg) calc(var(--done, 0) * 100%), color-mix(in srgb, var(--ail-fg) 22%, transparent) 0); }
 .ail-nav__five { padding: 0 clamp(4px, .5vw, 12px); border-inline: 1px solid var(--ail-hair); }
-.ail:not(.ail-gl) .ail-bar { flex-wrap: wrap; padding-block: 12px; }
+.ail:not(.ail-gl) .ail-bar { padding-block: 12px; }
 @media (min-width: 1241px) and (max-width: 1750px) {
   /* five marks in a row need no names while there is no room for them: the name stays for the current one and on hover */
   .ail-nav__five a:not([aria-current='true']) span { position: absolute; top: calc(100% + 2px); left: 50%; translate: -50% 0; padding: 3px 8px; border-radius: 4px; background: var(--ail-ink); color: #FFFFFF; font-weight: 500; opacity: 0; pointer-events: none; }

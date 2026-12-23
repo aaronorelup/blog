@@ -12,6 +12,7 @@
 .ail-answers :is(th, td) { padding: .5em 1em .5em 0; text-align: left; vertical-align: top; border-top: 1px solid var(--ail-line); font-weight: 400; }
 .ail-answers thead th { border: 0; color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
 .ail-answers tbody th { width: 44%; }
+.ail-answers__k { display: none; }
 .ail-answers td img, .ail-answers li img { display: inline-block; width: 24px; height: 24px; object-fit: contain; margin-right: .5em; vertical-align: -.32em; }
 .ail-answers h3 { margin-top: 34px; font: 400 calc(var(--ail-fs-h3) * .7)/1 var(--ail-display); }
 .ail-answers ul { display: grid; gap: .8em; margin-top: 14px; }
@@ -32,5 +33,6 @@
   .ail-answers tr { display: block; padding: 10px 0; border-top: 1px solid var(--ail-line); }
   .ail-answers :is(tbody th, td) { display: block; width: auto; padding: 1px 0; border: 0; }
   .ail-answers thead { display: none; }
+  .ail-answers__k { display: inline; }
   .ail-answers td:last-child { color: var(--ail-fg-2); font-size: var(--ail-fs-small); }
 }

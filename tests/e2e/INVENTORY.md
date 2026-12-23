@@ -759,9 +759,9 @@ for `data-hero-settled` (the hero will change no layout by itself any more) befo
 | Under 1024 px no line of the title box (skip link, statement, counter, chapter numerals) runs under the fixed day/night switch's column as the box scrolls up under it: on a phone, static or over the scene, with the counter on one line, and at 561, 600 and 640 px wide | tea-hero-29 |
 | The page's own mailto link clicked while the models load costs nothing: Chromium sends a beforeunload and the scene loads on; WebKit cancels the loads in flight, which the scene tries again, and comes up with nothing logged | tea-hero-30 |
 
-## The AI landscape (`ai-landscape.spec.mjs`)
+## The AI landscape, 10 November 2026 (`ai-landscape.spec.mjs`)
 
-`/ai-landscape/`, every dated snapshot and its sources page: a document of its own (`src/components/ai-landscape/<date>/`,
+Pinned to `/ai-landscape/2026-11-10/` and its sources page: a document of its own (`src/components/ai-landscape/<date>/`,
 `src/scripts/ai-landscape/<date>/`). The scene is pinned to `?tier=low` (no stepping down under software WebGL) and
 read through `window.__landscape`. The walks draw the 3D at a pixel ratio of 0.5: what they measure is HTML.
 
@@ -800,6 +800,26 @@ read through `window.__landscape`. The walks draw the 3D at a pixel ratio of 0.5
 | A visit to my stack, billing or the line-up and back leaves nothing on the GPU: after a first visit, two more change neither the live WebGL buffers and vertex arrays nor three's geometries (`mystack.js` `lowGeo`, billing's bead pile, `scene/thread.js` tube; review round 4, L-1) | `sections/mystack.js`, `sections/agnostic.js`, `scene/thread.js` `dispose()` | landscape-30 (desktop) |
 | A fact opens its proof card: the claim's sentence, date and source numbers come from `facts.json`, fetched once; a fact the page made (a price, a gap) says its own; Escape gives the focus back | `.ail-fact` `click`, Enter, Escape | landscape-31 |
 | The card opens at once with the button's words when `facts.json` is not here yet, and fills when it comes; a hung request is let go after 5 s and tried once more; when nothing comes it says so and offers Try again | `.ail-fact` `click`, `[data-again]` `click` | landscape-32 |
+
+## The AI landscape, 23 December 2026, and Visual essays (`ai-landscape-essay.spec.mjs`)
+
+The visual essay at `/ai-landscape/` and `/ai-landscape/2026-12-23/`, its sources page, and the shelf at `/visual-essays/`.
+The scene is pinned to `?tier=low` and read through `window.__landscape`. On a laptop run it with one worker.
+
+| Behaviour | Listener or attribute | Spec |
+|---|---|---|
+| Every page answers 200 with a clean console, fetches nothing from another origin, and has its date, canonical address and 1200 by 630 share card | `Page.astro` | essay-1 |
+| WebGL draws, and scrolling moves the story forward and back | the story clock (native scroll) | essay-2 |
+| At seven window sizes, at three stops of every section, every line stands whole in the window and none prints over another | the stages' layout | essay-3 |
+| Without WebGL, and from the skip link, every section reads as text and all twelve jobs are there | `hasWebGL()`, `[data-ail-text]` `click` → `toText()` | essay-4 |
+| A window too short for the 3D page (a phone under 600 px, anything under 540 px) reads the text version | `tallEnough()` | essay-4b |
+| Reduced motion: every section shows its words and the camera holds still | `prefers-reduced-motion` | essay-5 |
+| Just the answers opens from the bar by key and click, lists twelve jobs, closes on Escape with the focus back, and a job in it leads into the story | `[data-ail-open]` `click`, `dialog` `close` | essay-6 |
+| A source slip opens its proof card by key with the claim's sentence and links, inside the window; Escape gives the focus back | `.ail-ref` `click` | essay-7 |
+| Every link inside the site answers and every hash is on its page | `a[href]` | essay-8 |
+| The bar's links reach every section by key and put the focus in it | document `click` on `a[href^="#"]` | essay-9 (desktop) |
+| A lost WebGL context leaves the reader in the same section, as text | `webglcontextlost` | essay-10 (Chromium) |
+| `/visual-essays/` lights its nav entry, shows each essay's picture and fits four widths; Open leads to the essay | `PanelPage`, `.es-open` | essay-11 |
 
 ## The live site (`live.spec.mjs`, `npm run e2e:live`)
 

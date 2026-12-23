@@ -11,6 +11,7 @@
 .ail-receipt__sum--word b { font-size: calc(var(--ail-fs-h3) * .56); }
 .ail:not(.ail-gl) .ail-receipt__side { margin-top: 1em; padding-top: 1em; border-top: 1px dashed var(--ail-mid); }
 .ail:not(.ail-gl) .ail-pay .ail-tabs { display: none; }
+@media (min-width: 1200px) { .ail:not(.ail-gl) .ail-cols { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
 .ail-agent { display: grid; gap: .5em; align-content: start; }
 .ail-agent__price { font-weight: 700; }
 
@@ -50,4 +51,14 @@
   .ail-gl .ail-away .ail-cols { top: 50svh; bottom: 0; }
   .ail-gl .ail-agent :is(h3, .ail-agent__price) { position: static; width: auto; height: auto; clip-path: none; }
   .ail-gl .ail-deskhead > p { font-size: 16px; }
+}
+/* a short phone: the paper takes the stacks' place and prints the price itself */
+@media (max-width: 899px) and (max-height: 839px) {
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-cols { top: calc(var(--ail-top) + var(--ail-fs-h2) + 58px); padding-bottom: 8px; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt { grid-template-columns: 4.5em 1fr; padding: 6px 12px 4px; font-size: 14px; line-height: 1.26; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt__side { grid-template-columns: 1fr auto; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt__side > * { grid-column: 1 / -1; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt__side > .ail-receipt__plan { grid-area: 1 / 1; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt__side.is-on > .ail-receipt__sum:has(span) { grid-area: 1 / 2; position: static; width: auto; height: auto; clip-path: none; }
+  .ail-gl .ail-pay:not([data-beat-now='s3']) .ail-receipt__sum b { font: inherit; font-weight: 700; }
 }

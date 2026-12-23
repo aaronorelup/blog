@@ -16,10 +16,18 @@ import { markWide } from './ui/wide.js';
 const root = document.documentElement;
 const state = { ready: false, tier: 'static', progress: 0, frames: 0, section: '', camera: null, world: '' };
 window.__landscape = state;
-// A window shorter than this reads the text version (a phone held sideways, 200 percent zoom): the 3D page's fixed
-// layers need the height. Crossing back brings the 3D page back at the same place.
-const SHORT = 540;
 const phoneQuery = matchMedia('(max-width: 899px)');
+// A window shorter than this reads the text version (a small phone, one held sideways, 200 percent zoom): the 3D page's
+// fixed layers need the height. Crossing back brings the 3D page back at the same place. It is the small height, the one
+// with a phone's address bar showing, so scrolling the bar away never swaps the page under the reader.
+const tallEnough = () => {
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
+  document.body.appendChild(probe);
+  const h = probe.offsetHeight || innerHeight;
+  probe.remove();
+  return h >= (phoneQuery.matches ? 600 : 540);
+};
 const query = new URLSearchParams(location.search);
 const reduced = query.has('reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const main = $('#ail-main');
@@ -292,7 +300,7 @@ function back() {
 function onResize() {
   if (!gl()) markWide(true);
   if (chosen) return;
-  const tall = innerHeight >= SHORT;
+  const tall = tallEnough();
   if (!gl()) { if (away && away.why === 'short' && tall) back(); return; }
   // a touch screen's address bar comes and goes as the page scrolls: the sections are measured in its small height
   if (input.touch && innerWidth === size.w && Math.abs(innerHeight - size.h) < 120) return;
@@ -361,7 +369,7 @@ function boot() {
   // crossing 899 px (a tablet turned, a window narrowed): the scene is built again for the other layout, same place
   phoneQuery.addEventListener('change', () => { if (!gl() || chosen) return; const s = clock.target; stop3D(); enter3D(s); });
 
-  if (innerHeight < SHORT) { toText({ why: 'short' }); return; }
+  if (!tallEnough()) { toText({ why: 'short' }); return; }
   enter3D(null);
   if (location.hash) {
     land(location.hash, false);

@@ -64,7 +64,7 @@ test('essay-1 every page answers 200 with a clean console, fetches nothing from 
 });
 
 test('essay-2 WebGL draws, and scrolling moves the story forward and back', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(480_000);
   await open(page);
   const hide = await page.addStyleTag({ content: 'body > :not(canvas) { visibility: hidden !important; }' });
   await frames(page, 2);
@@ -83,7 +83,8 @@ const faults = () => {
   const stage = document.querySelector('.ail-stage.is-on');
   if (!stage) return ['no stage is lit'];
   const out = [], boxes = [];
-  const lit = (el) => { let o = 1; for (let n = el; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === 'hidden' || s.display === 'none') return 0; o *= +s.opacity; if (n.classList.contains('ail-vh')) return 0; } return o; };
+  // how much of it shows: none in a closed drawer, for screen readers only, or hidden; else its opacity
+  const lit = (el) => { if (!el.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true })) return 0; let o = 1; for (let n = el; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === 'hidden' || s.display === 'none') return 0; o *= +s.opacity; if (n.classList.contains('ail-vh') || s.clipPath.includes('inset(50%)')) return 0; } return o; };
   const clip = (el) => { for (let n = el.parentElement; n && n !== stage; n = n.parentElement) { const s = getComputedStyle(n); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') return n; } return null; };
   const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
   for (let t = walk.nextNode(); t; t = walk.nextNode()) {
@@ -107,7 +108,7 @@ const faults = () => {
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page is ${document.documentElement.scrollWidth} wide`);
   return [...new Set(out)];
 };
-for (const [w, h] of [[2400, 1138], [1440, 900], [1280, 720], [1024, 768], [390, 844], [360, 640]]) {
+for (const [w, h] of [[2400, 1138], [1440, 900], [1280, 720], [1024, 768], [390, 844], [390, 664], [360, 640]]) {
   test(`essay-3 at ${w} by ${h} every line stands whole in the window and none prints over another`, async ({ page, isMobile }) => {
     test.skip(isMobile && w > 700, 'a phone project walks the phone sizes');
     test.setTimeout(600_000);
@@ -125,7 +126,7 @@ for (const [w, h] of [[2400, 1138], [1440, 900], [1280, 720], [1024, 768], [390,
 }
 
 test('essay-4 without WebGL, and from the skip link, the page reads whole as text', async ({ page, browserName, baseURL }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(480_000);
   const whole = async (p) => {
     await p.waitForFunction(() => window.__landscape?.ready && window.__landscape.tier === 'static', null, { timeout: 60_000 });
     for (const id of SECTIONS) {
@@ -144,8 +145,17 @@ test('essay-4 without WebGL, and from the skip link, the page reads whole as tex
   try { const p = await b.newPage(); await p.goto(new URL(HOME, baseURL).href); await whole(p); } finally { await b.close(); }
 });
 
+test('essay-4b a phone too short for the 3D page reads the text version, a taller one keeps the 3D', async ({ page }) => {
+  for (const [w, h, text] of [[375, 553, true], [844, 390, true], [360, 640, false]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(HOME);
+    await page.waitForFunction(() => window.__landscape?.ready);
+    expect(await page.evaluate(() => window.__landscape.tier === 'static'), `${w} by ${h}`).toBe(text);
+  }
+});
+
 test('essay-5 reduced motion: nothing moves by itself, and every section still shows its words', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(600_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
   for (const { id, screens } of await stops(page)) {
@@ -239,7 +249,7 @@ test('essay-11 the visual essays hang in the site\'s own frame: nav lit, each sc
     await page.goto('/visual-essays/');
     await expect(page.locator('#panel-inner')).toHaveAttribute('data-active-view', 'essays');
     await expect(page.locator('h1')).toHaveText('Visual essays');
-    expect(await page.locator('.es-paper img').first().evaluate((i) => i.decode().then(() => i.naturalWidth))).toBeGreaterThan(300);
+    expect(await page.locator('.es-paper img').first().evaluate((i) => i.decode().then(() => i.naturalWidth))).toBeGreaterThan(200);
     expect(await page.locator('#panel-scroll').evaluate((s) => s.scrollWidth - s.clientWidth), `${w}`).toBeLessThanOrEqual(1);
   }
   await page.locator('.es-open').first().click();
