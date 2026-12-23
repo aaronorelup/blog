@@ -1,8 +1,8 @@
 // Contract files and the pages built from them: RSS guids and /version.json's shape, /stats drawn from /api/stats
 // (mocked: 200 from fixtures/stats-200.json, 503 not-connected), where a link into a post lands, and the Now page's
-// dated snapshots. INVENTORY rows pages-*.
+// dated snapshots, and how a page's scripts and the page after it are fetched. INVENTORY rows pages-*.
 import { test, expect } from './fixtures.mjs';
-import { allDefined, pagesWhere, watchContent } from './helpers.mjs';
+import { allDefined, pagesWhere, pageWith, watchContent } from './helpers.mjs';
 
 test('pages-1 the RSS feed has one item per listed post, guid = the post URL', async ({ request }) => {
   const previews = await (await request.get('/ledger/previews.json')).json();
@@ -202,4 +202,29 @@ test('pages-10 /llms.txt and the Markdown twin a post links', async ({ page, req
   const md = await (await request.get(href)).text();
   expect(md).toContain(`<!-- Canonical: https://aaronorelup.com/ledger/${slug}/ -->`);
   expect(md).toContain(`${previews.posts[slug].id} · `);
+});
+
+test('pages-11 a page finds every script it needs in its head, and the next page is fetched as its link is pressed', async ({ page, isMobile }) => {
+  // The scripts a page runs up front all come from its head's modulepreload links: none is found late, by another.
+  const late = async (url, ready) => {
+    await page.goto(url);
+    await page.locator(ready).first().waitFor({ state: 'attached' });
+    return page.evaluate(() => {
+      const named = new Set([...document.querySelectorAll('link[rel="modulepreload"]')].map((l) => new URL(l.href).pathname));
+      return performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname)
+        .filter((p) => p.startsWith('/_astro/') && p.endsWith('.js') && !named.has(p) && !p.includes('/hover.'));
+    });
+  };
+  expect(await late(pageWith('ao-bars'), 'ao-bars svg, ao-bars .ao-bars-row, [data-read-aloud]:not([hidden])')).toEqual([]);
+  expect(await late('/ledger/', '[data-search][data-ready]')).toEqual([]);
+  // Chromium's speculation rules, under a mouse only: hovering a link asks for nothing (a fetched page is a page view on
+  // /stats), pressing it does, and the click opens what the press fetched.
+  test.skip(isMobile, 'a finger scrolls with the same press');
+  const link = page.locator('nav [data-nav="about"]');
+  await link.hover();
+  await page.waitForTimeout(600);
+  await link.click({ delay: 150 });
+  await expect(page).toHaveURL(/\/about\/$/);
+  const how = () => page.evaluate(() => performance.getEntriesByType('navigation')[0].deliveryType);
+  expect(await how()).toBe('navigational-prefetch');
 });

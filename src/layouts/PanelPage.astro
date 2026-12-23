@@ -2,7 +2,8 @@
 // A standalone panel page: /stats, /ledger, /courses, /projects, /about, each course and lore page, each post and
 // research document. Real pages: they render without JavaScript, search engines and RSS readers see them, and the
 // homepage overlay fetches its views from them. The same panel that grows out of a homepage card, already open. Its
-// view's module (views/<data-panel-view>.js, through mountView) runs once the page has parsed.
+// view's module (views/<data-panel-view>.js, through mountView) runs once the page has parsed, and the page a link
+// leads to is fetched as it is pressed (scripts/ahead.js).
 import '../styles/site.css';
 import AgentNote from '../components/chrome/AgentNote.astro';
 import Head from '../components/chrome/Head.astro';
@@ -74,9 +75,11 @@ const card = image ?? (noindex ? undefined : await shareImage(Astro.url.pathname
       </div>
     </div>
     <script>
+      import { ahead } from '../scripts/ahead.js';
       import { mountView } from '../scripts/views/index.js';
       const root = document.querySelector('[data-panel-view]');
       if (root) mountView(root);
+      ahead();
     </script>
   </body>
 </html>
