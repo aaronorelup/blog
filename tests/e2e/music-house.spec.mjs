@@ -85,6 +85,7 @@ test('music-10 · a set heard to its end moves the clock, and one of them brings
 test('music-11 · staying fills the window with the room that plays and follows the next song', async ({ page }) => {
   await quiet(page);
   await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
   const say = (file) => page.evaluate((f) => document.querySelector('[data-panel-view="music"]')
     .dispatchEvent(new CustomEvent('mu:sync', { detail: { file: f, playing: true } })), file);
   await page.locator('#keep-warm .part').nth(2).click();
