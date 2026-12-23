@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // npm run media:verify: asks the live site for every file in src/data/media-manifest.json and
 // checks that it comes from R2 with the right length, type and ETag (a one-byte range each, so
-// the whole run moves a few kilobytes). Then a mid-file range, the first two bytes and a 304 on one
-// video. Exits 1 if anything is wrong. --site <origin> checks another deployment.
+// the whole run moves a few kilobytes). If-Match sends the question past the copies Cloudflare's
+// locations keep (worker/media/edge.js), and leaves none behind: a file gone from the bucket fails
+// here however many copies of it are left. Then a mid-file range, the first two bytes and a 304 on
+// one video, and one file from this location's copy, byte for byte. Exits 1 if anything is wrong.
+// --site <origin> checks another deployment.
 import { readManifest, SITE, typeOf } from './files.mjs';
 
 const at = process.argv.indexOf('--site');
@@ -20,7 +23,7 @@ for (const path of guideDownloads.keys()) {
 
 const check = async (url) => {
   const { bytes, etag } = manifest[url];
-  const res = await fetch(site + url, { headers: { Range: 'bytes=0-0' } });
+  const res = await fetch(site + url, { headers: { Range: 'bytes=0-0', 'If-Match': `"${etag}"` } });
   await res.arrayBuffer();
   const got = {
     status: res.status,
@@ -28,8 +31,9 @@ const check = async (url) => {
     type: res.headers.get('content-type'),
     etag: res.headers.get('etag'),
     source: res.headers.get('x-media-source'),
+    edge: res.headers.get('x-media-edge'),   // on an answer a copy or the manifest gave: it would prove nothing
   };
-  const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2' };
+  const want = { status: 206, range: `bytes 0-0/${bytes}`, type: url.endsWith('.webp') ? 'image/webp' : typeOf(url), etag: `"${etag}"`, source: 'r2', edge: null };
   if (/^\/labs\/strange-signals\/stills\/case-media-[0-9a-f]{16}\.json$/.test(url)) want.type = 'application/json';
   if (/^\/labs\/strange-signals\/media\/works\/(?:11|14)-[0-9a-f]{16}\.json$/.test(url)) want.type = 'application/json';
   if (url === '/labs/strange-signals/stills/slipper-kuki-388ce5e43da0.otf') want.type = 'font/otf';
@@ -63,6 +67,7 @@ const probes = [
   ['a mid-file range', { Range: `bytes=${mid}-${mid + 999}` }, 206, `bytes ${mid}-${mid + 999}/${bytes}`, 1000],
   ['the first two bytes', { Range: 'bytes=0-1' }, 206, `bytes 0-1/${bytes}`, 2],
   ['If-None-Match', { 'If-None-Match': `"${etag}"` }, 304, null, 0],
+  ['If-None-Match, asked of R2', { 'If-None-Match': `"${etag}"`, 'If-Match': `"${etag}"` }, 304, null, 0],
 ];
 for (const [what, headers, status, range, length] of probes) {
   const res = await fetch(site + video, { headers });
@@ -71,6 +76,20 @@ for (const [what, headers, status, range, length] of probes) {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}: ${res.status}, ${res.headers.get('content-range') || 'no Content-Range'}, ${body} bytes (${video})`);
   if (!ok) failures.push(`${video}: ${what} answered ${res.status} ${res.headers.get('content-range')} with ${body} bytes`);
 }
+
+// The copy of the smallest MP4: the first plain request leaves one, a later one is answered from it.
+const small = paths.filter((p) => p.endsWith('.mp4')).sort((a, b) => manifest[a].bytes - manifest[b].bytes)[0];
+const ask = async (headers) => {
+  const res = await fetch(site + small, { headers: { Range: 'bytes=100-1099', ...headers } });
+  return { edge: res.headers.get('x-media-edge'), says: ['content-type', 'content-range', 'etag', 'cache-control'].map((n) => res.headers.get(n)).join(' | '),
+    bytes: Buffer.from(await res.arrayBuffer()) };
+};
+const r2 = await ask({ 'If-Match': `"${manifest[small].etag}"` });
+let copy = await ask();
+for (let i = 0; i < 5 && copy.edge !== 'hit'; i++) { await new Promise((r) => setTimeout(r, 1000)); copy = await ask(); }
+const same = r2.edge === null && copy.says === r2.says && copy.bytes.equals(r2.bytes);
+console.log(`${same ? 'ok  ' : 'FAIL'} ${copy.edge === 'hit' ? "this location's copy" : 'no copy here yet, R2 again'}: ${copy.says}, ${copy.bytes.length} bytes (${small})`);
+if (!same) failures.push(`${small}: the copy says ${copy.says} (${copy.bytes.length} bytes), R2 says ${r2.says} (${r2.bytes.length} bytes)`);
 
 if (failures.length) {
   console.error(failures.join('\n'));

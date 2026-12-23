@@ -7,13 +7,14 @@
 
   // The site is static files. Only the paths run_worker_first names run the Worker (worker/index.js, its map in
   // docs/WORKER.md): video, audio and HLS (R2, with byte ranges), the read-aloud recordings under /read/, and
-  // /api/*. "*" matches across folders. Every other request is an asset, served without running any code.
+  // /api/*. "*" matches across folders. Every other request is an asset, served without running any code; one that
+  // matches no file reaches the Worker too, which answers dist/404.html (src/pages/404.astro) with status 404.
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // A path that matches no file gets dist/404.html (src/pages/404.astro) with status 404.
-    "not_found_handling": "404-page",
+    // Not "404-page": that sends a miss with public/_headers' lines for the path, a year of `immutable` under /_astro/.
+    "not_found_handling": "none",
     "run_worker_first": [
       "/*.mp4", "/*.m4v", "/*.webm", "/*.mov",
       "/*.mp3", "/*.m4a", "/*.aac", "/*.wav", "/*.ogg", "/*.oga", "/*.opus", "/*.flac",
