@@ -47,7 +47,6 @@ test('a picture offers smaller copies and ends with itself, at the width of its 
   const [plain, half] = imgs(await page([
     '<img src="/media/earthlight/desk.webp" alt="one">', '',
     '<ao-compare cols="3"><img src="/media/earthlight/dinner.webp" alt="two"></ao-compare>'].join('\n')));
-  const [figure] = imgs(await page('<figure><img src="/media/earthlight/desk.webp" alt="one"></figure>'));
   const set = attr(plain, 'srcset').split(', ');
   assert.match(set[0], /^\/_astro\/pic\/720-[0-9a-f]{8}\/media\/earthlight\/desk\.webp 720w$/);
   assert.match(attr(half, 'srcset'), /^\/_astro\/pic\/231-/);
@@ -55,7 +54,29 @@ test('a picture offers smaller copies and ends with itself, at the width of its 
   assert.equal(attr(plain, 'src'), '/media/earthlight/desk.webp');
   assert.equal(attr(plain, 'sizes'), '(max-width: 760px) calc(100vw - 36px), 720px');       // it opens the post: no "auto"
   assert.equal(attr(half, 'sizes'), 'auto, (max-width: 760px) calc(100vw - 36px), 231px');
-  assert.match(attr(figure, 'srcset'), /^\/_astro\/pic\/640-/);                              // a plain figure's margins
+});
+
+test('the smallest copy is exactly as wide as the slot the stylesheets give the picture', async () => {
+  const img = '<img src="/media/earthlight/desk.webp" alt="one">', fig = `<figure>${img}</figure>`;
+  for (const [body, width] of [
+    [img, 720],
+    [fig, 640],                                                                         // a browser's own margins
+    [`<figure class="flush">${img}</figure>`, 720],
+    [`<div class="gallery">${img}</div>`, 353],
+    [`<div class="gallery-280">${fig}</div>`, 272],
+    [`<div class="gallery-280"><figure class="flush">${img}</figure></div>`, 352],
+    [`<div class="gallery-110">${img}</div>`, 114],
+    [`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">${img}</div>`, 231],
+    [`<ao-compare>${fig}${fig}</ao-compare>`, 353],
+    [`<ao-compare cols="1">${fig}</ao-compare>`, 720],
+    [`<ao-compare cols="3"><figure class="wide">${img}</figure></ao-compare>`, 720],
+    [`<ao-blind><div data-row="Trial 1">${fig}${fig}${fig}</div></ao-blind>`, 232],
+    [`<ao-matrix cols="Plain|Eight steps|Clay"><div data-row="101">${fig}</div></ao-matrix>`, 182],
+    [`<ao-slider>${img}${img}</ao-slider>`, 718],
+  ]) {
+    const html = await page(body.replace('>', '>\n'));                                  // the outer tag on its own line, as posts write it
+    assert.match(attr(imgs(html)[0], 'srcset'), new RegExp(`^/_astro/pic/${width}-`), body);
+  }
 });
 
 test('a live notebook, a pixelated picture and one with its own srcset get no copies', async () => {

@@ -22,19 +22,26 @@ const COLUMN = 720;     // the post's column (src/styles/post.css)
 const GAPS = { 280: 16, 150: 12, 110: 8 };     // the galleries' gaps (src/styles/prose.css) that aren't 14 px
 
 const classes = (node) => [].concat(node.properties?.className || []);
-// The width of a picture's slot on a wide screen: what its copies are made for, and what a browser goes by that can't
-// take it from the layout (sizes="auto").
+const figures = (node) => node.children.filter((c) => c.tagName === 'figure').length;
+// The width of a picture's slot on a wide screen, as the stylesheets lay it out: what its copies are made for, and what
+// a browser goes by that can't take it from the layout (sizes="auto"). parents: the nearest first.
 function slotOf(parents) {
   const cell = (n, gap) => (COLUMN - gap * (n - 1)) / n;
-  for (const p of parents) {
-    const min = /^gallery(?:-(\d+))?$/.exec(classes(p).find((c) => c.startsWith('gallery')) || '');
-    if (min) { const gap = GAPS[min[1]] || 14; return cell(Math.max(1, Math.floor((COLUMN + gap) / ((+min[1] || 260) + gap))), gap); }
+  const margins = parents.some((p) => p.tagName === 'figure' && !classes(p).includes('flush')) ? 80 : 0;   // the browser's
+  for (const [i, p] of parents.entries()) {
+    const grid = classes(p).map((c) => /^gallery(?:-(\d+))?$/.exec(c)).find(Boolean) || /minmax\((\d+)px/.exec(p.properties?.style);
+    if (grid) {
+      const min = +grid[1] || 260, gap = GAPS[min] || 14;
+      return cell(Math.max(1, Math.floor((COLUMN + gap) / (min + gap))), gap) - margins;
+    }
     if (classes(p).includes('wide')) return COLUMN;       // a row of its own in an ao-compare
     if (p.tagName === 'ao-compare') return cell(parseInt(p.properties.cols, 10) || 2, 14);
+    if (p.tagName === 'ao-blind') return cell(Math.min(5, figures(parents[i - 1] || p) || 1), 12);
+    if (p.tagName === 'ao-matrix') { const n = String(p.properties.cols || '').split('|').length; return (COLUMN - 10 * n) / (n + 0.8); }
     if (p.tagName === 'ao-slider') return COLUMN - 2;     // inside its border
     if (p.tagName === 'ao-shots') return 132;
   }
-  return parents.some((p) => p.tagName === 'figure') ? COLUMN - 80 : COLUMN;    // a plain figure has a browser's margins
+  return COLUMN - margins;
 }
 
 // `publicDir` is astro.config.mjs's own public/ path.
