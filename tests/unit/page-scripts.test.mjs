@@ -1,5 +1,5 @@
-// scripts/build/page-scripts.mjs: what a page preloads is its scripts, their static imports, its view's module, its
-// components' and its demos', each once, and nothing a page doesn't use. Then the dist/ the last npm run build wrote:
+// scripts/build/page-scripts.mjs: what a page preloads is its scripts, their static imports, its view's module and its
+// components', each once, and nothing a page doesn't use or a demo loads later. Then the dist/ the last build wrote:
 // every panel page names its whole tree in its head, the shared modules are two chunks, and no page asks for the
 // resume check as a file.
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ import { scriptGraph, scriptsOf } from '../../scripts/build/page-scripts.mjs';
 
 const built = fileURLToPath(new URL('../../dist', import.meta.url));
 
-test('a page preloads its whole tree of scripts, each once, and no other view, component or demo', () => {
+test('a page preloads its whole tree of scripts, each once, and no other view or component, nor a demo', () => {
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'scripts-'));
   fs.mkdirSync(path.join(dist, '_astro'));
   const put = (name, text) => fs.writeFileSync(path.join(dist, '_astro', name), text);
@@ -25,7 +25,7 @@ test('a page preloads its whole tree of scripts, each once, and no other view, c
   const of = (body) => scriptsOf(page(body), scriptGraph(dist)).map((f) => path.basename(f, '.js'));
   try {
     assert.deepEqual(of('<article data-panel-view="post"><ao-x></ao-x><ao-x></ao-x><ao-demo part="a" name="cf"></ao-demo></article>'),
-      ['entry', 'page', 'post', 'x', 'demo', 'cf']);
+      ['entry', 'page', 'post', 'x', 'demo'], 'a demo\'s own code is <ao-demo>\'s to ask for');
     assert.deepEqual(of('<div data-panel-view="ledger"></div>'), ['entry', 'page', 'ledger']);
     assert.deepEqual(of('<div data-panel-view="about"></div>'), ['entry', 'page'], 'a view with no module');
     assert.deepEqual(scriptsOf('<head></head><body></body>', scriptGraph(dist)), [], 'a page with no module');
