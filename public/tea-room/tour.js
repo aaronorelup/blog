@@ -248,7 +248,7 @@ function sheet(id) {
     link.href=sheets[id]
     link.onload=resolve
     link.onerror=reject
-    document.head.insertBefore(link,document.querySelector('link[data-room]'))
+    document.head.insertBefore(link,document.querySelector('head>[data-room]'))
   }))
   return styles.get(id)
 }

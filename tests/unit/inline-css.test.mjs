@@ -10,10 +10,10 @@ import { inlined } from '../../scripts/build/inline-css.mjs';
 test('each /_astro/ sheet of the head becomes <style data-href>, in place, and only those', () => {
   const read = (href) => ({ '/_astro/a.css': "a{content:'$&'}\n", '/_astro/b.css': 'b{}' })[href];
   const html = '<head><link rel="preload" href="/fonts/x.woff2"><link rel="stylesheet" href="/_astro/a.css">'
-    + '<link rel="stylesheet" href="/_astro/b.css"><link rel="stylesheet" href="/labs/own.css"></head>'
+    + '<link rel="stylesheet" href="/_astro/b.css" data-room><link rel="stylesheet" href="/labs/own.css"></head>'
     + '<body><pre>&lt;link></pre><link rel="stylesheet" href="/_astro/b.css"></body>';
   assert.equal(inlined(html, read), '<head><link rel="preload" href="/fonts/x.woff2">'
-    + "<style data-href=\"/_astro/a.css\">a{content:'$&'}</style><style data-href=\"/_astro/b.css\">b{}</style>"
+    + "<style data-href=\"/_astro/a.css\">a{content:'$&'}</style><style data-href=\"/_astro/b.css\" data-room>b{}</style>"
     + '<link rel="stylesheet" href="/labs/own.css"></head>'
     + '<body><pre>&lt;link></pre><link rel="stylesheet" href="/_astro/b.css"></body>');
   assert.equal(inlined('no head', read), 'no head');

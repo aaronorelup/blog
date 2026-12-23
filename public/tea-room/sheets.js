@@ -1,4 +1,4 @@
-// Each room's own stylesheet, put before the tour's (link[data-room]) when the room is first wanted. The build
+// Each room's own stylesheet, put before the tour's (head>[data-room]) when the room is first wanted. The build
 // (scripts/build/tea-room.mjs) replaces these addresses with those of the minified, hashed copies.
 const base = '/labs/tea-room/working/assets/css/chapters/'
 const rooms = ['film','games','art','toybox','agents','learning','site']

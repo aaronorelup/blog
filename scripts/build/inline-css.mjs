@@ -6,13 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LINK = /<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)">/g;
+const LINK = /<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"( data-[\w-]+)?>/g;
 
 // The page's HTML with its sheets inlined: read(href) → that file's text.
 export function inlined(html, read) {
   const end = html.indexOf('</head>');
   if (end < 0) return html;
-  return html.slice(0, end).replace(LINK, (_, href) => `<style data-href="${href}">${read(href).trim()}</style>`) + html.slice(end);
+  return html.slice(0, end).replace(LINK, (_, href, mark = '') => `<style data-href="${href}"${mark}>${read(href).trim()}</style>`) + html.slice(end);
 }
 
 export default function inlineCss() {
