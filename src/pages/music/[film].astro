@@ -12,7 +12,7 @@ const group=films.filter(f=>f.song===film.song);
 ---
 <PanelPage active="music" title={film.song+' · '+film.title+' · Aaron Orelup'} image={film.art} description={film.description}>
   <article class="mu mu-watch">
-    <a class="mu-more" href={'/music/#'+film.name}>← All music videos</a>
+    <a class="mu-more" href="/music/#films">← All music videos</a>
     <h1>{film.song}</h1>
     <div class="mu-screen">
       <video src={film.video} controls playsinline preload="none" poster={film.art} aria-label={film.title}></video>

@@ -1,6 +1,7 @@
 /* The building (pages/music/index.astro): roof, elevator shaft, and the rooms of the DJ sets. Outside follows the
    day and night switch. Inside it is always two in the morning, so a room brings its own colours. */
 .pc-scroll:has(.house) { padding:0; }
+.pc-scroll:has(.hearing:not([hidden])) { scroll-padding-bottom:90px; }
 .mu.house {
   --shaft:104px; --slab:14px; --concrete:#2b2939; --concrete-edge:#403c52; --sky:#171c36; --ground:#1c1615;
   --in-head:#f0c06a; --in-strong:#f6ecdb; --in-body:#e0d4c0; --in-soft:#bcae97; --in-link:#f7a587;
@@ -18,9 +19,13 @@
 }
 .stage :is(picture>img,canvas) { position:absolute; inset:0; display:block; width:100%; height:100%; }
 .view::after { content:''; position:absolute; inset:0; background:#0b0a16; opacity:0; transition:opacity .9s var(--ease-panel); pointer-events:none; }
-.js-lights .view:not(.lit)::after { opacity:.66; }
-.house[data-playing] .view:not(.is-on)::after { opacity:.34; }
-.prop { position:absolute; display:block; translate:calc(var(--dx,0px) * var(--z,0)) calc(var(--dy,0px) * var(--z,0)); }
+/* A room is dark until you stand in front of it. Music somewhere else dims it a little, and music in it is a light. */
+.js-lights .view:not(.lit,.is-on)::after { opacity:.66; }
+.house[data-playing] .view.lit:not(.is-on)::after { opacity:.34; }
+.house .is-heard .view::after, .house .view.is-on::after { opacity:0; }
+/* Whatever hangs in a painting leans with it, by how near it was painted (--z). */
+.prop, .tapes { position:absolute; display:block; }
+.props > * { translate:calc(var(--dx,0px) * var(--z,0)) calc(var(--dy,0px) * var(--z,0)); }
 
 /* Roof. */
 .roof { position:relative; height:clamp(500px,41vw,660px); overflow:hidden; background:var(--sky); }
@@ -34,13 +39,15 @@
 .roof-actions { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 16px; }
 .roof-actions :is(a,button):not([hidden]) {
   display:inline-flex; align-items:center; gap:10px; min-height:46px; padding:0 20px; border-radius:999px; cursor:pointer;
-  font:650 15.5px/1.2 var(--font-body); color:#f6ecdb; background:#171c36b8; border:1px solid #f6ecdb59; transition:background .18s, border-color .18s;
+  font:650 15.5px/1.2 var(--font-body); color:#f6ecdb; background:#171c36; border:1px solid #6b6680; transition:background .18s, border-color .18s;
 }
 .roof-actions :is(a,button):hover { background:#2a3158; border-color:#f0c06a; }
 .mu .roof-actions .roof-play { background:#bb381b; border-color:#bb381b; color:#fff6ea; }
 .mu .roof-actions .roof-play:hover { background:#d0472a; }
 :root[data-mode='day'] .roof :is(.mu-kicker,.mu-kicker time,p) { color:#4a3a34; }
 :root[data-mode='day'] .mu .roof h1 { color:#96500c; }
+.waiting { visibility:hidden; }
+.unseen { position:absolute; width:1px; height:1px; margin:0!important; padding:0!important; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 /* The floors, on a brass plate along the edge of the roof. */
 .roof nav { position:absolute; inset:auto 0 0; display:flex; overflow-x:auto; scrollbar-width:none; background:#12111ce0; border-top:1px solid #f0c06a40; padding:0 clamp(8px,2.6vw,40px); }
 .roof nav a { flex:none; display:flex; align-items:center; gap:9px; min-height:48px; padding:0 14px; font-size:15px; font-weight:600; color:#e8dcc7; }
@@ -56,7 +63,7 @@
   display:flex; justify-content:center; align-items:flex-start; padding-top:16px; background:#12111c; border-right:1px solid #35324a;
   background-image:linear-gradient(90deg,#0000 14%,#2c2a3c 14% 17%,#0000 17% 83%,#2c2a3c 83% 86%,#0000 86%);
 }
-.floor-no span { position:relative; z-index:1; padding:4px 9px; border-radius:4px; background:#12111c; box-shadow:0 0 0 1px #35324a; font:700 26px/1.1 var(--font-display); color:#6f6a86; transition:color .3s; }
+.floor-no span { position:relative; z-index:1; padding:4px 9px; border-radius:4px; background:#12111c; box-shadow:0 0 0 1px #35324a; font:700 26px/1.1 var(--font-display); color:#8d86a3; transition:color .3s; }
 .here > .floor-no span, .floor-no:hover span { color:#f0c06a; }
 .shaft { position:absolute; inset:0 auto 0 0; width:var(--shaft); z-index:2; overflow:clip; pointer-events:none; }
 .car { position:sticky; top:34vh; width:86px; margin:120px auto 60px; pointer-events:auto; cursor:pointer; border:0; background:none; padding:0; }
@@ -68,7 +75,7 @@
 }
 
 /* A set's room. */
-.room { position:relative; display:grid; grid-template-rows:1fr auto; color:var(--in-body); background:var(--wall); }
+.room { position:relative; display:grid; grid-template:1fr auto / minmax(0,1fr); color:var(--in-body); background:var(--wall); }
 .room > .view { position:absolute; inset:0 0 var(--parts,0px); }
 .room > .room-copy {
   position:relative; z-index:1; width:var(--copy,32.4%); min-height:calc((min(100vw,1684px) - var(--shaft)) / 2.3334); padding:clamp(22px,2.6vw,44px) 0 40px clamp(20px,2.6vw,44px);
@@ -86,18 +93,18 @@
 .mu-actions { flex-wrap:wrap; gap:12px 20px; }
 .mu-sleeve { position:absolute; inset:0; }
 
-#please-take-a-number .room { --copy:27.5%; }
+#please-take-a-number .room { --copy:27.5%; } :is(#all-six-lines,#bless-you-in-advance) .room { --copy:30%; }
 
 /* The parts of a set, as wide as they are long. */
-.mu-set .room { --parts:58px; }
+.mu-set .room:has(.parts) { --parts:58px; }
 .mu .parts { list-style:none; display:flex; padding:0; height:58px; background:#12111c; }
-.parts li { flex:1 1 0; min-width:92px; }
+.parts li { flex:1 1 0; min-width:min(92px,100% / var(--n)); }
 .part {
   position:relative; display:flex; align-items:center; gap:9px; height:100%; padding:0 8px 0 12px; overflow:hidden;
   font-size:13px; line-height:1.2; font-weight:600; border-right:1px solid #35324a; transition:background .18s;
 }
 .mu .part { color:#cfc3b1; }
-.part span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.part span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
 .part b { font:700 13px/1 var(--font-mono); color:#8d86a3; }
 .part::before { content:''; position:absolute; left:0; bottom:0; height:4px; width:100%; background:#f0c06a; transform:scaleX(var(--done,0)); transform-origin:0 0; }
 .part:hover, .part.is-on, .part.is-heard { background:#25233a; }
@@ -116,7 +123,7 @@
 .hearing b { font:700 17px/1.25 var(--font-display); color:#fff1cf; }
 .hearing button { flex:none; border:0; border-radius:999px; min-height:42px; padding:0 18px; font:650 15px/1 var(--font-body); color:#1d1a26; background:#f0c06a; cursor:pointer; }
 .hearing button:hover { background:#ffd78a; }
-.hearing button:disabled { opacity:.45; cursor:default; }
+.hearing button[aria-disabled=true] { opacity:.45; cursor:default; }
 .hearing .leave { width:42px; padding:0; background:none; color:#f2e7d5; font-size:24px; }
 .hearing .leave:hover { background:#2c2a3c; }
 .ear i { width:16px; height:16px; border-radius:50% 50% 50% 0; border:2px solid; position:relative; }
@@ -125,7 +132,7 @@
 
 /* A note comes up from under the door. */
 .slip {
-  position:absolute; left:16px; bottom:100%; z-index:-1; width:min(330px,calc(100vw - 32px)); padding:14px 18px 18px; background:#f3e7cf; color:#3a3034;
+  position:absolute; left:16px; bottom:100%; z-index:-2; width:min(330px,calc(100vw - 32px)); padding:14px 18px 18px; background:#f3e7cf; color:#3a3034;
   font:15.5px/1.45 var(--font-serif); box-shadow:0 -6px 26px #0006; transform:translateY(100%) rotate(-1deg); transition:transform .8s var(--ease-panel); cursor:pointer;
 }
 .slip.is-in { transform:translateY(10px) rotate(-1.2deg); }
@@ -133,12 +140,12 @@
 
 /* The painted things the music drives (scripts/house/props.js). Until their set plays, the painting speaks. */
 .prop { display:grid; place-items:center; overflow:hidden; font-style:normal; line-height:1; white-space:nowrap; opacity:0; }
-.prop.is-live, .prop-cover { opacity:1; }
+.prop.is-live, .prop-cover, .prop-sign { opacity:1; }
 .prop-cover { object-fit:cover; box-shadow:0 .6cqw 1.4cqw #0007; }
 .prop-timer { background:#4d4440; border-radius:14%; color:#f6b93f; font:700 calc(var(--w) * .0098)/1 var(--font-mono); letter-spacing:-.04em; }
 .prop-floor { color:#ffe2a6; font:700 calc(var(--w) * .022)/1 var(--font-display); }
 .prop-sign { color:#ffd25e; text-shadow:0 0 12px #f0a020; font:700 calc(var(--w) * .026)/1 var(--font-display); letter-spacing:.1em; }
-.prop-sign.is-off { color:#4c4660; text-shadow:none; }
+.prop-sign.is-off { color:#6a6284; text-shadow:none; }
 .prop-beat { border-radius:999px; }
 .prop-line { border-radius:16%; }
 :is(.prop-beat,.prop-line).is-off { background:#5b1e06; opacity:.8; }

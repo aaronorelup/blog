@@ -2,13 +2,17 @@
 // Stream links still work without scripting. The music view promotes them to controls. data-clip is what the
 // neighbours hear of it through the wall, data-sky its loudness as a skyline (src/data/music-pressed.json).
 import pressed from '../../data/music-pressed.json';
+import { thumbOf } from '../../lib/music/art.js';
 import { clipUrl } from '../../lib/music/tracks.js';
 
 const { track, label, number, class: extra } = Astro.props;
 const { sky, clips } = pressed[track.audio] ?? {};
+const cover = track.art || '/labs/strange-signals/media/music/racer.webp';
+// What a voice says after Play or Pause (music-footer.js). A visible label comes first in it.
+const say = (label ? 'set, ' : '') + track.title + (track.style ? ', ' + track.style : '');
 ---
 <a class:list={['mu-play', extra]} href={track.audio} data-title={track.title}
-  data-cover={track.art || '/labs/strange-signals/media/music/racer.webp'} aria-label={'Play ' + track.title}
+  data-cover={thumbOf(cover)} data-say={say} aria-label={'Play ' + say}
   data-sky={sky} data-clip={clips && !track.movements ? clipUrl(track, clips, 0) : undefined}
   data-from={clips && !track.movements ? clips[0] : undefined}>
   {number && <span class="mu-index">{number}</span>}

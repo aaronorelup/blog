@@ -4,6 +4,8 @@ import { startDeck } from './tape.js';
 
 export function mount(root) {
   const tracks = [...root.querySelectorAll('.mu-play')];
+  const others = [...root.querySelectorAll('[data-play]')];   // the roof's button, the tapes in the vending machine
+  const skipTo = document.createElement('a');
   const deck = root.querySelector('.mu-player');
   const toggle = deck.querySelector('.mu-toggle');
   const title = deck.querySelector('strong');
@@ -18,15 +20,21 @@ export function mount(root) {
   let last = { file: null, playing: false };
   function sync(song, playing, message) {
     current = song && tracks.find(track => track.pathname === song.audio);
-    deck.hidden = !current;
+    deck.hidden = skipTo.hidden = !current;
     last = { file: current ? song.audio : null, playing: !!current && playing };
     tell('mu:sync', last);
     for (const track of tracks) {
       const active = track === current && playing;
       track.classList.toggle('is-playing', active);
-      track.setAttribute('aria-label', (active ? 'Pause ' : 'Play ') + track.dataset.title);
+      track.setAttribute('aria-label', (active ? 'Pause ' : 'Play ') + track.dataset.say);
       const label = track.querySelector('.mu-label');
       if (label) label.textContent = active ? 'Pause' : 'Play set';
+    }
+    for (const el of others) {
+      const active = playing && !!current && el.dataset.play === song.audio;
+      el.classList.toggle('is-playing', active);
+      const words = el.querySelector('[data-title]');
+      if (words) words.textContent = (active ? 'Pause ' : 'Play ') + words.dataset.title;
     }
     if (!current) return;
     toggle.classList.toggle('is-playing', playing);
@@ -50,17 +58,22 @@ export function mount(root) {
     player.unmute();
     toggle.focus({ preventScroll: true });
   });
-  for (const track of tracks) {
-    track.setAttribute('role', 'button');
-    track.addEventListener('click', e => {
+  for (const el of [...tracks, ...others]) {
+    const file = el.dataset.play ?? el.pathname;
+    if (el.localName === 'a') el.setAttribute('role', 'button');
+    el.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      player.select(track.pathname);
+      player.select(file);
     });
-    track.addEventListener('keydown', e => {
-      if (e.key === ' ') { e.preventDefault(); if (!e.repeat) player.select(track.pathname); }
+    el.addEventListener('keydown', e => {
+      if (e.key === ' ') { e.preventDefault(); if (!e.repeat) player.select(file); }
     });
   }
+  // The player is the last thing on a long page, so while it is open there is a way to it from the top.
+  Object.assign(skipTo, { className: 'skip', href: '#', textContent: 'Skip to the player', hidden: deck.hidden });
+  skipTo.addEventListener('click', e => { e.preventDefault(); toggle.focus(); });
+  document.querySelector('.skip')?.after(skipTo);
   root.addEventListener('mu:play', ({ detail }) => player.select(detail.file, detail.t));
   root.addEventListener('mu:hello', () => {
     tell('mu:sync', last);
@@ -68,6 +81,13 @@ export function mount(root) {
   });
   toggle.addEventListener('click', player.toggle);
   slider.addEventListener('input', () => player.seek(Number(slider.value)));
+  // A tenth of a second a press is no way through twenty minutes.
+  const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
+  slider.addEventListener('keydown', e => {
+    if (!steps[e.key] || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    player.seek(Math.max(0, Number(slider.value) + steps[e.key]));
+  });
   for (const button of deck.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => player.skip(Number(button.dataset.step)));
   }

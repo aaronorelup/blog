@@ -2,6 +2,7 @@
 // A DJ set is a whole floor: its painting, its title on the empty wall, and its parts along the bottom.
 // The newest four get the full height. Older ones keep their floor number and a lower ceiling.
 import pressed from '../../data/music-pressed.json';
+import { thumbOf } from '../../lib/music/art.js';
 import { clipUrl } from '../../lib/music/tracks.js';
 import { clock, roomOf } from '../../lib/music/rooms.js';
 import Play from './Play.astro';
@@ -15,10 +16,10 @@ const lengthOf = (i) => (parts[i + 1]?.[0] ?? track.duration) - parts[i][0];
 ---
 <article id={track.page.split('/')[2]} class:list={['floor', 'mu-set', order === 0 && 'mu-feature', order > 3 && 'low']}
   data-floor={floor} data-track={track.audio} data-notes={track.notes && JSON.stringify(track.notes)} style={`--wall:${wall}`}>
-  <a class="floor-no" href={'#' + track.page.split('/')[2]} aria-label={`Floor ${floor}, ${track.title}`}><span>{floor}</span></a>
+  <a class="floor-no" href={'#' + track.page.split('/')[2]} tabindex="-1" aria-hidden="true"><span>{floor}</span></a>
   <div class="room">
-    <Stage name={name} first={order === 0} cover={track.art}>
-      <a class="mu-sleeve" href={track.page} tabindex="-1" aria-label={'Open the interactive set for ' + track.title}></a>
+    <Stage name={name} first={order === 0} cover={track.art && thumbOf(track.art)}>
+      <a class="mu-sleeve" href={track.page} tabindex="-1" aria-hidden="true"></a>
     </Stage>
     <div class="room-copy">
       <span class="mu-kicker">{order ? 'DJ set' : 'Latest DJ set'} · {track.edition} · {clock(track.duration)}</span>
@@ -29,10 +30,10 @@ const lengthOf = (i) => (parts[i + 1]?.[0] ?? track.duration) - parts[i][0];
         <a class="mu-more" href={track.page}>{track.action} →</a>
       </div>
     </div>
-    {parts.length > 1 && <ol class="parts" aria-label={`Parts of ${track.title}`}>
+    {parts.length > 1 && <ol class="parts" aria-label={`Parts of ${track.title}`} style={`--n:${parts.length}`}>
       {parts.map(([at, name], i) => <li style={`flex-grow:${Math.round(lengthOf(i))}`}>
         <a class="part" href={`${track.audio}#t=${Math.floor(at)}`} data-at={at} data-end={parts[i + 1]?.[0] ?? track.duration}
-          data-clip={clips && clipUrl(track, clips, i)} data-from={clips?.[i]} data-name={name} aria-label={`${name}, from ${clock(at)}`}>
+          data-clip={clips && clipUrl(track, clips, i)} data-from={clips?.[i]} data-name={name} title={name} aria-label={`${name}, from ${clock(at)}`}>
           <b>{i + 1}</b><span>{name}</span></a>
       </li>)}
     </ol>}

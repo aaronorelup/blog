@@ -40,7 +40,9 @@
 .mu-watch nav { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:28px; }
 
 /* The dock: the player, and the street it stands on. It is night on that street at any hour. */
-.mu-player { position:relative; width:100%; background:#14141f; border-top:1px solid #38354a; font-size:16px; line-height:1.4; color:#f2e7d5; }
+.mu-player { position:relative; z-index:6; isolation:isolate; width:100%; font-size:16px; line-height:1.4; color:#f2e7d5; }
+/* Its paint is a layer of its own, so a neighbour's note can come up from behind it. */
+.mu-player::before { content:''; position:absolute; inset:0; z-index:-1; background:#14141f; border-top:1px solid #38354a; }
 .mu-player:not([hidden]) + .pc-bar-foot { display:none; }
 .mu-deck { max-width:1580px; margin:auto; display:flex; align-items:stretch; padding:0 16px env(safe-area-inset-bottom); gap:16px; min-height:76px; }
 .mu-where { flex:none; align-self:center; }
@@ -69,6 +71,11 @@
   .mu-name strong { font-size:15px; }
   .mu-controls [data-step="-1"] { display:none!important; }
   .mu-seek { grid-area:2/1/3/6; height:46px; gap:8px; }
+}
+/* Windows' high contrast takes backgrounds away, and the play sign is one. */
+@media (forced-colors:active) {
+  .mu-glyph { forced-color-adjust:none; background:ButtonText; }
+  .mu a.mu-play, .mu-player button.mu-toggle:not([hidden]) { border:1px solid ButtonText; }
 }
 @media (prefers-reduced-motion:reduce) {
   .mu *, .mu-player * { transition:none!important; animation:none!important; }
