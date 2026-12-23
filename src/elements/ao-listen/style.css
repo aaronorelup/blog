@@ -32,7 +32,7 @@ ao-listen > figure > img {
   line-height: 1.4;
   min-height: 2.6em;
 }
-.ao-listen-now b { display: block; color: var(--pc-head); font-weight: 600; }
+.ao-listen-now b { display: block; color: var(--pc-lit, var(--pc-head)); font-weight: 600; }
 .ao-listen-spec {
   position: relative;
   aspect-ratio: 900 / 160;
@@ -116,7 +116,7 @@ ao-listen .ao-listen-list li { margin: 0; padding: 0; font-size: inherit; }
 }
 .ao-listen-list button:hover { border-color: var(--pc-line2); background: var(--pc-hover); }
 .ao-listen-list button[aria-current='true'] { border-color: var(--pc-head); background: var(--pc-hover); }
-.ao-listen-list button[aria-current='true'] b { color: var(--pc-head); }
+.ao-listen-list button[aria-current='true'] b { color: var(--pc-lit, var(--pc-head)); }
 ao-listen > figcaption { margin-top: 10px; }
 @media (max-width: 560px) {
   ao-listen ol.ao-listen-list { grid-template-columns: 1fr; }

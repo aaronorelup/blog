@@ -105,7 +105,7 @@ notes, `earthlight`'s notes, `nine-claudes-one-painting` today).
 | Behaviour | Listener or attribute | Spec |
 |---|---|---|
 | `labels` name the sides; the divider starts at `start` (50) | `labels`, `start`, `aspect` | slider-1 |
-| Keys move the divider | range `input` | slider-2 |
+| Keys move the divider, and each picture keeps to its own side of it | range `input`, `--ao-pos` | slider-2 |
 | A drag moves the divider | range `input` | slider-3 |
 | Full size opens both pictures in the viewer | zoom `click` | slider-4 |
 
@@ -489,6 +489,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | A post link on `/stats` opens its card (`stats.astro` imports `cards/hover.js`) | ledger-13 (desktop) |
 | RSS: one item per listed post, guid = the post URL | pages-1 |
 | `/version.json`'s shape | pages-2 |
+| The first Space, Page Down, End or arrow scrolls a panel page (`#panel-scroll`) before anything was clicked (`scripts/keys.js`); a key typed in a field stays there | pages-12 (desktop) |
 | `/stats` draws the snapshot (`/api/stats` 200) | pages-3 |
 | `/stats` says the numbers aren't connected (503) | pages-4 |
 | The doorway's sort counts each pile up as its dots land, every frame, in its own text node: over the whole sort (watched from the page's first script, since the sort can start as the page loads) the pile buttons never have a node replaced (listen-5), and their figures change | pages-6 |
@@ -516,6 +517,7 @@ sound (WebAudio, only after a gesture), the tab hidden pauses the loop (`visibil
 | Reload, and Back with and without the page cache, put `#panel-scroll` back where the reader was, on a long post with components | post-10 |
 | The notes page is the post view without the short version, Read next or older/newer; its way back is the short version | post-11 |
 | Every fenced code block in a post or notes page gets a Copy button beside it (not in the `<pre>`, not in a component) that puts the code on the clipboard (`scripts/post/copy.js`) | post-12 (Chromium) |
+| `<ao-slider>`, `<ao-compare>` and `<ao-shots>` take the place they end up with before their scripts arrive (`--ao-cols` and `--ao-aspect` from the build, `scripting: enabled` rules in their style.css); a slider's two pictures are both fetched and shown before its script, and stack if none comes in ten seconds | post-13 (desktop) |
 
 ## Search and Ask RAG Goobie (`search.spec.mjs`)
 

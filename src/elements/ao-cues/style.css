@@ -50,7 +50,7 @@ ao-cues > video { display: block; width: 100%; height: auto; margin-bottom: 10px
   transition: border-color 180ms cubic-bezier(.4,0,.2,1), color 180ms cubic-bezier(.4,0,.2,1);
 }
 .ao-cues-bar button:hover,
-.ao-cues-bar button[aria-pressed='true'] { border-color: var(--pc-head); color: var(--pc-head); }
+.ao-cues-bar button[aria-pressed='true'] { border-color: var(--pc-head); color: var(--pc-lit, var(--pc-head)); }
 .ao-cues-bar button:focus-visible { outline: 3px solid var(--pc-head); outline-offset: 3px; }
 .ao-cues-bar input[type='range'] {
   flex: 1 1 160px;
@@ -85,7 +85,7 @@ ao-cues > ol.ao-cues-list {
 }
 .ao-cues-list li:hover { color: var(--pc-strong); background: var(--pc-hover); }
 .ao-cues-list li:focus-visible { outline: 3px solid var(--pc-head); outline-offset: -3px; }
-.ao-cues-list li[aria-current='true'] { color: var(--pc-head); background: var(--pc-hover); }
+.ao-cues-list li[aria-current='true'] { color: var(--pc-lit, var(--pc-head)); background: var(--pc-hover); }
 .ao-cues-list time {
   flex: 0 0 auto;
   min-width: 3.2em;
