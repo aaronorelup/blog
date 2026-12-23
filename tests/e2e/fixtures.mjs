@@ -1,7 +1,7 @@
 // Every spec imports `test` and `expect` from here. Each browser context answers /api/* and /cdn-cgi/trace from
 // recorded shapes (fixtures/api.json; `test.use({ api: { '/api/stats': 'stats-503' } })` picks another; a shape with
 // `sse` is RAG Goobie's event stream) and, off the live site, fetches what the Worker serves from R2 (every other path of
-// wrangler.jsonc's run_worker_first) from https://aaronorelup.com. No run posts to the live API.
+// wrangler.jsonc's run_worker_first) from https://aaronorelup.com; so does `request`'s get. No run posts to the live API.
 import fs from 'node:fs';
 import { test as base, expect } from '@playwright/test';
 
@@ -10,7 +10,7 @@ export const LIVE = 'https://aaronorelup.com';
 const here = (f) => new URL(f, import.meta.url);
 const FIRST = /"run_worker_first":\s*\[([^\]]*)\]/.exec(fs.readFileSync(here('../../wrangler.jsonc'), 'utf8'))[1];
 // The paths the Worker answers from R2: `astro preview` has no such file, or an old copy.
-export const MEDIA = new RegExp('^(?:' + FIRST.match(/(?<=")\/[^"]+(?=")/g).filter((p) => !p.startsWith('/api/'))
+const MEDIA = new RegExp('^(?:' + FIRST.match(/(?<=")\/[^"]+(?=")/g).filter((p) => !p.startsWith('/api/'))
   .map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*')).join('|') + ')$', 'i');
 const SHAPES = JSON.parse(fs.readFileSync(here('fixtures/api.json'), 'utf8'));
 const DEFAULTS = { 'GET /api/reads': 'reads-200', 'POST /api/reads': 'reads-204', 'GET /api/stats': 'stats-200',
@@ -71,6 +71,12 @@ function answer(route, picks) {
 
 export const test = base.extend({
   api: [{}, { option: true }],
+  request: async ({ request, baseURL }, use) => {
+    const get = request.get.bind(request);
+    const live = (url) => new URL(baseURL).origin !== LIVE && url.startsWith('/') && MEDIA.test(new URL(url, LIVE).pathname);
+    request.get = (url, options) => get(live(url) ? LIVE + url : url, options);
+    await use(request);
+  },
   context: async ({ context, baseURL, api }, use) => {
     const origin = new URL(baseURL).origin;
     const ours = (u) => u.origin === origin;
