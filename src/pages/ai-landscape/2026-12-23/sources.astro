@@ -4,7 +4,7 @@
 import '../../../styles/ai-landscape/2026-12-23/tokens.css';
 import '../../../styles/ai-landscape/2026-12-23/base.css';
 import '../../../styles/ai-landscape/2026-12-23/sources.css';
-import { CLAIMS, COPY, DATE, day, FIVE, JOBS, SOURCES } from '../../../components/ai-landscape/2026-12-23/data/view.js';
+import { CLAIMS, COPY, DATE, day, FIVE, idOf, JOBS, SOURCES, WALK } from '../../../components/ai-landscape/2026-12-23/data/view.js';
 import { COMMIT } from '../../../lib/build.js';
 import { LISTED } from '../../../data/ai-landscape.js';
 import { inPublic } from '../../../lib/paths.js';
@@ -17,7 +17,13 @@ const hasOg = inPublic(og);
 const title = `${S.title}, ${COPY.title}, ${day(DATE)}`;
 const all = Object.entries(CLAIMS);
 const of = (test) => all.filter(([id]) => test(id.split('-')[0]));
+// the walk's chapters, by their key in the facts file
+const CHAPTER = {
+  layers: 'Inside an AI', hearing: 'How it hears you', rooms: 'The five companies', sessions: 'Where the work happens',
+  show: 'Who wins what', prices: 'What you pay', releases: 'New since November', setup: 'The setup',
+};
 const groups = [
+  { id: 'walk', name: 'The walk, chapter by chapter', parts: Object.entries(WALK).map(([k, claims]) => ({ name: CHAPTER[k], list: claims.map((c) => [idOf(c), c]) })) },
   ...FIVE.map((c) => ({ id: c.id, name: c.brand, list: of((k) => k === c.id) })),
   { id: 'jobs', name: S.jobs, parts: JOBS.map((j) => ({ name: j.ask, list: of((k) => k === j.id) })) },
   { id: 'cross', name: S.cross, list: of((k) => k === 'cross') },

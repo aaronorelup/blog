@@ -9,11 +9,12 @@ export const BEFORE = DATA.before;
 export const ORDER = ['anthropic', 'openai', 'google', 'meta', 'xai'];
 export const SOURCES = DATA.sources;
 export const CROSS = DATA.cross;
+export const WALK = DATA.walk; // what the story itself leans on, by its chapters
 export const FIVE = ORDER.map((id) => ({ ...DATA.companies[id], id, brand: NAME[id], maker: MAKER[id] }));
 export const company = (id) => FIVE.find((c) => c.id === id);
 export const JOBS = COPY.jobs.order.map((id) => DATA.jobs.find((j) => j.id === id)).filter(Boolean);
 
-// A claim's id is where it stands in the file: openai-bestat-0, write-claims-2
+// A claim's id is where it stands in the file: openai-bestat-0, write-claims-2, walk-hearing-0
 const ids = new Map();
 export const CLAIMS = {};
 const isClaim = (n) => Array.isArray(n.src) && typeof n.say === 'string';
@@ -24,7 +25,7 @@ const isClaim = (n) => Array.isArray(n.src) && typeof n.say === 'string';
     const own = Array.isArray(node) && v && typeof v === 'object' ? v.id || v.layer || (v.from && `${v.from}-${v.to}-${v.kind}`) || v.company || k : k;
     walk(v, path.length || !['companies', 'jobs'].includes(k) ? (k === 'claim' ? path : [...path, own]) : []);
   }
-})({ companies: DATA.companies, jobs: Object.fromEntries(DATA.jobs.map((j) => [j.id, j])), cross: DATA.cross }, []);
+})({ companies: DATA.companies, jobs: Object.fromEntries(DATA.jobs.map((j) => [j.id, j])), cross: DATA.cross, walk: DATA.walk }, []);
 export const idOf = (claim) => ids.get(claim) || '';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

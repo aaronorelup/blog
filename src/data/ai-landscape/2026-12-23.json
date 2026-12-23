@@ -1875,7 +1875,7 @@
      "contextTokens": 1000000,
      "newest": true,
      "claim": {
-      "say": "Gemini Helium is Google’s newest model. It is built for speed and is the one free users get.",
+      "say": "Gemini Helium is Google’s newest model. It is built for speed. Free users get it when Google’s automatic picker chooses it.",
       "sure": "confirmed",
       "read": "2026-12-23",
       "until": null,
@@ -4485,7 +4485,7 @@
      ]
     },
     {
-     "say": "People voting blind on small web apps put GPT-6.3 Astra 119 points clear of the next model, but Claude Opus 5.6 is not rated there yet.",
+     "say": "People voting blind on small web apps put GPT-6.3 Astra first with 1,938 points. Claude Opus 5.6 is second with 1,853.",
      "sure": "confirmed",
      "read": "2026-12-23",
      "until": null,
@@ -6400,6 +6400,643 @@
    ]
   }
  },
+ "walk": {
+  "layers": [
+   {
+    "say": "The same model can score differently in a different harness. In one test of 155 coding tasks, Claude Opus 5.5 scored 64 percent in one and 59 in another.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     308
+    ]
+   },
+   {
+    "say": "In Claude Code an agent can start agents of its own, up to three levels below the main conversation unless you change the setting.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     309
+    ]
+   },
+   {
+    "say": "One Claude Code session can run up to 64 agents at once by default, or 32 on a computer with 4 GB of memory or less.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     309
+    ]
+   },
+   {
+    "say": "A Claude Code workflow runs up to 16 agents at once by default, and fewer on a computer with fewer processor cores.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     310
+    ]
+   }
+  ],
+  "hearing": [
+   {
+    "say": "Gemini turns text, pictures, sound and video into small pieces called tokens. For text, a token is about four characters.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     311
+    ]
+   },
+   {
+    "say": "Claude Opus 5.6 takes in text and pictures, and it answers only in text.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     1
+    ]
+   },
+   {
+    "say": "GPT-6.3 Astra takes in text, pictures and sound directly, and it answers only in text.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     50
+    ]
+   },
+   {
+    "say": "On ChatGPT’s Plus plan and higher, GPT-6.3 Astra can also answer questions about a video you upload.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     45
+    ]
+   },
+   {
+    "say": "Gemini 4 Carbon takes in text, pictures, sound, video and documents, and it answers only in text.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     312
+    ]
+   },
+   {
+    "say": "Muse Wonder and Muse Spark 1.3 take in text, pictures, sound, video and PDFs, and they answer only in text.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     136
+    ]
+   },
+   {
+    "say": "Grok 4.7 takes in text and pictures, and it answers only in text.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     313
+    ]
+   },
+   {
+    "say": "When you talk in the Claude app, your speech is turned into text, and the recording is deleted by default.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     314
+    ]
+   },
+   {
+    "say": "Claude’s voice mode is answered by the same Opus, Sonnet or Haiku you type to, in its fastest version.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     315
+    ]
+   },
+   {
+    "say": "Claude’s models only write text, so separate speech software most likely reads its answers aloud.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     1,
+     314
+    ]
+   },
+   {
+    "say": "ChatGPT Voice runs on GPT-Live-1.2, which can listen and talk at the same time. It passes harder thinking to a stronger OpenAI model.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     316,
+     48
+    ]
+   },
+   {
+    "say": "On ChatGPT’s free and $8 plans the voice is GPT-Live-1.2 Quip, which is built on a smaller, less capable model.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     317,
+     48
+    ]
+   },
+   {
+    "say": "Gemini Live on phones runs on Gemini Live 1, a model that hears sound directly and speaks back itself.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     82,
+     318
+    ]
+   },
+   {
+    "say": "Gemini Live 1 is built mainly on Gemini 3 Pro, and what it knows without searching stops at January 2025.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     318
+    ]
+   },
+   {
+    "say": "Muse’s voice model takes in sound and gives back sound. It can pass deeper questions to a Muse text model and keep talking while that one works.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     154
+    ]
+   },
+   {
+    "say": "Calls with a Grok Bot use Grok Voice 3.0, which its maker calls a speech-to-speech model.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     200,
+     196
+    ]
+   }
+  ],
+  "rooms": [
+   {
+    "say": "In blind votes on interactive 3D scenes, GPT-6.3 Astra is first and Claude Fable 5.2 is fourth. Claude Opus 5.6 is not on that board yet.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     319
+    ]
+   },
+   {
+    "say": "On Artificial Analysis’s main test, GPT-6.3 Astra takes about 17 minutes and $8 a task at API prices. Claude Opus 5.6 takes 26 minutes and $12.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     320,
+     9
+    ]
+   },
+   {
+    "say": "At $99.99 a month, Google AI Ultra is the cheapest Google plan with 20 TB of storage and full YouTube Premium.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     75,
+     321
+    ]
+   },
+   {
+    "say": "Google’s Antigravity agents can work in folders on your own computer, or on a separate computer in Google’s cloud.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     322
+    ]
+   },
+   {
+    "say": "On the $30 plan, a Grok Bot can search public posts on X without connecting an X account or buying X API credits.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     194,
+     323
+    ]
+   },
+   {
+    "say": "Software that reads X through X’s own paid service pays about $5 for every 1,000 posts.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     324
+    ]
+   },
+   {
+    "say": "You can watch a Grok Bot work, take control of its computer for a step, and then let it go on.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     194
+    ]
+   },
+   {
+    "say": "You can teach a Grok Bot a task by recording yourself doing it on its computer for up to ten minutes, though not everyone has this yet.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     325
+    ]
+   },
+   {
+    "say": "All your Grok Bots share one computer with its files and logins, so separate Bots do not keep secrets from each other.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     192,
+     194
+    ]
+   }
+  ],
+  "sessions": [
+   {
+    "say": "Claude Code runs in a terminal, the Claude desktop app, VS Code, JetBrains and the cloud. Your phone shows and steers those sessions.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     326
+    ]
+   },
+   {
+    "say": "A Claude Code cloud session keeps running after you close your laptop. It is listed at claude.ai/code and in the phone app’s Code tab.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     13
+    ]
+   },
+   {
+    "say": "A Claude Code cloud session works from your code repository. Skills, plugins and connections set up only on your own computer are not there.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     327,
+     13
+    ]
+   },
+   {
+    "say": "Inside the desktop app, Claude’s own list of sessions leaves out the ones in the cloud and those you started in a terminal or in VS Code.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     328
+    ]
+   },
+   {
+    "say": "A session on your own computer shows on the web and your phone once Remote Control connects it, and the computer has to stay on.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     329
+    ]
+   },
+   {
+    "say": "Headless Claude Code runs are left out of the list you pick sessions from, but you can reopen one with its session ID.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     330
+    ]
+   },
+   {
+    "say": "The ChatGPT desktop app leaves out Codex runs started without a window, and an OpenAI developer called that intentional. You can still resume one.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     331,
+     332
+    ]
+   },
+   {
+    "say": "Duet can start a Claude Code session and send messages to your sessions, projects and Cowork tasks.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     8
+    ]
+   },
+   {
+    "say": "One reviewer’s Duet said a coding session was still starting when it had already failed.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     333
+    ]
+   },
+   {
+    "say": "A dot can follow up the tasks it created and continue a Codex task on your computer, but it does not see every conversation you have.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     62
+    ]
+   },
+   {
+    "say": "In a Claude Code project, one Claude coordinates the job and starts cloud sessions that work side by side. Projects are still a test version.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     334
+    ]
+   },
+   {
+    "say": "With OpenAI’s add-on, Claude Code can hand work to Codex on the same computer, and you can reopen that run in Codex.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     24
+    ]
+   },
+   {
+    "say": "When you start a session in the Claude desktop app, you choose where it runs, the folder, the model, how hard it thinks and what it may do alone.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     328
+    ]
+   },
+   {
+    "say": "Claude Code has a voice call on the web and in the desktop app. It talks with you and passes your requests to the coding session.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     30,
+     328
+    ]
+   },
+   {
+    "say": "In the ChatGPT desktop app you can start a voice chat inside a Codex task, and the model picked for that task does the work.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     335
+    ]
+   },
+   {
+    "say": "In Grok Build you can start a voice chat inside a coding chat. Grok Voice does the talking, and the model you picked does the coding.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     336
+    ]
+   }
+  ],
+  "show": [
+   {
+    "say": "In blind spoken calls Grok Voice 3.0 scored 1059, ahead of the voices in Muse (1052), Gemini Live (1022) and ChatGPT (995).",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     81
+    ]
+   },
+   {
+    "say": "Google’s Gemini Live Duplex 1 is first in those blind calls with 1106, but Google offers it in developer tools and does not name it for the Gemini app.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     81,
+     82
+    ]
+   },
+   {
+    "say": "ChatGPT has no video maker of its own since OpenAI closed the Sora app in April and Sora for developers in September. It can make short GIFs.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     263,
+     45
+    ]
+   }
+  ],
+  "prices": [
+   {
+    "say": "Claude Pro, at $20 a month, is the cheapest Claude plan with Opus.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     7
+    ]
+   },
+   {
+    "say": "ChatGPT Plus, at $20 a month, is the cheapest ChatGPT plan with GPT-6.3 Astra.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     39
+    ]
+   },
+   {
+    "say": "The cost per task on Artificial Analysis is what developers pay by the token. The site notes that many people use a subscription instead.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     6
+    ]
+   },
+   {
+    "say": "SemiAnalysis found that a fully used $200 Claude plan gives about $11,700 of Claude Opus 5.5 a month at API prices, about 59 times what it costs.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     337,
+     338
+    ]
+   },
+   {
+    "say": "By the same count, that plan gives about 12 times its price with Claude Fable 5.2, which uses up the limit much faster.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     337
+    ]
+   },
+   {
+    "say": "Wokey, which measures real accounts every week, put full use of the $200 Claude plan at about 44 times its price on December 21.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     339
+    ]
+   },
+   {
+    "say": "For the $200 ChatGPT plan, SemiAnalysis counted about 52 times its price with GPT-6.3 Astra, and Wokey counted 26 times.",
+    "sure": "reported",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     338,
+     339
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "say": "Anthropic says Claude Opus 5.6 beats Opus 5.5 at 3D models, simulations, web pages and dense charts.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     2
+    ]
+   },
+   {
+    "say": "OpenAI has a stronger model than GPT-6.3 Astra, called GPT-Ada, but only organizations it selects can use it.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     340
+    ]
+   },
+   {
+    "say": "Gemini 4 Carbon opened to people on the Google AI Ultra plans on November 10.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     95
+    ]
+   },
+   {
+    "say": "Meta’s new video and picture makers, Muse Video 2 and Muse Image 2, came out on December 16.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     163
+    ]
+   },
+   {
+    "say": "Skydive needs ChatGPT Pro, from $100 a month, or a Business Premium seat.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     49
+    ]
+   },
+   {
+    "say": "Until January 2, 2027, people on ChatGPT Plus outside Europe can try Skydive free for up to 60 minutes a week.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": "2027-01-02",
+    "src": [
+     341
+    ]
+   },
+   {
+    "say": "Voice calls in Claude Code arrived on December 15 as a test version for paid plans.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     30
+    ]
+   },
+   {
+    "say": "With Nano Banana 3 you can tap one object in a picture and change only that, though features differ between Google’s apps.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     112
+    ]
+   },
+   {
+    "say": "Grok Bot 1.0 came out on November 11, and Bots can join Slack or Teams.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     184
+    ]
+   }
+  ],
+  "setup": [
+   {
+    "say": "Cloudflare R2 charges nothing when files are downloaded. Storage is free up to 10 GB a month and then costs about 2 cents a gigabyte.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     342
+    ]
+   },
+   {
+    "say": "GitHub blocks any single file larger than 100 MiB.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     343
+    ]
+   },
+   {
+    "say": "Infisical keeps API keys and other secrets in one place and hands them to the apps that need them.",
+    "sure": "confirmed",
+    "read": "2026-12-23",
+    "until": null,
+    "src": [
+     344
+    ]
+   }
+  ]
+ },
  "sources": [
   {
    "url": "https://darioamodei.com/",
@@ -8248,6 +8885,228 @@
    "title": "Alphabet Has 95% of Its Investment Portfolio in 1 Incredible AI Stock",
    "publisher": "Yahoo Finance",
    "date": "2026-12-02"
+  },
+  {
+   "url": "https://www.vals.ai/benchmarks/harness-benchmark",
+   "title": "Harness Benchmark Leaderboard and Methodology",
+   "publisher": "Vals AI",
+   "date": "2026-12-09"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "title": "Create custom subagents",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/workflows",
+   "title": "Orchestrate subagents at scale with dynamic workflows",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "title": "Understand and count tokens",
+   "publisher": "Google",
+   "date": null
+  },
+  {
+   "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+   "title": "Gemini Carbon",
+   "publisher": "Google",
+   "date": null
+  },
+  {
+   "url": "https://docs.grok.com/developers/models/grok-4.7",
+   "title": "Grok 4.7",
+   "publisher": "SpaceX Super Intelligence",
+   "date": null
+  },
+  {
+   "url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+   "title": "Use voice mode",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://claude.com/resources/articles/think-through-hard-problems-in-voice-mode",
+   "title": "Think through hard problems in voice mode",
+   "publisher": "Anthropic",
+   "date": "2026-07-23"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "publisher": "OpenAI",
+   "date": "2026-12-18"
+  },
+  {
+   "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+   "title": "GPT-Live-1.2 system card",
+   "publisher": "OpenAI",
+   "date": "2026-12-18"
+  },
+  {
+   "url": "https://deepmind.google/models/model-cards/gemini-live-1",
+   "title": "Gemini Live 1 Model Card",
+   "publisher": "Google DeepMind",
+   "date": "2026-12-16"
+  },
+  {
+   "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+   "title": "AA-3D v2: Interactive 3D Experience Benchmark",
+   "publisher": "Artificial Analysis",
+   "date": null
+  },
+  {
+   "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+   "title": "GPT-6.3 Astra Models: Intelligence, Performance & Price Comparison",
+   "publisher": "Artificial Analysis",
+   "date": null
+  },
+  {
+   "url": "https://one.google.com/about/google-ai-plans/",
+   "title": "Google AI plans with Cloud Storage",
+   "publisher": "Google One",
+   "date": null
+  },
+  {
+   "url": "https://antigravity.google/docs/getting-started/",
+   "title": "Get started | Google Antigravity Docs",
+   "publisher": "Google",
+   "date": null
+  },
+  {
+   "url": "https://docs.grok.com/grok-bot/troubleshooting.md",
+   "title": "Troubleshooting",
+   "publisher": "SpaceX Super Intelligence",
+   "date": null
+  },
+  {
+   "url": "https://docs.x.com/x-api/getting-started/pricing",
+   "title": "X API pay-per-usage pricing and credits",
+   "publisher": "X",
+   "date": null
+  },
+  {
+   "url": "https://docs.grok.com/grok-bot/skills-routines-and-automations.md",
+   "title": "Skills and routines",
+   "publisher": "SpaceX Super Intelligence",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/platforms",
+   "title": "Platforms and integrations",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cloud-environments",
+   "title": "Configure cloud environments",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/desktop",
+   "title": "Desktop application",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/remote-control",
+   "title": "Continue local sessions from any device with Remote Control",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://code.claude.com/docs/en/sessions",
+   "title": "Manage sessions",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://github.com/openai/codex/issues/16385",
+   "title": "ACP-spawned sessions don't appear in the Codex desktop app",
+   "publisher": "OpenAI, on GitHub",
+   "date": "2026-04-01"
+  },
+  {
+   "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+   "title": "Non-interactive mode",
+   "publisher": "OpenAI",
+   "date": null
+  },
+  {
+   "url": "https://computingforgeeks.com/claude-duet/",
+   "title": "How to Use Claude Duet: Setup, Rules and Limits",
+   "publisher": "ComputingForGeeks",
+   "date": "2026-12-11"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/claude-projects",
+   "title": "Let Claude coordinate ongoing work with Projects",
+   "publisher": "Anthropic",
+   "date": null
+  },
+  {
+   "url": "https://learn.chatgpt.com/docs/features/voice",
+   "title": "ChatGPT Voice",
+   "publisher": "OpenAI",
+   "date": null
+  },
+  {
+   "url": "https://docs.grok.com/build/agents-window/agent/voice-chat.md",
+   "title": "Voice chat",
+   "publisher": "SpaceX Super Intelligence",
+   "date": null
+  },
+  {
+   "url": "https://officechai.com/ai/claude-ultra-google-ai-ultra-200-plans-are-worth-over-10000-a-month-at-api-prices-says-semianalysis/",
+   "title": "Claude Ultra, Google AI Ultra $200 Plans Are Worth Over $10,000 A Month At API Prices, Says SemiAnalysis",
+   "publisher": "OfficeChai",
+   "date": "2026-12-03"
+  },
+  {
+   "url": "https://en.kocpc.com.tw/archives/29242",
+   "title": "Tibo wasn't bluffing! OpenAI says GPT-6.3 Astra offers 3x the usage, and SemiAnalysis's real-world test confirms it really is 3x.",
+   "publisher": "King of Computer Media",
+   "date": "2026-12-14"
+  },
+  {
+   "url": "https://wokey.ai/coding-plan-comparison",
+   "title": "Coding Plan Comparison (December 2026): Claude, Codex and More, Usage Limits Measured",
+   "publisher": "Wokey",
+   "date": "2026-12-21"
+  },
+  {
+   "url": "https://openai.com/index/voyager/",
+   "title": "Introducing OpenAI Voyager",
+   "publisher": "OpenAI",
+   "date": "2026-12-21"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+   "title": "Using Skydive on Mac and Windows",
+   "publisher": "OpenAI Help Center",
+   "date": null
+  },
+  {
+   "url": "https://developers.cloudflare.com/r2/pricing/",
+   "title": "Pricing, Cloudflare R2 docs",
+   "publisher": "Cloudflare",
+   "date": null
+  },
+  {
+   "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+   "title": "About large files on GitHub",
+   "publisher": "GitHub",
+   "date": null
+  },
+  {
+   "url": "https://infisical.com/docs/documentation/getting-started/introduction",
+   "title": "What is Infisical?",
+   "publisher": "Infisical",
+   "date": null
   }
  ]
 }
