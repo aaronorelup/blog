@@ -127,6 +127,28 @@ test.describe('cf', () => {
   });
 });
 
+// The code of a demo waits for the reader to come near, or for the page to have been quiet a few seconds.
+test('demo-load-1 nothing of a demo loads with the page; coming near one mounts it, and the rest mount by themselves', async ({ page }) => {
+  const url = pageWith('ao-demo', (a) => a.name === 'goobie-lab');
+  // (as if the page never went quiet, until told)
+  await page.addInitScript(() => {
+    const real = window.setTimeout;
+    window.setTimeout = (fn, ms, ...rest) => (ms === 4000 && !window.quiet ? (window.waiting ??= []).push(fn) : real(fn, ms, ...rest));
+  });
+  await open(page, url);
+  const mounts = () => page.locator('ao-demo[name="goobie-lab"] > .gl').count();
+  const parts = await page.locator('ao-demo[name="goobie-lab"]').count();
+  const last = page.locator('ao-demo[name="goobie-lab"]').last();
+  await expect(page.locator('ao-demo[name="goobie-lab"] > .gl').first()).toBeAttached();
+  await page.waitForTimeout(500);
+  expect(await mounts(), 'the first is a screen and a half away at most, the last is not').toBeGreaterThan(0);
+  expect(await last.locator('> .gl').count()).toBe(0);
+  await last.scrollIntoViewIfNeeded();
+  await expect(last.locator('> .gl')).toBeVisible();
+  await page.evaluate(() => { window.quiet = true; window.waiting.forEach((fn) => fn()); });
+  await expect.poll(mounts).toBe(parts);
+});
+
 // goobie-lab's four parts, on its post's own page (AO-083), as a reader gets them.
 const lab = (page, part) => page.locator(`ao-demo[name="goobie-lab"][part="${part}"] > .gl`);
 const slide = (range, value) => range.evaluate((r, v) => { r.value = String(v === 'max' ? r.max : v); r.dispatchEvent(new Event('input', { bubbles: true })); }, value);

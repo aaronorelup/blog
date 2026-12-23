@@ -292,6 +292,7 @@ the recording.
 | synthid `edit`: on a phone the letter is 16px or more, so iOS Safari doesn't zoom on focus (phone only) | style `@media (pointer: coarse)` | demo-synthid-6 |
 | cf `you`: asks `/cdn-cgi/trace` and lays out the visit; the address is masked until shown | Show `click`, show/hide `click` | demo-cf-1 |
 | cf `count`: shows the live count; an automated browser isn't counted (asserted on the status line only) | `data-slug`, `visibilitychange`, Try again | demo-cf-2 |
+| Its code loads when the reader is within a screen and a half of it, else once the page has been quiet a few seconds | `IntersectionObserver` on `#panel-scroll`, window `load` | demo-load-1 |
 | goobie-lab `windows`: the three ways, each with its map; in-context's shades every post, RAG's a few | `part` | demo-lab-1 |
 | goobie-lab `context`: another question redraws the figures and the answer; past the window the growth slider says it no longer fits, and by how much | question `click`, range `input` | demo-lab-2 |
 | goobie-lab `rag`: the k slider moves the cut through the chunks and the window's tokens; a chunk opens | range `input`, `details` | demo-lab-3 |
