@@ -8,10 +8,11 @@ import { block, FACE } from './print.js';
 const RATE = 4.2, WIDE = 2.75, FRONT = { w: 2.5, h: 1.3, px: 220 };
 // From TALL up the figure stands over its line, drawn full size from FULL up. Lower, both share one line that needs LOW
 const TALL = 0.9, FULL = 1.36, LOW = 0.44;
-const CARD = { w: 0.56, d: 0.02, z: 0.22 };       // the card, as parts of the plinth's box, and how far before the stack it stands
+const CARD = { w: 0.56, h: LOW, d: 0.02, z: 0.22 };   // the card, as parts of the plinth's box, and how far before the stack it stands
+const SMALL_CARD = { ...CARD, w: 0.88, h: 1.24 };     // a phone: the line in two, as large as the stack is wide
 
 export function createPodium(ctx) {
-  const { mats, print, row, scene } = ctx;
+  const { mats, print, row, scene } = ctx, card = ctx.phone ? SMALL_CARD : CARD;
   const box = new BoxGeometry(WIDE, 1, WIDE).translate(0, 0.5, 0);
   const plate = new PlaneGeometry(FRONT.w, FRONT.h).translate(0, -FRONT.h / 2, 0);
   const tone = (tint) => mats.paper(null, { side: 0, plain: true, tint });
@@ -30,7 +31,8 @@ export function createPodium(ctx) {
     g.fillStyle = '#000'; g.fillRect(0, 0, w, st.s.h);
     st.tall = st.want >= TALL;
     const h = st.s.h * (st.tall ? Math.min(1, st.want / FULL) : 1);
-    if (st.tall) {
+    if (st.card && ctx.phone) block(g, st.small, { x: w * 0.06, y: h * 0.09, w: w * 0.88, size: h * 0.44, lines: 2, lead: 0.96, weight: 600, align: 'center', fill: '#fff' });
+    else if (st.tall) {
       if (st.big) block(g, st.big, { x: 0, y: h * 0.04, w, size: h * (st.small ? 0.62 : 0.78), min: 20, lines: 1, lead: 1, face: 'display', align: 'center', fill: '#fff' });
       if (st.small) block(g, st.small, { x: 0, y: h * 0.68, w, size: h * 0.215, min: 18, lines: 1, lead: 1, weight: 600, align: 'center', fill: '#fff' });
     } else {
@@ -61,7 +63,7 @@ export function createPodium(ctx) {
         st.h += (st.want - st.h) * e;
         // a plinth sinks before its card stands up, and the other way round
         st.up += ((st.card && st.h < 0.06 ? 1 : 0) - st.up) * e;
-        const flat = st.up > 0.02, h = flat ? LOW * st.up * k : st.h * k;
+        const flat = st.up > 0.02, h = flat ? card.h * st.up * k : st.h * k;
         const on = h > 0.01 && tw.show > 0.02;
         st.mesh.visible = on;
         // the figure leaves before it changes, so a number is never seen turning into another
@@ -69,12 +71,12 @@ export function createPodium(ctx) {
         st.ink = Math.max(0, Math.min(1, st.ink + (same ? quick : -quick)));
         if (!same && st.ink <= 0) paint(st);
         tw.lift = flat ? 0 : h;
-        const room = smooth(st.tall ? span(h, Math.min(FULL, st.want) - 0.3, Math.min(FULL, st.want) - 0.04) : span(h, LOW - 0.2, LOW));
+        const room = smooth(st.tall ? span(h, Math.min(FULL, st.want) - 0.3, Math.min(FULL, st.want) - 0.04) : span(h, (flat ? card.h : LOW) - 0.2, flat ? card.h : LOW));
         st.mark.visible = on && room > 0.01 && st.ink > 0.01 && !!st.key;
         if (!on) return;
         const x = tw.x + tw.shift;
-        const z = tw.z + (flat ? WIDE / 2 + CARD.z : 0), deep = flat ? CARD.d : 1;
-        st.mesh.position.set(x, 0, z); st.mesh.scale.set(flat ? CARD.w : 1, h, deep);
+        const z = tw.z + (flat ? WIDE / 2 + card.z : 0), deep = flat ? card.d : 1;
+        st.mesh.position.set(x, 0, z); st.mesh.scale.set(flat ? card.w : 1, h, deep);
         if (!st.mark.visible) return;
         st.mark.position.set(x, h - (flat ? 0 : 0.05), z + (WIDE * deep) / 2 + 0.012);
         st.mark.material.uniforms.uOpacity.value = st.ink * room * (st.dim ? 0.6 : 0.95);

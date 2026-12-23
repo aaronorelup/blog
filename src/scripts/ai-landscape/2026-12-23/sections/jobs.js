@@ -13,6 +13,12 @@ const SQUEEZE = 3.3 / 4.2;
 const VIEW = { pos: [0.9, 4.6, 28.2], look: [0, 3.2, 0], fov: 24, fit: 26.4, cx: 0.668 };
 const PHONE = { pos: [0, 4.6, 34], look: [0, 3.4, 0], fov: 24, fit: 18.6, cy: 0.215 };
 export const at = (i) => IN + STEP * (i + 0.5);
+// On a short phone the row stands higher and a little smaller: between the bar and the job's name, which starts at
+// 40svh less the folders (jobs.css). 7.2 is the first place with its figure on the lid, in world units.
+function phone(h, w) {
+  const foot = 0.4 * h - 62, unit = Math.min(w / PHONE.fit, (foot - 61) / 7.2);
+  return { ...PHONE, fit: w / unit, cy: Math.min(PHONE.cy, (foot - PHONE.look[1] * unit) / h) };
+}
 
 export function create(ctx, el, sec) {
   const { rig, row, studio } = ctx;
@@ -31,8 +37,8 @@ export function create(ctx, el, sec) {
     podium.set(job.rank.map((r) => ({
       h: r ? HEIGHTS[r[0]] : 0,
       big: r ? `${r[0]}${['', 'st', 'nd', 'rd', 'th', 'th'][r[0]]}` : '',
-      small: ctx.phone ? '' : r ? `${r[1]}: ${r[2]}` : ctx.data.say.untested,
-      card: !r && !ctx.phone,
+      small: !r ? ctx.data.say.untested : ctx.phone ? '' : `${r[1]}: ${r[2]}`,
+      card: !r,
     })));
     announce($('h3', $$('.ail-job', el)[i]).textContent);
   }
@@ -53,7 +59,7 @@ export function create(ctx, el, sec) {
       const i = Math.max(0, Math.min(jobs.length - 1, Math.floor((u - IN) / STEP)));
       pick(i);
       const job = jobs[i];
-      rig.mix(rig.stops.row, ctx.phone ? PHONE : VIEW, k);
+      rig.mix(rig.stops.row, ctx.phone ? phone(ctx.clock.vh, window.innerWidth) : VIEW, k);
       rig.yaw = 0.04; rig.pitch = 0.015;
       const e = ctx.reduced ? 1 : 1 - Math.exp(-7 * dt);
       row.towers.forEach((tw, n) => {

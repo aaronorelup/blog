@@ -202,7 +202,7 @@
      "id": "claude-science",
      "name": "Claude Science, the separate app",
      "what": "It helps researchers with scientific work. Its tools are moving into the main Claude app.",
-     "who": "Pro and above. The old separate app is closing.",
+     "who": "Pro and above. The old app closes for its last users on January 8, 2027.",
      "status": "closing",
      "claim": {
       "say": "The separate Claude Science app closed for most people on December 16 and closes for Enterprise on January 8. The tool now lives inside Claude.",
@@ -3302,7 +3302,7 @@
     },
     {
      "date": "2026-12-18",
-     "say": "Muse can share a summary of your interests with Instagram and Facebook. It is switched on for new users with linked accounts.",
+     "say": "Muse can share a summary of your interests with Instagram and Facebook, on by default for new users. Ads may use it from March 31, 2027.",
      "weight": 3,
      "claim": {
       "say": "Meta says it will not use these summaries to choose ads before March 31, 2027. Anyone can switch the sharing off.",
@@ -4394,7 +4394,7 @@
    "answer": "Claude Code, on a paid plan",
    "company": "anthropic",
    "say": {
-    "say": "Claude Code scored 60 out of 100 on a coding test, just behind GitHub Copilot and Perplexity and one point ahead of Google's Antigravity.",
+    "say": "Claude Code scored 60 out of 100 on a coding test, first of these five. GitHub Copilot and Perplexity, from outside the five, edged it.",
     "sure": "confirmed",
     "read": "2026-12-23",
     "until": null,
