@@ -84,12 +84,12 @@ export function createWorlds(ctx) {
         if (!tex || !inst.group.parent) return;
         mesh.material.uniforms.uMap.value = tex;
         mesh.scale.set(place.w, (place.w * tex.image.height) / tex.image.width, 1);
-        mesh.visible = true;
+        mesh.visible = mesh.userData.up = true;
         if (order === 12 || place.shadow === false || place.y - mesh.scale.y / 2 > 0.35) return;
         const shade = new Mesh(new PlaneGeometry(1, 1), mats.paper(textures.soft(true), { side: 1, blended: true, mask: true, tint: dusk, opacity: 0.22 }));
         shade.rotation.x = -Math.PI / 2; shade.position.set(place.x, 0.03, place.z + 0.08);
         shade.scale.set(place.w * 1.5, place.w * 0.42, 1); shade.renderOrder = -6.5;
-        group.add(shade);
+        group.add(shade); mesh.userData.shade = shade;
       });
       return mesh;
     };
@@ -171,8 +171,12 @@ export function createWorlds(ctx) {
       sh.uIrisTint.value.set(top.cfg.theme.line).multiplyScalar(top.open >= 0.999 ? 0 : 1);
       sh.uWorld.value.set(top.cfg.theme.ground);
       sh.uPaper.value.copy(HOUSE).lerp(sh.uWorld.value, Math.min(1, top.open * 1.5));
-      if (top.parts.dust) top.parts.dust.material.uniforms.uPx.value = size.ratio * size.h * 0.26;      // motes about 0.25 units across, soft
-
+      const { dust, props } = top.parts;
+      if (dust) { dust.visible = ctx.quality.dust > 0; dust.material.uniforms.uPx.value = size.ratio * size.h * 0.26; }      // motes about 0.25 units across, soft
+      for (let k = 0; k < props.length; k++) {
+        const p = props[k], show = k < ctx.quality.props;
+        if (p.userData.up && p.visible !== show) { p.visible = show; if (p.userData.shade) p.userData.shade.visible = show; }
+      }
     },
   };
   return worlds;

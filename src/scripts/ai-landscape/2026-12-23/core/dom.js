@@ -49,7 +49,8 @@ export function lazy(load) {
   return load().catch((err) => {
     if (leaving && performance.now() - leaving < LEAVE) return new Promise((resolve) => { setTimeout(resolve, LEAVE); }).then(() => lazy(load));
     let spent = true;
-    try { spent = !!sessionStorage.getItem('ao-reloaded'); if (!spent) sessionStorage.setItem('ao-reloaded', '1'); } catch { /* storage off: never loop */ }
+    // (with no network a reload would only bring up the browser's own error page: the words are all here already)
+    if (navigator.onLine !== false) try { spent = !!sessionStorage.getItem('ao-reloaded'); if (!spent) sessionStorage.setItem('ao-reloaded', '1'); } catch { /* storage off: never loop */ }
     if (!spent) location.reload();
     err.spent = spent;
     throw err;

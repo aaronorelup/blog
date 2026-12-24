@@ -4,7 +4,7 @@ export const SITE = 'https://aaronorelup.com/ai-landscape/';
 export const COPY = {
   title: 'The AI landscape',
   description: 'Which AI to open, and why. A walk through the nine layers of an AI and the rooms of Claude, ChatGPT, Gemini, Meta AI and Grok.',
-  a11y: { text: 'This page now reads as plain text.', next: 'Next:', sideways: 'Table, scrolls sideways' },
+  a11y: { text: 'This page now reads as plain text.', next: 'Next:' },
   jobs: { untested: 'Not tested', order: ['write', 'picture', 'research', 'everyday', 'documents', 'code', 'handoff', 'now', 'talk', 'see', 'video', 'hard'] },
   rooms: { free: 'Free', untold: 'not disclosed' },
   sources: {

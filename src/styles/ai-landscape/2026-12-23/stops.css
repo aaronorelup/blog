@@ -1,5 +1,5 @@
-/* The words of a stop as HTML. On a desktop the scene paints them in the room (scene/ink.js), and these stay for search and
-   a screen reader. On a phone they stand at the foot of the scene. In the text version they are the page. */
+/* The words of a stop as HTML. On a desktop the scene paints them in the room (scene/ink.js), and these stay for search
+   engines and a screen reader. On a phone they stand at the foot of the scene. In the text version they are the page. */
 .ail-stop :is(h3, p) { text-wrap: pretty; }
 .ail-stop em { font-style: inherit; color: var(--ail-second, #B4532A); }
 .ail-stop [data-ink='number'] { display: none; }

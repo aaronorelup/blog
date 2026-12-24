@@ -19,6 +19,7 @@ export function createWalk(ctx, el, sec, places, { doors = [false, false], from 
   // more words of the same places, hung elsewhere (a number far behind): places[k].also, a list of specs or [rows, spec]
   const extra = ctx.phone ? [] : places.flatMap((p, k) => (p.also || []).map((a) => ({ k, note: (Array.isArray(a) ? ctx.ink.note(a[0], a[1]) : ctx.ink.note(blocks[k], a)).hang(() => cam(p.cam)) })));
   const move = arc ? ctx.rig.arc : ctx.rig.mix;
+  for (const name of new Set([set, ...places.map((p) => p.set)])) if (name) ctx.house.need(name);
   const walk = {
     at, notes, f: 0, i: -1, fresh: false,
     // the closeness of stop i: 1 at it, 0 a neighbour away

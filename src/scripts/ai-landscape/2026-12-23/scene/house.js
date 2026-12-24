@@ -82,7 +82,7 @@ export function createHouse(ctx) {
 
   function build(name) {
     const set = SETS[name], group = new Group();
-    const inst = { name, set, group, mats: [], ready: false };
+    const inst = { name, set, group, mats: [], ready: false, settled: false };
     // a piece of the curved wall from angle arc0 to arc1 (0 is straight behind the stacks, right is positive), h tall from y
     const wall = (arc0, arc1, h, y, crop) => {
       const geo = new CylinderGeometry(R, R, h, Math.max(4, Math.round((arc1 - arc0) * 48)), 1, true, Math.PI - arc1, arc1 - arc0);
@@ -97,15 +97,16 @@ export function createHouse(ctx) {
     const main = wall(-ARC / 2, ARC / 2, TALL, -set.foot * TALL, [0, 0, 1, 1]);
     // the night picture loads after the day one, so the room stands as soon as it can
     const file = (light) => art('house', `${name}-${light}${small}`) || art('house', `${name}-${light}`) || art('house', `${name}${small}`) || art('house', name);
-    textures.load(file('day')).then((t) => { main.uniforms.uDay.value = t; if (!main.uniforms.uDusk.value) main.uniforms.uDusk.value = t; inst.ready = true; });
-    textures.load(file('night')).then((t) => { if (t) main.uniforms.uDusk.value = t; });
+    const day = textures.load(file('day')).then((t) => { main.uniforms.uDay.value = t; if (!main.uniforms.uDusk.value) main.uniforms.uDusk.value = t; inst.ready = !!t; });
+    const dusk = textures.load(file('night')).then((t) => { if (t) main.uniforms.uDusk.value = t; });
+    Promise.all([day, dusk]).then(() => { inst.settled = true; if (!inst.ready) ctx.lost(`the picture of the ${name}`); });
     if (set.screens) {
-      const [day, night] = screens(), high = 15.5;
+      const [light, dark] = screens(), high = 15.5;
       for (const dir of [-1, 1]) {
         for (let k = 0; k < 4; k++) {
           const w = 0.29, a0 = dir * (ARC / 2 + k * w), a1 = dir * (ARC / 2 + (k + 1) * w);
           const m = wall(Math.min(a0, a1), Math.max(a0, a1), high, 0, [0, 0, 1, 1]);
-          m.uniforms.uDay.value = day; m.uniforms.uDusk.value = night; m.uniforms.uFootY.value.set(-1, -0.5);
+          m.uniforms.uDay.value = light; m.uniforms.uDusk.value = dark; m.uniforms.uFootY.value.set(-1, -0.5);
         }
       }
       // the plain plaster above the screens and above the picture
@@ -145,6 +146,9 @@ export function createHouse(ctx) {
     sets: SETS, night: 0, name: 'tea', floor: new Color(SETS.tea.floor[0]), place, screens,
     reset() { want.a = 'tea'; want.b = null; want.k = 0; want.night = 0; want.show = 1; for (const p of props) p.show = 0; },
     at(name, { night = 0, show = 1 } = {}) { want.a = name; want.b = null; want.night = night; want.show = show; },
+    // ask for a set before it is stood in, and whether what is asked for this frame has its pictures (or never will)
+    need(name) { if (!built.has(name)) { ctx.hush(); build(name); } return built.get(name); },
+    standing: () => want.show < 0.01 || (house.need(want.a).settled && (!want.b || house.need(want.b).settled)),
     blend(a, b, k, { night = want.night } = {}) { want.a = a; want.b = b; want.k = k; want.night = night; },
     // name: a picture of the house, or the url of any cut-out (a company's figure: world(id).art.hero). Sizes in world units. sway: how far it swings in the air (radians)
     prop(name, { x = 0, y = 0, z = 0, w = 1, sway = 0, order = 5, pivot = [0.5, 0.5], dim = 1, side = -1 } = {}) {
@@ -162,7 +166,7 @@ export function createHouse(ctx) {
       house.name = k > 0.5 ? want.b : want.a;
       const floor = (s, out) => out.set(s.floor[0]).lerp(c2.set(s.floor[1]), n);
       floor(a, house.floor); if (b) house.floor.lerp(floor(b, c1), k);
-      for (const name of [want.a, want.b]) if (name && !built.has(name)) { ctx.hush(); build(name); }
+      for (const name of [want.a, want.b]) if (name) house.need(name);
       for (const inst of built.values()) {
         const o = (inst.name === want.a ? 1 - (b ? k : 0) : inst.name === want.b ? k : 0) * want.show;
         inst.group.visible = o > 0.01 && inst.ready;
@@ -179,7 +183,7 @@ export function createHouse(ctx) {
         C.set(l.c).multiplyScalar(l.k * breath * smooth((now.night - 0.12 - i * 0.08) / 0.6) * (b ? Math.abs(1 - 2 * k) : 1));
       }
       if (motes) {
-        motes.visible = want.show > 0.5;
+        motes.visible = want.show > 0.5 && ctx.quality.dust > 0;
         const u = motes.material.uniforms; u.uColor.value.set(lead.dust || '#FFF0CF').lerp(c1.set('#FFC95C'), n); u.uOpacity.value = 0.34 + 0.6 * n;
         u.uPx.value = ctx.renderer.getPixelRatio() * window.innerHeight * (0.2 + 0.12 * n);
       }

@@ -24,8 +24,9 @@ const canonical = dated ? `${home}${DATE}/` : home;
 const title = dated ? `${COPY.title}, ${day(DATE)}` : COPY.title;
 const og = `ai-landscape/${DATE}/og.jpg`;
 const hasOg = inPublic(og);
-// the 3D layout before first paint, unless the text version is asked for or the window is too short for the 3D (index.js)
-const prePaint = "(function(){var q=new URLSearchParams(location.search);if(q.get('tier')!=='static'&&innerHeight>=(innerWidth<900?600:540))document.documentElement.classList.add('ail-gl')})()";
+// the 3D layout before first paint, unless the text version is asked for or the window is too short for the 3D (index.js).
+// Should the page's script not arrive, the words come back
+const prePaint = "(function(){var q=new URLSearchParams(location.search);if(q.get('tier')!=='static'&&innerHeight>=(innerWidth<900?600:540)){var c=document.documentElement.classList,off=function(){if(!window.__landscape)c.remove('ail-gl')};c.add('ail-gl');addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')off()},true);setTimeout(off,8000)}})()";
 const A = COPY.a11y;
 ---
 <!doctype html>
@@ -55,9 +56,10 @@ const A = COPY.a11y;
   <body>
     <Chrome />
     <canvas class="ail-canvas" id="ail-gl" aria-hidden="true"></canvas>
-    <main id="ail-main" class="ail-main" data-say-text={A.text} data-say-next={A.next} data-say-wide={A.sideways}>
+    <main id="ail-main" class="ail-main" data-say-text={A.text} data-say-next={A.next}>
       {sections.map((Section) => <Section dated={dated} snapshots={snapshots} />)}
     </main>
+    <p class="ail-live ail-vh" role="status"></p>
     <script type="application/json" id="ail-data" set:html={json}></script>
     <script>
       import '../../../scripts/ai-landscape/2026-12-23/index.js';

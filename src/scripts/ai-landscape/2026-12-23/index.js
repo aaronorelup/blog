@@ -9,7 +9,6 @@ import { createInput } from './core/input.js';
 import { remember, replaced, restore } from './core/markup.js';
 import { pickRung } from './core/quality.js';
 import { createNav } from './ui/nav.js';
-import { markWide } from './ui/wide.js';
 
 const root = document.documentElement;
 const state = { ready: false, tier: 'static', progress: 0, frames: 0, section: '', camera: null, world: '' };
@@ -97,7 +96,6 @@ function toText({ why = 'chosen', keep = false, say = false } = {}) {
   stop3D();
   root.classList.remove('ail-gl');
   state.tier = 'static'; state.ready = true; state.world = ''; state.section = '';
-  markWide(true);
   const at = sec && document.getElementById(sec.id);
   // a reader who never left the opening stays at the very top, with the page's own title: no jump past it
   const first = at && clock && at === clock.sections[0].el;
@@ -134,6 +132,8 @@ function land(hash, smooth) {
   pending = { sec, top, at: performance.now() };
   return true;
 }
+// where the reader is, kept with the page's place in the history
+function keep(s = clock.target) { try { history.replaceState({ ...history.state, ail: +s.toFixed(4) }, ''); } catch { /* a browser that counts them: the address alone then */ } }
 // the landed section's heading takes focus as soon as its stage is lit (a block that goes out under focus hands it
 // back to the heading: dom.js setBeat). A visitor who scrolls elsewhere meanwhile drops it
 function arrive(cur, now) {
@@ -197,7 +197,6 @@ function step(now) {
     state.section = cur ? cur.id : '';
     state.world = cur ? cur.el.dataset.world || '' : '';
   }
-  if (cur) nav.done((clock.s - cur.s0) / cur.screens);
   arrive(cur, now);
   if (cur && now - sweepAt > 200) { sweepAt = now; const lit = $('.ail-stage', cur.el); if (lit) sweep(lit); }
   state.progress = clock.s / clock.max;
@@ -228,6 +227,7 @@ function cadence() {
 // visible page whose frames are held up. A scene from the cache arrives within a few frames, and with the four or so
 // seen by then the pace was unknown half the time (a 30 a second display then read as a slow machine) or read double.
 const PACE = 12;
+const PATIENCE = 15;      // seconds of a visible page without its scene before it reads as text
 const paced = () => new Promise((done) => {
   let waited = 0;
   const look = () => { if (beats.length > PACE || waited > 1500) done(); else { waited += document.hidden ? 0 : 30; setTimeout(look, 30); } };
@@ -243,6 +243,11 @@ function load(token) {
   const used = canvas;
   canvasUsed = true;
   const fail = () => toText({ keep: true, say: true });
+  let waited = 0;
+  const watch = setInterval(() => {
+    if (!mine() || scene) { clearInterval(watch); return; }
+    if (!document.hidden && ++waited > PATIENCE) { clearInterval(watch); console.warn('ai-landscape: the scene is taking too long, showing the text version.'); fail(); }
+  }, 1000);
   lazy(() => import('./scene/index.js'))
     .then((m) => paced().then(() => m))
     .then((m) => (mine() ? (remember(), m.mount({ canvas: used, clock, input, state, rung, phone, reduced, query, guide, data: readData(), toText: fail, cadence: cadence() })) : null))
@@ -267,7 +272,6 @@ function enter3D(where) {
   if (scene) { scene.dispose(); scene = null; }
   if (canvasUsed) { const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh); replaced(canvas, fresh); canvas = fresh; canvasUsed = false; }
   root.classList.add('ail-gl');
-  markWide(false);
   clock.measure(); guide.measure();
   size = { w: innerWidth, h: innerHeight };
   const sec = typeof where === 'string' && clock.sections.find((x) => x.id === where);
@@ -297,12 +301,11 @@ function back() {
 }
 
 function onResize() {
-  if (!gl()) markWide(true);
   if (chosen) return;
   const tall = tallEnough();
   if (!gl()) { if (away && away.why === 'short' && tall) back(); return; }
   // a touch screen's address bar comes and goes as the page scrolls: the sections are measured in its small height
-  if (input.touch && innerWidth === size.w && Math.abs(innerHeight - size.h) < 120) return;
+  if (input.touch && innerWidth === size.w && Math.abs(innerHeight - size.h) < 120) { if (scene) scene.resize(); return; }
   if (!tall) { toText({ why: 'short', keep: true }); return; }
   // keep the place in the story: sections are measured in screens, the scroll position in pixels
   const s = clock.target;
@@ -331,7 +334,6 @@ function boot() {
   window.addEventListener('afterprint', () => { if (!chosen && away && away.why === 'print') back(); });
   if (pickRung(query, phoneQuery.matches).name === 'static' || !hasWebGL()) {
     toText();
-    window.addEventListener('resize', () => markWide(true));
     return;
   }
 
@@ -339,16 +341,18 @@ function boot() {
   clock = createClock({ touch: input.touch, reduced });
   clock.measure();
   guide = createGuide({ clock, off: reduced || query.get('guide') === 'off' });
-  guide.onStop = (i) => guide.say(i);
+  guide.onStop = (i) => { guide.say(i); keep(); };
   guide.onCut = () => { root.classList.add('ail-cut'); setTimeout(() => root.classList.remove('ail-cut'), 420); };
   state.guide = guide; state.clock = clock;
   document.addEventListener('click', (e) => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;      // (a new tab, a new window)
     const a = e.target.closest('a[href^="#"]');
+    const from = clock.target;
     // Enter on a link (a click with no pointer) lands at once, so focus is in the new section before the next key
     const keyed = e.detail === 0;
     if (!a || !gl() || !land(a.hash, !keyed)) return;
     e.preventDefault();
-    history.pushState(null, '', a.hash);
+    keep(from); history.pushState(null, '', a.hash);
     if (keyed) { clock.update(0); clock.jump(); }
   });
   // Tab on a stage's last link, the one to the next section, takes it: a reader who only presses Tab walks the page.
@@ -357,12 +361,19 @@ function boot() {
     if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !gl()) return;
     const a = document.activeElement;
     if (a && a.tabIndex < 0 && a !== document.body && performance.now() - headAt < 1000) { e.preventDefault(); return; }
+    const from = clock.target;
     if (!a || !a.classList || !a.classList.contains('ail-next') || !land(a.hash, false)) return;
     e.preventDefault();
-    history.pushState(null, '', a.hash);
+    keep(from); history.pushState(null, '', a.hash);
     clock.update(0); clock.jump();
   });
-  window.addEventListener('hashchange', () => { if (gl()) land(location.hash, false); });
+  // Back, forward and a reload come back to where the reader was, not to the start of the section in the address
+  const kept = () => (history.state && typeof history.state.ail === 'number' ? history.state.ail : null);
+  const goTo = (s) => { guide.stop(); window.scrollTo(0, clock.pixels(s)); clock.update(0); clock.jump(); guide.sync(); };
+  let popped = -1e9;
+  window.addEventListener('popstate', () => { if (gl() && kept() != null) { popped = performance.now(); goTo(kept()); } });
+  window.addEventListener('hashchange', () => { if (gl() && performance.now() - popped > 400) land(location.hash, false); });
+  window.addEventListener('pagehide', () => { if (gl()) keep(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   window.addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
   window.addEventListener('resize', onResize);
@@ -370,14 +381,16 @@ function boot() {
   phoneQuery.addEventListener('change', () => { if (!gl() || chosen) return; const s = clock.target; stop3D(); enter3D(s); });
 
   if (!tallEnough()) { toText({ why: 'short' }); return; }
-  enter3D(null);
-  if (location.hash) {
-    land(location.hash, false);
+  const again = kept();
+  const arriving = () => (again != null ? (goTo(again), true) : land(location.hash, false));
+  enter3D(again);
+  if (location.hash || again != null) {
+    arriving();
     // the browser's own scroll to the anchor can come after this one and leave the page at the section's top,
     // so the page lands once more when it has loaded, unless the visitor has already started to scroll
     let touched = false;
     const off = input.onInput((kind) => { if (kind !== 'move') { touched = true; off(); } });
-    window.addEventListener('load', () => requestAnimationFrame(() => { off(); if (!touched && gl() && land(location.hash, false)) { clock.update(0); clock.jump(); } }), { once: true });
+    window.addEventListener('load', () => requestAnimationFrame(() => { off(); if (!touched && gl() && arriving()) { clock.update(0); clock.jump(); } }), { once: true });
   }
 }
 

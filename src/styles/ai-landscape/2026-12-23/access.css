@@ -1,8 +1,5 @@
-/* Access and failure, loaded last by Page.astro so it wins over every section's rules: the focus ring, a finger's
-   44 px, reduced motion, print. */
-.ail :focus-visible { outline: 3px solid var(--ail-fg) !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px var(--ail-bg) !important; border-radius: 3px; }
-.ail .ail-btn:focus-visible, .ail .ail-nav a:focus-visible { border-radius: 999px; }
-.ail :is(h1, h2, h3, main, .ail-stage)[tabindex='-1']:focus-visible { outline: 0 !important; box-shadow: none !important; }
+/* Access and failure, loaded last by Page.astro so it wins over every section's rules: a finger's 44 px, reduced
+   motion, print. (The focus ring is in base.css, which the sources page has too.) */
 
 /* a stage that is not lit holds nothing a finger, Tab or a screen reader can reach, whatever its children say */
 .ail-gl .ail-stage:not(.is-on) { pointer-events: none; }
@@ -13,10 +10,8 @@
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ail-ink); color: #FFFFFF; font-weight: 600; text-decoration: none; }
 
 @media (pointer: coarse) {
-  .ail :is(.ail-nav a, .ail-btn, .ail-bar__menu) { min-height: 44px; }
+  .ail :is(.ail-nav a, .ail-bar__menu) { min-height: 44px; }
 }
-.ail:not(.ail-gl) [data-sideways] { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-.ail:not(.ail-gl) [data-sideways][data-end] { -webkit-mask: none; mask: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .ail *, .ail *::before, .ail *::after { transition-duration: 1ms !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
@@ -30,5 +25,5 @@
   .ail-gl .ail-sec { height: auto !important; min-height: 0; padding: 24px 0; pointer-events: auto; }
   .ail-gl .ail-stage, .ail-gl [data-beat] { position: static !important; visibility: visible !important; opacity: 1 !important; transform: none !important; }
   .ail-gl .ail-stage:not(.is-on) * { visibility: visible !important; }
-  .ail [data-sideways] { -webkit-mask: none; mask: none; overflow: visible !important; }
+  .ail .ail-sec::before { display: none !important; }      /* the painted places are backgrounds, which paper leaves blank */
 }

@@ -11,11 +11,12 @@
 :where(.ail) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 :where(.ail) :is(img, svg) { display: block; max-width: 100%; }
 :where(.ail) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; border-radius: 0; }
-:where(.ail) summary { cursor: pointer; list-style: none; }
 :where(.ail) b { font-weight: 700; }
-.ail summary::-webkit-details-marker { display: none; }
 .ail [hidden] { display: none !important; }
 .ail :focus { outline: none; }
+.ail :focus-visible { outline: 3px solid var(--ail-fg) !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px var(--ail-bg) !important; border-radius: 3px; }
+.ail .ail-btn:focus-visible, .ail .ail-nav a:focus-visible { border-radius: 999px; }
+.ail :is(h1, h2, h3, main, .ail-stage)[tabindex='-1']:focus-visible { outline: 0 !important; box-shadow: none !important; }
 
 .ail-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ail :is(.ail-sec h2) { font: 400 var(--ail-fs-h2)/.92 var(--ail-display); letter-spacing: .004em; text-wrap: balance; }
@@ -25,13 +26,12 @@
 .ail-btn:hover { background: var(--ail-ink); color: #FFFFFF; }
 .ail-btn:active { transform: translateY(1px); }
 .ail-mark { --h: 26px; display: inline-grid; place-items: center; padding: calc(var(--h) * .5); background: #FFFFFF; line-height: 0; border-radius: 6px; }
-.ail-mark[data-plate='ink'] { background: #0C0D10; }
 .ail-mark[data-clear='own'] { padding: 0; }
 .ail-mark[data-clear='own'] img { height: calc(var(--h) * 2); }
 .ail-mark img { height: var(--h); width: auto; max-width: none; }
 
 /* ---- the text version */
-.ail-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; touch-action: pan-y; }
+.ail-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; touch-action: pan-y pinch-zoom; }
 .ail-main { position: relative; z-index: 1; }
 .ail-sec { position: relative; padding: clamp(40px, 7vw, 88px) var(--ail-margin); max-width: 1120px; margin: 0 auto; }
 .ail-sec + .ail-sec { border-top: 1px solid var(--ail-line); }
@@ -46,7 +46,7 @@
 .ail-gl .ail-sec { min-height: 100svh; padding: 0; border: 0; max-width: none; pointer-events: none; }
 .ail-gl .ail-stage { position: fixed; inset: 0; z-index: 2; visibility: hidden; opacity: 0; pointer-events: none; color: var(--ail-fg); }
 .ail-gl .ail-stage.is-on { visibility: visible; opacity: 1; }
-.ail-gl .ail-stage :is(a, button, summary) { pointer-events: auto; }
+.ail-gl .ail-stage :is(a, button) { pointer-events: auto; }
 /* a block that belongs to some beats of its section stays hidden until the section's module lights it */
 .ail-gl [data-beat] { opacity: 0; visibility: hidden; transition: opacity 160ms linear, visibility 0s linear 160ms; }
 .ail-gl [data-beat].is-on { opacity: 1; visibility: visible; transition: opacity var(--ail-t) var(--ail-ease) 90ms, visibility 0s; }

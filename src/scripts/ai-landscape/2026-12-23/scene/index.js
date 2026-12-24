@@ -27,7 +27,8 @@ export async function mount(boot) {
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.sortObjects = true;
   const scene = new Scene();
-  await Promise.all(FACES.map((f) => document.fonts.load(f))).catch(() => {});
+  // (a font that hangs does not hold the page: the words are then drawn in the next best face)
+  await Promise.race([Promise.all(FACES.map((f) => document.fonts.load(f))).catch(() => {}), new Promise((go) => { setTimeout(go, 4000); })]);
 
   const ctx = { canvas, renderer, scene, clock, input, state, data, phone, reduced, query, quality: { ...rung }, time: 0 };
   ctx.ahead = createAhead(ctx);
@@ -54,9 +55,10 @@ export async function mount(boot) {
   let quiet = 0;
   ctx.hush = (ms = 1500) => { quiet = Math.max(quiet, performance.now() + ms); };
   ctx.hush();
-  const size = { w: 0, h: 0 };
+  const size = { w: 0, h: 0, dpr: 0 };
   function resize() {
-    size.w = window.innerWidth; size.h = window.innerHeight;
+    size.w = window.innerWidth; size.h = window.innerHeight; size.dpr = window.devicePixelRatio;
+    watchdog.refit();
     renderer.setPixelRatio(watchdog.quality.ratio);
     renderer.setSize(size.w, size.h, false);
     ctx.rig.resize(size.w, size.h);
@@ -66,6 +68,8 @@ export async function mount(boot) {
   }
   let live = true;
   const giveUp = () => { if (live) toText(); };
+  // something the 3D page cannot do without did not arrive: the text version, at the reader's place
+  ctx.lost = (what) => { if (live) { console.warn('ai-landscape: did not load.', what); giveUp(); } };
   const watchdog = createWatchdog(rung, {
     apply(q) { Object.assign(ctx.quality, q); state.tier = q.name; if (size.w) resize(); },
     onStatic: giveUp,
@@ -89,7 +93,7 @@ export async function mount(boot) {
           ctx.ahead.build(() => {
             if (slot.gone || !live) return;
             ctx.hush();
-            slot.ctl = m.create(ctx, sec.el, sec);
+            try { slot.ctl = m.create(ctx, sec.el, sec); } catch (err) { console.warn('ai-landscape: a section did not start.', sec.name, err); giveUp(); return; }
             if (slot.ctl) slot.ctl.range = [sec.s0, sec.s1];
             ctx.ahead.warm();
           }, () => clock.s > sec.s0 - 0.45 && clock.s < sec.s1 + 0.45);
@@ -115,11 +119,12 @@ export async function mount(boot) {
     dark = on; if (on) root.dataset.chrome = 'dark'; else delete root.dataset.chrome;
   }
 
-  let active = null, wait = 1;      // wait: how far the doors stand shut before a section that is not built yet
+  let active = null, wait = 1;      // wait: how far the doors stand shut before a section that is not built yet, or a place without its picture
   let lastStop = null;
   // dt: the frame time clamped for the animation. real: the frame's true length, for the watchdog
   function frame(dt, time, real = dt) {
     if (!live) return;
+    if (window.devicePixelRatio !== size.dpr) { ctx.hush(); resize(); }          // (a zoom, or another monitor)
     ctx.time = time; ctx.dt = dt;
     ctx.mats.shared.uTime.value = reduced ? 0 : time;          // reduced motion: the dust and the iris edge hold still
     ctx.row.reset(); ctx.studio.reset(); ctx.rig.reset(); ctx.worlds.reset(); ctx.house.reset(); ctx.doors.reset();
@@ -147,7 +152,8 @@ export async function mount(boot) {
       }
       active.ctl.update(t, dt, t * cur.screens);
     } else { ctx.rig.to(ctx.rig.stops.row); ctx.house.at('tea', { night: cur && cur.index > 1 ? 1 : 0 }); }
-    wait = active ? Math.max(0, wait - dt / 0.8) : 1;
+    // (doors that are shut wait for the picture too. Once they are open nothing slams them)
+    wait = active && (ctx.house.standing() || Math.max(wait, ctx.doors.k) < 0.97) ? Math.max(0, wait - dt / 0.8) : 1;
     ctx.doors.k = Math.max(ctx.doors.k, wait);
 
     ctx.rig.update(dt, input);
@@ -198,6 +204,7 @@ export async function mount(boot) {
       slots.clear();
       ctx.ahead.dispose();
       renderer.dispose();
+      if (state.debug && state.debug.ctx === ctx) state.debug = null;          // (it would keep every picture in memory)
       const lose = renderer.getContext().getExtension('WEBGL_lose_context');
       if (lose) lose.loseContext();
     },

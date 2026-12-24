@@ -78,7 +78,7 @@ export function createInk(ctx) {
       // Draw every line at the size it has on this screen
       function draw() {
         const H = window.innerHeight, W = window.innerWidth, px = Math.min(2, ctx.renderer.getPixelRatio() * 1.35) * H;
-        const key = `${W}x${H}`;
+        const key = `${W}x${H}x${window.devicePixelRatio}`;
         if (made === key) return;
         made = key;
         clear();
@@ -174,9 +174,11 @@ export function createInk(ctx) {
     },
     // A section's stops, each with the note its HTML holds. where(k): that note's spec, or null for one the section hangs itself
     stops(el, where) { return ctx.phone ? [] : $$('[data-stop]', el).map((n, k) => { const s = where(k, n); return s ? ink.note(n, s).hang(s.stop) : null; }); },
-    resize() { for (const n of notes) n.hang(); },
-    update(dt) { for (const n of notes) n.update(dt); },
+    // (drawn again once the window's edge has come to rest, not at every step of the way)
+    resize() { stale = performance.now(); },
+    update(dt) { if (stale && performance.now() - stale > 120) { stale = 0; for (const n of notes) n.hang(); } for (const n of notes) n.update(dt); },
   };
   const tmp = new Color();
+  let stale = 0;
   return ink;
 }

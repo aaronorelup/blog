@@ -6,6 +6,7 @@
 import { $$, announce } from './dom.js';
 
 const STREAM = 170;          // ms: closer events than this are one gesture still running out (a trackpad's inertia)
+const PAUSE = 260;           // ms a stop stands before a wheel that keeps turning, or a key held down, walks on
 const RUN = 420;             // ms: how long a quick stop holds a scroll that keeps coming
 const REST = 340;            // ms without a scroll event before a page left between two stops settles
 const SWIPE = 34;            // px
@@ -17,7 +18,7 @@ const glide = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) 
 
 export function createGuide({ clock, off = false }) {
   const guide = { stops: [], i: 0, flying: false, nudge: 0, off, onStop: null, onCut: null };
-  let flight = null, set = -1, locked = false, lastInput = 0, lastStep = 0, movedAt = 0, held = false, touch = null;
+  let flight = null, set = -1, locked = false, lastInput = 0, lastStep = 0, landed = 0, peak = 0, movedAt = 0, held = false, touch = null;
 
   guide.measure = () => {
     guide.stops = clock.sections.flatMap((sec) => (sec.el.dataset.stops || sec.el.dataset.land || String(Math.min(0.5, sec.screens / 2)))
@@ -54,7 +55,7 @@ export function createGuide({ clock, off = false }) {
       const p = Math.min(1, (now - flight.t0) / flight.dur);
       const s = Math.max(0, Math.min(clock.max, flight.from + (flight.to - flight.from) * flight.ease(p)));
       window.scrollTo(0, clock.pixels(s)); set = window.scrollY;
-      if (p >= 1) { const end = flight.to; guide.stop(); if (guide.onStop) guide.onStop(guide.i); return end; }
+      if (p >= 1) { const end = flight.to; guide.stop(); landed = now; if (guide.onStop) guide.onStop(guide.i); return end; }
       return s;
     }
     if (guide.off || held || !guide.stops.length) return null;
@@ -83,20 +84,24 @@ export function createGuide({ clock, off = false }) {
     guide.go(to);
     return true;
   }
-  // true: the gesture is taken (its own scroll is stopped)
-  function gate(dir) {
+  // true: the gesture is taken (its own scroll is stopped). push: how hard this event pushes, in pixels. again: a key held down.
+  // A push that is still as hard as the gesture's hardest is a hand on the wheel. A weaker one is a trackpad running out
+  function gate(dir, push = 0, again = false) {
     const now = performance.now(), streaming = now - lastInput < STREAM;
     lastInput = now;
+    peak = streaming ? Math.max(peak, push) : push;
+    const steady = (again || (push > 0 && push >= peak * 0.8)) && now - landed > PAUSE;
     const last = guide.stops.at(-1);
     if (!last || (window.scrollY > clock.pixels(last.s) + 6 && dir < 0 && !flight) || (window.scrollY > clock.pixels(last.s) + 6 && dir > 0)) return false;      // in the foot of the page
     const next = guide.stops[guide.i + dir];
     const quick = next && next.quick && guide.stops[guide.i].quick && now - lastStep > RUN;
-    if (quick) { if (flight) { clock.s = flight.to; guide.stop(); } locked = false; } else if (flight || (locked && streaming)) { if (!streaming) bump(dir); return true; }
+    if (quick) { if (flight) { clock.s = flight.to; guide.stop(); } locked = false; } else if (flight || (locked && streaming && !steady)) { if (!streaming) bump(dir); return true; }
     locked = false;
     return step(dir);
   }
 
-  const busy = () => guide.off || !!document.querySelector('dialog[open]');
+  // (a page zoomed in with two fingers is panned by the browser)
+  const busy = () => guide.off || (window.visualViewport && window.visualViewport.scale > 1.01) || !!document.querySelector('dialog[open]');
   // an element that scrolls by itself keeps its own wheel and finger until it reaches its end
   const scrolls = (el, dir) => {
     for (let n = el; n && n !== document.body && n.nodeType === 1; n = n.parentElement) {
@@ -106,12 +111,12 @@ export function createGuide({ clock, off = false }) {
   };
   const on = {
     wheel(e) {
-      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       if (busy() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(dy)) return;
       if (Math.abs(dy) < 2) { e.preventDefault(); return; }
       const dir = dy > 0 ? 1 : -1;
       if (scrolls(e.target, dir)) return;
-      if (gate(dir)) e.preventDefault();
+      if (gate(dir, Math.abs(dy))) e.preventDefault();
     },
     keydown(e) {
       if (busy() || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
@@ -120,8 +125,8 @@ export function createGuide({ clock, off = false }) {
       const press = el && /^(BUTTON|SUMMARY|A)$/.test(el.tagName);
       const k = e.key;
       let took = false;
-      if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey && !press)) took = gate(1);
-      else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey && !press)) took = gate(-1);
+      if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey && !press)) took = gate(1, 0, e.repeat);
+      else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey && !press)) took = gate(-1, 0, e.repeat);
       else if (k === 'Home') { guide.go(0); took = true; } else if (k === 'End') { guide.go(guide.stops.length - 1); took = true; }
       if (took) e.preventDefault();
     },
@@ -144,6 +149,7 @@ export function createGuide({ clock, off = false }) {
     scroll() { if (!flight) movedAt = performance.now(); },
     pointerdown(e) { held = e.pointerType === 'mouse' && e.clientX >= document.documentElement.clientWidth; },      // a hand on the scrollbar
     pointerup() { if (held) { held = false; movedAt = performance.now(); } },
+    pointermove(e) { if (held && !e.buttons) on.pointerup(); },          // (not every browser says when a scrollbar is let go)
   };
   const loose = new Set(['wheel', 'touchmove']);
   guide.bind = () => { if (off || guide.bound) return; guide.bound = true; for (const [k, f] of Object.entries(on)) window.addEventListener(k, f, { passive: !loose.has(k) && k !== 'keydown' }); };
@@ -152,7 +158,7 @@ export function createGuide({ clock, off = false }) {
   // A stop's own words, for a reader who listens: said when the page settles there
   guide.say = (i) => {
     const p = guide.stops[i], el = p && $$('[data-stop]', p.sec.el)[p.k];
-    if (el) announce(el.textContent.replace(/\s+/g, ' ').trim());
+    if (el) announce((el.innerText || el.textContent).replace(/\s+/g, ' ').trim());
   };
   return guide;
 }

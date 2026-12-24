@@ -5,6 +5,10 @@ import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, NoColorSpa
 
 const DISPLAY = '"League Gothic", "Arial Narrow", Impact, sans-serif';
 
+// A shape with soft edges on a canvas. Safari has no ctx.filter, so the shape itself is drawn far off the sheet and only its
+// shadow falls on it (the sheet must not be scaled). px: how far the edge spreads
+export const blurred = (g, px, colour, draw) => { g.save(); g.shadowColor = colour; g.shadowBlur = px * 2; g.shadowOffsetX = 5000; g.fillStyle = g.strokeStyle = colour; g.translate(-5000, 0); draw(g); g.restore(); };
+
 export function createTextures(ctx) {
   const cache = new Map();
   const aniso = Math.min(8, ctx.renderer.capabilities.getMaxAnisotropy());
@@ -36,7 +40,7 @@ export function createTextures(ctx) {
     // A picture file as a texture. Cached by URL: release(url) frees it when its world unmounts.
     load(url) {
       if (!url) return Promise.resolve(null);
-      if (!cache.has(url)) cache.set(url, file(url).then((t) => new Promise((resolve) => ctx.ahead.picture(() => { ctx.renderer.initTexture(finish(t)); resolve(t); })), () => null));
+      if (!cache.has(url)) cache.set(url, file(url).catch(() => new Promise((again) => { setTimeout(again, 1200); }).then(() => file(url))).then((t) => new Promise((resolve) => ctx.ahead.picture(() => { ctx.renderer.initTexture(finish(t)); resolve(t); })), () => null));
       return cache.get(url);
     },
     // The picture of a loaded texture, the right way up, to draw on a canvas
@@ -193,8 +197,7 @@ export function createTextures(ctx) {
       if (cache.has(key)) return cache.get(key);
       const [c, g] = canvas(128, 128);
       g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128);
-      g.filter = 'blur(13px)'; g.fillStyle = '#fff';
-      if (round) { g.beginPath(); g.ellipse(64, 64, 38, 38, 0, 0, Math.PI * 2); g.fill(); } else g.fillRect(22, 22, 84, 84);
+      blurred(g, 13, '#fff', () => { if (round) { g.beginPath(); g.ellipse(64, 64, 38, 38, 0, 0, Math.PI * 2); g.fill(); } else g.fillRect(22, 22, 84, 84); });
       const t = finish(new CanvasTexture(c), false);
       cache.set(key, t);
       return t;
