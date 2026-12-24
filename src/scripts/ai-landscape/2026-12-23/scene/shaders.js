@@ -277,7 +277,7 @@ uniform vec3 uColor; uniform float uOpacity; uniform float uSide;
 varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.0, d);
+  float a = 1.0 - smoothstep(0.0, 0.5, d);
   float keep = uSide < 0.0 ? 1.0 - irisAt().x : irisAt().x;      // a world's motes inside the iris, the studio's outside
   gl_FragColor = vec4(uColor, a * a * vA * uOpacity * keep);
   #include <colorspace_fragment>

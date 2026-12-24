@@ -57,12 +57,17 @@ export function createLights(ctx, plan, acts) {
   const { scene, camera, studio, house, mats, phone } = ctx, { put } = plan, { END, winAt } = acts;
   const spot = createBeam(ctx), sweeps = [createBeam(ctx), createBeam(ctx)], lit = new Vector3();
   const dusk = [wallFrag, boardsFrag].map((fragmentShader, flat) => {
-    const m = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
+    const m = new Mesh(new PlaneGeometry(1, 1, flat ? 1 : 3), new ShaderMaterial({
       transparent: true, depthWrite: false, vertexShader: duskVert, fragmentShader,
       uniforms: { uA: { value: 0 }, uAt: { value: new Vector3() }, uR: { value: 5 }, uGlow: { value: 0 } },
     }));
     if (flat) { m.rotation.x = -Math.PI / 2; m.scale.set(90, 120, 1); m.position.set(0, 0.012, 36); m.renderOrder = -6.8; }
-    else { m.scale.set(80, 40, 1); m.position.set(0, 19.6, -12); m.renderOrder = -6.9; }
+    else {
+      m.scale.set(80, 40, 1); m.position.set(0, 19.6, -12); m.renderOrder = -6.9;
+      // its two ends bend forward: the wall is round, and in a very wide window its sides would stand before a flat one, undimmed
+      const p = m.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i); if (Math.abs(x) < 0.4) p.setX(i, Math.sign(x) * 0.3); else p.setZ(i, 26); }
+    }
     m.visible = false; m.frustumCulled = false; scene.add(m);
     return m;
   });
@@ -91,7 +96,7 @@ export function createLights(ctx, plan, acts) {
       sweeps.forEach((s, i) => {
         const d = i ? 1 : -1, on = (1 - down) * (1 - bye * 0.4), sw = still * Math.sin(T * 0.45 + i * 2.4);
         s.from.set(d * lerp(9, 11, last), 16, plan.Z + 2);
-        s.to.set(d * lerp(1.5 + 2.6 * sw - 4, 5.6 + 1.3 * sw, last), 0, f < 1 && m.open < 0.5 ? plan.Z + 1.6 : 1.5);
+        s.to.set(d * lerp(1.5 + 2.6 * sw - 4, 5.6 + 1.3 * sw, last), 0, lerp(plan.Z + 1.6, 1.5, f < 1 ? smooth(span(m.open, 0.3, 0.7)) : 1));
         s.set(0.2 * on, 0.4, 3.0);
       });
       if (veil) {

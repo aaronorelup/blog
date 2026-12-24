@@ -40,7 +40,7 @@ export function readActs(ctx, blocks) {
   });
   const M = list.length, END = M + 1;
   return {
-    list, M, END,
+    list, END,
     winAt: (k) => (k > 0 && k < END ? list[k - 1].win : -1),
     tallAt: (k, t) => (k > 0 && k < END ? list[k - 1].tall[t] : CLOSED),
     // which of its winner's rosettes this act's is (its place on the stack), and how many that winner gets
@@ -129,7 +129,7 @@ export function createPlan(ctx, acts) {
     ray(c, 0.5, 0.2, -5, p.veil); p.big = sizeAt(c, p.veil);
   }
   const plan = {
-    Z, cams, put, swag, drape, shape: 0,
+    Z, put, swag, drape, shape: 0,
     lay() {
       if (shape === camera.aspect) return;
       shape = plan.shape = camera.aspect;

@@ -29,7 +29,7 @@ export function createMessage(ctx, players, table, cams) {
     return m;
   });
   // the cord down the chain, the way back that closes the loop, the light's tail
-  const thread = (n, color, radius, max) => { const t = ctx.createThread({ color, radius, head: false, max }); t.points = pts(n); return t; };
+  const thread = (n, color, radius, max) => { const t = ctx.createThread({ color, radius, max }); t.points = pts(n); return t; };
   const cord = thread(46, '#E9AE58', 0.017, 48), back = thread(28, '#E9AE58', 0.017, 32), tail = thread(16, '#FFF0C4', 0.034, 20);
   const threads = [cord, back, tail], lights = [...halos, spark, core, ...rings];
 

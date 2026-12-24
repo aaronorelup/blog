@@ -76,7 +76,7 @@ const BODY_FRAG = `${NOISE}${FLAME}
       col = enc(mix(cold, hot, smoothstep(0.0, 0.85, on)));
     }
     vec2 h = (vQ - vec2(0.0, kind > -0.5 ? -0.12 : 0.0)) * vec2(1.04, 0.94);
-    float r2 = dot(h, h), edge = smoothstep(1.5, 0.45, length(vQ));
+    float r2 = dot(h, h), edge = 1.0 - smoothstep(0.45, 1.5, length(vQ));
     float glow = kind > -0.5 ? 0.44 * exp(-r2 * 4.4) + 0.19 * exp(-r2 * 1.1) : 0.95 * exp(-r2 * 24.0) + 0.34 * exp(-r2 * 4.6);
     glow = glow * edge * lit * fl * vMore.w;
     glow = max(0.0, glow + (ign(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.001, glow));
@@ -114,7 +114,7 @@ const TWIN_FRAG = `${NOISE}${FLAME}${PLANKS}${OUT}
     float t = -cameraPosition.y / min(-0.001, d.y);
     vec3 p = cameraPosition + d * t;
     float look = 1.0 - clamp(-normalize(d).y, 0.0, 1.0);
-    float k = exp(-(vQ.x * vQ.x * 7.0 + vQ.y * vQ.y * 3.0)) * smoothstep(1.0, 0.6, abs(vQ.y)) * smoothstep(1.0, 0.7, abs(vQ.x));
+    float k = exp(-(vQ.x * vQ.x * 7.0 + vQ.y * vQ.y * 3.0)) * (1.0 - smoothstep(0.6, 1.0, abs(vQ.y))) * (1.0 - smoothstep(0.7, 1.0, abs(vQ.x)));
     k *= (0.12 + 0.62 * pow(look, 5.0)) * vMore.x * vLook.x * vLook.y * min(1.4, vMore.w) * breath(vMore.y) * step(-0.5, vLook.z);
     if (k < 0.002) discard;
     gl_FragColor = vec4(mix(hue(vLook.w), vec3(1.0, 0.85, 0.6), 0.25) * plank(p.xz) * k * 0.8, 0.0);
@@ -155,7 +155,7 @@ const STRING_FRAG = `
     }
     float k = clamp(b, 0.0, 1.0);
     col = col * mix(0.4, 1.0, k) * (1.0 + 0.25 * max(0.0, b - 1.0)) + vec3(1.0, 0.8, 0.45) * bead * 0.6;
-    float halo = exp(-s * s * 0.22) * (0.10 * max(0.0, b - 0.3) + 0.55 * bead) * (1.0 - vC.w) * smoothstep(5.0, 3.0, s);
+    float halo = exp(-s * s * 0.22) * (0.10 * max(0.0, b - 0.3) + 0.55 * bead) * (1.0 - vC.w) * (1.0 - smoothstep(3.0, 5.0, s));
     float a = core * mix(0.42, 1.0, k);
     gl_FragColor = vec4(col * a + vec3(1.0, 0.66, 0.28) * halo * (1.0 - core), a) * vD.z;
   }`;

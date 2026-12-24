@@ -9,7 +9,7 @@ import { TAN } from './plan.js';
 const curtainVert = `uniform float uOpen, uAside, uHalf, uTall, uZ, uDir, uTime, uStill, uOut, uGather; varying vec4 vQ;
   void main() {
     float s = position.x, y = position.y, k = smoothstep(0.0, 1.0, uOpen * 1.14 - 0.14 * (1.0 - y));
-    float waist = exp(-pow((y - 0.46) / 0.15, 2.0)), full = uHalf * uGather * (1.0 - 0.5 * waist) * (1.0 + 0.55 * smoothstep(0.5, 0.95, y));
+    float w = (y - 0.46) / 0.15, waist = exp(-w * w), full = uHalf * uGather * (1.0 - 0.5 * waist) * (1.0 + 0.55 * smoothstep(0.5, 0.95, y));
     float shut = s * uHalf * 1.18, t = abs(fract(s * 11.0) * 2.0 - 1.0), go = sin(3.1416 * k);
     float x = mix(shut, uHalf * uOut - (1.0 - s) * full, k) + uAside * uHalf * 0.6;
     x += uStill * ((0.015 + 0.04 * k) * sin(uTime * 0.9 + s * 5.0) * (1.0 - y) + 0.14 * go * sin(y * 4.0 - uTime * 4.0 + s * 3.0) * (1.0 - y));
@@ -75,7 +75,7 @@ export function createLanterns(ctx, plan) {
   const lampTex = picture(200, 300, drawLantern), glowTex = picture(128, 128, drawGlow);
   const hung = (geo, mat, order) => { const m = new Mesh(geo, mat); m.renderOrder = order; m.visible = false; m.frustumCulled = false; return m; };
   const swags = [-1, 1].map((d, n) => {
-    const cord = ctx.createThread({ color: '#8A6234', radius: 0.018, head: false });
+    const cord = ctx.createThread({ color: '#8A6234', radius: 0.018 });
     cord.points = Array.from({ length: KNOTS }, () => new Vector3()); cord.head = 1;
     const lamps = (phone ? [0.2, 0.5, 0.8] : [0.32, 0.51, 0.69]).map((q, i) => {
       const m = hung(new PlaneGeometry(1, 1).translate(0, -0.5, 0), mats.paper(lampTex, { side: 0, blended: true, self: true }), 5.4);

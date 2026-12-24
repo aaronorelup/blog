@@ -70,7 +70,7 @@ export function create(ctx, el, sec) {
     m.aside = smooth(span(f, 0.1, 0.9)) * (1 - smooth(span(f, END - 0.9, END - 0.1)));
   }
 
-  function hide() { for (const n of titles) n.on = false; for (const p of parts) if (p.leave) p.leave(); }
+  function hide() { for (const n of titles) n.on = false; for (const p of parts) p.leave(); }
   return {
     stops: walk.stops,
     leave() { walk.leave(); hide(); if (!reduced) m.parted = 0; m.there.fill(0); fresh = true; },
@@ -80,7 +80,7 @@ export function create(ctx, el, sec) {
       follow(dt);
       rig.yaw = 0.06;
       moment(dt, u);
-      titles.forEach((n, k) => { n.on = k === walk.i && (k > 0 || m.open > 0.55); });
+      titles.forEach((n, k) => { n.on = k === walk.i && (k > 0 || m.open > 0.55); if (n.on) n.fit(); });
       curtain.update(m);
       players.update(m);
       lights.update(m);

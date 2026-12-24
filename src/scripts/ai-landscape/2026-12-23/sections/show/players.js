@@ -20,7 +20,7 @@ const jump = (x, d, y) => (x > 0 && x < d ? Math.sin((Math.PI * x) / d) * y : 0)
 export function createPlayers(ctx, acts) {
   const { row, house, mats, scene, camera, phone } = ctx, { list, END, winAt, tallAt } = acts;
   const figs = ctx.data.order.map((co) => {
-    const g = { co, ...FIG[co], x: 0, y: 0, z: 0, h: 1, front: 0, hop: 9, nod: 9, down: 9, lift: 0, at: new Vector3() };
+    const g = { ...FIG[co], x: 0, y: 0, z: 0, h: 1, front: 0, hop: 9, nod: 9, down: 9, lift: 0, at: new Vector3() };
     if (world(co).character.kind === 'orb3d') {
       g.orb = new Mesh(new SphereGeometry(0.5, 48, 32), mats.orb()); g.orb.visible = false; g.blink = 2; scene.add(g.orb);
     } else g.p = house.prop(world(co).art.hero, { pivot: [0.5, g.foot], order: 6 });
@@ -43,7 +43,7 @@ export function createPlayers(ctx, acts) {
   }
 
   function moveFigure(g, i, m) {
-    const { A, B, j, q, e, f, T, dt, still, here } = m;
+    const { A, B, j, q, e, f, T, dt, still, here, there } = m;
     // k: how far it is on its way from its stack to the front. much: how large it stands there
     const a = winAt(j) === i, b = winAt(j + 1) === i, both = a && b;
     const k = both ? 1 : a ? 1 - easeIO(span(q, 0, 0.66)) : b ? easeIO(span(q, 0.3, 1)) : 0;
@@ -51,16 +51,17 @@ export function createPlayers(ctx, acts) {
     g.front = k; g.hop += dt;
     // (one that has no stack in this contest stands on the boards, a little larger so you still see who it is)
     const top = Math.max(0, tops[i]), floor = 1 - smooth(tops[i] / 0.8), sit = g.small * (1 + 0.12 * smooth(span(f, END - 1, END)) + 0.28 * floor);
-    // it jumps down in an arc, lands, and gives one more small hop. In the opening they all hop, one after the other
-    g.down = k > 0.985 && (!both || Math.abs(f - here) < 0.1) ? g.down + dt : 0;
-    const land = g.down, bow = m.i === END ? m.there[END] : 0, wave = m.i === 0 ? m.parted - 1.0 - i * 0.12 : bow ? bow - 0.2 - i * 0.16 : -1;
+    // it jumps down in an arc, lands, and gives one more small hop (to its end, also when you scroll on). In the opening they all
+    // hop, one after the other, and at the end they bow. calm: how much of that is left when you scroll on in the middle of it
+    g.down = (k > 0.985 && (!both || Math.abs(f - here) < 0.1)) || (g.down > 0 && g.down < 0.6) ? g.down + dt : 0;
+    const land = g.down, bow = there[END], wave = here === 0 ? m.parted - 1.0 - i * 0.12 : bow ? bow - 0.2 - i * 0.16 : -1, calm = 1 - smooth(span(Math.abs(f - here), 0.02, 0.3));
     const leap = Math.sin(Math.PI * k) * (phone ? 1.6 : 0.8) + (both ? Math.sin(Math.PI * e) * 0.7 : 0);
-    const air = still * (leap + jump(land, 0.34, 0.5) + jump(land - 0.36, 0.24, 0.16) + jump(g.hop, 0.42, 0.62) + (m.i === 0 ? jump(wave, 0.4, 0.42) : 0)) + 0.16 * g.lift;
+    const air = still * (leap + jump(land, 0.34, 0.5) + jump(land - 0.36, 0.24, 0.16) + jump(g.hop, 0.42, 0.62) + (here === 0 ? calm * jump(wave, 0.4, 0.42) : 0)) + 0.16 * g.lift;
     g.x = lerp(xs[i], spotX, k); g.z = lerp(zs[i] + 0.2, spotZ, k); g.y = lerp(top, 0, k) + air;
     g.h = lerp(sit, g.big * much, k);
     // the bow: it folds forward, which a flat paper figure does by getting shorter, and again every few seconds
     const again = 0.75 * Math.max(0, Math.sin(Math.PI * clamp01(((wave + 0.2) % 6.5 - 4.4) / 1.2))) * (wave > 3 ? 1 : 0);
-    const bend = still * (bow ? Math.max(0, Math.sin(Math.PI * clamp01(wave / 1.15))) + again : 0);
+    const bend = still * calm * (bow ? Math.max(0, Math.sin(Math.PI * clamp01(wave / 1.15))) + again : 0);
     const give = 0.1 * Math.exp(-Math.pow((land - 0.36) / 0.05, 2)) + 0.12 * jump(g.hop - 0.4, 0.14, 1);      // it lands
     const squash = 1 - (g.orb ? 0.07 : 0.17) * bend - still * give + still * 0.012 * Math.sin(T * 2.5 + i * 1.3) + 0.05 * Math.min(1, air);
     const lean = -0.05 * ctx.input.x + still * 0.02 * Math.sin(T * 0.8 + i * 2) + 0.12 * Math.sin(Math.PI * k) * Math.sign(spotX || 1) + 0.05 * Math.sin(T * 9) * g.lift * still;
@@ -85,7 +86,7 @@ export function createPlayers(ctx, acts) {
     update(m) { moveStacks(m); for (let i = 0; i < N; i++) moveFigure(figs[i], i, m); },
     leave() {
       row.towers.forEach((tw, i) => { tw.z = home[i]; tw.group.rotation.y = 0; });
-      for (const g of figs) { g.shade.visible = false; if (g.orb) g.orb.visible = false; }
+      for (const g of figs) { g.shade.visible = false; if (g.orb) g.orb.visible = false; g.hop = g.nod = g.down = 9; g.lift = 0; }
     },
     dispose() {
       for (const g of figs) {
@@ -129,6 +130,7 @@ export function createRosettes(ctx, acts, players) {
         p.mesh.renderOrder = go > 0.6 ? 8.5 : 11;
       });
     },
+    leave() { for (const r of rosettes) r.pin = 0; },
     dispose() { for (const r of rosettes) r.p.drop(); },
   };
 }

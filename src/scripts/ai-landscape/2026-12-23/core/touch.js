@@ -49,7 +49,7 @@ export function createTouch(ctx, el) {
         s.el.style.transform = `translate3d(${(p.x - w / 2).toFixed(1)}px,${(p.y - h / 2).toFixed(1)}px,0)`;
       }
     },
-    leave() { for (const s of spots) { s.on = false; s.el.hidden = true; s.over = false; } },
+    leave() { for (const s of spots) { s.on = s.over = s.down = false; s.hover = 0; s.el.hidden = true; } },
     dispose() { box.remove(); },
   };
 }

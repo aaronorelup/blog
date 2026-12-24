@@ -14,7 +14,7 @@ function lines(block, skip, long) {
   for (const n of $$('[data-ink]', block)) {
     const face = n.dataset.ink, all = (n.dataset.words || n.textContent).trim(), list = [];
     if (face === skip) continue;
-    for (const s of all.length > long ? all.split(/(?<=[.?!]\*?)\s+/) : [all]) { const z = list.at(-1); if (z && z.length + s.length < long) list[list.length - 1] = `${z} ${s}`; else list.push(s); }
+    for (const s of all.length > long ? all.replace(/([.?!]\*?)\s+/g, '$1\n').split('\n') : [all]) { const z = list.at(-1); if (z && z.length + s.length < long) list[list.length - 1] = `${z} ${s}`; else list.push(s); }
     for (let i = 0; i < list.length; i++) {
       const s = list[i]; let cut = -1, best = 1e9;
       if (s.length > long + 2) {
@@ -30,11 +30,17 @@ function lines(block, skip, long) {
   return out;
 }
 
-// The words of each stop, over the middle of the stage. On a phone the page's own HTML shows them
+// The words of each stop, over the middle of the stage. On a phone the page's own HTML shows them. fit: breaks the lines again
+// for a window of another shape
 export function createTitles(ctx, blocks, plan) {
   if (ctx.phone) return [];
-  const long = Math.min(68, Math.floor(33.5 * plan.shape)), last = blocks.length - 1;
-  return blocks.map((b, k) => ctx.ink.note(lines(b, 'label', long), { x: 0.5, y: k === 0 ? 0.13 : k === last ? 0.115 : 0.1, w: 0.42, depth: 34, align: 'center' }).hang(() => plan.cam(k)));
+  const letters = () => Math.min(68, Math.floor(33.5 * plan.shape)), last = blocks.length - 1;
+  return blocks.map((b, k) => {
+    let long = letters();
+    const note = ctx.ink.note(lines(b, 'label', long), { x: 0.5, y: k === 0 ? 0.13 : k === last ? 0.115 : 0.1, w: 0.42, depth: 34, align: 'center' }).hang(() => plan.cam(k));
+    note.fit = () => { if (long !== letters()) { long = letters(); note.set(lines(b, 'label', long)); } };
+    return note;
+  });
 }
 
 const SLIP = { slip: '#FBF5E6', tone: ['#1B1713'], night: 0, plane: 'face', align: 'center', order: 14, w: 0.5 };
@@ -45,6 +51,8 @@ const light = (n, over = false) => {
 };
 const PLACES = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 const STAYS = 3.6;                                                   // seconds a slip stays after a tap
+// a hop of d seconds, x seconds old, touched again: it rises again from the height it is at
+const again = (x, d) => (x > 0 && x < d ? Math.min(x, d - x) : 0);
 
 // What touching a player says at each place of the walk: { label } for the button, { rows } for the slip, { beside } the same
 // on two or three short lines, for the empty floor of a phone. Who came where and with which model, never a score
@@ -122,14 +130,15 @@ export function createAnswers(ctx, el, plan, acts, players, papers) {
     at: () => mid, label: '',
     tap() {
       const stack = q === N, i = stack ? list[stop - 1].win : q, g = figs[i], act = list[stop - 1];
-      g.hop = 0; g.nod = stack ? 0 : g.front > 0.8 || (act && act.out[i]) ? 9 : -0.36;
+      g.hop = again(g.hop, 0.42);
+      if (stack) g.nod = again(g.nod, 0.3); else if (g.front <= 0.8 && !(act && act.out[i]) && !(g.nod > 0 && g.nod < 0.3)) g.nod = g.hop - 0.36;
       told.i = i; told.stack = stack; told.k = -1; told.left = STAYS;
       if (g.front > 0.8) papers.throw(here, 46);
     },
   }));
   spots[N].el.tabIndex = -1;                                         // it says what its winner says
   function layOver(m, fresh) {
-    const act = list[stop - 1], ready = stop >= 0 && (stop > 0 || m.open > 0.9);
+    const act = list[stop - 1], ready = stop >= 0 && m.open > 0.9;
     let over = -1;
     spots.forEach((s, q) => {
       const i = q < N ? q : act ? act.win : 0, g = figs[i], front = q < N && g.front > 0.5, high = Math.max(0, tops[i]);

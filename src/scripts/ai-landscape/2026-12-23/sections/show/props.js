@@ -26,7 +26,7 @@ export function createHangings(ctx, plan, acts) {
     for (const m of [p, sign]) { m.mesh.material.uniforms.uSelf.value = 1; m.mesh.material.uniforms.uTint.value.set('#FFEFD6'); }
     return { p, sign, tex, hx, hy, tall, at: new Vector3() };
   });
-  const cords = [0, 1].map(() => { const c = ctx.createThread({ color: '#D9AE62', radius: 0.013, head: false }); c.points = [new Vector3(), new Vector3()]; c.head = 1; return c; });
+  const cords = [0, 1].map(() => { const c = ctx.createThread({ color: '#D9AE62', radius: 0.013 }); c.points = [new Vector3(), new Vector3()]; c.head = 1; return c; });
   // the scenery: on strings behind the stacks, each piece with a light of its own that comes up when the act is on
   const cordGeo = new PlaneGeometry(1, 1).translate(0, 0.5, 0), cordMat = new MeshBasicMaterial({ color: '#8A6436', transparent: true, opacity: 0.85, toneMapped: false, depthWrite: false });
   const decor = list.map((a) => (SCENERY[a.id] || []).filter((x) => typeof x === 'string').map((name, n) => {
