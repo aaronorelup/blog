@@ -18,7 +18,7 @@ export const PAGES = {
   },
   '/visual-essays/': {
     title: `Visual essays · ${SITE}`,
-    description: 'One subject each, explained in pictures you scroll through, with a source behind every fact. The first one compares Claude, ChatGPT, Gemini, Meta AI and Grok.',
+    description: 'One subject each, explained in pictures you scroll through. The first one compares Claude, ChatGPT, Gemini, Meta AI and Grok.',
   },
   '/music/': {
     title: `Music · ${SITE}`,

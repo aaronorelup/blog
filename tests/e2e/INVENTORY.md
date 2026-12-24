@@ -810,14 +810,14 @@ The scene is pinned to `?tier=low` and read through `window.__landscape`. On a l
 |---|---|---|
 | Every page answers 200 with a clean console, fetches nothing from another origin, and has its date, canonical address and 1200 by 630 share card | `Page.astro` | essay-1 |
 | WebGL draws, and scrolling moves the story forward and back | the story clock (native scroll) | essay-2 |
-| At seven window sizes, at three stops of every section, every line stands whole in the window and none prints over another | the stages' layout | essay-3 |
-| Without WebGL, and from the skip link, every section reads as text and all twelve jobs are there | `hasWebGL()`, `[data-ail-text]` `click` → `toText()` | essay-4 |
+| At seven window sizes, at every stop, every line stands whole in the window and none prints over another, and nothing pinned to the window sits inside something that moves | the words in the scene (`scene/ink.js`) and the phone's stages | essay-3 |
+| Without WebGL, and from the skip link, every section reads whole as text | `hasWebGL()`, `[data-ail-text]` `click` → `toText()` | essay-4 |
 | A window too short for the 3D page (a phone under 600 px, anything under 540 px) reads the text version | `tallEnough()` | essay-4b |
-| Reduced motion: every section shows its words and the camera holds still | `prefers-reduced-motion` | essay-5 |
-| Just the answers opens from the bar by key and click, lists twelve jobs, closes on Escape with the focus back, and a job in it leads into the story | `[data-ail-open]` `click`, `dialog` `close` | essay-6 |
-| A source slip opens its proof card by key with the claim's sentence and links, inside the window; Escape gives the focus back | `.ail-ref` `click` | essay-7 |
+| Reduced motion: nothing moves by itself, and every stop still shows its words | `prefers-reduced-motion` | essay-5 |
+| The guided scroll: a turn of the wheel, a flick with its long tail and a key each carry the reader one stop, and back | `core/guide.js` `wheel`, `keydown` | essay-6 (desktop) |
+| What can be touched is a real button with a name, inside the window, and touching it breaks nothing | `core/touch.js`, `.ail-spot` `click` | essay-7 |
 | Every link inside the site answers and every hash is on its page | `a[href]` | essay-8 |
-| The bar's links reach every section by key and put the focus in it | document `click` on `a[href^="#"]` | essay-9 (desktop) |
+| The rail reaches every part by key, and each takes the focus | document `click` on `a[href^="#"]` | essay-9 (desktop) |
 | A lost WebGL context leaves the reader in the same section, as text | `webglcontextlost` | essay-10 (Chromium) |
 | `/visual-essays/` lights its nav entry, shows each essay's picture and fits four widths; Open leads to the essay | `PanelPage`, `.es-open` | essay-11 |
 

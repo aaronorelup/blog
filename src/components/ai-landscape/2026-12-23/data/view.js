@@ -1,5 +1,5 @@
-// The edition's data as the page reads it: the facts file, an id for every claim (the proof cards, facts.json and the
-// sources page share them), and the small packet the scene gets (#ail-data).
+// The edition's data as the page reads it: the facts file, an id for every claim (facts.json and the sources
+// page share them), and the small packet the scene gets (#ail-data).
 import DATA from '../../../../data/ai-landscape/2026-12-23.json' with { type: 'json' };
 import { COPY, MAKER, NAME, PARTS } from './copy.js';
 
