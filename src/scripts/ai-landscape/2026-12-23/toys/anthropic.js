@@ -16,9 +16,6 @@ const BUILT = [null, 'built-4', 'built-2', 'built-3', 'built-1'], RATIO = [0, 18
 export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const what = createFloors({ ctx, el, inst, tower, x, touch }), kit = createKit(ctx, cam), phone = ctx.phone;
   wings(ctx, inst);
-  // the figure's picture has a wide empty foot, so it stood in the air above its own shadow: let it down, once
-  const skin = tower.char.mesh.geometry;
-  if (!skin.userData.sat) { skin.userData.sat = true; skin.translate(0, -0.085, 0); }
   const L = phone
     ? { hang: [0.15, 0.385, 0.62, 0.85], at: [0.13, 0.155, 0.13, 0.155], depth: 21, tag: 0.9, slot: 0.72, plot: [0.5, 0.745], size: [0, 0.46, 0.92, 1.4, 1.7] }
     : { hang: [0.572, 0.663, 0.754, 0.845], at: [0.2, 0.25, 0.19, 0.24], depth: 14.6, tag: 1.12, slot: 0.8, plot: [0.825, 0.885], size: [0, 0.95, 1.9, 3.0, 4.0] };

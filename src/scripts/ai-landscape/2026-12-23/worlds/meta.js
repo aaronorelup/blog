@@ -28,9 +28,9 @@ export default {
   portrait: { x: 11.86, y: 6.42, z: -19.28, h: 5, turn: -0.362, frame: '#C9DCEE' },
   // low under the sky, then from the right and above, with plain cloud behind the names, then from the left along the errand's road
   cams: [
-    (rig, at) => rig.orbit(-6, 17.8, 2.8, [at + 1.1, 3.1, 0], { cx: 0.545, cyd: 0.52 }),
-    (rig, at) => rig.orbit(17, 18.4, 5.0, [at + 0.3, 2.65, 0], { cx: 0.5, cyd: 0.545 }),
-    (rig, at) => (at === X ? rig.orbit(-19, 19.4, 4.2, [at + 0.9, 2.4, 0.1], { cx: 0.59, cyd: 0.55 }) : before.cams?.[2]?.(rig, at) || {}),
+    (rig, at) => rig.orbit(-6, 17.8, 2.8, [at + 1.1, 3.1, 0], { cx: 0.545, cyd: 0.52, fit: 16 }),
+    (rig, at) => rig.orbit(17, 18.4, 5.0, [at + 0.3, 2.65, 0], { cx: 0.5, cyd: 0.545, fit: 16.5 }),
+    (rig, at) => (at === X ? rig.orbit(-19, 19.4, 4.2, [at + 0.9, 2.4, 0.1], { cx: 0.59, cyd: 0.55, fit: 17.4 }) : before.cams[2](rig, at)),
   ],
   notes: [{ x: 0.075, y: 0.35, w: 0.25 }, { x: 0.075, y: 0.165, w: 0.2 }, { x: 0.075, y: 0.262, w: 0.245 }],
   names: -1,

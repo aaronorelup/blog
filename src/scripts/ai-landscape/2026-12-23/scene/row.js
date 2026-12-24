@@ -43,7 +43,7 @@ export function createRow(ctx) {
     const size = cfg.character.size;
     const body = kind === 'orb3d'
       ? new Mesh(new SphereGeometry(0.5, 48, 32), mats.orb())
-      : new Mesh(new PlaneGeometry(1, 1), mats.paper(null, { side: 0, blended: true }));
+      : new Mesh(new PlaneGeometry(1, 1).translate(0, -(cfg.character.sink || 0), 0), mats.paper(null, { side: 0, blended: true }));
     body.renderOrder = 7; body.visible = kind === 'orb3d';
     scene.add(body);
     // the first view draws the 512 px character; the full one replaces it later (sharpen, below), on the high rung only

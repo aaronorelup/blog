@@ -10,7 +10,7 @@ import { HOURS } from '../scene/studio.js';
 import { owner } from '../worlds/index.js';
 
 const N = 9, GAP = 1.42, M = 2;                      // M: the places before the first floor (someone asks the top for an app)
-export const TEA = ['#F6E9C4', '#F0D79A', '#E7C06D', '#DCA54A', '#CB8833', '#B26C26', '#91511E', '#6F3B19', '#4C2816'];
+const TEA = ['#F6E9C4', '#F0D79A', '#E7C06D', '#DCA54A', '#CB8833', '#B26C26', '#91511E', '#6F3B19', '#4C2816'];
 // where the camera stands for each floor: degrees around the stack, how far, how high over the floor
 // (high floors are seen from about their own height, with the words on the wall. The low ones from above, with the words on the mats)
 const VIEWS = [[-15, 13.2, 1.15], [-26, 12.6, 0.95], [-20, 12.8, 1.0], [-4, 12.2, 0.85], [-34, 11.8, 0.8], [24, 12.6, 2.3], [-31, 12.8, 2.2], [-22, 12.6, 2.3], [-12, 12.8, 2.4]];
@@ -79,7 +79,7 @@ export function create(ctx, el, sec) {
 
       // the open floor: everything above it lifts, so its object has room to stand
       const f = Math.min(8, g);
-      asked = walk.i === 0 ? asked + dt : walk.i === 1 ? 99 : 0;
+      asked = walk.i === 0 ? asked + dt : walk.f > 0 ? 99 : asked;       // (once told, it stays told)
       if (ctx.reduced && asked) asked = 99;
       const wrongNow = walk.k(1), hears = walk.i === 0 ? span(asked, 1.2, 1.5) : 0;
       sp.open = 0.34 * wrongNow;
@@ -89,7 +89,8 @@ export function create(ctx, el, sec) {
         up[k] = smooth(1 - Math.abs(f - k) * 1.25) * here * (1 - end9);
         sum += k > 0 ? GAP * up[k] : 0;
       }
-      sp.floors.forEach((fl, k) => { fl.raise = raise[k]; fl.lit = 0.34 * up[k] * (0.5 + 0.5 * studio.nightNow) + (k < 2 ? 0.5 * hears * (0.7 + 0.3 * Math.sin(ctx.time * 9)) : 0) + (k === 4 ? 0.55 * wrongNow * (0.75 + 0.25 * Math.sin(ctx.time * 2.2)) : 0); fl.dim = wrongNow * (k === 4 || k === 1 ? 0 : 0.45); });
+      const beat = ctx.reduced ? 0 : ctx.time;
+      sp.floors.forEach((fl, k) => { fl.raise = raise[k]; fl.lit = 0.34 * up[k] * (0.5 + 0.5 * studio.nightNow) + (k < 2 ? 0.5 * hears * (0.7 + 0.3 * Math.sin(beat * 9)) : 0) + (k === 4 ? 0.55 * wrongNow * (0.75 + 0.25 * Math.sin(beat * 2.2)) : 0); fl.dim = wrongNow * (k === 4 || k === 1 ? 0 : 0.45); });
       sp.apply(dt);
       const cast = studio.casters[5];
       cast.x = 0; cast.z = 0; cast.h = sp.floors[0].y + raise[0]; cast.gap = FLOOR.gap0 + sum / 9; cast.amt = sp.show; cast.color.set('#D9A54C');
@@ -107,7 +108,7 @@ export function create(ctx, el, sec) {
       // what you said, and the ball it becomes
       said.forEach((note, k) => { note.on = k < 2 ? walk.i === 0 && asked > (k ? 1.9 : 0.35) : walk.i === 1; if (note.on || note.group.visible) note.move(mouth(k)); });
       const pop = walk.i === 1 ? 1 : easeOut(clamp01((asked - 2.7) / 0.45)), fall = clamp01((asked - 2.7) / 0.7);
-      ball.show = (walk.i === 0 || walk.i === 1 ? 1 : 0) * smooth(pop) * (1 - smooth(span(walk.f, 1.05, 1.5)));
+      ball.show = here * smooth(pop) * (1 - smooth(span(walk.f, 1.05, 1.5)));
       ball.x = lerp(1.2, 2.55, easeOut(fall)); ball.y = 0.5 + 2.2 * (1 - fall) * (1 - fall) + 0.42 * Math.abs(Math.sin(fall * Math.PI * 1.5)) * (1 - fall); ball.z = 1.5; ball.turn = -2.4 * easeOut(fall);
 
       studio.lamp.set(...HOURS.hero).lerp(lamp.set(...SUN[1]), smooth(span(g, 1, 4)));

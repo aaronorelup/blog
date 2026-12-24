@@ -114,7 +114,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const place = () => { hug = phone ? 1 : Math.min(1, kit.pose.a / 2.1); for (const s of says) { s.spot.w = L.h * hug * (212 / 146) * s.ratio * 0.88; s.spot.h = L.h * hug; } kit.at(L.kite[0], L.kite[1], L.depth, home); for (const s of says) kit.ground(L.foot[s.k][0], L.foot[s.k][1], s.foot); };
   place();
   function say(s, into, still = false) {
-    s.in = into; s.press = still ? 9 : 0; s.spot.label(into ? `Undo: ${SAY[s.k]}` : SAY[s.k]); s.spot.el.setAttribute('aria-pressed', String(into));
+    s.in = into; s.press = still ? 9 : 0; s.spot.el.setAttribute('aria-pressed', String(into));
     if (still || ctx.reduced) { s.done = into; s.fly = -1; return; }
     s.fly = 0; s.from.copy(s.mid);
   }

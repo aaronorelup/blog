@@ -37,7 +37,7 @@ export const front = (ctx, cfg, x) => () => (ctx.phone ? { ...ctx.rig.world(x, '
 export const greeting = (u) => smooth(span(u, 0.55, 0.75)) * (1 - smooth(span(u, 1.08, 1.32)));
 
 export function createKit(ctx, cam, tower = null) {
-  const made = [], textures = [];
+  const made = [], textures = [], scraps = [];
   const view = () => ({ pos: new Vector3(), f: new Vector3(), r: new Vector3(), u: new Vector3(), q: new Quaternion(), cx: 0.5, cy: 0.5, t: 0.2, a: 1, k: 1 });
   const pose = view(), laid = view();                     // the stop's camera in this window, and in the window it was laid out in
   let wide = 0, tall = 0;
@@ -94,7 +94,7 @@ export function createKit(ctx, cam, tower = null) {
     // show a piece at an opacity, or not at all
     show(mesh, o) { mesh.visible = o > 0.01 && (!!mesh.material.uniforms.uMap.value || mesh.material.uniforms.uMode.value > 1.5); if (mesh.visible) mesh.material.uniforms.uOpacity.value = o; },
     // nothing of it shows: when the reader has gone on (a section that has been left is not drawn again, so it must clear up itself)
-    hide() { for (const m of made) m.visible = false; },
+    hide() { for (const m of made) m.visible = false; for (const b of scraps) b.a = 9; },
     // paper drawn in code: draw(g, w, h) on a canvas of w by h pixels
     paper(w, h, draw) {
       const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -134,6 +134,7 @@ export function createKit(ctx, cam, tower = null) {
     // scraps of paper: bits.burst(point, power) throws them, they flutter down and are gone
     bits(colours, n = 26, order = 9) {
       const list = Array.from({ length: n }, (_, k) => ({ mesh: kit.piece(null, { order, plain: true, tint: colours[k % colours.length] }), p: new Vector3(), v: new Vector3(), a: 9, spin: 0, size: 0.05 + 0.05 * ((k * 7) % 5) / 4 }));
+      scraps.push(...list);
       let seed = 41; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
       return {
         burst(point, power = 1) { if (ctx.reduced) return; for (const b of list) { const a = rnd() * 6.283, s = (0.6 + 1.5 * rnd()) * power; b.p.copy(point); b.v.copy(pose.r).multiplyScalar(Math.cos(a) * s).addScaledVector(pose.u, 1.1 * power + Math.abs(Math.sin(a)) * s * 1.2).addScaledVector(pose.f, -0.6 * rnd()); b.a = -0.05 * rnd(); b.spin = (rnd() - 0.5) * 14; } },

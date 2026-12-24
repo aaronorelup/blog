@@ -66,7 +66,7 @@ export function createInk(ctx) {
     //   plane     'lens' (parallel to the camera at the stop), 'wall' (upright, facing the front of the room, turned by `turn`), 'face' (always turned to the camera, for words on a cut-out)
     // note.move(point): from then on the note stands at that point (its left middle, or by align its middle or right), for words that ride on something that moves
     note(source, spec = {}) {
-      const s = { x: 0.06, y: 0.3, w: 0.28, depth: 20, align: 'left', turn: 0, plane: 'lens', side: 0, order: 3, tone: null, accent: null, day: null, ...spec };
+      const s = Object.defineProperties({ x: 0.06, y: 0.3, w: 0.28, depth: 20, align: 'left', turn: 0, plane: 'lens', side: 0, order: 3, tone: null, accent: null }, Object.getOwnPropertyDescriptors(spec));
       const rows = Array.isArray(source) ? source : $$(s.only ? `[data-ink='${s.only}']` : s.skip ? `[data-ink]:not([data-ink='${s.skip}'])` : '[data-ink]', source).map((n) => ({ t: n.dataset.words || n.textContent, face: n.dataset.ink, size: Number(n.dataset.size) || 0 }));
       const group = new Group();
       group.visible = false;

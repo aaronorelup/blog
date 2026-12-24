@@ -19,7 +19,7 @@ export default {
     portrait: 'Cut-paper illustration of Dario Amodei',
     person: 'Dario Amodei',                                     // the gallery label under the frame: the name only
   },
-  character: { kind: 'sprite', floor: 3, size: 1.15 },
+  character: { kind: 'sprite', floor: 3, size: 1.15, sink: 0.085 },      // sink: its picture has a wide empty foot
   backdrop: { y: -3.45, turn: -0.1 },                           // the room's own floor line meets the ground, the plain wall stands left
   props: [
     { file: 2, z: 0, x: -5, y: 0.42, w: 2.0 },                  // prop-2: a plug on its cord, lying on the open floor at the left, clear of the names and the team

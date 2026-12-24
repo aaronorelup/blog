@@ -164,7 +164,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
         const beat = t > CORD[1] ? ((t - CORD[1]) / 2.6 + k * 0.17) % 1 : 1, go = span(beat, 0, 0.42);
         d.bead.visible = there && here > 0.95 && !still && go > 0 && go < 1;
         if (d.bead.visible) { const i = (1 - go) * 69, j = Math.floor(i); d.bead.position.lerpVectors(d.path[j], d.path[Math.min(70, j + 1)], i - j); d.bead.scale.setScalar(0.25 * L.k); }
-        if (t > CORD[1]) { live++; flash = Math.max(flash, 1 - span(beat, 0.42, 0.62) - (beat < 0.42 ? 1 : 0)); }
+        if (t > CORD[1]) { live++; if (!still) flash = Math.max(flash, 1 - span(beat, 0.42, 0.62) - (beat < 0.42 ? 1 : 0)); }
 
         // ---- the coworker itself: in the line-up of the first stop, or at its desk
         const lx = LINE[k][0], lz = LINE[k][1], ls = LINE[k][2], came = smooth(span(u, 0.42 + k * 0.045, 0.7 + k * 0.045)), gone = smooth(span(u, 1.04 + k * 0.03, 1.3 + k * 0.03)), out = came * (1 - gone);
@@ -212,10 +212,10 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
       plus.userData.k = lerp(plus.userData.k || 0, ask, still ? 1 : 1 - Math.exp(-7 * dt));
       const pk = plus.userData.k, ps = 1.05 * L.k * pk * (1 + 0.16 * next.hover + (still ? 0 : 0.04 * Math.sin(time * 3))), rise = still ? 0 : 0.07 * Math.sin(time * 2.2);
       nextAt.copy(spare).addScaledVector(kit.pose.u, L.lift);
-      plus.position.copy(nextAt).addScaledVector(kit.pose.u, rise * L.k); face(plus, 0.05 * Math.sin(time * 1.3)); plus.scale.set(ps, ps, 1); kit.show(plus, pk > 0.02 ? 1 : 0);
+      plus.position.copy(nextAt).addScaledVector(kit.pose.u, rise * L.k); face(plus, still ? 0 : 0.05 * Math.sin(time * 1.3)); plus.scale.set(ps, ps, 1); kit.show(plus, pk > 0.02 ? 1 : 0);
       plusShade.position.copy(spare).setY(0.03); plusShade.scale.set(1.1 * L.k, 0.5 * L.k, 1); kit.show(plusShade, 0.3 * pk * (1 - rise * 3));
       bossAt.copy(from);
-      boss.on = on && near > 0.6; next.on = ask > 0;
+      boss.on = on && near > 0.6 && !(still && n > 4); next.on = ask > 0;
     },
     leave() { what.leave(); kit.hide(); for (const m of made) m.visible = false; },
     dispose() { what.dispose(); kit.dispose(); for (const m of made) m.removeFromParent(); for (const g of geos) g.dispose(); for (const m of mats) m.dispose(); },

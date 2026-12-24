@@ -309,7 +309,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
           v.lerpVectors(th.from, p.copy(slot[i]).setY(lid), e); y = v.y + Math.sin(Math.PI * e) * 1.5; g *= lerp(0.86, 1, e); turn = Math.sin(e * Math.PI) * 0.7;
         } else if (th.how === 'down') { const s = still ? 0 : Math.exp(-7 * th.t) * Math.cos(th.t * 24) * 0.2; sx = 1 + s; sy = 1 - s; }
         else {
-          const e = clamp01(th.t / 0.5); y = lid + Math.sin(Math.min(1, e * 1.2) * Math.PI) * 0.7; g *= 1 - smooth(span(e, 0.45, 1)); turn = e * 2;
+          const e = still ? 1 : clamp01(th.t / 0.5); y = lid + Math.sin(Math.min(1, e * 1.2) * Math.PI) * 0.7; g *= 1 - smooth(span(e, 0.45, 1)); turn = e * 2;
           if (e >= 1) { th.how = i === k % 4 && run >= T.back ? 'held' : 'home'; }
         }
         g *= backOut(span(near, 0.25 + i * 0.08, 0.6 + i * 0.08), 1.6);

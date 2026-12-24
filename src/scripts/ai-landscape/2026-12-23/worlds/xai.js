@@ -26,9 +26,9 @@ export default {
   // low, like something about to take off, then from above, so the nine floors show their tops, then from the other side,
   // with the team on the floor before the open door
   cams: [
-    (rig, at) => rig.orbit(-7.2, 19, 2.0, [at + 0.9, 2.7, 0], { cx: 0.622, cyd: 0.555 }),
-    (rig, at) => rig.orbit(-6, 18.8, 5.4, [at + 0.3, 2.55, 0], { cx: 0.53, cyd: 0.555 }),
-    (rig, at) => (at === X ? rig.orbit(11, 20, 4.7, [at + 0.9, 2.4, 0], { cx: 0.4, cyd: 0.555 }) : before.cams[2](rig, at)),
+    (rig, at) => rig.orbit(-7.2, 19, 2.0, [at + 0.9, 2.7, 0], { cx: 0.622, cyd: 0.555, fit: 17 }),
+    (rig, at) => rig.orbit(-6, 18.8, 5.4, [at + 0.3, 2.55, 0], { cx: 0.53, cyd: 0.555, fit: 16.9 }),
+    (rig, at) => (at === X ? rig.orbit(11, 20, 4.7, [at + 0.9, 2.4, 0], { cx: 0.4, cyd: 0.555, fit: 17.9 }) : before.cams[2](rig, at)),
   ],
   notes: [{ x: 0.075, y: 0.095, w: 0.25 }, { x: 0.075, y: 0.115, w: 0.2 }, { x: 0.075, y: 0.1, w: 0.225 }],
   props: [

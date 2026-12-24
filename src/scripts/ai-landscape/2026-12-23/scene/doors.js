@@ -19,13 +19,13 @@ export function createDoors(ctx) {
     const mesh = new Mesh(new PlaneGeometry(1, 1), mat);
     mesh.renderOrder = 60 + dir; mesh.frustumCulled = false;
     const shade = new Mesh(new PlaneGeometry(1, 1), mats.paper(ctx.textures.soft(), { side: 0, blended: true, mask: true, self: true, tint: '#1A0F08', opacity: 0.34, depthTest: false }));
-    shade.renderOrder = 58 + dir; shade.frustumCulled = false;
+    shade.renderOrder = 58.5 + dir; shade.frustumCulled = false;
     group.add(shade, mesh);
     return { dir, mesh, shade, mat };
   });
   let ready = false;
   const doors = {
-    k: 0, leaves,
+    k: 0,
     reset() { doors.k = 0; },
     update() {
       const on = doors.k > 0.001 && !ctx.reduced;
