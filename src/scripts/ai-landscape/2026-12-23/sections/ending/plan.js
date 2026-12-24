@@ -29,7 +29,7 @@ export function createViews(ctx) {
   const { phone, rig } = ctx, shape = () => window.innerWidth / window.innerHeight;
   const lean = { x: 0, k: 0 };
   const stop = { pos: [0, 0, 0], look: [0, 0, 0], fov: 24, fit: 0, cx: 0.5, cyd: 0.5, cy: 0.36, polar: [0, 0] };
-  let wide = 0, high = 0;
+  let wide = 0, high = 0, stale = 0;
 
   const views = {
     lean, shape,
@@ -56,12 +56,17 @@ export function createViews(ctx) {
       : { pos: [-3.2, 4.1, 33], look: [-0.9, 3.55, 0], fov: 24, fit: 25.5, polar: [-3.99, 33.08] },
     // how far in from the left the title at the table starts
     titleX: () => lerp(0.165, 0.085, clamp01((2.05 - shape()) / 0.45)) - 0.03 * clamp01(views.tight * 5),
-    // read the window. True when it has changed since the last time
-    measure() {
-      if (wide === window.innerWidth && high === window.innerHeight) return false;
-      wide = window.innerWidth; high = window.innerHeight;
-      read();
-      if (!phone) views.door.fit = lerp(25.5, 29.6, clamp01((shape() - 1) / 0.6));
+    // read the window. True once a new one has come to rest: words are drawn again then, not at every step of its edge (as in scene/ink.js)
+    // (or at once: a section that has just been entered)
+    measure(atOnce) {
+      if (wide !== window.innerWidth || high !== window.innerHeight) {
+        stale = atOnce ? -1e9 : performance.now();
+        wide = window.innerWidth; high = window.innerHeight;
+        read();
+        if (!phone) views.door.fit = lerp(25.5, 29.6, clamp01((shape() - 1) / 0.6));
+      }
+      if (!stale || performance.now() - stale < 100) return false;
+      stale = 0;
       return true;
     },
     // a point of the window at a stop, `depth` in front of its camera

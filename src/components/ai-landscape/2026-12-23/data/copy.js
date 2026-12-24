@@ -8,7 +8,7 @@ export const COPY = {
   jobs: { untested: 'Not tested', order: ['write', 'picture', 'research', 'everyday', 'documents', 'code', 'handoff', 'now', 'talk', 'see', 'video', 'hard'] },
   rooms: { free: 'Free', untold: 'not disclosed' },
   sources: {
-    title: 'Sources', facts: 'facts', pages: 'pages', lead: 'Every fact in the essay and the pages it rests on, all read on December 23, 2026. Confirmed means we read it at the source. Reported means someone says so and we could not check it there.',
+    title: 'Sources', facts: 'facts', pages: 'pages', lead: 'Every fact in the essay and the pages it rests on, all read on December 23, 2026. Confirmed means it was read at the source. Reported means someone says so and it could not be checked there.',
     back: 'Back to the page', confirmed: 'Confirmed', reported: 'Reported', jobs: 'The jobs', cross: 'Privacy, ads and who needs whom', until: 'may change after',
   },
 };

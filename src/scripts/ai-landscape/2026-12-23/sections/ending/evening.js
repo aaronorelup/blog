@@ -46,9 +46,9 @@ export function createEvening(ctx, el, room, guests, views) {
   const dusk = new Mesh(keep(new PlaneGeometry(160, 1)), keep(ctx.mats.paper(keep(lightsEnd()), dark)));
   dusk.rotation.x = -Math.PI / 2; dusk.renderOrder = -6.7; dusk.visible = false; room.add(dusk);
 
-  // ---- the light on one stack
-  const aura = bin.soft({ tint: '#FFB352', self: true, order: -1 }), spark = bin.soft({ tint: '#FFF0BE', self: true, order: 6.9 });
-  aura.scale.set(8.4, 7.6, 1); spark.scale.setScalar(1.05); room.add(aura, spark);
+  // ---- the light on one stack: a glow behind each, so that one fades while the next comes up, and the spark
+  const auras = guests.map((g, i) => { const m = bin.soft({ tint: '#FFB352', self: true, order: -1 - i * 0.01 }); m.scale.set(8.4, 7.6, 1); room.add(m); return m; });
+  const spark = bin.soft({ tint: '#FFF0BE', self: true, order: 6.9 }); spark.scale.setScalar(1.05); room.add(spark);
   let lampX = 0;
 
   // ---- the ways out, on slips of paper on the table's front, with the real links laid over them. In an upright window the
@@ -76,9 +76,9 @@ export function createEvening(ctx, el, room, guests, views) {
     const { still, time, f } = now, { k, far, p, halo, pool } = l;
     const flick = still ? 1 : 1 + 0.035 * Math.sin(time * 3.3 + k * 2) + 0.02 * Math.sin(time * 7.7 + k * 3);
     const on = smooth(span(night, 0.25 + k * 0.1, 0.8 + k * 0.05));
-    // by day the two stand just outside the picture, farther where the camera goes to the ends of the table.
+    // by day the two stand just outside the picture, farther where the camera goes to the ends of the table or the window is very wide.
     // The ones along the way wait until the camera has passed them
-    const x = far ? l.x : l.x * lerp(1.27 + 0.3 * views.tight, 1, smooth(span(f, 0.05, 0.6)));
+    const x = far ? l.x : l.x * lerp(1.27 + 0.3 * views.tight + 0.8 * Math.max(0, views.shape() - 2.1), 1, smooth(span(f, 0.05, 0.6)));
     const passed = far && views.tall && !l.away ? smooth((ctx.camera.position.z - l.z - 10) / 16) : 0;
     const there = far ? passed * (phone ? 1 : smooth(span(f, 0.3, 0.8))) : 1;
     p.show = there; p.x = halo.position.x = pool.position.x = x;
@@ -111,11 +111,13 @@ export function createEvening(ctx, el, room, guests, views) {
       // the lamplight leans to the stack whose turn it is, a glow stands behind it and the spark goes down its floors
       const g = guests[Math.max(0, now.bright)], tw = g.tower, k = now.lamp * g.lit;
       lampX = still ? tw.x : damp(lampX, now.bright < 0 ? 0 : tw.x, 3, dt);
-      studio.warmth = 0.3;
       studio.glow.amount = 1; studio.glow.radius = 7.5; studio.glow.cap = 0.62; studio.glow.color.set('#FFB765');
       studio.glow.pos.set(0.55 * lampX * now.lamp, 4.4, 7.2);
-      aura.visible = spark.visible = k > 0.01;
-      aura.position.set(tw.x, 2.3, -1.6); aura.material.uniforms.uOpacity.value = 0.6 * k;
+      for (let i = 0; i < auras.length; i++) {
+        const a = auras[i], o = now.lamp * guests[i].eve;
+        a.visible = o > 0.01; a.position.set(guests[i].tower.x, 2.3, -1.6); a.material.uniforms.uOpacity.value = 0.6 * o;
+      }
+      spark.visible = k > 0.01;
       spark.position.set(tw.x - 1.08, lerp(tw.height, 0, clamp01((level + 0.5) / 9)), 1.42); spark.quaternion.copy(ctx.camera.quaternion);
       spark.material.uniforms.uOpacity.value = k * smooth(span(level, -0.6, 0)) * (1 - smooth(span(level, 7.4, 8.4)));
 
@@ -125,7 +127,7 @@ export function createEvening(ctx, el, room, guests, views) {
         w.hover += ((w.over ? 1 : 0) - w.hover) * (still ? 1 : 1 - Math.exp(-12 * dt));
         w.note.spec.tone[0] = w.hover > 0.5 ? RED : INK;
         v.copy(w.at); v.y += 0.03 * w.hover; w.note.move(v);
-        lay(w);
+        if (!views.tall) lay(w);                               // (still fading as the window turns upright: there the links stand by themselves)
       }
     },
     leave() { for (const w of ways) w.note.on = false; },

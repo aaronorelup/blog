@@ -58,6 +58,7 @@ export function create(ctx, el, sec) {
     heldFor = 0;
   }
   function light(i) {
+    if (still) { chosen = now.bright === i ? (i + 1) % 5 : i; return; }        // with no movement the one that is lit hands the light on
     chosen = chosen === i ? -1 : i; chosenFor = 0;
     glowFor = chosen < 0 ? ((i + 1) % 5) * LIT : i * LIT;
   }
@@ -69,7 +70,8 @@ export function create(ctx, el, sec) {
 
   // who is forward: each in turn, or the one you touched
   function turn(u, dt) {
-    now.came = u > walk.at[0] + 0.25 || still ? 99 : u > 0.3 ? now.came + dt : 0;
+    // (on the way back they keep their seats until the doors are shut)
+    now.came = u > walk.at[0] + 0.25 || still ? 99 : u > 0.3 ? now.came + dt : u > 0.04 ? now.came : 0;
     let who = -1;
     if (now.at !== 0) { held = -1; tour = 0; from = sec.u; } else if (now.came > 2.1) {
       if (still) {
@@ -88,6 +90,7 @@ export function create(ctx, el, sec) {
       if (who >= 0) { five[who].first = !five[who].has; names.forEach((n, i) => n.li.classList.toggle('is-now', i === who)); }
       if (phone) spots.forEach((s, i) => s.label(i === who ? `Next: ${says((i + 1) % 5)}` : says(i)));
     }
+    if (still) now.age = 9;                                             // with no movement it has long been there
     now.e = still ? 9 : now.age - 0.62;
   }
 
@@ -103,11 +106,11 @@ export function create(ctx, el, sec) {
   }
 
   // a new window: the words, the cups and the lanterns find their places in it
-  let hungX = 0, hungK = 9;
-  function fit() {
-    if (!views.measure()) return;
+  let hungX = 0, hungK = 0, hung = null;
+  function fit(atOnce = false) {
+    if (!views.measure(atOnce)) return;
     const [title, last] = walk.notes;
-    if (title) { title.spec.x = views.titleX(); title.hang(); hungK = 9; }
+    if (title) { title.spec.x = views.titleX(); title.hang(); }
     if (last) { last.spec.y = lerp(0.115, 0.2, clamp01((1.15 - views.shape()) / 0.3)); last.hang(); }      // under the edge of the ceiling, not across it
     table.fit(views); scrolls.fit(); evening.fit();
   }
@@ -116,16 +119,19 @@ export function create(ctx, el, sec) {
     stops: walk.stops,
     enter() {
       tour = 0; held = -1; from = sec.u; chosen = -1; glowFor = 0; lean.x = 0; lean.k = 0;
-      now.came = 0; now.pick = -1; now.age = 0;
+      now.came = 0; now.pick = -1; now.age = 0; now.lamp = 0;
       guests.enter();
+      fit(true);
+      if (phone) spots.forEach((s, i) => s.label(says(i)));
       for (const n of names) n.li.classList.remove('is-now');
     },
     leave() { things.leave(); scrolls.leave(); evening.leave(); walk.leave(); touch.leave(); room.visible = false; },
     update(t, dt, u) {
       room.visible = true;
       views.live = true; walk.update(u);
-      // in a narrow window the camera goes so close that the title has to come along
-      if (views.tight && walk.notes[0] && Math.abs(lean.x - hungX) + Math.abs(lean.k - hungK) > 1e-3) { walk.notes[0].hang(); hungX = lean.x; hungK = lean.k; }
+      // in a narrow window the camera goes so close that the title has to come along (also when a new window has hung it anew)
+      const title = walk.notes[0];
+      if (views.tight && title && (title.pose !== hung || Math.abs(lean.x - hungX) + Math.abs(lean.k - hungK) > 1e-3)) { title.hang(); hung = title.pose; hungX = lean.x; hungK = lean.k; }
       views.live = false;
 
       now.u = u; now.dt = dt; now.time = still ? 0 : ctx.time;
@@ -141,7 +147,10 @@ export function create(ctx, el, sec) {
       evening.update(now);
       table.update(now, five);
 
-      for (const s of spots) { s.on = (now.at === 0 && now.came > 1.6) || now.home === 1; s.h = now.f > 0.5 ? 3.2 : phone ? 2.4 : 2.7; }
+      for (const s of spots) {
+        const seen = Math.abs(s.at().project(ctx.camera).x) < 1.5;        // where the camera goes from one to the next, the far ones are out of the picture
+        s.on = seen && ((now.at === 0 && now.came > 1.6) || now.home === 1); s.h = now.f > 0.5 ? 3.2 : phone ? 2.4 : 2.7;
+      }
       touch.update(dt);
     },
     dispose() {

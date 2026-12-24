@@ -85,9 +85,12 @@ export function createScrolls(ctx, room, guests, names, views) {
       for (const l of labels) { l.name.note.set(l.name.rows(k)); l.what.note.set(l.what.rows(k)); }
       // a long answer is written a little smaller, so it stays inside the border: the job on one line, the answer on two
       const size = phone ? 1 : k * (narrow < 1 ? 0.8 : 1), least = phone ? 0.7 : 0.75, lines = phone ? 1 : 4;
-      for (const { note, rows } of says) for (let q = 1; q > least; q -= 0.07) {
-        note.set(rows(size, (ROLL.w * narrow - 0.5) / note.W, q));
-        if (note.lines.length <= lines) break;
+      for (const { note, rows } of says) {
+        note.hang();                                           // (its W is the width of this window, not of the last one)
+        for (let q = 1; q > least; q -= 0.07) {
+          note.set(rows(size, (ROLL.w * narrow - 0.5) / note.W, q));
+          if (note.lines.length <= lines) break;
+        }
       }
     },
     update(now, spots) {

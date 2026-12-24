@@ -16,6 +16,7 @@ export function createGuests(ctx, room) {
       sit: 0, out: 0, o: 0,           // 0 to 1: down at the table, up on it, and the same step eased
       run: 0,                         // 0 to 1: how far its scroll is rolled out (scrolls.js)
       lit: 0,                         // 0 to 1: its stack is lit
+      eve: 0, level: 0,               // 0 to 1: by the evening's light, and the floor that light is at, or was when it left
       has: false, first: true,        // its thing is on the table, and it is being made right now (things.js)
     };
     if (cfg.character.kind === 'orb3d') {
@@ -60,18 +61,20 @@ export function createGuests(ctx, room) {
   function light(g, now, to, lamp, near) {
     const tw = g.tower, { bye, level } = now;
     g.lit = now.still ? Math.max(to, lamp) : damp(g.lit, Math.max(to, lamp), 3.2, now.dt);
+    // (the evening's light fades where it was: it does not go out in one frame)
+    g.eve = now.still ? lamp : damp(g.eve, lamp, 3.2, now.dt); if (lamp) g.level = level;
     tw.open = lerp(0.5, 0.2, bye) * smooth(g.lit);
     tw.dim = (1 - g.lit) * lerp(0.1 * near, 0.26 * now.lamp, bye);
     for (let k = 0; k < 9; k++) {
       const day = g.lit * (0.32 + 0.5 * Math.max(0, 1 - Math.abs(now.age * 7 - 2 - k) / 2.2));
-      const eve = lamp * 0.3 * clamp01(level - k + 1) + lamp * 0.55 * Math.max(0, 1 - Math.abs(level - k) / 1.15);
+      const eve = g.eve * (0.3 * clamp01(g.level - k + 1) + 0.55 * Math.max(0, 1 - Math.abs(g.level - k) / 1.15));
       tw.floors[k].lit = lerp(day, eve, bye);
     }
   }
 
   return {
     list,
-    enter() { for (const g of list) { g.sit = g.out = g.lit = g.run = 0; g.has = false; g.first = true; } },
+    enter() { for (const g of list) { g.sit = g.out = g.lit = g.eve = g.run = 0; g.has = false; g.first = true; } },
     // near: 0 to 1, the camera leans to the one that is forward
     update(now, spots, near) {
       const { f, still, dt, pick, age } = now;

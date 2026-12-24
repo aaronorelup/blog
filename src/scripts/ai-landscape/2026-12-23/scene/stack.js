@@ -79,13 +79,11 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
       pulse: 0, dim: 0, lit: 0, slide: 0, raise: 0, frost: 0, guests: [], guestShow: 1, mark: null });
   }
 
-  // looks: per guest, 'solid', 'hatch' (none of its parts released yet) or 'faint' (no company documents it), as the
-  // signs draw the same parts (round 4, F4-1)
+  // looks: per guest, 'solid' or 'hatch' (none of its parts released yet)
   function setGuests(f, owners, looks = []) {
     f.guests.forEach((g) => { group.remove(g); g.material.dispose(); });
     f.guests = (owners || []).slice(0, 3).map((o, k, all) => {
       const mat = ctx.mats.core(ownerOf(o), { hatch: looks[k] === 'hatch' });
-      if (looks[k] === 'faint') { mat.transparent = true; mat.depthWrite = false; mat.uniforms.uFade.value = 0.3; }
       const core = new Mesh(coreGeo, mat);
       core.userData.look = looks[k] || 'solid';
       core.userData.dx = (k - (all.length - 1) / 2) * 0.42 + 0.55;

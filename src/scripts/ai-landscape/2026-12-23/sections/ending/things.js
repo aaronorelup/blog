@@ -18,7 +18,7 @@ export function createThings(ctx, room, guests) {
   const robots = [0, 1, 2].map((q) => stand('show-5', 0.8, { order: 7.3 + q * 0.02, small: 0.62 }));
   const all = [castle, ...kites, bulb, gift, ...robots];
   const glow = bin.soft({ tint: '#FFD873', self: true, order: 7.1 }); room.add(glow);
-  const string = ctx.createThread({ color: '#8A5A2E', radius: 0.013, head: false, max: 16 });
+  const string = ctx.createThread({ color: '#8A5A2E', radius: 0.013, max: 16 });
   string.points = Array.from({ length: KNOTS }, () => new Vector3()); string.head = 1;
   let now = null;
 
@@ -51,7 +51,7 @@ export function createThings(ctx, room, guests) {
     k.p.turn = lerp(0.34, 0.12 + 0.07 * wob, g.o);
     // its string, from the guest's hand
     const hx = g.foot.x + g.w * 0.4, hy = g.foot.y + g.w * 0.3, kx = k.p.x, ky = k.p.y - 0.45;
-    string.show = g.has ? 0.9 * smooth(span(g.o, 0.7, 1)) * smooth(span(g.first ? e : 1, 0.05, 0.4)) : 0;
+    string.show = g.has && k.p.ok ? 0.9 * smooth(span(g.o, 0.7, 1)) * smooth(span(g.first ? e : 1, 0.05, 0.4)) : 0;
     if (string.show) for (let j = 0; j < KNOTS; j++) {
       const s = j / (KNOTS - 1);
       string.points[j].set(lerp(hx, kx, s), lerp(hy, ky, s) - 0.5 * Math.sin(Math.PI * s) * (1 - 0.35 * s), 8.6);
@@ -60,7 +60,7 @@ export function createThings(ctx, room, guests) {
   }
   function drawBulb() {
     const g = guests[2], k = pop(2, 0, 0.6), s = lerp(0.5, 1, g.o) * (1 - smooth(span(now.f, 0.1, 0.3)));
-    const warm = (making(2) ? smooth(span(now.e, 0.6, 1.3)) : g.has ? 1 : 0) * (now.still ? 1 : 0.9 + 0.1 * Math.sin(now.time * 3));
+    const warm = (!bulb.p.ok ? 0 : making(2) ? smooth(span(now.e, 0.6, 1.3)) : g.has ? 1 : 0) * (now.still ? 1 : 0.9 + 0.1 * Math.sin(now.time * 3));
     show(bulb, 2, k, 0.64, 0.95, 0, 0, FAR, NEAR, k);
     bulb.p.mesh.material.uniforms.uTint.value.setScalar(0.62 + 0.42 * warm);
     glow.position.set(bulb.p.x, T.top + lerp(0.6, 1.0, g.o), bulb.p.z - 0.04); glow.scale.setScalar(4.4 * s + 0.01);

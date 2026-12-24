@@ -147,7 +147,7 @@ export function createInk(ctx) {
         // written line by line while it is on. Turned off, it is wiped at once and starts afresh the next time
         if (note.on) { if (out < 1 && age > 0 && out < 0.05) age = 0; out = Math.min(1, out + dt / WIPE); age += dt; } else { out = Math.max(0, out - dt / WIPE); if (!out) age = 0; }
         if (ctx.reduced) { out = note.on ? 1 : 0; age = note.on ? 99 : 0; }
-        const o = out * note.show * (s.side > 0 ? 1 : 1);
+        const o = out * note.show;
         group.visible = o > 0.01 && age > 0;
         note.k = group.visible ? clamp01(age / (WRITE + STEP * note.lines.length)) * out : 0;
         if (!group.visible) return;
