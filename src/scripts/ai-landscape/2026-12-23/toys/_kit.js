@@ -38,6 +38,8 @@ export const greeting = (u) => smooth(span(u, 0.55, 0.75)) * (1 - smooth(span(u,
 
 export function createKit(ctx, cam, tower = null) {
   const made = [], textures = [], scraps = [];
+  let gone = false;
+  const sheet = (c) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; textures.push(t); return t; };
   const view = () => ({ pos: new Vector3(), f: new Vector3(), r: new Vector3(), u: new Vector3(), q: new Quaternion(), cx: 0.5, cy: 0.5, t: 0.2, a: 1, k: 1 });
   const pose = view(), laid = view();                     // the stop's camera in this window, and in the window it was laid out in
   let wide = 0, tall = 0;
@@ -99,19 +101,24 @@ export function createKit(ctx, cam, tower = null) {
     paper(w, h, draw) {
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       draw(c.getContext('2d'), w, h);
-      const t = new CanvasTexture(c);
-      t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter;
-      textures.push(t);
-      return t;
+      return sheet(c);
     },
-    // a part of a picture as paper of its own: keep(r, g, b, x, y) says how much of a pixel stays, 0..1 (x, y from the top left, 0..1)
+    // a part of a picture as paper of its own: keep(r, g, b, x, y) says how much of a pixel stays, 0..1 (x, y from the top left, 0..1).
+    // It goes over the picture a strip a frame, so no frame is late for it, and promises the finished paper
     cut(tex, keep) {
-      const img = ctx.textures.picture(tex), w = img.width, h = img.height;
-      return kit.paper(w, h, (g) => {
-        g.drawImage(img, 0, 0);
-        const d = g.getImageData(0, 0, w, h), p = d.data;
-        for (let i = 0; i < p.length; i += 4) { const k = i / 4; p[i + 3] *= clamp01(keep(p[i] / 255, p[i + 1] / 255, p[i + 2] / 255, (k % w) / w, Math.floor(k / w) / h)); }
-        g.putImageData(d, 0, 0);
+      const img = ctx.textures.picture(tex), w = img.width, h = img.height, strip = Math.ceil(80000 / w);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0);
+      return new Promise((done) => {
+        const from = (y0) => {
+          if (gone) return;
+          const d = g.getImageData(0, y0, w, Math.min(strip, h - y0)), p = d.data;
+          for (let i = 0; i < p.length; i += 4) { const k = i / 4; p[i + 3] *= clamp01(keep(p[i] / 255, p[i + 1] / 255, p[i + 2] / 255, (k % w) / w, (y0 + Math.floor(k / w)) / h)); }
+          g.putImageData(d, 0, y0);
+          if (y0 + strip < h) ctx.ahead.picture(() => from(y0 + strip)); else done(sheet(c));
+        };
+        ctx.ahead.picture(() => from(0));
       });
     },
     // a strip of cut paper with one line of words on it. Its texture, and how wide it is for a height of 1
@@ -167,7 +174,7 @@ export function createKit(ctx, cam, tower = null) {
         },
       };
     },
-    dispose() { for (const m of made) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } for (const t of textures) t.dispose(); },
+    dispose() { gone = true; for (const m of made) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } for (const t of textures) t.dispose(); },
   };
   kit.look();
   return kit;

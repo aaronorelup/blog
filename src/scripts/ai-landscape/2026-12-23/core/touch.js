@@ -35,7 +35,12 @@ export function createTouch(ctx, el) {
     update(dt) {
       for (const s of spots) {
         s.hover += ((s.on && s.over ? 1 : 0) - s.hover) * (ctx.reduced ? 1 : 1 - Math.exp(-12 * dt));
-        if (s.el.hidden === s.on) { s.el.hidden = !s.on; if (!s.on) s.over = false; }
+        if (s.el.hidden === s.on) {
+          // (the keyboard stays in the scene: when the thing it was on goes, it moves to another that is there)
+          const held = !s.on && document.activeElement === s.el, other = held && spots.find((q) => q.on && !q.el.hidden);
+          s.el.hidden = !s.on; if (!s.on) s.over = false;
+          if (other) other.el.focus({ preventScroll: true });
+        }
         if (!s.on) continue;
         const v = s.at(), p = ctx.labels.project(v), c = ctx.camera;
         const px = window.innerHeight / (2 * Math.max(0.1, c.position.distanceTo(v)) * Math.tan((c.fov * Math.PI) / 360));

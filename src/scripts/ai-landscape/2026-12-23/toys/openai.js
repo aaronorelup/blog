@@ -27,8 +27,8 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const put = (mesh, map) => { mesh.material.uniforms.uMap.value = map; };
   const dark = (r, g, b) => 1 - smooth((Math.max(r, g, b) - 0.3) / 0.3);
   kit.file('kite-1').then((t) => put(plain, t)); kit.file('kite-2').then((t) => put(yellow, t));
-  kit.file('kite-3').then((t) => { if (t && live) put(stripes, kit.cut(t, (r, g, b, u, v) => (v > 0.33 && v < 0.69 ? dark(r, g, b) : 0))); });
-  kit.file('kite-4').then((t) => { if (!t || !live) return; put(tail, t); put(face, kit.cut(t, (r, g, b, u, v) => ((v > 0.226 && v < 0.331) || (v > 0.378 && v < 0.456) ? dark(r, g, b) : 0))); });
+  kit.file('kite-3').then((t) => { if (t && live) kit.cut(t, (r, g, b, u, v) => (v > 0.33 && v < 0.69 ? dark(r, g, b) : 0)).then((map) => put(stripes, map)); });
+  kit.file('kite-4').then((t) => { if (!t || !live) return; put(tail, t); kit.cut(t, (r, g, b, u, v) => ((v > 0.226 && v < 0.331) || (v > 0.378 && v < 0.456) ? dark(r, g, b) : 0)).then((map) => put(face, map)); });
 
   // its string, held by the figure
   const line = ctx.createThread({ color: '#2A2622', radius: phone ? 0.016 : 0.011 });

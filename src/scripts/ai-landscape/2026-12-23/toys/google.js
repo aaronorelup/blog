@@ -41,7 +41,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const star = kit.piece(null, { order: 6.2, pivot: [0.5, 0.95] }), halo = kit.glow('#FFC24A', 5.5), beam = kit.glow('#FFE3A0', 9.5);
   const box = kit.piece(null, { order: 6.45 }), reel = kit.piece(null, { order: 7.45 }), hub = kit.piece(null, { order: 7.46 });
   load(star, 'chest-5'); load(box, 'chest-3');
-  kit.file('chest-4').then((t) => { if (!t || !live) return; reel.material.uniforms.uMap.value = t; hub.material.uniforms.uMap.value = kit.cut(t, (r, g, bl, u, v) => (0.2 - Math.hypot(u - 0.5, (v - 0.5) * t.image.height / t.image.width)) * 90); });
+  kit.file('chest-4').then((t) => { if (!t || !live) return; reel.material.uniforms.uMap.value = t; kit.cut(t, (r, g, bl, u, v) => (0.2 - Math.hypot(u - 0.5, (v - 0.5) * t.image.height / t.image.width)) * 90).then((map) => { hub.material.uniforms.uMap.value = map; }); });
   const round = [reel, hub];
   const photos = Array.from({ length: 11 }, (_, k) => { const m = kit.piece(null, { order: 6.4, tint: ['#FFFFFF', '#FFE2C4', '#D6E6FF', '#E4F2D4'][k % 4] }); load(m, 'hear-2'); return m; });
   const slips = [null, '20 TB of storage', 'YouTube Premium'].map((text) => { if (!text) return null; const s = kit.slip(text, { edge: '#1F5FBF' }); const m = kit.piece(s.map, { order: 8.9 }); m.userData.ratio = s.ratio; return m; });

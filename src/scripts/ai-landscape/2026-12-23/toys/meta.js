@@ -105,13 +105,13 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
     shade.renderOrder = -6.96; shade.position.set(x + bx, 0.02, z + 0.5); shade.scale.set(wide * 1.15, wide * 0.2, 1);
     return { mesh, shade, x: x + bx, z, wide, way };
   });
-  if (art.fore) ctx.textures.load(art.fore).then((tex) => {
+  if (art.fore) ctx.textures.load(art.fore).then(async (tex) => {
     if (!tex || !banks[0].mesh.parent) return;
     const near = (a, b, cx, cy, r) => Math.hypot(a - cx, b - cy) < r, tall = 352 / 499;      // in the picture's own 1500 by 499
-    const front = kit.cut(tex, (r, g, b, u0, v0) => {
+    const { image: front } = await kit.cut(tex, (r, g, b, u0, v0) => {
       const a = u0 * 1500, c = v0 * 499;
       return c < 352 && (a < 790 || near(a, c, 745, 135, 125) || near(a, c, 893, 205, 69) || near(a, c, 820, 290, 88)) ? 1.6 - (b - r) * 10 : 0;
-    }).image;
+    });
     const map = kit.paper(1180, 352, (g, a, b) => {
       const img = ctx.textures.picture(tex), cw = (330 / 1500) * img.width, ch = tall * img.height;
       g.save(); g.translate(a, 0); g.scale(-1, 1); g.drawImage(img, 0, 0, cw, ch, 0, 0, 330, b); g.restore();
