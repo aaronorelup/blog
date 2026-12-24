@@ -113,7 +113,7 @@ export function createHouse(ctx) {
       const side = ARC / 2 + 1.16, roof = TALL * (1 - set.foot);
       const plaster = [wall(-side, -ARC / 2, 18, high, [0.3, 0.9, 0.04, 0.03]), wall(ARC / 2, side, 18, high, [0.3, 0.9, 0.04, 0.03]), wall(-ARC / 2, ARC / 2, 14, roof, [0.3, 0.9, 0.04, 0.03])];
       for (const m of plaster) m.uniforms.uFootY.value.set(-1, -0.5);
-      textures.load(file('day')).then((t) => { for (const m of plaster) { m.uniforms.uDay.value = t; m.uniforms.uDusk.value = t; } });
+      textures.load(file('day')).then((t) => { for (const m of plaster) { m.uniforms.uDay.value = t; if (!m.uniforms.uDusk.value) m.uniforms.uDusk.value = t; } });
       textures.load(file('night')).then((t) => { if (t) for (const m of plaster) m.uniforms.uDusk.value = t; });
     }
     // a set with no paper screens goes on to both sides as its own mirror picture
