@@ -14,7 +14,7 @@ export default {
   brandMode: 'full',                       // or 'marks-only': glass, glow and line go house grey (SPEC 10)
   theme: { chrome: 'light', ground: '#F2F1F0', ink: '#0D0D0D', glass: '#F3F3F3', rim: '#0D0D0D', glow: '#FFFFFF', line: '#0D0D0D' },
   ink2: '#9A5F00', tag: '#9A5F00',                             // the second ink: the figure's own amber, dark enough to read on white
-  hour: { lamp: [-0.14, 1, -0.22], warmth: 0 },                // noon: the lamp almost overhead
+  hour: { lamp: [-0.14, 1, -0.22] },                // noon: the lamp almost overhead
   marks: { of: 'name', plate: 'white', clear: 0.75 },          // never tinted, never beside the wordmark, three quarters of its height clear
   art: artOf('openai'),
   alt: {
@@ -23,7 +23,7 @@ export default {
     portrait: 'Cut-paper illustration of Sam Altman',
     person: 'Sam Altman',                                       // the gallery label under the frame: the name only
   },
-  character: { kind: 'sprite', floor: 3, size: 1.15 },
+  character: { kind: 'sprite', size: 1.15 },
   // hung mirrored: the wide plain wall stands left, for the words and the picture of who runs it, and the chat window behind the stack
   backdrop: { y: -4.7, turn: 0.12, flip: true },
   portrait: { x: -6.1, y: 7.05, z: -20.2, h: 3.7, turn: 0.15, frame: '#3A2A20' },
@@ -38,5 +38,4 @@ export default {
   props: [],                                                    // the room is ink and white and nothing else: the figure and what it holds are the only colour in it
   fore: null,
   dust: '#C9CDD5',
-  wall: { name: [22, 36.5, 33, 42], line: [26.6, 47, 40.4, 59.5], cover: '#FDFDFD', bar: [28.5, 61.5, 37, 65.5] },
 };

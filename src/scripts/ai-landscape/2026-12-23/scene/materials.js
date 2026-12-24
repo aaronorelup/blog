@@ -10,7 +10,7 @@ const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 export function createMaterials() {
   const shared = {
     uIris: { value: new Vector4(0, 0, 0, 1) }, uIrisTint: { value: new Color(0, 0, 0) }, uTime: { value: 0 },
-    uDark: { value: new Vector4(0, 0, 0, 0) }, uGlowPos: { value: new Vector3() }, uGlowCol: { value: new Color(1, 1, 1) }, uLamp: { value: 0 }, uNight: { value: 0 }, uRoomLit: { value: 1 },
+    uGlow: { value: new Vector2(0, 0) }, uGlowPos: { value: new Vector3() }, uGlowCol: { value: new Color(1, 1, 1) }, uLamp: { value: 0 }, uNight: { value: 0 },
     uLantP: { value: Array.from({ length: 3 }, () => new Vector4(0, 0, 0, 1)) }, uLantC: { value: Array.from({ length: 3 }, () => new Color(0, 0, 0)) },
     uLight: { value: new Vector3(-0.34, 0.8, -0.5).normalize() }, uPaper: { value: new Color('#E6E8ED') },
     uWorld: { value: new Color('#E6E8ED') },
@@ -55,12 +55,11 @@ export function createMaterials() {
     },
 
     // A solid piece inside the glass: a model core, a lamp, a bead. hatch marks it announced or preview.
-    // ghost: drawn over the glass and faded by uFade, for a core behind frosted glass.
-    core(owner, { side = 0, hatch = false, ghost = false } = {}) {
+    core(owner, { side = 0, hatch = false } = {}) {
       const mat = new ShaderMaterial({
-        vertexShader: worldVert, fragmentShader: coreFrag, transparent: ghost, depthTest: !ghost, depthWrite: !ghost,
+        vertexShader: worldVert, fragmentShader: coreFrag,
         uniforms: {
-          ...shared, uColor: { value: new Color() }, uRim: { value: new Color() }, uFade: { value: 1 },
+          ...shared, uColor: { value: new Color() }, uRim: { value: new Color() },
           uActive: { value: 0 }, uShow: { value: 1 }, uSide: { value: side }, uHatch: { value: hatch ? 1 : 0 },
         },
       });
@@ -69,7 +68,7 @@ export function createMaterials() {
 
     // Paper. blended: soft edges for cut-outs and type (sorted, no depth write). Otherwise opaque and dithered.
     // mask: the texture is ink coverage and prints in `tint` (titles, glyphs, marks drawn in type).
-    // self: lights out leaves it alone (a mark on its plate is never darkened). plain: no texture, `tint` with grain.
+    // self: the evening leaves it alone (a mark on its plate is never darkened). plain: no texture, `tint` with grain.
     // torn: [x, y, frequency, seed] tears the upright edges or the top edge. edge: [x0, x1, width] (see shaders.js).
     paper(texture, { side = 1, tint = '#FFFFFF', blended = false, mask = false, opacity = 1, ground = null, fade = 0, depthTest = true, self = false, plain = false, torn = null, edge = null, foot = null, soft = 0 } = {}) {
       return new ShaderMaterial({
@@ -97,8 +96,8 @@ export function createMaterials() {
         vertexShader: worldVert, fragmentShader: groundFrag,
         uniforms: {
           ...shared,
-          uNear: { value: new Color('#F8F9FB') }, uFar: { value: new Color('#E6E8ED') }, uInkColor: { value: new Color('#0C0D10') },
-          uInk: { value: null }, uInkRect: { value: new Vector4(-12, -7, 24, 14) }, uInkAmt: { value: 0 }, uMats: { value: 0 }, uKind: { value: 0 }, uEdgeCol: { value: new Color('#7C5B33') }, uGloss: { value: 1 }, uFloorH: { value: 0.26 }, uHalf: { value: 1.2 },
+          uNear: { value: new Color('#F8F9FB') }, uFar: { value: new Color('#E6E8ED') },
+          uMats: { value: 0 }, uKind: { value: 0 }, uEdgeCol: { value: new Color('#7C5B33') }, uGloss: { value: 1 }, uFloorH: { value: 0.26 }, uHalf: { value: 1.2 },
           uTPos: { value: Array.from({ length: N }, () => new Vector2()) },
           uTCol: { value: Array.from({ length: N }, () => new Color('#8C929C')) },
           uTH: { value: new Array(N).fill(2.7) }, uTGap: { value: new Array(N).fill(0.045) },

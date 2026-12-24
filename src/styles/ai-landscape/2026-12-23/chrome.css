@@ -20,7 +20,7 @@
 @media (min-width: 900px) {
   .ail-gl .ail-nav { position: absolute; right: clamp(8px, .8vw, 20px); top: 50%; translate: 0 -50%; font: italic 400 clamp(17px, .95vw, 23px)/1 var(--ail-serif); }
   .ail-gl .ail-nav ol { display: block; padding: 0; }
-  .ail-gl .ail-nav a { display: flex; justify-content: flex-end; gap: 12px; min-height: clamp(28px, 3.7svh, 46px); padding: 0 6px; }
+  .ail-gl .ail-nav a { display: flex; justify-content: flex-end; gap: 12px; width: clamp(42px, 2.9vw, 70px); min-height: clamp(28px, 3.7svh, 46px); padding: 0 6px; }      /* (only the marks catch the mouse: the names hang out over the scene, which has things to press there) */
   .ail-gl .ail-nav a span { opacity: 0; translate: 6px 0; transition: opacity 220ms, translate 220ms var(--ail-ease); white-space: nowrap; pointer-events: none; padding: .26em .55em .34em .5em; background: #FBF5E6; color: #1B1713; box-shadow: 0 .2em .7em -.2em rgba(26, 15, 8, .4); }      /* strips of the title's paper: they come out over the scene's own words */
   .ail-gl .ail-nav i { flex: none; width: clamp(16px, 1vw, 24px); height: 2px; border-radius: 2px; background: currentColor; opacity: .55; transition: width 300ms var(--ail-ease), opacity 200ms; }
   .ail-gl .ail-nav img { flex: none; width: clamp(22px, 1.25vw, 31px); height: clamp(22px, 1.25vw, 31px); padding: 3px; opacity: .92; transition: scale 300ms var(--ail-ease), opacity 200ms; }

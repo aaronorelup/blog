@@ -130,29 +130,6 @@ export function createTextures(ctx) {
       return finish(new CanvasTexture(c));
     },
 
-    // A word in the display face as an ink mask, cropped tight. Returns { texture, aspect }.
-    title(text, px = 420) {
-      const [m, mg] = canvas(8, 8);
-      mg.font = `400 ${px}px ${DISPLAY}`;
-      const box = mg.measureText(text);
-      const w = Math.ceil(box.actualBoundingBoxLeft + box.actualBoundingBoxRight) + 8;
-      const h = Math.ceil(box.actualBoundingBoxAscent + box.actualBoundingBoxDescent) + 8;
-      const scale = Math.min(1, 4096 / w);
-      const [c, g] = canvas(Math.ceil(w * scale), Math.ceil(h * scale));
-      g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
-      g.scale(scale, scale);
-      g.font = `400 ${px}px ${DISPLAY}`; g.fillStyle = '#fff';
-      g.fillText(text, box.actualBoundingBoxLeft + 4, box.actualBoundingBoxAscent + 4);
-      m.width = 1;
-      return { texture: finish(new CanvasTexture(c), false), aspect: c.width / c.height };
-    },
-
-    // A square canvas to draw on, as a colour texture: { g, texture }. Set texture.needsUpdate after drawing.
-    sheet(size = 256) {
-      const [c, g] = canvas(size, size);
-      return { g, texture: finish(new CanvasTexture(c)) };
-    },
-
     // A paper label with one short line of type on it, `h` tall, so it reads in a pale room and in a dark one.
     label(text, h = 0.2) {
       const key = `label:${text}`, px = 72, tall = 100;
@@ -170,25 +147,6 @@ export function createTextures(ctx) {
       const mesh = new Mesh(new PlaneGeometry((h * map.image.width) / tall, h), ctx.mats.paper(map, { side: 0, blended: true, self: true }));
       mesh.renderOrder = 6;
       return mesh;
-    },
-
-    // A lamp as the page draws it in HTML: a paper disc with an ink ring. yes a filled disc, partial its left half,
-    // no a short dash, unknown a dotted ring. One ink for every company (colour is never a state).
-    lamp(value) {
-      const key = `lamp:${value}`;
-      if (cache.has(key)) return cache.get(key);
-      const [c, g] = canvas(96, 96);
-      g.fillStyle = '#F8F9FB'; g.beginPath(); g.arc(48, 48, 44, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#0C0D10'; g.fillStyle = '#0C0D10'; g.lineWidth = 7;
-      if (value === 'unknown') g.setLineDash([5, 9]);
-      g.beginPath(); g.arc(48, 48, 39, 0, Math.PI * 2); g.stroke();
-      g.setLineDash([]);
-      if (value === 'yes') { g.beginPath(); g.arc(48, 48, 39, 0, Math.PI * 2); g.fill(); }
-      if (value === 'partial') { g.beginPath(); g.arc(48, 48, 39, Math.PI / 2, Math.PI * 1.5); g.fill(); }
-      if (value === 'no') g.fillRect(30, 44, 36, 8);
-      const t = finish(new CanvasTexture(c));
-      cache.set(key, t);
-      return t;
     },
 
     // A soft-edged block as an ink mask: a flat's shadow on the wall behind it, a contact shadow under a cut-out.

@@ -1,5 +1,4 @@
-// A world: the paper theatre behind one stack (SPEC 4.1, 4.4). The plate on a curved wall with its
-// words printed on it (scene/print.js onWall), cut-out props at three depths, a foreground edge and dust. Everything
+// A world: the paper theatre behind one stack (SPEC 4.1, 4.4). The plate on a curved wall, cut-out props at three depths, a foreground edge and dust. Everything
 // here is drawn only inside the iris, which opens from the stack: the grey studio is simply still there outside.
 // One generic scene for all five: a world is this plus its configuration (worlds/<id>.js) and its pictures.
 import { BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, Group, Mesh, PlaneGeometry, Points, Vector3 } from 'three';
@@ -54,23 +53,6 @@ export function createWorlds(ctx) {
       if (!tex || !inst.group.parent) return;
       wall.material.uniforms.uMap.value = tex; wall.visible = true;
     });
-
-    // a piece drawn in code that hangs flat on the curved wall, placed by the world's file (sign)
-    if (cfg.sign) {
-      const s = cfg.sign;
-      const mesh = new Mesh(new PlaneGeometry(s.w, s.h), mats.paper(textures[s.draw](), { side: 1, blended: true }));
-      mesh.position.set(s.x, s.y, WALL.radius - WALL.behind - Math.sqrt(WALL.radius * WALL.radius - s.x * s.x) + 0.18);
-      mesh.rotation.y = -Math.asin(s.x / WALL.radius);
-      mesh.renderOrder = -7.5;
-      group.add(mesh);
-      inst.parts.sign = mesh;
-    }
-    // a line painted on the floor itself, across the room (stripe)
-    if (cfg.stripe) {
-      const mesh = new Mesh(new PlaneGeometry(70, cfg.stripe.w), mats.paper(null, { side: 1, plain: true, tint: cfg.stripe.colour, depthTest: false }));
-      mesh.rotation.x = -Math.PI / 2; mesh.position.set(0, 0.02, cfg.stripe.z); mesh.renderOrder = -6.8;
-      group.add(mesh);
-    }
 
     // props: flat cut-outs parallel to the screen at their depths, like a paper theatre. The far ones fade a little.
     // One that stands on the ground gets a soft contact shadow, and the foreground piece fades toward its quad's edge
@@ -131,7 +113,6 @@ export function createWorlds(ctx) {
 
     inst.dispose = () => {
       group.traverse((o) => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.dispose(); } });
-      (inst.printed || []).forEach((p) => p.texture.dispose());
       if (inst.parts.portraitTex) inst.parts.portraitTex.dispose();
       scene.remove(group);
       urls.forEach((u) => textures.release(u));

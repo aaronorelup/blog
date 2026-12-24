@@ -42,15 +42,14 @@ export function defaults(id) {
     id,
     brandMode: 'full',
     theme: { chrome: 'light', ground: HOUSE.paper, ink: HOUSE.ink, glass: own.glass, rim: own.rim, glow: own.glow, line: HOUSE.ink2, prism: own.prism || null },
-    hour: { lamp: [-0.34, 0.8, -0.5], warmth: 0 },
+    hour: { lamp: [-0.34, 0.8, -0.5] },
     marks: { lid: mark(id, lid), of, plate: 'white', clear },
     art: artOf(id),
     alt: { plate: 'A paper stage set for this company.', hero: 'The character of its personal agent, as a paper cut-out.', portrait: 'A framed cut-paper portrait.', person: null },
-    character: { kind: 'sprite', floor: 3, size: 1.1 },
+    character: { kind: 'sprite', size: 1.1 },
     backdrop: { y: -3.8, turn: 0 },
     props: [{ file: 1, z: -9, x: 11, y: 2.2, w: 2.4 }, { file: 2, z: -6, x: -4.3, y: 1.5, w: 1.8 }, { file: 3, z: -3.5, x: 7.5, y: 0.9, w: 2.6 }],
     fore: { z: 3.2, x: 3.2, y: 0.12, w: 5 },
     dust: own.glow,
-    wall: { name: [14, 22, 40, 42], line: [14, 44, 38, 62] },      // where the room's picture carries the name and the line, in percent of it
   };
 }

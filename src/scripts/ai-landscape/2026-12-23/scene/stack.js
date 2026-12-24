@@ -1,7 +1,7 @@
 // One stack: nine floors of cast glass, each in one of the five states of SPEC 3.4, that pulls apart from the
 // top. The same tower is used for the five companies, the neutral specimen and any product behind a door.
 // Sections set the plain fields (open, dim, lift, floors[i].lit ...) every frame. row.js resets them first.
-import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LineDashedMaterial, LineSegments, Mesh, Shape, SphereGeometry, Vector3 } from 'three';
+import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LineDashedMaterial, LineSegments, Mesh, Shape, SphereGeometry } from 'three';
 import { lerp, smooth } from '../core/clock.js';
 
 export const FLOOR = { n: 9, w: 2.4, h: 0.26, r: 0.28, gap0: 0.045, gap1: 0.36 };
@@ -66,7 +66,6 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
   const group = new Group();
   group.position.set(x, 0, z);
   const tower = { id, x, z, group, owner, floors: [], open: 0, spread: 0, dim: 0, show: 1, lift: 0, side: 0, shift: 0, tell: 0, height: CLOSED, night: 0 };
-  const v = new Vector3();
 
   for (let i = 0; i < FLOOR.n; i++) {
     const mat = ctx.mats.glass(owner, { halfH: FLOOR.h / 2 });
@@ -114,7 +113,6 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
   const edged = (o) => { const n = parseInt(o.glass.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 200 ? 0.7 : 0; };
   tower.edge = edged(owner);
   tower.setOwner = (o) => { tower.owner = o; tower.edge = edged(o); tower.floors.forEach((f) => ctx.mats.setOwner(f.mat, o)); };
-  tower.setInk = (hex) => tower.floors.forEach((f) => f.line.material.color.set(hex));
 
   // Floor heights from `open`: the top floors start first, 0.09 apart. `spread` 0..1 stands the closed stack
   // semi-open (every gap 0.16, 3.6 units tall) for the level rows that compare floor by floor.
@@ -179,21 +177,6 @@ export function createTower(ctx, { id, x = 0, z = 0, owner, cells, ownerOf, ink 
     }
   };
 
-  // The world position of floor i: its centre, or `sx` half-widths to the side (1 right, -1 left).
-  tower.point = (i, sx = 0, out = new Vector3()) => out.set(tower.x + tower.shift + sx * FLOOR.w / 2, tower.floors[i].y + tower.lift, tower.z);
-  tower.topPoint = (out = new Vector3(), above = 0) => out.set(tower.x + tower.shift, tower.height + tower.lift + above, tower.z);
-  // Where a leader line leaves floor i on screen: the furthest of its corners on that side, at its centre height.
-  tower.anchor = (i, side, project) => {
-    const f = tower.floors[i];
-    const y = f.y + tower.lift;
-    const x = tower.x + tower.shift + f.mesh.position.x;            // a floor that has slid out takes its label with it
-    let best = -Infinity;
-    for (const [cx, cz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-      const p = project(v.set(x + cx * FLOOR.w / 2, y, tower.z + cz * FLOOR.w / 2));
-      best = Math.max(best, side * p.x);
-    }
-    return { x: side * best, y: project(v.set(x, y, tower.z)).y };
-  };
   tower.reset = () => { tower.open = 0; tower.spread = 0; tower.dim = 0; tower.show = 1; tower.lift = 0; tower.side = 0; tower.shift = 0; tower.tell = 0; };
   tower.dispose = () => {
     tower.floors.forEach((f) => { f.mat.dispose(); f.line.material.dispose(); f.guests.forEach((g) => g.material.dispose()); });

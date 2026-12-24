@@ -6,8 +6,8 @@ import { COMMON } from './shaders.js';
 // in one piece (stripes there read as a second hatch), and is mirrored faintly in the polish, in one piece too.
 export const groundFrag = /* glsl */ `${COMMON}
 #define N_T 8
-uniform vec3 uNear; uniform vec3 uFar; uniform vec3 uInkColor; uniform vec3 uLight; uniform vec3 uWorld;
-uniform sampler2D uInk; uniform vec4 uInkRect; uniform float uInkAmt; uniform float uFloorH; uniform float uHalf;
+uniform vec3 uNear; uniform vec3 uFar; uniform vec3 uLight; uniform vec3 uWorld;
+uniform float uFloorH; uniform float uHalf;
 uniform vec2 uTPos[N_T]; uniform vec3 uTCol[N_T]; uniform float uTH[N_T]; uniform float uTGap[N_T];
 uniform float uTAmt[N_T]; uniform float uTIn[N_T];
 uniform float uMats; uniform float uKind; uniform vec3 uEdgeCol; uniform float uGloss;      // tatami: how much of it shows, its cloth edges. How well the floor mirrors
@@ -90,15 +90,9 @@ void main() {
   }
   vec3 day = base * lit;
   day = mix(day, refl / max(reflA, 1e-3), clamp(reflA, 0.0, 1.0) * F);
-  vec2 uv = (P - uInkRect.xy) / uInkRect.zw;
-  float ink = 0.0;
-  if (uInkAmt > 0.0 && uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) ink = texture2D(uInk, uv, -0.8).r * (1.0 - ib.x);
-  day = mix(day, uInkColor * (lit * 0.6 + 0.4), ink * uInkAmt);
-  float n = darkAt(vW);
-  vec3 night = vec3(0.0030, 0.0036, 0.0050) + glowAt(vW) * (base * 0.75 + 0.05) + refl * F * 0.4 * (0.2 + dot(glowAt(vW), vec3(0.4)));
-  float nh = nightAt() * (1.0 - n);
+  float nh = nightAt();
   if (nh > 0.0) { vec3 g = glowAt(vW), d = mix(base, day, 0.45); day = mix(day, mix(vec3(dot(d, vec3(0.3, 0.55, 0.15))), d, smoothstep(0.2, 1.0, deep) * 0.7 + 0.3) * MOON * 1.5 * deep + d * (g * mix(0.2, 1.15, deep) + pane + hearth) + refl * F * (0.3 + dot(g, vec3(0.35))), nh); }
-  vec3 col = mix(day, night, n) + uIrisTint * ib.y * 1.5;
+  vec3 col = day + uIrisTint * ib.y * 1.5;
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
   // a grain of noise so the long studio gradient never bands
@@ -113,8 +107,6 @@ void main() {
   vec2 ib = irisAt();
   vec3 col = mix(mix(uFar, uTop, smoothstep(0.0, 26.0, vW.y)), uWorld * 0.985, ib.x);
   col *= 1.0 + (ign(gl_FragCoord.xy) - 0.5) * 0.03;
-  float n = darkAt(vW);
-  col = mix(col, vec3(0.0030, 0.0036, 0.0050) + glowAt(vW) * col * 0.5, n);
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;

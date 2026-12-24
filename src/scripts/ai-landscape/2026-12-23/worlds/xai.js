@@ -9,7 +9,7 @@ export default {
   id: 'xai',
   brandMode: 'full',                       // or 'marks-only': glass, glow and line go house grey (SPEC 10)
   theme: { chrome: 'light', ground: '#F9F8F6', ink: '#0A0A0A', glass: '#0A0A0A', rim: '#FFFFFF', glow: '#FFFFFF', line: '#E04A26' },
-  hour: { lamp: [0.5, 0.35, 0.8], warmth: 0.15 },              // low, hard dawn light from the upper right, as in the mirrored plate
+  hour: { lamp: [0.5, 0.35, 0.8] },              // low, hard dawn light from the upper right, as in the mirrored plate
   marks: { lid: mark('xai', 'grok-mark'), of: 'brand', plate: 'white', clear: 0.5 },
   art: artOf('xai'),
   alt: {
@@ -18,7 +18,7 @@ export default {
     portrait: 'Cut-paper illustration of Elon Musk',
     person: 'Elon Musk',                                        // the gallery label under the frame: the name only
   },
-  character: { kind: 'orb3d', floor: 3, size: 1.0 },            // a real sphere whose eyes follow the pointer
+  character: { kind: 'orb3d', size: 1.0 },            // a real sphere whose eyes follow the pointer
   // hung low and mirrored, turned so the black stack and the black sphere stand against the pale wall and the
   // coloured discs. The gantry and the rocket stand right of the stack, behind the callouts, never behind the stack
   backdrop: { y: -6.15, turn: -0.17, full: true, flip: true },
@@ -36,5 +36,4 @@ export default {
   ],
   fore: null,
   dust: '#FFFFFF',
-  wall: { name: [69, 25.5, 81, 37.5], line: [69.2, 38.5, 81.2, 53] },
 };

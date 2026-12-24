@@ -3,18 +3,17 @@
 // every material shares, so a world opens out of the studio with no render target (SPEC 4.4).
 // materials.js owns the uniforms these read.
 
-// Shared by every fragment shader: the iris, lights out, and a dither for soft edges on opaque things.
+// Shared by every fragment shader: the iris, the light of lamps, and a dither for soft edges on opaque things.
 export const COMMON = /* glsl */ `
 uniform vec4 uIris;      // xy centre in buffer pixels, z radius (0 closed, 9 and over fully open), w 1 / half the buffer height
 uniform vec3 uIrisTint;  // the world's colour: the bright band at the iris edge
 uniform float uTime;
-uniform vec4 uDark;      // x lights-out sweep 0..1, y world x of the room, z glow radius, w glow amount
+uniform vec2 uGlow;      // x radius, y amount
 uniform vec3 uGlowPos;
 uniform vec3 uGlowCol;
 uniform vec4 uLantP[3];  // the lanterns of the house: where each hangs, and how far its light reaches
 uniform vec3 uLantC[3];  // their light
-uniform float uNight;    // how far into the evening the house is, 0..1. A room behind the iris keeps its own hour (uRoomLit 1)
-uniform float uRoomLit;
+uniform float uNight;    // how far into the evening the house is, 0..1. A room behind the iris keeps its own hour
 uniform float uLamp;     // 0: the glow blooms from its point with a long tail. 1: a lamp's pool, even inside, with an edge
 float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 float vnoise(vec2 p) {
@@ -42,19 +41,17 @@ float irisKeep(float side, out float band) {
   band = side > 0.0 ? ib.y : 0.0;
   return side > 0.0 ? ib.x : 1.0 - ib.x;
 }
-// lights out: a falloff that sweeps the room from left to right, then colour blooming from one point, or (uLamp) one
-// pool of light with an edge: even across, a soft rim a third of its radius wide, and a tenth of the bloom past it
-float darkAt(vec3 w) { return uDark.x <= 0.0 ? 0.0 : smoothstep(0.0, 1.0, (uDark.x * 84.0 - (clamp(w.x - uDark.y, -34.0, 42.0) + 34.0)) / 8.0); }
+// colour blooming from one point, or (uLamp) one pool of light with an edge: even across, a soft rim a third of its radius wide, and a tenth of the bloom past it
 vec3 glowAt(vec3 w) {
-  float r = max(uDark.z, 0.001), d = distance(w, uGlowPos);
+  float r = max(uGlow.x, 0.001), d = distance(w, uGlowPos);
   float bloom = 1.0 / (1.0 + (d * d) / (r * r) * 2.0);
   float pool = (1.0 - smoothstep(r * 0.8, r * 1.12, d)) * (1.0 - 0.16 * (d * d) / (r * r)) + 0.1 * bloom;
-  vec3 lit = uGlowCol * uDark.w * mix(bloom, pool, uLamp);
+  vec3 lit = uGlowCol * uGlow.y * mix(bloom, pool, uLamp);
   for (int i = 0; i < 3; i++) { vec3 o = w - uLantP[i].xyz; lit += uLantC[i] / (1.0 + 2.0 * dot(o, o) / max(uLantP[i].w * uLantP[i].w, 0.001)); }
   return lit;
 }
 // the house by lamplight: a little blue from the moon, and whatever the lanterns reach
-float nightAt() { return uNight <= 0.0 ? 0.0 : uNight * (1.0 - irisAt().x * uRoomLit); }
+float nightAt() { return uNight <= 0.0 ? 0.0 : uNight * (1.0 - irisAt().x); }
 const vec3 MOON = vec3(0.23, 0.25, 0.37);
 vec3 floorLit(vec3 base, vec3 w, float n) { return mix(base, base * (MOON * 1.5 + glowAt(w) * 1.15), n); }
 `;
@@ -134,16 +131,7 @@ void main() {
   col = mix(col, milk * mix(0.84, 1.0, wrap) + chamfer * 0.05, uFrost);
   a = mix(a, 0.97, uFrost);
 
-  float n = darkAt(vW);
-  if (n > 0.0) {
-    vec3 g = glowAt(vW);
-    // in the dark a stack is its rim and whatever the room's colour catches on it. A frosted floor glows through
-    vec3 night = base * 0.05 + uRim * (fres * fres * 0.35 + chamfer * 0.55 + pow(e, 8.0) * 0.16) * (1.0 - top * 0.8) + g * (0.03 + 0.08 * top + fres * 0.25);
-    night = mix(night, uGlowCol * uDark.w * 0.85 + vec3(0.04), uFrost * 0.85);
-    col = mix(col, night, n);
-    a = mix(a, max(a, 0.92), n);
-  }
-  float nh = nightAt() * (1.0 - n);
+  float nh = nightAt();
   if (nh > 0.0) {
     // by lamplight glass glows from inside where the light falls, and its edges catch the lanterns
     vec3 g = glowAt(vW), warm = vec3(1.0, 0.78, 0.46);
@@ -153,18 +141,17 @@ void main() {
   // a request passing through lights the floor. Dimmed floors fade toward the paper behind them
   col = mix(col, uHot, uPulse * 0.75);
   a = mix(a, 1.0, uPulse * 0.7);
-  col = mix(col, mix(uPaper * 0.97 * mix(vec3(1.0), MOON + glowAt(vW) * 0.5, nh), uPaper * 1.6 + 0.02, n), uDim * 0.9);
+  col = mix(col, uPaper * 0.97 * mix(vec3(1.0), MOON + glowAt(vW) * 0.5, nh), uDim * 0.9);
   a *= mix(1.0, 0.5, uDim);
   col += uIrisTint * band * 1.5;
   gl_FragColor = vec4(col, a * keep);
   #include <colorspace_fragment>
 }`;
 
-// Solid things inside the glass: model cores, lamps. uHatch 1 hatches it (announced). uFade under 1 makes it a
-// ghost seen through frosted glass (the material is then blended and drawn over the floor).
+// Solid things inside the glass: model cores, lamps. uHatch 1 hatches it (announced).
 export const coreFrag = /* glsl */ `${COMMON}
 uniform vec3 uColor; uniform vec3 uRim; uniform vec3 uLight;
-uniform float uActive; uniform float uShow; uniform float uSide; uniform float uHatch; uniform float uFade;
+uniform float uActive; uniform float uShow; uniform float uSide; uniform float uHatch;
 varying vec3 vN; varying vec3 vW; varying vec3 vO;
 void main() {
   float band;
@@ -179,16 +166,13 @@ void main() {
   if (uHatch > 0.5 && s > 0.5) col = mix(col, vec3(0.93), 0.82);
   vec3 hot = mix(uColor, uRim, 0.3) * 1.25 + 0.08;
   col = mix(col, hot, uActive);
-  float n = darkAt(vW);
-  vec3 night = uColor * (0.3 + uActive * 1.5) + uRim * fres * (0.5 + uActive) + vec3(0.02);
-  col = mix(col, night, n);
-  float nh = nightAt() * (1.0 - n);
+  float nh = nightAt();
   if (nh > 0.0) col = mix(col, col * (MOON * 1.3 + glowAt(vW)) + uColor * uActive * 0.8, nh);
-  gl_FragColor = vec4(col, uFade * min(1.0, keep * 1.5));
+  gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
 
-// Paper: the plate, the portrait, props and cut-out characters. Unlit, and darkened only by lights out.
+// Paper: the plate, the portrait, props and cut-out characters. Unlit, and darkened only by the evening (uSelf: a mark's plate keeps its own light).
 // uMode 1 reads the texture as an ink mask (titles, glyphs) and prints it in uTint. uMode 2 is plain paper in
 // uTint with 3 percent grain and no texture. uTorn tears the upright edges (x: depth in uv) or the top edge (y).
 // uEdge darkens plain paper beside and behind a plate that hangs in front of it (x0, x1, width, in uv).
@@ -223,9 +207,7 @@ void main() {
     a *= keep; if (a < 0.004) discard;
   }
   col = mix(col, uGround, uFade);
-  float n = darkAt(vW);
-  if (n > 0.0 && uSelf < 0.5) col = mix(col, col * (vec3(0.03, 0.034, 0.044) + glowAt(vW) * 1.05), n);      // uSelf: a mark's plate keeps its own light
-  if (uSelf < 0.5) { float nh = nightAt() * (1.0 - n); if (nh > 0.0) col = mix(col, col * (MOON * 1.5 + glowAt(vW) * 0.95), nh); }
+  if (uSelf < 0.5) { float nh = nightAt(); if (nh > 0.0) col = mix(col, col * (MOON * 1.5 + glowAt(vW) * 0.95), nh); }
   col += uIrisTint * band * 1.5;
   gl_FragColor = vec4(col, a);
   #include <colorspace_fragment>
@@ -272,9 +254,6 @@ void main() {
   float strip = (1.0 - smoothstep(0.0, 0.07, abs(R.y - 0.5 + R.x * 0.25))) * smoothstep(0.1, 0.7, -R.x) * 0.2 * clear;
   vec3 col = uBody + vec3(1.0) * (key * 0.9 + soft + strip + fres * 0.34);
   col = mix(col, vec3(0.97), clamp(eyes, 0.0, 1.0));
-  float dk = darkAt(vW);
-  vec3 night = vec3(0.004) + vec3(1.0) * fres * 0.85 + glowAt(vW) * (0.02 + fres * 0.5) + vec3(0.97) * clamp(eyes, 0.0, 1.0);
-  col = mix(col, night, dk);
   gl_FragColor = vec4(col + uIrisTint * band, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -300,6 +279,6 @@ void main() {
   float d = length(gl_PointCoord - 0.5);
   float a = smoothstep(0.5, 0.0, d);
   float keep = uSide < 0.0 ? 1.0 - irisAt().x : irisAt().x;      // a world's motes inside the iris, the studio's outside
-  gl_FragColor = vec4(uColor, a * a * vA * uOpacity * keep * (1.0 - uDark.x * 0.6));
+  gl_FragColor = vec4(uColor, a * a * vA * uOpacity * keep);
   #include <colorspace_fragment>
 }`;

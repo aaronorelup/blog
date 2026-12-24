@@ -31,7 +31,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   kit.file('kite-4').then((t) => { if (!t || !live) return; put(tail, t); put(face, kit.cut(t, (r, g, b, u, v) => ((v > 0.226 && v < 0.331) || (v > 0.378 && v < 0.456) ? dark(r, g, b) : 0))); });
 
   // its string, held by the figure
-  const line = ctx.createThread({ color: '#2A2622', radius: phone ? 0.016 : 0.011, head: false });
+  const line = ctx.createThread({ color: '#2A2622', radius: phone ? 0.016 : 0.011 });
   line.points = Array.from({ length: 21 }, () => new Vector3());
   const bits = kit.bits(['#F5C21B', '#1B1713', '#FFFFFF', '#E2A60C'], 22);
 

@@ -25,7 +25,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   let live = true;
   const load = (mesh, name) => kit.file(name).then((map) => { if (live) mesh.material.uniforms.uMap.value = map; });
 
-  const foot = new Vector3(), mid = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3();
+  const foot = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3();
   const chest = kit.piece(null, { order: 6, pivot: [0.5, 0.955] }), shade = kit.shade('#000000');
   load(chest, 'chest-1');
   // an open drawer in two parts, so what rises out of it comes from between them: its inside and its front
@@ -58,7 +58,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const bits = kit.bits(['#F4B400', '#DB4437', '#4285F4', '#0F9D58', '#FFF3D6'], 30, 9);
 
   const spot = { box: new Vector3(), reel: new Vector3(), from: new Vector3() };
-  const place = () => { kit.ground(L.foot[0], L.foot[1], foot); mid.copy(foot).addScaledVector(kit.pose.u, H * 0.955); kit.at(...L.box, L.depth, spot.box); kit.at(...L.reel, L.depth, spot.reel); kit.at(...L.from, L.depth - 1.5, spot.from); };
+  const place = () => { kit.ground(L.foot[0], L.foot[1], foot); kit.at(...L.box, L.depth, spot.box); kit.at(...L.reel, L.depth, spot.reel); kit.at(...L.from, L.depth - 1.5, spot.from); };
   place();
   const spotAt = (py, out) => out.copy(foot).addScaledVector(kit.pose.u, (CHEST[1] * 0.955 - py) * px);      // a height in the picture of the chest
 

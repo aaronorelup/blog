@@ -14,7 +14,7 @@ export default {
   brandMode: 'full',                       // or 'marks-only': glass, glow and line go house grey, the rest stays
   theme: { chrome: 'dark', ground: '#101115', ink: '#F8F9FA', glass: '#378AFF', rim: '#FFFFFF', glow: '#378AFF', line: '#378AFF',
     prism: ['#E0C027', '#D55F74', '#378AFF', '#29B585'] },     // the four brand colours, blended through the glass
-  hour: { lamp: [0.15, 0.9, -0.3], warmth: 0 },                // lantern light from overhead, a little behind
+  hour: { lamp: [0.15, 0.9, -0.3] },                // lantern light from overhead, a little behind
   // the G in full colour on a white plate. The file carries its own clear space of one G width
   marks: { lid: mark('google', 'google-g'), icon: mark('google', 'google-g-small'), of: 'name', plate: 'white', clear: 'own' },
   art: artOf('google'),
@@ -26,7 +26,7 @@ export default {
   },
   // no router floor to stand on: the star floats at floor 1, a little smaller there so it clears the chrome. `out`: it
   // stands that much further from its stack on a longer ledge, one plate width clear of the G plate (never a pair with it)
-  character: { kind: 'sprite', floor: 1, size: 0.9, perch: 0.78, out: 0.42 },
+  character: { kind: 'sprite', size: 0.9 },
   // hung mirrored: the plain grey flat stands left, for the words, and the lanterns and the wall of drawers behind the stack
   backdrop: { y: -4.45, turn: -0.17, flip: true },
   portrait: { x: -6.2, y: 7.05, z: -20.2, h: 3.8, turn: 0.15, frame: '#6B4A2E' },
@@ -44,5 +44,4 @@ export default {
   ],
   fore: { z: 5.6, x: 2.36, y: 0.35, w: 3.3 },                  // four footlights at the front edge, right of the stack: close enough that their feet are below the frame
   dust: '#F8F9FA',
-  wall: { name: [29.6, 36.5, 42, 48], line: [29.8, 49, 41.5, 71] },
 };

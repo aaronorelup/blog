@@ -10,7 +10,7 @@ export default {
   id: 'anthropic',
   brandMode: 'full',                       // or 'marks-only': glass, glow and line go house grey (SPEC 10)
   theme: { chrome: 'light', ground: '#E8DDCC', ink: '#141413', glass: '#D97757', rim: '#F0EEE6', glow: '#D97757', line: '#D97757' },
-  hour: { lamp: [-0.6, 0.62, -0.36], warmth: 0.6 },            // afternoon: a low warm lamp from the upper left
+  hour: { lamp: [-0.6, 0.62, -0.36] },            // afternoon: a low warm lamp from the upper left
   marks: { of: 'brand', plate: 'white', clear: 0.5 },          // clear space of half the mark's height, never recoloured
   art: artOf('anthropic'),
   alt: {
@@ -19,7 +19,7 @@ export default {
     portrait: 'Cut-paper illustration of Dario Amodei',
     person: 'Dario Amodei',                                     // the gallery label under the frame: the name only
   },
-  character: { kind: 'sprite', floor: 3, size: 1.15, sink: 0.085 },      // sink: its picture has a wide empty foot
+  character: { kind: 'sprite', size: 1.15, sink: 0.085 },      // sink: its picture has a wide empty foot
   backdrop: { y: -3.45, turn: -0.1 },                           // the room's own floor line meets the ground, the plain wall stands left
   props: [
     { file: 2, z: 0, x: -5, y: 0.42, w: 2.0 },                  // prop-2: a plug on its cord, lying on the open floor at the left, clear of the names and the team
@@ -39,5 +39,4 @@ export default {
     (rig, at) => rig.orbit(-18, 18.6, 6.4, [at + 0.2, 2.7, 0], { cx: 0.5, fit: 17 }),
     (rig, at) => rig.orbit(28, 17, 2.6, [at + 1.1, 2.55, 0], { cx: 0.59, fit: 15.1 }),
   ],
-  wall: { name: [16.5, 41, 42, 59], line: [16.8, 61.5, 40.5, 79] },
 };

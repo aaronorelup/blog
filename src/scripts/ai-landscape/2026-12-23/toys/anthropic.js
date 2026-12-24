@@ -32,7 +32,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
     g.fillStyle = '#2A1A10'; g.font = '400 118px "Instrument Serif"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, w / 2, 200);
   });
   const tags = SKY.prompt.map((word, k) => {
-    const t = { word, k, in: false, p: 0, hover: 0, back: 0, anchor: new Vector3(), pos: new Vector3(), home: new Vector3(), rig: new Group(), swing: 0 };
+    const t = { word, k, in: false, p: 0, anchor: new Vector3(), pos: new Vector3(), home: new Vector3(), rig: new Group(), swing: 0 };
     t.string = kit.piece(null, { order: 7, plain: true, tint: '#7A5636', pivot: [0.5, 0], parent: t.rig });
     ctx.scene.add(t.rig);
     t.mesh = kit.piece(paper(word), { order: 8 + k * 0.01, pivot: [0.5, 0.19] });       // it turns round its hole
@@ -49,7 +49,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
     kit.file(name).then((map) => { mesh.material.uniforms.uMap.value = map; });
     return mesh;
   });
-  const cord = ctx.createThread({ color: '#2B211A', radius: phone ? 0.03 : 0.024, head: false });
+  const cord = ctx.createThread({ color: '#2B211A', radius: phone ? 0.03 : 0.024 });
   const spark = kit.glow('#FF9A5C', 9), bits = kit.bits(['#D97757', '#F1C27B', '#F7EBD3', '#8FA66B', '#7DA0C4'], 30);
   // paper birds that come once the town stands
   const wing = kit.paper(128, 64, (g) => { g.fillStyle = '#FFFDF6'; g.strokeStyle = 'rgba(90,58,30,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(64, 40); g.lineTo(4, 8); g.lineTo(46, 52); g.lineTo(64, 60); g.lineTo(82, 52); g.lineTo(124, 8); g.closePath(); g.fill(); g.stroke(); });
@@ -88,7 +88,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
   function hand(t, into, still = false) {
     if (t.in === into) return;
     t.in = into; t.spot.label(into ? `Take it out: ${t.word}` : `Hand it over: ${t.word}`);
-    if (still) { t.p = into ? GROW : 0; t.back = 0; }
+    if (still) t.p = into ? GROW : 0;
   }
   const script = kit.script({ first: 0.9, gap: 2.4, next: (still) => { const t = tags.find((q) => !q.in); if (!t) return false; hand(t, true, still); return true; } });
 

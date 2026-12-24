@@ -7,7 +7,7 @@ import { $$ } from '../core/dom.js';
 import { createTouch } from '../core/touch.js';
 import { createWalk } from '../core/walk.js';
 import { FLOOR } from '../scene/stack.js';
-import { HOURS } from '../scene/studio.js';
+import { SUN } from '../scene/studio.js';
 import { world } from '../worlds/index.js';
 
 const OPEN = [0.26, 0.82];                          // screens over which the room opens
@@ -46,8 +46,7 @@ export function create(ctx, el, sec) {
       const end = sec.screens, open = easeIO(span(u, ...OPEN)) * (1 - smooth(span(u, end - (last ? 0.5 : 0.3), end - (last ? 0.24 : 0.02))));
       inst.open = open;
       for (const tw of row.towers) { if (tw !== tower) tw.side = -1; tw.char.from = tw.char.to = 'top'; tw.lid.show = 1; }
-      studio.lamp.set(...HOURS.hero).lerp(lamp.set(...cfg.hour.lamp), open);
-      studio.roomX = x;
+      studio.lamp.set(...SUN).lerp(lamp.set(...cfg.hour.lamp), open);
       tower.lid.show = 1 - smooth(open / 0.08);
       const c = tower.char, down = easeIO(walk.to(0, 0.1, 0.9)), up = u > walk.at[2] ? 1 - easeIO(span(u, end - 0.45, end - 0.1)) : 1;
       c.from = 'top'; c.to = 'front'; c.t = down * up; c.step = 2.7;

@@ -10,7 +10,7 @@ export default {
   id: 'meta',
   brandMode: 'full',                       // or 'marks-only': glass, glow and line go house grey, the rest stays
   theme: { chrome: 'light', ground: '#F1F4F7', ink: '#1C2B33', glass: '#0064D4', rim: '#DBECFF', glow: '#0064D4', line: '#0064D4' },
-  hour: { lamp: [-0.55, 0.6, 0.4], warmth: 0.2 },              // morning sun, low from the front left
+  hour: { lamp: [-0.55, 0.6, 0.4] },              // morning sun, low from the front left
   // the company logo in one ink colour (the file in marks/meta/ and where it came from: its SOURCE.txt).
   // The file's own box is half again as tall as the symbol, so one box height clear on every side leaves close
   // to twice the symbol's height, and the symbol stays over 12 px on a lid in the row
@@ -22,7 +22,7 @@ export default {
     portrait: 'Cut-paper illustration of Mark Zuckerberg',
     person: 'Mark Zuckerberg',
   },
-  character: { kind: 'sprite', floor: 3, size: 1.05 },
+  character: { kind: 'sprite', size: 1.05 },
   backdrop: { y: -4.2, turn: -0.1 },
   // who runs it hangs in the open sky, on the string that held a calendar (a product this page says nothing about)
   portrait: { x: 11.86, y: 6.42, z: -19.28, h: 5, turn: -0.362, frame: '#C9DCEE' },
@@ -37,5 +37,4 @@ export default {
   props: [],
   fore: { z: 1.2, x: 4.5, y: 0.66, w: 4.4 },                    // a bank of cloud with a loop of blue ribbon, standing on the floor beside the stack
   dust: '#FFFFFF',
-  wall: { name: [9, 53, 36, 67.5], line: [9.2, 69, 36.5, 79.5] },
 };
