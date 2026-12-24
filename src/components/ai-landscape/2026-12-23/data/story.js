@@ -79,7 +79,7 @@ export const FLOORS = LAYERS.map((l) => l.name);
 
 // Where the work happens: a session is a sky lantern. A gold string is who can see it
 export const SESSIONS = [
-  [['title', 'A session is *one lantern*.'], ['voice', 'One job, one conversation, one agent working on it. You can have *many in the air at once*.']],
+  [['title', 'A session is *one lantern*.'], ['voice', 'One job, one conversation, and as many agents on it as *your processor’s cores can carry*. You can have many lanterns up at once.']],
   [['title', 'Some burn *at home*.'], ['voice', 'A local session runs on your own computer, with your files and your apps. *Close the lid and it goes out.*']],
   [['title', 'Some fly in *the cloud*.'], ['voice', 'They run on a rented computer far away and keep going while you sleep. But *your own apps are not up there* with them.']],
   [['title', 'Every window shows *different ones*.'], ['voice', 'The desktop app, the browser, the terminal: each lists its own sessions, *not always the others*. A headless one runs with no window at all.']],
@@ -166,4 +166,4 @@ export const PICK = {
   meta: ['A free first try', 'When you are curious and do not want to pay.'],
   xai: ['A team of bots', 'When you want coworkers, or want to know what X is saying.'],
 };
-export const LINKS = { sources: 'Where this comes from', text: 'Read it as plain text', before: 'The November edition' };
+export const LINKS = { home: 'Back to my homepage', sources: 'Sources', text: 'As plain text', before: 'The November edition' };

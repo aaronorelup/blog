@@ -44,7 +44,7 @@ export function create(ctx, el, sec) {
     leave() { walk.leave(); touch.leave(); for (const note of names) note.on = false; if (toy && toy.leave) toy.leave(); },
     update(t, dt, u) {
       walk.update(u);
-      const end = sec.screens, open = easeIO(span(u, ...OPEN)) * (1 - smooth(span(u, end - (last ? 0.5 : 0.3), end - (last ? 0.24 : 0.02))));
+      const end = sec.screens, open = smooth(span(u, ...OPEN)) * (1 - smooth(span(u, end - (last ? 0.5 : 0.3), end - (last ? 0.24 : 0.02))));
       inst.open = open;
       for (const tw of row.towers) { if (tw !== tower) tw.side = -1; tw.char.from = tw.char.to = 'top'; tw.lid.show = 1; }
       studio.lamp.set(...SUN).lerp(lamp.set(...cfg.hour.lamp), open);

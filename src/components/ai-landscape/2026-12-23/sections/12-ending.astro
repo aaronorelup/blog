@@ -4,14 +4,15 @@
 import Stop from '../Stop.astro';
 import { ENDING, LINKS, PICK } from '../data/story.js';
 import { BEFORE, DATE, FIVE } from '../data/view.js';
+// the way home stands first, and larger than the others
 const ways = [
+  [LINKS.home, '/'],
   [LINKS.sources, `/ai-landscape/${DATE}/sources/`],
   [LINKS.text, '#ail-main', true],
   [LINKS.before, `/ai-landscape/${BEFORE}/`],
-  ['Back to the blog', '/'],
 ];
 ---
-<section id="ending" class="ail-sec ail-bye" data-sec="ending" data-screens="1.5" data-stops="0.72 1.46" data-rail="Which one to open" aria-labelledby="ending-h">
+<section id="ending" class="ail-sec ail-bye" data-sec="ending" data-screens="1.5" data-stops="0.72 1.46" data-slow="-0.3 0.3 1.8" data-rail="Which one to open" aria-labelledby="ending-h">
   <div class="ail-stage">
     <h2 id="ending-h" class="ail-vh">Which one to open</h2>
     <Stop rows={ENDING[0]} as={{ 'data-beat': 's0' }}>
@@ -21,7 +22,7 @@ const ways = [
     </Stop>
     <Stop rows={ENDING[1]} class="ail-bye__last" as={{ 'data-beat': 's1' }} />
     <nav class="ail-ways" data-beat="s1" aria-label="From here">
-      {ways.map(([name, href, text]) => <a href={href} data-ail-text={text ? '' : undefined}>{name}</a>)}
+      {ways.map(([name, href, text]) => <a href={href} class={href === '/' ? 'ail-ways__home' : undefined} data-ail-text={text ? '' : undefined}>{name}</a>)}
     </nav>
   </div>
 </section>
@@ -32,6 +33,9 @@ const ways = [
   .ail-bye .ail-picks i { font-style: normal; color: var(--ail-second); }
   .ail-bye .ail-picks span { display: block; font-style: italic; }
   .ail-bye .ail-ways { display: flex; flex-wrap: wrap; gap: .2em 1.6em; margin-top: 2em; font: 400 clamp(18px, 1.5vw, 23px)/1.3 var(--ail-serif); }
+  .ail-bye .ail-ways::before { content: ''; order: 1; flex: 0 0 100%; }      /* the others start on a line of their own */
+  .ail-bye .ail-ways a { order: 2; }
+  .ail-bye .ail-ways .ail-ways__home { order: 0; font-size: 1.3em; }
   /* in the text version itself there is no other text version to open */
   .ail:not(.ail-gl) .ail-bye .ail-ways a[data-ail-text] { display: none; }
   /* on a desktop the scene draws these on slips of paper on the front of the table. The links lie over them, and only their focus ring is their own */
@@ -45,17 +49,20 @@ const ways = [
     .ail-gl .ail-bye .ail-picks li { position: absolute; inset: 0 0 auto; margin: 0; opacity: 0; transition: opacity 260ms; }
     .ail-gl .ail-bye .ail-picks li.is-now { opacity: 1; }
     .ail-gl .ail-bye .ail-picks i { position: absolute; clip-path: inset(50%); }      /* written on the scroll in the scene */
-    .ail-gl .ail-bye .ail-stage > .ail-stop.ail-bye__last { padding-bottom: 132px; }
+    .ail-gl .ail-bye .ail-stage > .ail-stop.ail-bye__last { padding-bottom: 136px; }
     .ail-gl .ail-bye .ail-ways { position: absolute; inset: auto 0 0; margin: 0; gap: 0 22px; padding: 0 22px max(16px, env(safe-area-inset-bottom)); font-size: 18px; }
     .ail-gl .ail-bye .ail-ways a { display: inline-flex; align-items: center; min-height: 44px; }
+    .ail-gl .ail-bye .ail-ways .ail-ways__home { margin-bottom: 8px; padding: .1em .6em .2em; color: #1B1713; background: #FBF5E6; text-decoration: none; box-shadow: 0 .3em .7em rgb(26 15 8 / .4); rotate: -.6deg; }
   }
   /* an upright tablet has room at its foot: larger words, and the ways out are slips of paper there, in one row where they fit */
   @media (min-width: 600px) and (orientation: portrait) {
-    .ail-gl .ail-bye .ail-ways { position: absolute; inset: auto 0 0; margin: 0; gap: 10px 1.4vw; padding: 0 22px 40px; font-size: clamp(18px, 2.75vw, 27px); }
+    .ail-gl .ail-bye .ail-ways { position: absolute; inset: auto 0 0; align-items: center; margin: 0; gap: 10px 1.4vw; padding: 0 22px 40px; font-size: clamp(18px, 2.75vw, 27px); }
     .ail-gl .ail-bye .ail-ways a {
       display: inline-flex; align-items: center; min-height: 48px; padding: .4em .55em; white-space: nowrap;
       color: #1B1713; background: #FBF5E6; text-decoration: none; box-shadow: 0 .3em .7em rgb(26 15 8 / .4); rotate: -.6deg;
     }
+    .ail-gl .ail-bye .ail-ways::before { content: none; }
+    .ail-gl .ail-bye .ail-ways .ail-ways__home { margin-bottom: 0; }
     .ail-gl .ail-bye .ail-ways a:nth-child(even) { rotate: .5deg; }
     .ail-gl .ail-bye .ail-ways a:hover { color: #B4532A; }
   }

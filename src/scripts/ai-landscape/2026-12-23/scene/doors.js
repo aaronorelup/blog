@@ -2,7 +2,7 @@
 // changes, and they slide open on the next one. By day the sun is on them, at night the light is behind them.
 //   ctx.doors.k = 1     shut (a section sets it every frame: its first and last fifth of a screen, core/walk.js does it)
 import { Group, Mesh, PlaneGeometry } from 'three';
-import { easeIO } from '../core/clock.js';
+import { smooth } from '../core/clock.js';
 
 const Z = 2.2;                                   // how far in front of the camera they run
 
@@ -32,7 +32,7 @@ export function createDoors(ctx) {
       group.visible = on;
       if (!on) return;
       if (!ready) { const [day, night] = ctx.house.screens(); for (const l of leaves) { l.mat.uniforms.uDay.value = day; l.mat.uniforms.uDusk.value = night; } ready = true; }
-      const h = 2 * Z * Math.tan((camera.fov * Math.PI) / 360), w = h * camera.aspect, wide = (w / 2) * 1.02, e = easeIO(doors.k);
+      const h = 2 * Z * Math.tan((camera.fov * Math.PI) / 360), w = h * camera.aspect, wide = (w / 2) * 1.02, e = smooth(doors.k);
       // the camera's own shift of the picture (cx, cy) is undone, so the doors meet in the middle of the window
       group.position.x = (0.5 - ctx.rig.cur.cx) * w; group.position.y = -(0.5 - ctx.rig.cur.cy) * h;
       for (const l of leaves) {

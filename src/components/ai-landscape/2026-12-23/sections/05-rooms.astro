@@ -7,7 +7,7 @@ import { FLOORS, HAS, ROOMS } from '../data/story.js';
 const plans = (c) => c.plans.map((p) => (p.usdPerMonth ? `*${money(p.usdPerMonth)}* ${p.name}` : '*Free*'));
 ---
 {FIVE.map((c) => (
-  <section id={c.id} class="ail-sec ail-world" data-sec="room" data-world={c.id} data-screens="3.1" data-stops="0.95 1.6 2.25" data-slow="700" data-rail={c.brand} aria-labelledby={`${c.id}-h`}>
+  <section id={c.id} class="ail-sec ail-world" data-sec="room" data-world={c.id} data-screens="3.1" data-stops="0.95 1.6 2.25" data-slow="-0.3 0 0.6, 0.26 0.82 1.7" data-rail={c.brand} aria-labelledby={`${c.id}-h`}>
     <div class="ail-stage">
       <h2 id={`${c.id}-h`} class="ail-vh">{c.brand}</h2>
       <Mark provider={c.id} name={c.brand} />
