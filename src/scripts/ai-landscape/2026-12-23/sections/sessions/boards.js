@@ -118,6 +118,7 @@ export function createBoards(s) {
   // The agents, each with a spool of string. One lantern waits for an answer, and one is lost until you pull it back
   function agents(dt) {
     const { f, still } = s;
+    if (!ages[4]) { s.pulled = -1; slipped = 1.4; }                              // back at the stop before: it all starts again
     if (s.answered > 0) s.answered -= dt;
     if (s.pulled >= 0) {
       s.pulled = still ? 3 : s.pulled + dt; s.gone = lost * (1 - easeIO(span(s.pulled, 0.45, 2.1)));

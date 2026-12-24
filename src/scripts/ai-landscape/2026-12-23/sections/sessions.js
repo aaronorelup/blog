@@ -9,13 +9,16 @@ import { createWalk } from '../core/walk.js';
 import { createBoards } from './sessions/boards.js';
 import { createField, createStrings } from './sessions/draw.js';
 import { createLanterns, unlit } from './sessions/lanterns.js';
-import { FORGOT, LOST, START, STOPS, layout } from './sessions/layout.js';
+import { FORGOT, LOST, START, STOPS, WIDE, layout } from './sessions/layout.js';
 import { createSky } from './sessions/sky.js';
 
 export function create(ctx, el, sec) {
   const { rig, row } = ctx, P = ctx.phone, L = layout(P);
-  const cam = (k) => { const [az, r, y, look, more] = L.cams[k]; return rig.orbit(az, r, y, look, more); };
-  const walk = createWalk(ctx, el, sec, L.cams.map((_, k) => ({ cam: () => cam(k), note: { order: 20, night: 1, ...L.notes[k] }, night: 1, set: 'sky' })), {
+  // in a window narrower than WIDE the camera stands further off, and the words with it, so the lanterns stay in the picture and beside the words
+  const back = () => (P ? 1 : Math.max(1, WIDE / ctx.camera.aspect));
+  const cam = (k) => { const [az, r, y, look, more] = L.cams[k]; return rig.orbit(az, r * back(), y, look, more); };
+  const words = (k) => ({ order: 20, night: 1, ...L.notes[k], get depth() { return L.notes[k].depth * back(); } });
+  const walk = createWalk(ctx, el, sec, L.cams.map((_, k) => ({ cam: () => cam(k), note: words(k), night: 1, set: 'sky' })), {
     doors: [true, true], set: 'sky', reach: 0.25,      // the words are out before the lanterns set off across them
     from: () => (P ? cam(0) : rig.orbit(-20, 18, 0.7, [2.0, 2.9, 1], { cx: 0.66, cyd: 0.53 })),
     to: () => (P ? cam(6) : rig.orbit(18, 17, 1.0, [-4.6, 5.2, 2], { cx: 0.36, cyd: 0.54 })),
@@ -67,7 +70,7 @@ export function create(ctx, el, sec) {
     spots.lid.on = i === 1 || (i === 2 && ages[2] > 2);       // from the cloud too: it lights the three at home, the five go on whatever you do
     for (const q of spots.win) q.on = i === 3 && ages[3] > 1;
     spots.lost.on = i === 4 && s.gone > 0.2 && s.pulled < 0;
-    spots.forgot.on = i === 4 && ages[4] > 1.2;
+    spots.forgot.on = i === 4 && ages[4] > 1.2 && s.answered <= 0;
     spots.lead.on = i === 5 && ages[5] > 3 && !s.still;
     spots.start.on = i === 6 && ages[6] > 5.2 && !s.still;
   }
@@ -86,6 +89,17 @@ export function create(ctx, el, sec) {
     right.set(1, 0, 0).applyQuaternion(turn); up.set(0, 1, 0).applyQuaternion(turn); fwd.set(0, 0, 1).applyQuaternion(turn);
   }
 
+  // How far the pointer may swing the camera: at the low stops only so far that it stays above the boards
+  let shape = 0;
+  const swing = [];
+  function above() {
+    if (shape !== ctx.camera.aspect) {
+      shape = ctx.camera.aspect;
+      L.cams.forEach((_, k) => { const { pos, look } = rig.pose(cam(k)); swing[k] = Math.max(0, (pos.y - 0.25) / pos.distanceTo(look)); });
+    }
+    rig.pitch = Math.min(rig.pitch, lerp(swing[s.j], swing[s.j + 1], s.seg));
+  }
+
   // One warm light in the room: it goes where the scene is. At the first and the last stop it goes up with the lantern
   const lx = (k) => (k === 0 ? now[0].x : k === 6 ? now[START].x : L.lights[k][0]);
   const ly = (k) => (k === 0 ? now[0].y - 0.6 : k === 6 ? Math.max(1.2, now[START].y - 0.9) : L.lights[k][1]);
@@ -102,7 +116,7 @@ export function create(ctx, el, sec) {
       walk.update(u);
       group.visible = true;
       for (const tw of row.towers) { tw.show = 0; tw.lid.show = 0; tw.char.show = 0; }
-      clocks(dt);
+      clocks(dt); above();
       sky.update();
       boards.update(dt);
       lanterns.update(dt);

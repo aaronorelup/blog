@@ -3,6 +3,7 @@
 
 export const STOPS = 7;
 export const MANY = 17, START = 17, MORE = 18, ALL = 24;      // lanterns 0 to 16 take part in the story, one is started at the end, the rest are sent up by hand
+export const WIDE = 2.05;                                      // the window the wide layout fits, as wide as this times its height. In a narrower one the camera steps back
 export const LOST = 7, FORGOT = 1;                             // the one Claude's agent loses, and the one that waits for an answer
 export const SEES = [[0, 1, 3], [3, 4, 5], [6, 2]];            // which lanterns each window shows: one is in two of them, one in none
 export const HELD = [[0, 1, 2], [4, 5, 6]];                    // which the two agents hold
