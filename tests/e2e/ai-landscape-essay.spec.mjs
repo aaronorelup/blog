@@ -112,7 +112,8 @@ const faults = () => {
   const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
   for (let t = walk.nextNode(); t; t = walk.nextNode()) {
     const el = t.parentElement;
-    if (!t.textContent.trim() || lit(el) < 0.5) continue;
+    // see-through text is a link that lies over the same words drawn in the scene
+    if (!t.textContent.trim() || lit(el) < 0.5 || getComputedStyle(el).color === 'rgba(0, 0, 0, 0)') continue;
     const range = document.createRange(); range.selectNodeContents(t);
     const box = clip(el), b = box && box.getBoundingClientRect();
     for (const r of range.getClientRects()) {
@@ -145,6 +146,8 @@ for (const [w, h] of [[2400, 1138], [1440, 900], [1280, 720], [1024, 768], [390,
     const bad = [];
     for (const [id, u, k] of await stops(page)) {
       await go(page, id, u, 1500);
+      // the paper doors and the curtain of the show open first, and then the words are written
+      await expect.poll(async () => (await page.evaluate(faults)).includes('no words'), { timeout: 5000, message: `${id} #${k} has its words` }).toBe(false);
       for (const f of await page.evaluate(faults)) bad.push(`${id} #${k}: ${f}`);
     }
     expect(bad).toEqual([]);
