@@ -41,8 +41,10 @@ export function createTextures(ctx) {
     load(url) {
       if (!url) return Promise.resolve(null);
       if (!cache.has(url)) cache.set(url, file(url).catch(() => new Promise((again) => { setTimeout(again, 1200); }).then(() => file(url))).then((t) => new Promise((resolve) => ctx.ahead.picture(() => { ctx.renderer.initTexture(finish(t)); resolve(t); })), () => null));
+      if (tx.asked) tx.asked.push(cache.get(url));
       return cache.get(url);
     },
+    asked: null,                 // a list, while a section is being built: the pictures it asks for (scene/index.js)
     // The picture of a loaded texture, the right way up, to draw on a canvas
     picture(t) {
       if (!t || !t.userData.flipped) return t && t.image;

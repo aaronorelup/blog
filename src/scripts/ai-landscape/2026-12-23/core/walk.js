@@ -48,7 +48,7 @@ export function createWalk(ctx, el, sec, places, { doors = [false, false], from 
       const here = near === 0 && u < at[0] ? u > (early ? at[0] * early : Math.min(at[0] * 0.55, at[0] - Math.min(reach, gap * 0.46))) : Math.abs(at[near] - u) < Math.min(reach, gap * 0.46);
       const i = here ? near : -1;
       walk.fresh = i !== walk.i; walk.i = i;
-      notes.forEach((note, k) => { if (note) note.on = k === i; });
+      for (let k = 0; k < notes.length; k++) if (notes[k]) notes[k].on = k === i;
       for (const x of extra) x.note.on = x.k === i;
       if (walk.fresh) setBeat(el, i < 0 ? '' : `s${i}`);
       if (doors[0]) ctx.doors.k = Math.max(ctx.doors.k, 1 - span(u, 0.04, DOOR));

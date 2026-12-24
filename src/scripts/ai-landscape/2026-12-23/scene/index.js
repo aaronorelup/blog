@@ -84,7 +84,7 @@ export async function mount(boot) {
     let slot = slots.get(sec);
     if (!slot && sec.near) {
       const load = SECTIONS[`../sections/${sec.name}.js`];
-      slot = { ctl: null, gone: false, inside: false };
+      slot = { ctl: null, gone: false, hung: false };
       slots.set(sec, slot);
       // a chunk lost to a deploy reloads the page once. After that the page reads as text, at the reader's place:
       // a section without its module would stand empty (its states are drawn by it), so the text version shows it whole
@@ -94,7 +94,12 @@ export async function mount(boot) {
           ctx.ahead.build(() => {
             if (slot.gone || !live) return;
             ctx.hush();
+            const asked = ctx.textures.asked = [];
             try { slot.ctl = m.create(ctx, sec.el, sec); } catch (err) { console.warn('ai-landscape: a section did not start.', sec.name, err); giveUp(); return; }
+            ctx.textures.asked = null;
+            // its own pictures have to hang before its doors open, for eight seconds at the most
+            const hung = () => { slot.hung = true; };
+            Promise.all(asked).then(hung, hung); setTimeout(hung, 8000);
             if (slot.ctl) slot.ctl.range = [sec.s0, sec.s1];
             ctx.ahead.warm();
           }, () => clock.s > sec.s0 - 0.45 && clock.s < sec.s1 + 0.45);
@@ -154,7 +159,7 @@ export async function mount(boot) {
       active.ctl.update(t, dt, t * cur.screens);
     } else { ctx.rig.to(ctx.rig.stops.row); ctx.house.at('tea', { night: cur && cur.index > 1 ? 1 : 0 }); }
     // (doors that are shut wait for the picture too. Once they are open nothing slams them)
-    wait = active && (ctx.house.standing() || Math.max(wait, ctx.doors.k) < 0.97) ? Math.max(0, wait - dt / 0.8) : 1;
+    wait = active && ((active.hung && ctx.house.standing()) || Math.max(wait, ctx.doors.k) < 0.97) ? Math.max(0, wait - dt / 0.8) : 1;
     // (and doors caught half way by a quick scroll slide the rest: they never vanish)
     ctx.doors.k = shut = Math.max(ctx.doors.k, wait, shut - dt * 5);
 

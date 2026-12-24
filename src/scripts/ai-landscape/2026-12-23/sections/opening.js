@@ -8,7 +8,7 @@ const COME_IN = 1.5;                              // seconds the doors take, onc
 export function create(ctx, el, sec) {
   const { rig, house } = ctx;
   let age = ctx.reduced || window.scrollY > 40 ? 99 : -0.35;
-  const near = ctx.phone ? { ...rig.stops.row, cy: 0.5 } : { pos: [-3.2, 4.1, 33], look: [-0.9, 3.55, 0], fov: 24, fit: 25.5 };
+  const near = ctx.phone ? { ...rig.stops.row, fov: 53, cy: 0.475 } : { pos: [-3.2, 4.1, 33], look: [-0.9, 3.55, 0], fov: 24, fit: 25.5 };
   // the camera comes in from further off while the doors open. here: where it is on that way
   const far = [near.pos[0] * 2.6, near.pos[1] + 1.4, near.pos[2] + 9], here = { ...near, pos: [...near.pos] };
   let coming = false;

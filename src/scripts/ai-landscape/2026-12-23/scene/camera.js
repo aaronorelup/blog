@@ -10,7 +10,7 @@ export const STOPS = {
   row: { pos: [-0.5, 2.2, 31], look: [-0.5, 1.9, 0], fov: 24, fit: 24.4 },
 };
 // an upright phone sees the row along its length, near to far: from the front the five would be tiny over a bare floor
-const UPRIGHT = { row: { pos: [-20, 8, 15], look: [-2.6, 1.5, 0], fov: 50, cy: 0.46 } };
+const UPRIGHT = { row: { pos: [-20, 8, 15], look: [-2.9, 1.5, 0], fov: 56, cy: 0.46 } };
 
 export function createRig(ctx) {
   const camera = new PerspectiveCamera(24, 1, 0.5, 700);
@@ -55,10 +55,9 @@ export function createRig(ctx) {
     orbit(az, r, y, look = [0, y, 0], more = {}) { return { pos: [look[0] + r * Math.sin(az * RAD), y, look[2] + r * Math.cos(az * RAD)], look, fov: 24, polar: [az, r], ...more }; },
     arc(from, to, e) {
       if (!from.polar || !to.polar) { rig.mix(from, to, e); return; }
-      const m = (p, q) => lerp(p, q, e), look = from.look.map((v, k) => m(v, to.look[k]));
       rig.mix(from, to, e);
-      const az = m(from.polar[0], to.polar[0]) * RAD, r = m(from.polar[1], to.polar[1]);
-      want.pos.set(look[0] + r * Math.sin(az), m(from.pos[1], to.pos[1]), look[2] + r * Math.cos(az));
+      const az = lerp(from.polar[0], to.polar[0], e) * RAD, r = lerp(from.polar[1], to.polar[1], e);
+      want.pos.set(want.look.x + r * Math.sin(az), want.pos.y, want.look.z + r * Math.cos(az));
     },
     // Between two stops. `e` is already eased by the caller (easeIO for a scrubbed move).
     mix(from, to, e) {
