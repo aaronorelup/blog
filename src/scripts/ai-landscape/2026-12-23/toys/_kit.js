@@ -2,7 +2,7 @@
 // parts, paper drawn in code (a tag, a slip, a speech bubble), scraps of paper that fly, and the room's wall carried on to
 // both sides. Everything a kit makes is drawn inside the room only, and leaves with kit.dispose().
 import { CanvasTexture, CylinderGeometry, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, PlaneGeometry, Quaternion, SRGBColorSpace, Vector3 } from 'three';
-import { clamp01, smooth, span } from '../core/clock.js';
+import { clamp01, easeIO, smooth, span } from '../core/clock.js';
 import { WALL } from '../scene/world.js';
 import { art } from '../worlds/_default.js';
 
@@ -174,3 +174,13 @@ export function createKit(ctx, cam, tower = null) {
 
 // How many beats are played already when the page opens, for photographs and tests: ?toy=2
 export const preset = (ctx) => { const v = ctx.query && ctx.query.get && ctx.query.get('toy'); return v == null || v === '' ? null : Number(v); };
+
+// A phone's own way through a room: three views, a little lower in the window than the room's own, so the figure on the stack
+// clears the title. The same times as core/walk.js: rest, move, rest
+export const phoneWalk = (rig, views, from, to) => (u) => {
+  const [a, b, c] = views;
+  if (u < 0.95) rig.mix(from, a, easeIO(span(u, 0, 0.9)));
+  else if (u < 1.6) rig.mix(a, b, smooth(span(u, 1.05, 1.5)));
+  else if (u < 2.25) rig.mix(b, c, smooth(span(u, 1.7, 2.15)));
+  else rig.mix(c, to, easeIO(span(u, 2.3, 3.1)));
+};

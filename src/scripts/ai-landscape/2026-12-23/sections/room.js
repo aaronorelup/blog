@@ -28,7 +28,7 @@ export function create(ctx, el, sec) {
     rig.orbit(-9, 18.4, 3.6, [at + 0.2, 2.72, 0], { cx: 0.52 }),
     rig.orbit(17, 15.2, 2.3, [at + 0.2, 2.2, 0], { cx: 0.62 }),
   ];
-  const cam = (k, at = x) => (ctx.phone ? { ...rig.world(at, k === 1 ? 'open' : 'enter'), cy: 0.27 } : { ...cams(at)[k], ...(cfg.cams?.[k]?.(rig, at) || {}) });
+  const cam = (k, at = x) => (ctx.phone ? { ...rig.world(at, k === 1 ? 'open' : 'enter'), cy: k ? 0.27 : 0.35 } : { ...cams(at)[k], ...(cfg.cams?.[k]?.(rig, at) || {}) });
   const spec = (k) => ({ x: 0.085, y: 0.3, w: k === 1 ? 0.2 : 0.27, depth: 17, side: 1, order: 4, tone, accent, night: 0, ...(cfg.notes?.[k] || {}) });
   const walk = createWalk(ctx, el, sec, [0, 1, 2].map((k) => ({ cam: () => cam(k), note: spec(k), night: 1 })), {
     from: () => (before ? cam(2, before.x) : rig.stops.row),

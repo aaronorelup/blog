@@ -9,7 +9,7 @@ import { $$ } from '../core/dom.js';
 import { WALL } from '../scene/world.js';
 import { world } from '../worlds/index.js';
 import { createFloors } from './_floors.js';
-import { createKit, preset, wings } from './_kit.js';
+import { createKit, phoneWalk, preset, wings } from './_kit.js';
 
 const BLUE = { glass: '#2E86D2', rim: '#DCEEFF', glow: '#2E86D2' };
 const UP = new Vector3(0, 1, 0);
@@ -19,16 +19,6 @@ const RIB = 0.62;                                   // how wide the ribbon is
 const SKY = [[-14.5, 0.9, 6, 1, '#DCE8F5'], [17.5, 1.6, 8, 1, '#DCE8F5'], [3.2, 1, 7.5, 1, '#E6EFF9'], [10.7, 1, 11, -1, '#F1F6FC'], [14.8, 4.2, 6.2, 1, '#FFFFFF'], [-15.5, 4.7, 7, -1, '#FFFFFF']];
 // the errand, in seconds: a nod, down the road, up into the loop, a moment upside down, down, up to the door, inside, home, the throw
 const T = { go: 0.42, loop: 1.2, top: 1.85, fall: 2.3, out: 2.72, door: 3.55, back: 4.5, home: 6.35, land: 7.0 };
-
-// A phone's own way through a room: three views, a little lower in the window than the room's own, so the figure on the stack
-// clears the title. The same times as core/walk.js: rest, move, rest
-export const phoneWalk = (rig, views, from, to) => (u) => {
-  const [a, b, c] = views;
-  if (u < 0.95) rig.mix(from, a, easeIO(span(u, 0, 0.9)));
-  else if (u < 1.6) rig.mix(a, b, smooth(span(u, 1.05, 1.5)));
-  else if (u < 2.25) rig.mix(b, c, smooth(span(u, 1.7, 2.15)));
-  else rig.mix(c, to, easeIO(span(u, 2.3, 3.1)));
-};
 
 export function create({ ctx, el, inst, tower, x, touch, cam }) {
   const what = createFloors({ ctx, el, inst, tower, x, touch, own: true }), phone = ctx.phone, own = world('meta'), art = own.art;

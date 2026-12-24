@@ -7,8 +7,7 @@ import { CatmullRomCurve3, CylinderGeometry, Mesh, SphereGeometry, TubeGeometry,
 import { backOut, clamp01, easeIO, easeOut, lerp, smooth, span } from '../core/clock.js';
 import { world } from '../worlds/index.js';
 import { createFloors } from './_floors.js';
-import { createKit, preset, wings } from './_kit.js';
-import { phoneWalk } from './meta.js';
+import { createKit, phoneWalk, preset, wings } from './_kit.js';
 
 const UP = new Vector3(0, 1, 0), ORANGE = { glass: '#E8501F', rim: '#FFC9A8', glow: '#FF7A3C' };
 const LINE = [[-2.7, 1.5, 0.74], [-1.5, 2.25, 0.62], [-0.1, 2.5, 0.8], [1.35, 2.2, 0.66], [2.55, 1.45, 0.72]];      // the team at the first stop: x, z, how large

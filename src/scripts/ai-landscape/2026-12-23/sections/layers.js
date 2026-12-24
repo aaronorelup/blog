@@ -19,7 +19,7 @@ const SUN = [[-0.34, 0.8, -0.5], [-0.62, 0.42, -0.5]];
 const THINGS = [['layer-interface', 1.02], ['layer-voice', 1.12], ['layer-router', 1.42], ['layer-harness', 1.2], ['layer-model', 1.16], ['layer-tools', 1.42], ['layer-compute', 1.08], ['layer-delegation', 1.0], ['layer-memory', 0.98]];
 
 export function create(ctx, el, sec) {
-  const { rig, row, studio, house, thread } = ctx;
+  const { rig, row, studio, house } = ctx;
   const sp = createTower(ctx, { id: 'specimen', owner: owner('house'), cells: Array.from({ length: N }, () => ({ s: 'solid', g: [] })), ownerOf: owner });
   sp.group.visible = false;
   ctx.scene.add(sp.group);
@@ -58,7 +58,6 @@ export function create(ctx, el, sec) {
     if (k === 1) return v.set(0.5, 3.75 + 0.12 * easeOut(clamp01((asked - 1.9) / 0.5)), 1.3);
     return v.set(FLOOR.w / 2 + 0.12, f[k === 2 ? 1 : 4].y, FLOOR.w / 2);
   }
-  const pts = Array.from({ length: N + 1 }, () => new Vector3());
   const raise = new Array(N).fill(0), up = new Array(N).fill(0);
   const lamp = new Vector3();
 
@@ -100,20 +99,16 @@ export function create(ctx, el, sec) {
         p.show = o; p.x = 0; p.z = 0.35; p.y = sp.floors[k].y + raise[k] + FLOOR.h / 2 + 0.01 + (1 - o) * 0.16;
         p.w = THINGS[k][1] * (0.9 + 0.1 * o);
       });
-      things[7].y += 0.32; 
+      things[7].y += 0.32;
       for (const b of birds) { const o = smooth(span(up[7], 0.5, 1)); b.p.show = o; b.p.x = b.d * lerp(0.2, 1.75, easeIO(o)); b.p.y = things[7].y + 0.25 + 0.5 * o + (b.d > 0 ? 0.32 : 0) + (ctx.reduced ? 0 : 0.07 * Math.sin(ctx.time * 1.1 + b.d)); b.p.z = b.d > 0 ? -0.4 : 0.7; b.p.w = 0.62; }
       branch.show = smooth(span(here, 0.4, 1)) * (1 - smooth(span(g, 2.4, 3))) * 0.98;
       branch.x = 6.3; branch.y = 6.4; branch.z = 1.5;
 
-      // what you said, falling through: a gold thread from above the lid to the floor you are on
+      // what you said, and the ball it becomes
       said.forEach((note, k) => { note.on = k < 2 ? walk.i === 0 && asked > (k ? 1.9 : 0.35) : walk.i === 1; if (note.on || note.group.visible) note.move(mouth(k)); });
       const pop = walk.i === 1 ? 1 : easeOut(clamp01((asked - 2.7) / 0.45)), fall = clamp01((asked - 2.7) / 0.7);
       ball.show = (walk.i === 0 || walk.i === 1 ? 1 : 0) * smooth(pop) * (1 - smooth(span(walk.f, 1.05, 1.5)));
       ball.x = lerp(1.2, 2.55, easeOut(fall)); ball.y = 0.5 + 2.2 * (1 - fall) * (1 - fall) + 0.42 * Math.abs(Math.sin(fall * Math.PI * 1.5)) * (1 - fall); ball.z = 1.5; ball.turn = -2.4 * easeOut(fall);
-      const top = sp.floors[0].y + raise[0];
-      pts[0].set(0, top + 1.5, 0);
-      for (let k = 0; k < N; k++) pts[k + 1].set(0, sp.floors[k].y + raise[k], 0);
-      thread.points = pts; thread.at(1 + Math.max(0, f)); thread.show = 0;
 
       studio.lamp.set(...HOURS.hero).lerp(lamp.set(...SUN[1]), smooth(span(g, 1, 4)));
     },
