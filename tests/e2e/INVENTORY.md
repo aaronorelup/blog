@@ -820,6 +820,7 @@ The scene is pinned to `?tier=low` and read through `window.__landscape`. On a l
 | The rail reaches every part by key, and each takes the focus | document `click` on `a[href^="#"]` | essay-9 (desktop) |
 | A lost WebGL context leaves the reader in the same section, as text | `webglcontextlost` | essay-10 (Chromium) |
 | `/visual-essays/` lights its nav entry, shows each essay's picture and fits four widths; Open leads to the essay | `PanelPage`, `.es-open` | essay-11 |
+| A wheel that keeps turning walks on, and Back, forward and a reload come back to the stop the reader was at | `core/guide.js` `gate()`, `index.js` `keep()`, `popstate` | essay-12 (desktop) |
 
 ## The live site (`live.spec.mjs`, `npm run e2e:live`)
 

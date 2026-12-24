@@ -294,3 +294,28 @@ test('essay-11 the visual essays hang in the site\'s own frame: nav lit, each sc
   await page.locator('.es-open').first().click();
   await expect(page).toHaveURL(/\/ai-landscape\/$/);
 });
+
+test('essay-12 a wheel that keeps turning walks on, and Back, forward and a reload come back to the stop the reader was at', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a wheel');
+  test.setTimeout(180_000);
+  await open(page, HOME, 'low', true);
+  const at = () => page.evaluate(() => { const g = window.__landscape.guide; return g.flying ? -1 : g.i; });
+  const settles = (n) => expect.poll(at, { timeout: 15_000 }).toBe(n);
+  await page.mouse.move(300, 300);
+  await settles(0);
+  for (const until = Date.now() + 60_000; Date.now() < until && await page.evaluate(() => window.__landscape.guide.i) < 3;) { await page.mouse.wheel(0, 100); await page.waitForTimeout(90); }
+  expect(await page.evaluate(() => window.__landscape.guide.i)).toBeGreaterThanOrEqual(3);
+  await page.waitForTimeout(400);
+  await expect.poll(at, { timeout: 15_000 }).toBeGreaterThanOrEqual(3);
+  const left = await at();
+  await page.locator('#ail-nav a[href="#meta"]').evaluate((a) => a.click());
+  await expect.poll(() => page.evaluate(() => window.__landscape.section), { timeout: 20_000 }).toBe('meta');
+  await page.waitForTimeout(500);
+  const went = await at();
+  await page.keyboard.press('ArrowDown'); await settles(went + 1);
+  await page.goBack(); await settles(left);
+  await page.goForward(); await settles(went + 1);
+  await page.reload();
+  await page.waitForFunction(() => window.__landscape?.ready && window.__landscape.frames > 1, null, { timeout: 60_000 });
+  await settles(went + 1);
+});
