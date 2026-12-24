@@ -1,6 +1,6 @@
 ---
 // The whole document of one snapshot: its own <html> and <head>, none of the site's chrome or styles.
-// Sections and overlays are every file in ./sections and ./overlays, in file-name order.
+// The sections are every file in ./sections, in file-name order.
 // `dated` is the permanent /ai-landscape/<date>/ page, `snapshots` the registry.
 import '../../../styles/ai-landscape/2026-12-23/tokens.css';
 import '../../../styles/ai-landscape/2026-12-23/base.css';
@@ -18,7 +18,6 @@ import '../../../styles/ai-landscape/2026-12-23/access.css';      // last: the a
 const { dated = false, snapshots = [] } = Astro.props;
 const inOrder = (found) => Object.entries(found).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 const sections = inOrder(import.meta.glob(['./sections/*.astro', '!./sections/_*.astro'], { eager: true }));
-const overlays = inOrder(import.meta.glob('./overlays/*.astro', { eager: true }));
 const home = 'https://aaronorelup.com/ai-landscape/';
 const canonical = dated ? `${home}${DATE}/` : home;
 const title = dated ? `${COPY.title}, ${day(DATE)}` : COPY.title;
@@ -58,7 +57,6 @@ const A = COPY.a11y;
     <main id="ail-main" class="ail-main" data-say-text={A.text} data-say-next={A.next} data-say-wide={A.sideways}>
       {sections.map((Section) => <Section dated={dated} snapshots={snapshots} />)}
     </main>
-    {overlays.map((Overlay) => <Overlay dated={dated} snapshots={snapshots} />)}
     <svg class="ail-leaders" id="ail-leaders" aria-hidden="true"></svg>
     <script type="application/json" id="ail-data" set:html={json}></script>
     <script>

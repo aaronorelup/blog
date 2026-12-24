@@ -12,8 +12,6 @@ import { createHouse } from './house.js';
 import { createInk } from './ink.js';
 import { createLabels } from './labels.js';
 import { createMaterials } from './materials.js';
-import { createPrims } from './primitives.js';
-import { createPrint } from './print.js';
 import { createRow } from './row.js';
 import { createStudio } from './studio.js';
 import { createTextures } from './textures.js';
@@ -41,12 +39,9 @@ export async function mount(boot) {
   ctx.studio = createStudio(ctx);
   ctx.ink = createInk(ctx);
   ctx.doors = createDoors(ctx);
-  ctx.print = createPrint(ctx);
   ctx.labels = createLabels(ctx);
   ctx.row = createRow(ctx);
-  ctx.thread = createThread(ctx);
   ctx.worlds = createWorlds(ctx);
-  ctx.prims = createPrims(ctx);
   ctx.createThread = (options) => createThread(ctx, options);
   // Scroll the page to a section (by id), or to a point inside it: u screens from its start.
   ctx.scrollTo = (id, u = 0) => {
@@ -127,7 +122,7 @@ export async function mount(boot) {
     if (!live) return;
     ctx.time = time; ctx.dt = dt;
     ctx.mats.shared.uTime.value = reduced ? 0 : time;          // reduced motion: the dust and the iris edge hold still
-    ctx.row.reset(); ctx.studio.reset(); ctx.rig.reset(); ctx.thread.reset(); ctx.worlds.reset(); ctx.house.reset(); ctx.doors.reset();
+    ctx.row.reset(); ctx.studio.reset(); ctx.rig.reset(); ctx.worlds.reset(); ctx.house.reset(); ctx.doors.reset();
     ctx.rig.nudge = guide ? guide.nudge : 0;
 
     let slot = null;
@@ -162,7 +157,6 @@ export async function mount(boot) {
     ctx.worlds.update();
     ctx.ink.update(dt);
     ctx.doors.update();
-    ctx.thread.update();
     ctx.labels.update();
     tone();
     renderer.render(scene, ctx.camera);

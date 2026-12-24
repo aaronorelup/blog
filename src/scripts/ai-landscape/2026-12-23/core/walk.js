@@ -11,7 +11,7 @@ import { $$, setBeat } from './dom.js';
 const HOLD = 0.1;            // screens around a stop where the camera rests
 const DOOR = 0.3;            // screens the doors take, before the end of a section and after its start
 
-export function createWalk(ctx, el, sec, places, { doors = [false, false], from = null, to = null, set = 'tea', arc = true, reach = 0.42 } = {}) {
+export function createWalk(ctx, el, sec, places, { doors = [false, false], from = null, to = null, set = 'tea', arc = true, reach = 0.3 } = {}) {
   const at = (el.dataset.stops || '0.5').trim().split(/\s+/).map(parseFloat);
   const blocks = $$('[data-stop]', el);
   const cam = (p) => (typeof p === 'function' ? p() : p);

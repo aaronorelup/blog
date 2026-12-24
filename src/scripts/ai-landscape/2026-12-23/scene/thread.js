@@ -26,7 +26,7 @@ export function createThread(ctx, { max = 48, radius = 0.017, head: withHead = t
   mat.opacity = headMat.opacity = ringMat.opacity = 0;
   (withHead ? head : tube).onAfterRender = () => { if (cold) { cold = false; head.scale.setScalar(1); ring.scale.setScalar(1); head.frustumCulled = ring.frustumCulled = true; } };
   ctx.scene.add(tube, ring, head);
-  const dummy = new Object3D();
+  const dummy = new Object3D(), lens = [];
   const dir = new Vector3();
   const a = new Vector3();
   const b = new Vector3();
@@ -67,7 +67,7 @@ export function createThread(ctx, { max = 48, radius = 0.017, head: withHead = t
       if (!on) return;
       const period = thread.dash ? thread.dash[0] + thread.dash[1] : 0;
       let total = 0;
-      const lens = [];
+      lens.length = 0;
       for (let i = 0; i < pts.length - 1; i++) { const l = pts[i].distanceTo(pts[i + 1]); lens.push(l); total += l; }
       thread.length = total;
       const start = Math.max(0, Math.min(1, thread.from)) * total;

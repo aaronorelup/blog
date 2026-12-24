@@ -8,7 +8,6 @@ export const DATE = DATA.date;
 export const BEFORE = DATA.before;
 export const ORDER = ['anthropic', 'openai', 'google', 'meta', 'xai'];
 export const SOURCES = DATA.sources;
-export const CROSS = DATA.cross;
 export const WALK = DATA.walk; // what the story itself leans on, by its chapters
 export const FIVE = ORDER.map((id) => ({ ...DATA.companies[id], id, brand: NAME[id], maker: MAKER[id] }));
 export const company = (id) => FIVE.find((c) => c.id === id);
@@ -45,15 +44,13 @@ const STATE = { released: 'solid', preview: 'hatch', announced: 'frost', 'not-sa
 const short = (s) => String(s).replace(/ (out of 100|points)$/, '').replace(/ of 100 tasks$/, '');
 export const RANK = (j) => Object.fromEntries(ORDER.map((id) => { const r = (j.ranking || []).find((x) => x.company === id); return [id, r ? { place: r.place, name: r.name, score: r.score, n: short(r.score) } : null]; }));
 
-// what the scene draws: names, the nine cells of each stack, each job's places, the agents' prices
+// what the scene draws: names, the nine cells of each stack, each job's places
 const packet = {
   order: ORDER,
   p: Object.fromEntries(FIVE.map((c) => [c.id, {
-    name: c.brand, maker: c.maker, one: c.inOneLine.say, price: money(c.agent.usdPerMonth), agent: c.agent.name,
+    name: c.brand,
     stack: PARTS.map((part) => { const l = c.layers.find((x) => x.layer === part.id); return { s: STATE[l.state] || 'solid', g: l.madeBy && ORDER.includes(l.madeBy) && l.madeBy !== c.id ? [l.madeBy] : [] }; }),
-    plans: [0, 1, 2].map((s) => { const p = planAt(c, s); return p && [money(p.usdPerMonth), p.usdPerMonth ? p.name : '']; }),
   }])),
-  parts: PARTS.map((p) => p.name),
   say: { untested: COPY.jobs.untested, untold: COPY.rooms.untold },
   jobs: JOBS.map((j) => ({ id: j.id, co: j.company, test: j.test ? j.test.name : '', by: j.test ? j.test.by : '', rank: ORDER.map((id) => { const r = RANK(j)[id]; return r ? [r.place, r.name, r.n] : null; }) })),
 };
