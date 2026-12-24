@@ -7,8 +7,10 @@ const RAD = Math.PI / 180;
 // Positions are world units. `fit` is a width that must stay in frame: on a narrow screen the camera backs off.
 // `cy` is where the subject's centre sits on a phone, as a fraction of the height from the top.
 export const STOPS = {
-  row: { pos: [-0.5, 2.2, 31], look: [-0.5, 1.9, 0], fov: 24, fit: 24.4, cy: 0.25 },
+  row: { pos: [-0.5, 2.2, 31], look: [-0.5, 1.9, 0], fov: 24, fit: 24.4 },
 };
+// an upright phone sees the row along its length, near to far: from the front the five would be tiny over a bare floor
+const UPRIGHT = { row: { pos: [-20, 8, 15], look: [-2.6, 1.5, 0], fov: 50, cy: 0.46 } };
 
 export function createRig(ctx) {
   const camera = new PerspectiveCamera(24, 1, 0.5, 700);
@@ -29,7 +31,7 @@ export function createRig(ctx) {
   const A = { pos: new Vector3(), look: new Vector3() }, B = { pos: new Vector3(), look: new Vector3() };
 
   const rig = {
-    camera, stops: STOPS, cur,
+    camera, stops: ctx.phone ? UPRIGHT : STOPS, cur,
     yaw: 0.08, pitch: 0.035,                    // how far the pointer may swing it, in radians
     nudge: 0,                                   // -1..1, from the guide
     phone: ctx.phone,

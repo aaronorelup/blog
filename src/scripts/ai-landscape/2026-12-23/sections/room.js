@@ -23,11 +23,12 @@ export function create(ctx, el, sec) {
   const dark = cfg.theme.chrome === 'dark', tone = [dark ? '#F8F4EA' : cfg.theme.ink], accent = [cfg.ink2 || (dark ? '#F5C76A' : cfg.theme.line)];
 
   // three places to stand, from the room's own file, and where its words hang there (cfg.notes: a getter is read again when the window changes)
-  const cam = (k, at = x) => (ctx.phone ? { ...rig.world(at, k === 1 ? 'open' : 'enter'), cy: k ? 0.27 : 0.35 } : cfg.cams[k](rig, at));
+  const cam = (k, at = x) => (ctx.phone ? { ...rig.world(at, k === 1 ? 'open' : 'enter'), cy: [0.35, 0.312, 0.27][k] } : cfg.cams[k](rig, at));
   const spec = (k) => Object.defineProperties({ x: 0.085, y: 0.3, w: k === 1 ? 0.2 : 0.27, depth: 17, side: 1, order: 4, tone, accent, night: 0 }, Object.getOwnPropertyDescriptors(cfg.notes[k]));
   const walk = createWalk(ctx, el, sec, [0, 1, 2].map((k) => ({ cam: () => cam(k), note: spec(k), night: 1 })), {
     from: () => (before ? cam(2, before.x) : rig.stops.row),
     to: () => (last ? rig.stops.row : cam(2)),
+    early: ctx.phone ? 0.74 : 0,                                // on a phone the words lie at the foot, where the iris comes last
   });
 
   // what stands on each floor, named beside it

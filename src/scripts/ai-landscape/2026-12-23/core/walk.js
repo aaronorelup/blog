@@ -11,7 +11,7 @@ import { $$, setBeat } from './dom.js';
 const HOLD = 0.1;            // screens around a stop where the camera rests
 const DOOR = 0.3;            // screens the doors take, before the end of a section and after its start
 
-export function createWalk(ctx, el, sec, places, { doors = [false, false], from = null, to = null, set = 'tea', arc = true, reach = 0.3 } = {}) {
+export function createWalk(ctx, el, sec, places, { doors = [false, false], from = null, to = null, set = 'tea', arc = true, reach = 0.3, early = 0 } = {}) {
   const at = (el.dataset.stops || '0.5').trim().split(/\s+/).map(parseFloat);
   const blocks = $$('[data-stop]', el);
   const cam = (p) => (typeof p === 'function' ? p() : p);
@@ -41,11 +41,11 @@ export function createWalk(ctx, el, sec, places, { doors = [false, false], from 
       const a = places[j], b = places[Math.min(n - 1, j + 1)];
       const night = lerp(a.night ?? 0, b.night ?? a.night ?? 0, e), sa = a.set || set, sb = b.set || set;
       if (sa === sb) ctx.house.at(sa, { night }); else ctx.house.blend(sa, sb, e, { night });
-      // the words: those of the nearest place, while you are near it
+      // the words: those of the nearest place, while you are near it (early: how much of the way to the first place it takes until its words come)
       let near = 0;
       for (let k = 1; k < n; k++) if (Math.abs(at[k] - u) < Math.abs(at[near] - u)) near = k;
       const gap = Math.min(near ? at[near] - at[near - 1] : 9, near < n - 1 ? at[near + 1] - at[near] : 9);
-      const here = Math.abs(at[near] - u) < Math.min(reach, gap * 0.46) || (near === 0 && u < at[0] && u > at[0] * 0.55);
+      const here = near === 0 && u < at[0] ? u > (early ? at[0] * early : Math.min(at[0] * 0.55, at[0] - Math.min(reach, gap * 0.46))) : Math.abs(at[near] - u) < Math.min(reach, gap * 0.46);
       const i = here ? near : -1;
       walk.fresh = i !== walk.i; walk.i = i;
       notes.forEach((note, k) => { if (note) note.on = k === i; });
