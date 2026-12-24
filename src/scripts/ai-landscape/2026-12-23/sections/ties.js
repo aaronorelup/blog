@@ -676,7 +676,7 @@ export function create(ctx, el, sec) {
     note.group.scale.setScalar(k); note.group.position.copy(point).addScaledVector(above, (note.h / 2) * far).addScaledVector(side, shift * far); return note.H;
   }
   // both kinds of program (for the screen and for the mirror) are built ahead, while the reader is still a section away
-  if (renderer.compileAsync) { group.visible = true; const old = renderer.getRenderTarget(); renderer.setRenderTarget(target); renderer.compileAsync(group, ctx.camera, scene).catch(() => {}); renderer.setRenderTarget(old); renderer.compileAsync(group, ctx.camera, scene).catch(() => {}); group.visible = false; }
+  { const old = renderer.getRenderTarget(); renderer.setRenderTarget(target); renderer.compile(group, ctx.camera, scene); renderer.setRenderTarget(old); }
 
   // how much of a point of the screen is free of words (the same rule the petals follow in their shader)
   const clamp03 = (v) => Math.min(3, Math.max(0, v));

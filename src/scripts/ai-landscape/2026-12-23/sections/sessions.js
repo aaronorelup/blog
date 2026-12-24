@@ -168,7 +168,7 @@ export function create(ctx, el, sec) {
     .map(([bank, dx, dy, dz, w, order]) => { const m = mesh(quad, mats.paper(null, { side: -1, blended: true, self: true }), order); return { m, bank, x: L.cloud.x + dx, y: L.cloud.y + dy, z: L.cloud.z + dz, w, ratio: 0.28 }; });
   textures.load(art('house', ctx.quality.small ? 'sky-s' : 'sky')).then((t) => {
     if (!t || ended) return;
-    const banks = [cloudPaper(t.image, 0, 0.3, 0.5, 0.79, 0.68, 0.78, true), cloudPaper(t.image, 0.66, 1, 0.55, 0.765, 0.69, 0.755, false)];
+    const pic = textures.picture(t), banks = [cloudPaper(pic, 0, 0.3, 0.5, 0.79, 0.68, 0.78, true), cloudPaper(pic, 0.66, 1, 0.55, 0.765, 0.69, 0.755, false)];
     for (const c of clouds) { const b = banks[c.bank]; c.m.material.uniforms.uMap.value = b; c.ratio = b.image.height / b.image.width; }
     drops.push(...banks);
   });
@@ -641,7 +641,7 @@ function createField(ctx, group, max) {
     if (gone || all.some((t) => !t)) return null;
     const S = 512, c = document.createElement('canvas'); c.width = S * 4; c.height = S; const g = c.getContext('2d');
     const warm = (g, w, h) => { g.globalCompositeOperation = 'source-atop'; const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(255,176,84,.42)'); l.addColorStop(1, 'rgba(255,196,60,.72)'); g.fillStyle = l; g.fillRect(0, 0, w, h); };
-    const crop = all.map(({ image }) => { const q = document.createElement('canvas'), m = 16; q.width = image.width - m * 2; q.height = image.height - m * 2; q.getContext('2d').drawImage(image, -m, -m); return q; });
+    const crop = all.map((t) => { const image = ctx.textures.picture(t); const q = document.createElement('canvas'), m = 16; q.width = image.width - m * 2; q.height = image.height - m * 2; q.getContext('2d').drawImage(image, -m, -m); return q; });
     crop.forEach((q, k) => { const h = S * 0.94, w = (h * q.width) / q.height; g.drawImage(q, k * S + (S - w) / 2, S * 0.03, w, h); });
     atlas = finish(c); uniforms.uAtlas.value = atlas;
     crop.forEach((q) => warm(q.getContext('2d'), q.width, q.height));

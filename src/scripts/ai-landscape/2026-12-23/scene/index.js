@@ -5,6 +5,7 @@
 import { Scene, SRGBColorSpace, WebGLRenderer } from 'three';
 import { lazy } from '../core/dom.js';
 import { createWatchdog, RUNGS } from '../core/quality.js';
+import { createAhead } from './ahead.js';
 import { createRig } from './camera.js';
 import { createDoors } from './doors.js';
 import { createHouse } from './house.js';
@@ -31,6 +32,7 @@ export async function mount(boot) {
   await Promise.all(FACES.map((f) => document.fonts.load(f))).catch(() => {});
 
   const ctx = { canvas, renderer, scene, clock, input, state, data, phone, reduced, query, quality: { ...rung }, time: 0 };
+  ctx.ahead = createAhead(ctx);
   ctx.mats = createMaterials();
   ctx.textures = createTextures(ctx);
   ctx.rig = createRig(ctx);
@@ -88,10 +90,14 @@ export async function mount(boot) {
       // a section without its module would stand empty (its states are drawn by it), so the text version shows it whole
       if (load) {
         lazy(load).then((m) => {
-          if (slot.gone || !live) return;
-          ctx.hush();
-          slot.ctl = m.create(ctx, sec.el, sec);
-          if (slot.ctl) slot.ctl.range = [sec.s0, sec.s1];
+          // (it is built while the reader rests on the stop before it, or at once if they are nearly there)
+          ctx.ahead.build(() => {
+            if (slot.gone || !live) return;
+            ctx.hush();
+            slot.ctl = m.create(ctx, sec.el, sec);
+            if (slot.ctl) slot.ctl.range = [sec.s0, sec.s1];
+            ctx.ahead.warm();
+          }, () => clock.s > sec.s0 - 0.45 && clock.s < sec.s1 + 0.45);
         }).catch((err) => {
           console.warn('ai-landscape: a section did not load.', sec.name, err);
           if (err && err.spent) giveUp();
@@ -114,7 +120,7 @@ export async function mount(boot) {
     dark = on; if (on) root.dataset.chrome = 'dark'; else delete root.dataset.chrome;
   }
 
-  let active = null;
+  let active = null, wait = 1;      // wait: how far the doors stand shut before a section that is not built yet
   let lastStop = null;
   // dt: the frame time clamped for the animation. real: the frame's true length, for the watchdog
   function frame(dt, time, real = dt) {
@@ -145,7 +151,9 @@ export async function mount(boot) {
         lastStop = key;
       }
       active.ctl.update(t, dt, t * cur.screens);
-    } else ctx.rig.to(ctx.rig.stops.row);
+    } else { ctx.rig.to(ctx.rig.stops.row); ctx.house.at('tea', { night: cur && cur.index > 1 ? 1 : 0 }); }
+    wait = active ? Math.max(0, wait - dt / 0.8) : 1;
+    ctx.doors.k = Math.max(ctx.doors.k, wait);
 
     ctx.rig.update(dt, input);
     ctx.row.update(dt, time, input);
@@ -158,6 +166,7 @@ export async function mount(boot) {
     ctx.labels.update();
     tone();
     renderer.render(scene, ctx.camera);
+    ctx.ahead.tick();
     state.frames++;
     const c = ctx.camera.position;
     state.camera = { x: +c.x.toFixed(3), y: +c.y.toFixed(3), z: +c.z.toFixed(3), fov: +ctx.camera.fov.toFixed(2) };
@@ -193,7 +202,7 @@ export async function mount(boot) {
       live = false;
       for (const slot of slots.values()) { slot.gone = true; if (slot.ctl && slot.ctl.dispose) slot.ctl.dispose(); }
       slots.clear();
-      ctx.row.dispose();
+      ctx.ahead.dispose();
       renderer.dispose();
       const lose = renderer.getContext().getExtension('WEBGL_lose_context');
       if (lose) lose.loseContext();

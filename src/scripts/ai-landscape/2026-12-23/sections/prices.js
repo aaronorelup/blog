@@ -91,14 +91,9 @@ const coinSide = () => sheet(512, 32, (g, w, h) => {
   for (let x = 0; x < w; x += 8) { const l = 0.5 + 0.5 * Math.cos((x / w) * TAU + 0.9); g.fillStyle = `rgb(${Math.round(122 + 133 * l)},${Math.round(66 + 122 * l)},${Math.round(12 + 72 * l)})`; g.fillRect(x, 0, 8, h); g.fillStyle = 'rgba(56,30,2,.45)'; g.fillRect(x, 0, 3, h); }
   g.fillStyle = 'rgba(255,236,170,.7)'; g.fillRect(0, 0, w, 5); g.fillStyle = 'rgba(40,20,0,.75)'; g.fillRect(0, h - 6, w, 6);
 });
-// the small official mark on its white plate. Grok's file holds an empty blur box that a texture may not carry: the drawing leaves it out, the file stays as it is
+// the small official mark on its white plate
 async function markOn(ctx, id) {
   const m = world(id).marks, t = await ctx.textures.markPlate({ url: m.icon, name: id, plate: m.plate, clear: m.clear }), c = t.image;
-  if (t.userData.over) {
-    const svg = (await (await fetch(m.icon)).text()).replace(/<foreignObject[\s\S]*?<\/foreignObject>/g, ''), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img = new Image();
-    await new Promise((ok) => { img.onload = img.onerror = ok; img.src = url; });
-    const h = c.height * t.userData.over; if (img.naturalWidth) c.getContext('2d').drawImage(img, (c.width - h) / 2, (c.height - h) / 2, h, h); URL.revokeObjectURL(url);
-  }
   t.dispose();
   return c;
 }
@@ -191,7 +186,7 @@ export function create(ctx, el, sec) {
     m.renderOrder = order; m.visible = false; g.add(m); parent.add(g); tags.push(t);
     return t;
   }
-  const paint = (t, face) => Promise.all([wood, face.id ? markOn(ctx, face.id) : null]).then(([im, mark]) => { if (gone || !im) return; const c = tagFace(im.image, { ...face, mark }, face.plain), tex = keep(texture(c)); t.r = c.height / c.width; t.m.material.uniforms.uMap.value = tex; t.ok = true; });
+  const paint = (t, face) => Promise.all([wood, face.id ? markOn(ctx, face.id) : null]).then(([im, mark]) => { if (gone || !im) return; const c = tagFace(textures.picture(im), { ...face, mark }, face.plain), tex = keep(texture(c)); t.r = c.height / c.width; t.m.material.uniforms.uMap.value = tex; t.ok = true; });
   let gone = false;
   function sway(t, dt, time, n) {
     if (ctx.reduced) t.a = 0; else { t.v += (-26 * t.a - 1.9 * t.v + 0.32 * Math.sin(time * 1.15 + n * 1.9) * t.swing) * dt; t.a += t.v * dt; }
@@ -218,7 +213,7 @@ export function create(ctx, el, sec) {
   const lamps = (phone ? [[0.1627, 3.3, 1890], [0.3595, 2.6, 1980]] : [[SPARE, 2.45, 980]]).map(([x, w, tall]) => {
     const at = house.place('shop', x, HOOK, phone ? 0.3 : 0.5, new Vector3()), t = tag(rail, w, 5.8, { swing: 0.8 }), low = (tall - 420) * (w / 674), shine = light(rail, w * 4.9, w * 4.9, 2.8, true);
     t.base = 1.12; t.m.material.uniforms.uSelf.value = 1; t.g.position.copy(at); t.g.rotation.y = -(x - 0.5); shine.position.set(at.x, at.y - low, at.z);
-    Promise.all([wood, textures.load(art('house', 'lanterns-1'))]).then(([b, l]) => { if (gone || !b || !l) return; const c = lanternFace(b.image, l.image, tall); t.r = c.height / c.width; t.m.material.uniforms.uMap.value = keep(texture(c)); t.ok = true; });
+    Promise.all([wood, textures.load(art('house', 'lanterns-1'))]).then(([b, l]) => { if (gone || !b || !l) return; const c = lanternFace(textures.picture(b), textures.picture(l), tall); t.r = c.height / c.width; t.m.material.uniforms.uMap.value = keep(texture(c)); t.ok = true; });
     return { t, shine };
   });
 
@@ -334,7 +329,7 @@ export function create(ctx, el, sec) {
     const id = li.dataset.co, price = li.querySelector('b').textContent.trim(), [x, up, z] = TINS[k], y = TOP + up, o = 5 + k * 0.1;
     const g = new Group(), lid = new Group(), [back, body, top] = [0, 0.04, 0.06].map((d) => { const m = new Mesh(tinGeo, keep(mats.paper(null, { side: -1, blended: true }))); m.scale.set(TW, (TW * 620) / 566, 1); m.renderOrder = o + d; m.visible = false; return m; });
     lid.position.y = high(80); top.position.y = -high(80); lid.add(top); g.add(back, body, lid); tins.add(g);
-    (drawnTins[id] ||= textures.load(art('house', 'shop-4')).then((t) => (t && !gone ? tinParts(t.image, TIN[id]).map((c) => keep(texture(c))) : null))).then((maps) => { if (maps && !gone) maps.forEach((map, i) => { const m = [back, body, top][i]; m.material.uniforms.uMap.value = map; m.visible = true; }); });
+    (drawnTins[id] ||= textures.load(art('house', 'shop-4')).then((t) => (t && !gone ? tinParts(textures.picture(t), TIN[id]).map((c) => keep(texture(c))) : null))).then((maps) => { if (maps && !gone) maps.forEach((map, i) => { const m = [back, body, top][i]; m.material.uniforms.uMap.value = map; m.visible = true; }); });
     const t = tag(tins, 0.49 * TW, o + 0.07, { swing: 0.5 }); paint(t, { id, big: price, name: li.querySelector('i').textContent });
     const s = { id, x, y, z, o, g, lid, parts: [back, body, top], tag: t, shade: contact(tins, x, y + 0.014, z + 0.12, 3.4, 1.5, 0.85), on: 0, land: 0, at: new Vector3(x, y + 1.4, z) };
     s.spot = touch.spot({ at: () => s.at, w: 2.2, h: 2.7, label: `${li.querySelector('span').textContent}, ${price} ${li.querySelector('i').textContent}`, tap() { best.i = k; best.wait = 6; t.v += 3; } });

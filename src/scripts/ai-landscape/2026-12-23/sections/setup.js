@@ -375,7 +375,7 @@ export function create(ctx, el, sec) {
   const keyTex = tex(sheet(80, 168, () => {}));
   textures.load(art('house', 'obj-secrets')).then((t) => {
     if (!t) return;
-    const g = keyTex.image.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 222, 302, 72, 146, 4, 8, 72 * 1.0, 146); const d = g.getImageData(0, 0, 80, 168);
+    const g = keyTex.image.getContext('2d', { willReadFrequently: true }); g.drawImage(textures.picture(t), 222, 302, 72, 146, 4, 8, 72 * 1.0, 146); const d = g.getImageData(0, 0, 80, 168);
     for (let i = 0; i < d.data.length; i += 4) d.data[i + 3] = 255 * clamp01((d.data[i] - d.data[i + 1] + 6) / 16) * (d.data[i + 3] / 255);
     g.putImageData(d, 0, 0); keyTex.needsUpdate = true;
   });

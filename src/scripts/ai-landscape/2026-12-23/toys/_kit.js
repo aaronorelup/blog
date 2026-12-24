@@ -106,7 +106,7 @@ export function createKit(ctx, cam, tower = null) {
     },
     // a part of a picture as paper of its own: keep(r, g, b, x, y) says how much of a pixel stays, 0..1 (x, y from the top left, 0..1)
     cut(tex, keep) {
-      const img = tex.image, w = img.width, h = img.height;
+      const img = ctx.textures.picture(tex), w = img.width, h = img.height;
       return kit.paper(w, h, (g) => {
         g.drawImage(img, 0, 0);
         const d = g.getImageData(0, 0, w, h), p = d.data;

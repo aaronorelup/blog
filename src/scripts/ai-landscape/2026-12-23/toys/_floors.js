@@ -13,7 +13,8 @@ import { createKit } from './_kit.js';
 const FIRST = 0.7, STEP = 2.1, HOLD = 6;              // seconds: until the light starts, at each floor, and at one you touched
 const OUT = 0.3, ROOM = 0.17;                         // how far a floor slides out, and how far the ones above make room for its second strip
 
-export function createFloors({ ctx, el, inst, tower, x, touch }) {
+// own: the toy moves its room's portrait and figure itself
+export function createFloors({ ctx, el, inst, tower, x, touch, own = false }) {
   const cfg = inst.cfg, phone = ctx.phone, still = ctx.reduced, dark = cfg.theme.chrome === 'dark', n = FLOOR.n;
   const here = () => (phone ? { ...ctx.rig.world(x, 'open'), cy: 0.27 } : cfg.cams[1](ctx.rig, x));
   const kit = createKit(ctx, here), stop = (el.dataset.stops || '').trim().split(/\s+/).map(parseFloat)[1] || 1.6;
@@ -32,7 +33,7 @@ export function createFloors({ ctx, el, inst, tower, x, touch }) {
 
   const right = new Vector3(), up = new Vector3(), base = new Vector3(), end = new Vector3();
   const go = (k) => { if (k === at) return; at = k; clock = 0; rows[k].hop = 0; };
-  const frame = (v, late = false) => { if (inst.parts.portrait) inst.parts.portrait.position.y = (late && cfg.portrait.y2 || cfg.portrait.y) + v; };
+  const frame = (v, late = false) => { if (inst.parts.portrait && !own) inst.parts.portrait.position.y = (late && cfg.portrait.y2 || cfg.portrait.y) + v; };
   const ease = (v, to, rate, dt) => (still || Math.abs(to - v) < 0.002 ? to : damp(v, to, rate, dt));
 
   return {
@@ -41,7 +42,7 @@ export function createFloors({ ctx, el, inst, tower, x, touch }) {
       // seen from above, the picture of who runs it would be cut by the top of the window: it is drawn up on its string, and let down again
       if (!phone) frame(6 * smooth(span(u, stop - 0.48, stop - 0.16)) * (1 - smooth(span(u, stop + 0.16, stop + 0.52))), u > stop);
       // on a phone the figure comes down smaller and nearer, so all of it is in the picture
-      else { c.scale = lerp(1, 0.62, c.t); c.step = 2.05; }
+      else if (!own) { c.scale = lerp(1, 0.62, c.t); c.step = 2.05; }
       if (!near && !awake) return;
       if (!awake) { awake = true; kit.look(); }
 
@@ -66,7 +67,7 @@ export function createFloors({ ctx, el, inst, tower, x, touch }) {
         f.slide += OUT * r.out; f.raise += ROOM * r.up; f.lit = Math.max(f.lit, 0.9 * r.out);
         r.hop += dt;
         const jump = still ? 0 : Math.sin(Math.PI * span(r.hop, 0.05, 0.42)) + 0.28 * Math.sin(Math.PI * span(r.hop, 0.42, 0.64));
-        base.set(x + FLOOR.w / 2 + 0.12 + OUT * r.out, f.y + ROOM * r.up, FLOOR.w / 2);
+        base.set(x + FLOOR.w / 2 + 0.12 + OUT * r.out, f.y + ROOM * r.up, (FLOOR.w / 2) * (cfg.names || 1));
 
         if (note) {
           // its name rides on the drawer, a touch larger

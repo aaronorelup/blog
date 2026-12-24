@@ -8,6 +8,7 @@ import { backOut, clamp01, easeIO, easeOut, lerp, smooth, span } from '../core/c
 import { $$ } from '../core/dom.js';
 import { WALL } from '../scene/world.js';
 import { world } from '../worlds/index.js';
+import { createFloors } from './_floors.js';
 import { createKit, preset, wings } from './_kit.js';
 
 const BLUE = { glass: '#2E86D2', rim: '#DCEEFF', glow: '#2E86D2' };
@@ -30,7 +31,7 @@ export const phoneWalk = (rig, views, from, to) => (u) => {
 };
 
 export function create({ ctx, el, inst, tower, x, touch, cam }) {
-  const phone = ctx.phone, own = world('meta'), art = own.art;
+  const what = createFloors({ ctx, el, inst, tower, x, touch, own: true }), phone = ctx.phone, own = world('meta'), art = own.art;
   // right and forward on the floor as the last stop sees them, so the road lies the same way in every window
   const view = phone ? ctx.rig.orbit(-18, 27, 7.2, [x + 0.1, 2.5, 0], { cy: 0.355 }) : cam();
   const room = (at0, kind, cy, more) => ({ ...ctx.rig.world(at0, kind), cy, ...more }), stand = phone && phoneWalk(ctx.rig, [room(x, 'enter', 0.35), room(x, 'open', 0.285, { pos: [x - 0.1, 3, 31] }), view], room(0, 'enter', 0.27), room(x, 'enter', 0.27));
@@ -122,7 +123,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
       return c < 352 && (a < 790 || near(a, c, 745, 135, 125) || near(a, c, 893, 205, 69) || near(a, c, 820, 290, 88)) ? 1.6 - (b - r) * 10 : 0;
     }).image;
     const map = kit.paper(1180, 352, (g, a, b) => {
-      const img = tex.image, cw = (330 / 1500) * img.width, ch = tall * img.height;
+      const img = ctx.textures.picture(tex), cw = (330 / 1500) * img.width, ch = tall * img.height;
       g.save(); g.translate(a, 0); g.scale(-1, 1); g.drawImage(img, 0, 0, cw, ch, 0, 0, 330, b); g.restore();
       g.shadowColor = 'rgba(60,85,120,.45)'; g.shadowBlur = 16; g.shadowOffsetX = 5; g.globalCompositeOperation = 'source-over';
       g.drawImage(front, 0, 0, front.width, ch, 0, 0, 1500, b);
@@ -195,6 +196,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
     update(dt, on, near, u) {
       const c = tower.char, open = inst.open > 0.999, time = ctx.time, still = ctx.reduced;
       if (phone) { stand(u); c.step = 1.8; }
+      what.update(dt, u);
       if (u > 2.4) c.t = 1 - easeIO(span(u, 2.42, 2.78));      // back on the stack before the room closes around it
       // the portrait hangs from the sky on a string, as the other things up there do, and turns a little in the air. On a phone it
       // hangs beside the figure, smaller, and is drawn up before the road takes the window
@@ -339,7 +341,7 @@ export function create({ ctx, el, inst, tower, x, touch, cam }) {
       spotAt.copy(homeAt).addScaledVector(kit.pose.r, L.size * 0.4).addScaledVector(kit.pose.u, L.size * 0.85);
       spot.on = on && near > 0.6;
     },
-    leave() { finish(); kit.hide(); tag.visible = road.visible = roll.visible = dashes.visible = false; bits.update(9, 0); },
-    dispose() { kit.dispose(); for (const m of [road, roll, dashes, tag]) m.removeFromParent(); geo.dispose(); line.dispose(); roll.geometry.dispose(); paper.dispose(); white.dispose(); if (string) { string.removeFromParent(); string.geometry.dispose(); string.material.dispose(); } },
+    leave() { what.leave(); finish(); kit.hide(); tag.visible = road.visible = roll.visible = dashes.visible = false; bits.update(9, 0); },
+    dispose() { what.dispose(); kit.dispose(); for (const m of [road, roll, dashes, tag]) m.removeFromParent(); geo.dispose(); line.dispose(); roll.geometry.dispose(); paper.dispose(); white.dispose(); if (string) { string.removeFromParent(); string.geometry.dispose(); string.material.dispose(); } },
   };
 }

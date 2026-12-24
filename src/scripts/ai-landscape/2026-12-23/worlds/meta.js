@@ -33,6 +33,7 @@ export default {
     (rig, at) => (at === X ? rig.orbit(-19, 19.4, 4.2, [at + 0.9, 2.4, 0.1], { cx: 0.59, cyd: 0.55 }) : before.cams?.[2]?.(rig, at) || {}),
   ],
   notes: [{ x: 0.075, y: 0.35, w: 0.25 }, { x: 0.075, y: 0.165, w: 0.2 }, { x: 0.075, y: 0.262, w: 0.245 }],
+  names: -1,
   props: [],
   fore: { z: 1.2, x: 4.5, y: 0.66, w: 4.4 },                    // a bank of cloud with a loop of blue ribbon, standing on the floor beside the stack
   dust: '#FFFFFF',

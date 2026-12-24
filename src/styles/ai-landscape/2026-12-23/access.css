@@ -25,7 +25,7 @@
 /* print takes the text version (index.js switches on beforeprint). Should a print skip that, nothing stays hidden */
 @media print {
   .ail, .ail-gl { background: #FFFFFF; --ail-fg: #0C0D10; --ail-fg-2: #474B54; --ail-bg: #FFFFFF; }
-  .ail-canvas, .ail-leaders, .ail-lidmark, .ail-skip, .ail-nav, .ail-bar__end, .ail-bar__menu, .ail-proof, .ail-answers, .ail-tabs, .ail-dots { display: none !important; }
+  .ail-canvas, .ail-leaders, .ail-skip, .ail-nav, .ail-bar__end, .ail-bar__menu, .ail-proof, .ail-answers, .ail-tabs, .ail-dots { display: none !important; }
   .ail .ail-bar { position: static !important; }
   .ail-gl .ail-main { padding-bottom: 0; }
   .ail-gl .ail-sec { height: auto !important; min-height: 0; padding: 24px 0; pointer-events: auto; }

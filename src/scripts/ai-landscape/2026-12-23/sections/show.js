@@ -483,7 +483,7 @@ export function create(ctx, el, sec) {
         const h = lerp(tallAt(j, i), tallAt(j + 1, i), smooth(span(q, 0.05 + i * 0.03, 0.82 + i * 0.03)));
         xs[i] = lerp(A.tx[i], B.tx[i], e); zs[i] = lerp(A.tz[i], B.tz[i], e); yaws[i] = lerp(A.ty[i], B.ty[i], e); tops[i] = h;
         tw.shift = xs[i] - tw.x; tw.z = zs[i]; tw.group.rotation.y = yaws[i]; tw.spread = clamp01((h - CLOSED) / (LOFTY - CLOSED)); tw.lift = Math.min(0, h - CLOSED);
-        tw.show = h > 0.03 ? 1 : 0; tw.char.show = 0; tw.lid.show = h > 1.2 && (!tw.lid.dom || !hung || Math.abs(xs[i]) + (phone ? 0.62 : 0.9) < clear) ? 1 : 0;
+        tw.show = h > 0.03 ? 1 : 0; tw.char.show = 0; tw.lid.show = h > 1.2 ? 1 : 0;
       });
 
       // the figures: on their stacks, and the winner in front

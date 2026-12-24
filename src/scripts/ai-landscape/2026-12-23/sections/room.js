@@ -37,7 +37,7 @@ export function create(ctx, el, sec) {
 
   // what stands on each floor, named beside it
   const v = new Vector3(), upward = new Vector3();
-  const beside = (k) => v.set(x + FLOOR.w / 2 + 0.12, tower.floors[k].y, FLOOR.w / 2);
+  const beside = (k) => v.set(x + FLOOR.w / 2 + 0.12, tower.floors[k].y, (FLOOR.w / 2) * (cfg.names || 1));      // names: -1, at the back corner, for a room seen from the right
   const label = (li) => [{ t: `*${li.children[0].textContent}* ${li.children[1].textContent}`, face: 'tag', rule: 0.03 }];
   const names = ctx.phone ? [] : $$('.ail-has li', el).map((li, k) => ctx.ink.note(label(li), { w: 0.36, side: 1, order: 5, slip: '#FBF5E6', tone: ['#1B1713'], accent: [cfg.tag || (dark ? '#1F5FBF' : accent[0])], night: 0, at: () => beside(k) }));
   const touch = createTouch(ctx, el);

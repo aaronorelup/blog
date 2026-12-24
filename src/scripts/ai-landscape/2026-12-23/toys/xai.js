@@ -6,6 +6,7 @@
 import { CatmullRomCurve3, CylinderGeometry, Mesh, SphereGeometry, TubeGeometry, Vector3 } from 'three';
 import { backOut, clamp01, easeIO, easeOut, lerp, smooth, span } from '../core/clock.js';
 import { world } from '../worlds/index.js';
+import { createFloors } from './_floors.js';
 import { createKit, preset, wings } from './_kit.js';
 import { phoneWalk } from './meta.js';
 
@@ -16,8 +17,8 @@ const FIRST = [[0, 0.3], [1, 1.5], [2, 2.7]];       // the ones that come by the
 // the picture of a desk with its chair: the part from the desk top down, how tall that is for its width, and where its top is
 const DESK = { crop: [0, 0.4, 1, 1], tall: (0.6 * 415) / 472, top: (0.54 * 415) / 472 };
 
-export function create({ ctx, inst, tower, x, touch, cam }) {
-  const phone = ctx.phone, still = ctx.reduced, own = world('xai');
+export function create({ ctx, el, inst, tower, x, touch, cam }) {
+  const what = createFloors({ ctx, el, inst, tower, x, touch, own: true }), phone = ctx.phone, still = ctx.reduced, own = world('xai');
   const view = phone ? ctx.rig.orbit(10, 26.8, 7.4, [x, 1.75, 0.6], { cy: 0.372 }) : cam();
   const room = (at0, kind, cy, more) => ({ ...ctx.rig.world(at0, kind), cy, ...more }), stand = phone && phoneWalk(ctx.rig, [room(x, 'enter', 0.35), room(x, 'open', 0.285, { pos: [x - 0.1, 3, 31] }), view], room(4.2, 'enter', 0.27), ctx.rig.stops.row);
   const F = new Vector3(view.pos[0] - view.look[0], 0, view.pos[2] - view.look[2]).normalize(), R = new Vector3().crossVectors(UP, F), yaw = Math.atan2(F.x, F.z);
@@ -125,6 +126,7 @@ export function create({ ctx, inst, tower, x, touch, cam }) {
     update(dt, on, near, u) {
       const c = tower.char, time = ctx.time, open = inst.open > 0.55, from = c.mesh.position;
       if (phone) { stand(u); c.step = 1.8; c.t *= 1 - smooth(span(u, 1.7, 2.1)); }      // on a phone the big one goes back up on the stack: the floor is the team's
+      what.update(dt, u);
       // on a phone the board he hangs on lies under the title: there he hangs on the other side, smaller
       const pic = inst.parts.portrait;
       if (phone && pic && !hung) { hung = true; pic.position.set(3.38, 5.1, -21.5); pic.rotation.y = -0.1; pic.scale.setScalar(2.3 / own.portrait.h); }
@@ -216,7 +218,7 @@ export function create({ ctx, inst, tower, x, touch, cam }) {
       bossAt.copy(from);
       boss.on = on && near > 0.6; next.on = ask > 0;
     },
-    leave() { kit.hide(); for (const m of made) m.visible = false; },
-    dispose() { kit.dispose(); for (const m of made) m.removeFromParent(); for (const g of geos) g.dispose(); for (const m of mats) m.dispose(); },
+    leave() { what.leave(); kit.hide(); for (const m of made) m.visible = false; },
+    dispose() { what.dispose(); kit.dispose(); for (const m of made) m.removeFromParent(); for (const g of geos) g.dispose(); for (const m of mats) m.dispose(); },
   };
 }

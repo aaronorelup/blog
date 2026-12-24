@@ -389,15 +389,6 @@ export function create(ctx, el, sec) {
   async function seal(co) {
     const { marks } = world(co);
     if (!marks.lid || gone) return null;
-    if (co === 'xai') {
-      // the Grok file holds an empty blur layer that a canvas may not draw. Without that layer it is the same picture
-      try {
-        const text = (await (await fetch(marks.lid)).text()).replace(/<foreignObject[\s\S]*?<\/foreignObject>/g, ''), url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
-        const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
-        const [c, g] = sheet(256, 256); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.drawImage(img, 66, 66, 124, 124); URL.revokeObjectURL(url);
-        return { image: c };
-      } catch { return null; }
-    }
     const t = await ctx.textures.markPlate({ url: marks.lid, name: '', plate: 'white', clear: marks.clear });
     if (gone) { t.dispose(); return null; }
     keep(t);
