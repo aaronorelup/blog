@@ -7,7 +7,7 @@ const first = 0.8, stops = SESSIONS.map((_, i) => first + i * 0.74).map((v) => v
 const names = [[], [SKY.home], [SKY.home, SKY.cloud], [...SKY.windows, SKY.headless], [...SKY.agent, SKY.forgot, SKY.lost], [SKY.lead, SKY.other], SKY.prompt];
 const split = (t) => t.split('*').map((part, i) => ({ part, on: i % 2 === 1 }));
 ---
-<section id="sessions" class="ail-sec" data-sec="sessions" data-screens={(Number(stops.at(-1)) + 0.66).toFixed(2)} data-stops={stops.join(' ')} data-rail="Where the work happens" aria-labelledby="sessions-h">
+<section id="sessions" class="ail-sec" data-sec="sessions" data-screens={(Number(stops.at(-1)) + 0.66).toFixed(2)} data-stops={stops.join(' ')} data-slow="-0.3 0.3 1.8" data-rail="Where the work happens" aria-labelledby="sessions-h">
   <div class="ail-stage">
     <h2 id="sessions-h" class="ail-vh">Where the work happens</h2>
     {SESSIONS.map((rows, i) => (

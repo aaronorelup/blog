@@ -7,7 +7,7 @@ import { MINE, PRICES } from '../data/story.js';
 const steps = ['Free', 'About $20', '$100 and up'], name = (id) => FIVE.find((c) => c.id === id).brand;
 const plan = (c, k) => { const p = planAt(c, k); return { price: p ? money(p.usdPerMonth) : '', name: p && p.usdPerMonth ? p.name : '' }; };
 ---
-<section id="prices" class="ail-sec" data-sec="prices" data-screens="3.35" data-stops="0.66 1.36 2.06 2.76" data-rail="What you pay" aria-labelledby="prices-h">
+<section id="prices" class="ail-sec" data-sec="prices" data-screens="3.35" data-stops="0.66 1.36 2.06 2.76" data-slow="-0.3 0.3 1.8" data-rail="What you pay" aria-labelledby="prices-h">
   <div class="ail-stage">
     <h2 id="prices-h" class="ail-vh">What you pay</h2>
     <Stop rows={PRICES[0]} as={{ 'data-beat': 's0' }}>

@@ -159,7 +159,7 @@ export async function mount(boot) {
       active.ctl.update(t, dt, t * cur.screens);
     } else { ctx.rig.to(ctx.rig.stops.row); ctx.house.at('tea', { night: cur && cur.index > 1 ? 1 : 0 }); }
     // (doors that are shut wait for the picture too. Once they are open nothing slams them)
-    wait = active && ((active.hung && ctx.house.standing()) || Math.max(wait, ctx.doors.k) < 0.97) ? Math.max(0, wait - dt / 0.8) : 1;
+    wait = active && ((active.hung && ctx.house.standing()) || Math.max(wait, ctx.doors.k) < 0.97) ? Math.max(0, wait - dt / 1.1) : 1;
     // (and doors caught half way by a quick scroll slide the rest: they never vanish)
     ctx.doors.k = shut = Math.max(ctx.doors.k, wait, shut - dt * 5);
 

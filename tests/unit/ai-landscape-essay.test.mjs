@@ -144,6 +144,26 @@ test('the built page reads whole without a script: every word of the story, the 
   for (const door of ['/ai-landscape/2026-11-10/', `/ai-landscape/${DATE}/sources/`]) assert.ok(html.includes(`href="${door}"`), door);
 });
 
+test('the ride into the next place: the doors and the circle take the seconds the page gives them, it never turns back, and it is the same both ways', { skip: !html && 'no dist/' }, async () => {
+  const { createRide, readSlow } = await import(`../../src/scripts/ai-landscape/${DATE}/core/ride.js`);
+  const secs = [...html.matchAll(/<section\b[^>]*\bdata-screens="([^"]+)"[^>]*>/g)].map((m) => { const of = (k) => (m[0].match(new RegExp(`\\b${k}="([^"]*)"`)) || [])[1]; return { id: of('id'), screens: Number(m[1]), stops: of('data-stops').split(/\s+/).map(parseFloat), slow: of('data-slow') }; });
+  let at = 0;
+  for (const s of secs) { s.s0 = at; at += s.screens; }
+  // the first two scenes stand in the same room as the opening: nothing opens on the way into them
+  assert.deepEqual(secs.filter((s) => !s.slow).map((s) => s.id), ['top', 'layers', 'hearing']);
+  const slow = secs.flatMap((s) => (s.slow ? readSlow(s.slow, s.s0) : []));
+  for (let i = 1; i < secs.length; i++) {
+    const from = secs[i - 1].s0 + secs[i - 1].stops.at(-1), to = secs[i].s0 + secs[i].stops[0];
+    const on = createRide(from, to, slow), back = createRide(to, from, slow);
+    assert.ok(Math.abs(on.dur - back.dur) < 1e-6, secs[i].id);
+    assert.ok(on.dur > 1500 && on.dur < 4500, `${secs[i].id}: ${on.dur} ms`);
+    const when = (s) => { for (let k = 0; k <= 4000; k++) if (on.at(k / 4000) >= s) return (k / 4000) * (on.dur / 1000); return NaN; };
+    for (const w of slow.filter((x) => x.a >= from && x.b <= to)) assert.ok(Math.abs(when(w.b) - when(w.a) - w.sec) < 0.02, `${secs[i].id}: ${w.sec} s`);
+    for (let k = 1, was = on.at(0); k <= 400; k++) { const s = on.at(k / 400); assert.ok(s >= was - 1e-9, `${secs[i].id} turns back`); was = s; }
+    assert.ok(Math.abs(on.at(0) - from) < 1e-6 && Math.abs(on.at(1) - to) < 1e-6 && Math.abs(back.at(1) - from) < 1e-6, secs[i].id);
+  }
+});
+
 test('/visual-essays/ hangs every essay with its picture, and the nav and the sitemap lead there', { skip: !html && 'no dist/' }, () => {
   const shelf = read('dist/visual-essays/index.html');
   assert.equal(VISUAL_ESSAYS[0].checked, SNAPSHOTS[0].date);

@@ -2,32 +2,34 @@
 // stop of the story and settles there, as on the homepage. The page's own scroll position stays the truth: a flight only
 // moves it, so the scrollbar, a link and the back button work as on any page, and one left between two stops drifts to
 // the nearest. A section names its stops in its markup: data-stops, in screens from its start. A "q" after a number marks
-// a quick stop: its flight is short and a steady scroll runs on through it.
+// a quick stop: its flight is short and a steady scroll runs on through it. Into another part of the house it is a ride
+// (core/ride.js): the doors and the circle on the way take their time.
 import { $$, announce } from './dom.js';
+import { createRide, readSlow } from './ride.js';
 
 const STREAM = 170;          // ms: closer events than this are one gesture still running out (a trackpad's inertia)
 const PAUSE = 260;           // ms a stop stands before a wheel that keeps turning, or a key held down, walks on
-const RUN = 420;             // ms: how long a quick stop holds a scroll that keeps coming
+const RUN = 560;             // ms: how long a quick stop holds a scroll that keeps coming
 const REST = 340;            // ms without a scroll event before a page left between two stops settles
 const SWIPE = 34;            // px
 const FAR = 4;               // screens: a flight longer than this cuts
-const OVER = 1.15;           // the homepage's overshoot. Only inside a section: a flight into the next one eases
 
-const bounce = (x) => { const u = x - 1; return 1 + (OVER + 1) * u * u * u + OVER * u * u; };
-const glide = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+// inside a section it sets off at once and slows down all the way: the camera, which rests around a stop, moves for half of it
+const settle = (x) => 1 - (1 - x) * (1 - x);
 
 export function createGuide({ clock, off = false }) {
   const guide = { stops: [], i: 0, flying: false, nudge: 0, off, onStop: null, onCut: null };
-  let flight = null, set = -1, locked = false, lastInput = 0, lastStep = 0, landed = 0, peak = 0, movedAt = 0, held = false, touch = null;
+  let slow = [], flight = null, set = -1, locked = false, lastInput = 0, lastStep = 0, landed = 0, peak = 0, movedAt = 0, held = false, touch = null;
 
   guide.measure = () => {
     guide.stops = clock.sections.flatMap((sec) => (sec.el.dataset.stops || sec.el.dataset.land || String(Math.min(0.5, sec.screens / 2)))
       .split(/\s+/).map((v, k) => ({ sec, k, s: Math.min(clock.max, sec.s0 + parseFloat(v)), quick: v.endsWith('q') })));
+    slow = clock.sections.flatMap((sec) => (sec.el.dataset.slow ? readSlow(sec.el.dataset.slow, sec.s0) : []));
   };
   const near = (s) => guide.stops.reduce((best, p, i) => (Math.abs(p.s - s) < Math.abs(guide.stops[best].s - s) ? i : best), 0);
   guide.sync = () => { if (!guide.flying) guide.i = near(clock.target); };
 
-  // Fly to stop `to`. slow: a longer flight (the iris of a room opens on the way)
+  // Fly to stop `to`
   guide.go = (to, { now = performance.now() } = {}) => {
     const p = guide.stops[Math.max(0, Math.min(guide.stops.length - 1, to))];
     if (!p) return;
@@ -36,8 +38,8 @@ export function createGuide({ clock, off = false }) {
     if (d < 0.002) { guide.i = guide.stops.indexOf(p); return; }
     // a link to another part of the page does not run past everything between: it cuts to just before it, and glides in
     if (d > FAR) { from = Math.max(0, Math.min(clock.max, p.s - Math.sign(p.s - from) * 0.55)); d = Math.abs(p.s - from); if (guide.onCut) guide.onCut(); }
-    const dur = p.quick && same ? 460 : Math.min(2300, 760 + 420 * d + (same ? 0 : 260) + (Number(p.sec.el.dataset.slow) && !p.k ? Number(p.sec.el.dataset.slow) : 0));
-    flight = { from, to: p.s, t0: now, dur, ease: same ? bounce : glide };
+    const dur = p.quick ? 600 : 900 + 460 * d;
+    flight = { to: p.s, t0: now, ...(same ? { dur, at: (x) => from + (p.s - from) * settle(x) } : createRide(from, p.s, slow)) };
     guide.i = guide.stops.indexOf(p); guide.flying = true; lastStep = now;
   };
   // Fly to the stop nearest to story position s (a link, a floor that was clicked). false: the guide is off
@@ -53,7 +55,7 @@ export function createGuide({ clock, off = false }) {
     if (flight) {
       if (set >= 0 && Math.abs(window.scrollY - set) > 4) { guide.stop(); movedAt = now; return null; }        // the reader took the scrollbar
       const p = Math.min(1, (now - flight.t0) / flight.dur);
-      const s = Math.max(0, Math.min(clock.max, flight.from + (flight.to - flight.from) * flight.ease(p)));
+      const s = Math.max(0, Math.min(clock.max, flight.at(p)));
       window.scrollTo(0, clock.pixels(s)); set = window.scrollY;
       if (p >= 1) { const end = flight.to; guide.stop(); landed = now; if (guide.onStop) guide.onStop(guide.i); return end; }
       return s;

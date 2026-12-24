@@ -5,7 +5,7 @@ import Stop from '../Stop.astro';
 import { SETUP, SETUP_OPEN } from '../data/story.js';
 const first = 0.8, stops = [first, ...SETUP.map((_, i) => first + 0.76 + i * 0.72)].map((v) => v.toFixed(2));
 ---
-<section id="setup" class="ail-sec" data-sec="setup" data-screens={(Number(stops.at(-1)) + 0.62).toFixed(2)} data-stops={stops.join(' ')} data-rail="My setup" aria-labelledby="setup-h">
+<section id="setup" class="ail-sec" data-sec="setup" data-screens={(Number(stops.at(-1)) + 0.62).toFixed(2)} data-stops={stops.join(' ')} data-slow="-0.3 0.3 1.8" data-rail="My setup" aria-labelledby="setup-h">
   <div class="ail-stage">
     <h2 id="setup-h" class="ail-vh">My setup</h2>
     <Stop rows={SETUP_OPEN} as={{ 'data-beat': 's0' }}>
