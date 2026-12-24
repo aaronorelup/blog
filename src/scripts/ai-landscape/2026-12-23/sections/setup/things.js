@@ -20,7 +20,7 @@ export const STEP5 = 0.75;                                                // the
 // names: [name, where it is kept] of each, from the page. go(k): walk to thing k
 export function createThings(ctx, kit, bench, touch, names, go) {
   const { mats, phone, reduced } = ctx;
-  const { keep, tex, dark, quad, shade, glow } = kit;
+  const { keep, tex, dark, quad, shade, glow, still } = kit;
   const { room, board, wood, brass } = bench;
 
   // ---- the drawers
@@ -39,7 +39,7 @@ export function createThings(ctx, kit, bench, touch, names, go) {
     for (const sx of [-0.24, 0.24]) { const s = new Mesh(bench.stud, brass); s.position.set(sx, PULL, 0.22); g.add(s); }
     // the dark behind an open one, and the shade around it
     const hole = new Mesh(quad, night); hole.scale.set(w - 0.06, h - 0.02, 1); hole.position.set(x, y, -7.246); room.add(hole);
-    const dim = new Mesh(quad, dark(0.4)); dim.scale.set(w * 1.12, h * 1.3, 1); dim.position.set(x, y - 0.12, -7.235); dim.renderOrder = 2; room.add(dim);
+    const dim = new Mesh(quad, dark(0.4)); dim.scale.set(w * 1.12, h * 1.3, 1); dim.position.set(x, y - 0.12, -7.235); dim.renderOrder = 2.05; room.add(dim);
     return { g, face, open: 0 };
   });
 
@@ -82,7 +82,7 @@ export function createThings(ctx, kit, bench, touch, names, go) {
       if (k > 1) {
         const p = things[k];
         p.show = q.show; p.x = q.x; p.y = q.y; p.z = q.z; p.w = q.w;
-        p.turn = (0.03 * hov + 0.018 * point) * Math.sin(time * 6) + 0.16 * Math.sin(out * Math.PI) * (k % 2 ? 1 : -1);
+        p.turn = still * (0.03 * hov + 0.018 * point) * Math.sin(time * 6) + 0.16 * Math.sin(out * Math.PI) * (k % 2 ? 1 : -1);
       }
       shade(q.x, q.z, q.w, 0.5 * smooth(span(out, 0.8, 1)), T + up);
       if (point > 0.02) glow(q.x, q.y + 0.6 * q.w, q.z - 0.3, q.w * 2.1, 0.5 * point, WARM, 4.55);

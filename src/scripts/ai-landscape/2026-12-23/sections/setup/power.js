@@ -50,7 +50,7 @@ export function createSafe(ctx, { kit, bench, things: { P }, five: { figs, hand 
         const m = machines[i], k = clamp01((A - 2.5 - i * 0.35) / 0.4) * stay;
         a.set(X(4) + m.dx, top, Z - 1.5);
         set(m.p, a, near, m.w * (1 + 0.08 * Math.sin(Math.PI * k)), still * k * WAG[i][0] * Math.sin(time * WAG[i][1])); dimTo(m.p, 0.15 + 0.85 * k);
-        shade(a.x, a.z + 0.1, m.w * 0.8, 0.35 * near, top); glow(a.x, top + 0.9, a.z - 0.25, 3.6, 0.6 * k * near * (1 + 0.1 * Math.sin(time * 4 + i * 2)));
+        shade(a.x, a.z + 0.1, m.w * 0.8, 0.35 * near, top); glow(a.x, top + 0.9, a.z - 0.25, 3.6, 0.6 * k * near * (1 + still * 0.1 * Math.sin(time * 4 + i * 2)));
       }
       // every key opens every machine
       if (A > 4.4 && near > 0.97) for (let n = 0; n < 2; n++) {
@@ -63,7 +63,7 @@ export function createSafe(ctx, { kit, bench, things: { P }, five: { figs, hand 
 }
 
 // ---- 5: a weak computer runs two of them. A strong one runs them all
-const AWAY = 3.6;                                    // seconds the weak one stays after it was asked back
+const WEAK = 3.1, AWAY = 3.6;                        // seconds the weak one is out when you come, and when it was asked back
 export function createComputer(ctx, { kit, bench, things: { P, things }, five: { figs }, touch, now }) {
   const { mats, textures, phone, reduced } = ctx, { keep, place, prop, shade, glow, cord, still, PX, SMALL, R, U, F } = kit;
   // its fans: two round pieces of its picture that turn
@@ -108,11 +108,11 @@ export function createComputer(ctx, { kit, bench, things: { P, things }, five: {
     spot,
     update() {
       const { dt, time } = now, near = now.near(5), age = now.age[5], A = age * near, q = P[5];
-      spot.on = now.at === 5;
+      spot.on = now.at === 5 && age > WEAK;          // at first the weak one is out by itself
       bed.rise(near, bedX, Z - 0.425);
       if (now.at === 5) swap = Math.max(0, swap - dt); else if (held) hold(false);
       // now.relay: 0 the weak one is out, 1 the strong one (things.js lets it out of its drawer)
-      const strong = age > 3.1 && swap <= 0 && !held ? 1 : 0;
+      const strong = age > WEAK && swap <= 0 && !held ? 1 : 0;
       now.relay = reduced ? (held ? 0 : 1) : near < 0.01 ? 0 : clamp01(now.relay + (strong ? dt : -dt) / 1.1);
       const relay = now.relay, beat = smooth(span(relay, 0.55, 0.95)), load = beat * near;
       for (let i = 0; i < 5; i++) {
@@ -123,7 +123,7 @@ export function createComputer(ctx, { kit, bench, things: { P, things }, five: {
         set(screens[i], a, near * smooth(A / 0.3 + 0.2), W, 0); dimTo(screens[i], 0.12 + 0.88 * k); shade(a.x, a.z, 0.85 * W, 0.36 * near);
         glow(a.x, T + 0.75, i < 4 ? a.z - 0.1 : Z - 0.5, 2.7, 0.5 * k * near, WARM);      // behind the dark ball, or it turns grey
         const run = (time * 0.55 + i * 0.37) % 1.35;
-        if (still && k > 0.6 && run < 1) { leads[i].path.getPoint(run, b); glow(b.x, b.y, b.z + 0.06, 0.6, near, PALE, 4.95); }
+        if (still && k > 0.6 && run < 1) { leads[i].path.getPoint(run, b); glow(b.x, b.y, b.z + 0.06, 0.6, near * smooth((k - 0.6) / 0.3), PALE, 4.95); }
         leads[i].set(near * easeIO(clamp01((A - 0.25 - i * 0.08) / 0.7)));
         u.uActive.value = 0; u.uColor.value.setRGB(lerp(0.13, 0.76, k), lerp(0.09, 0.4, k), lerp(0.07, 0.05, k));
         g.dim = Math.max(g.dim, 0.5 * (1 - k) * near); g.turn += 0.17 * (1 - k) * near * (i % 2 ? 1 : -1);
@@ -138,7 +138,7 @@ export function createComputer(ctx, { kit, bench, things: { P, things }, five: {
         a.x = S(5) + lerp(0.05, phone ? 0.05 : -0.05, down) + shake * 0.03 * Math.sin(time * 41);
         a.y = lerp(T + STEP5 * near, T, down) + 5.2 * down * (1 - down) + shake * 0.03 * Math.abs(Math.sin(time * 33));
         a.z = lerp(Z - 0.2, Z + (phone ? 1.45 : 1.35), down);
-        const lean = shake * 0.022 * Math.sin(time * 37) - 0.1 * down + 0.05 * hw * Math.sin(time * 6);
+        const lean = shake * 0.022 * Math.sin(time * 37) - 0.1 * down + still * 0.05 * hw * Math.sin(time * 6);
         set(weak, a, near, lerp(2.5 * SMALL, phone ? 1.05 : 1.35, down) * rise * (1 + 0.06 * hw), lean);
         shade(a.x, a.z, weak.w * 0.85, 0.42 * inn * (1 - 0.7 * Math.sin(Math.PI * down)), down < 0.5 ? T + STEP5 * near : T);
         weak.mesh.material.uniforms.uTint.value.setRGB(g, g * (0.97 - 0.3 * hot), g * (0.95 - 0.42 * hot));

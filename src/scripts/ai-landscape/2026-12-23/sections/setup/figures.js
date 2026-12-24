@@ -65,7 +65,7 @@ export function createFigures(ctx, kit) {
       const i = g.i, e = easeIO(span(e0, 0.03 * i, 0.82 + 0.045 * i));
       station(j0, i, s0); station(j0 + 1, i, s1);
       g.x = lerp(s0.x, s1.x, e); g.z = lerp(s0.z, s1.z, e); g.h = lerp(s0.h, s1.h, e); g.s = lerp(s0.s, s1.s, e); g.b = lerp(s0.b, s1.b, e);
-      const up = clamp01((began - 0.9 - i * 0.12) / 0.6);
+      const up = clamp01((began - 0.9 - i * 0.12) / 0.6); g.s *= smooth(up / 0.25);
       g.pile = g.h * easeOut(up); g.y = T + g.b + g.pile; g.show = up > 0 ? 1 : 0; g.dim = 0;
       g.lift = 0.55 * Math.abs(Math.sin(e * Math.PI * 3)) * (e < 1 ? 1 : 0) + 2.2 * (1 - easeOut(up)) * (up > 0 ? 1 : 0)
         + still * 0.035 * Math.abs(Math.sin(time * 1.5 + i * 1.3));
@@ -126,14 +126,14 @@ export function createFigures(ctx, kit) {
       tassel.visible = k > 0; tassel.scale.setScalar(Math.max(0.01, backOut(k, 1.6))); tassel.rotation.z = still * 0.07 * Math.sin(time * 1.2);
     }
     if (spool) {      // away at the notebook, where Claude stands in its place
-      const w = Math.max(open, smooth(span(f, 1.4, 1.75)));
-      spool.show = began > 0.15 && w > 0.02 ? 1 : 0; spool.x = -16.05; spool.z = -8.5; spool.y = T; spool.w = 1.9 * w;
+      const w = Math.max(open, smooth(span(f, 1.4, 1.75))) * smooth((began - 0.15) / 0.2);
+      spool.show = w > 0.02 ? 1 : 0; spool.x = -16.05; spool.z = -8.5; spool.y = T; spool.w = 1.9 * w;
       shade(-16.2, -8.5, 1.5 * w, 0.4 * spool.show);
     }
     for (let i = 0; i < 5; i++) {
       strands[i].set(open * easeIO(clamp01((tie - 1.6 - i * 0.16) / 0.95)));
       const go = (time * 0.32 + i * 0.27) % 1.6;      // a light runs up each
-      if (still && go < 1 && tie > 3.4 && open > 0.6) { strands[i].path.getPoint(go, a); glow(a.x, a.y, a.z + 0.1, 0.75, 0.95 * open, PALE, 7); }
+      if (still && go < 1 && tie > 3.4 && open > 0.6) { strands[i].path.getPoint(go, a); glow(a.x, a.y, a.z + 0.1, 0.75, 0.95 * open * smooth((tie - 3.4) / 0.4), PALE, 7); }
     }
   }
 

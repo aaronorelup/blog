@@ -40,7 +40,8 @@ export function createStorage(ctx, { kit, things: { P, things }, five: { figs, h
         const { w, x, z, turn } = PILE[i], grow = pop(A - 0.05 - i * 0.12, 0.45);
         a.set(q.x + x * PX, T, Z + z); set(pile[i], a, near * (grow > 0 ? 1 : 0), w * SMALL * grow, turn); shade(a.x, a.z, w * SMALL, 0.42 * near * clamp01(grow));
         const s = A - 0.8 - i * 0.42, fly = clamp01(s / 0.95), e = easeIO(fly);
-        if (s > 0 && fly < 1) { a.y = T + 0.5 * w; arc(c, a, mouth, e, 2.0); set(going[i], c, near, w * SMALL * lerp(0.95, 0.3, e), turn + 2.2 * e); }
+        // low on a desktop: the words are over it
+        if (s > 0 && fly < 1) { a.y = T + 0.5 * w; arc(c, a, mouth, e, ctx.phone ? 2.0 : 0.3); set(going[i], c, near, w * SMALL * lerp(0.95, 0.3, e), turn + 2.2 * e); }
         gulp += knock(s - 0.95, 5, 16);
       }
       for (let i = 0; i < 5; i++) {
@@ -72,17 +73,22 @@ const STRINGS = [[0, 1], [0, 2], [1, 3], [1, 4], [5, 1], [6, 0], [7, 1]];
 export function createBoard(ctx, { kit, things: { P }, five: { figs, hand }, touch, now }) {
   const { tex, cut, cord, glow, still, R, U, F } = kit;
   const hang = new Group(); kit.place(hang);
-  const notes = NOTES.map((n) => cut(tex(sheet(300, 300, noteArt(n.who === MINE ? '#FBF2DE' : PAPER[n.who], n.kind))), n.w, 1, [0.5, 0.12], 5.2));
+  const notes = NOTES.map((n, i) => cut(tex(sheet(300, 300, noteArt(n.who === MINE ? '#FBF2DE' : PAPER[n.who], n.kind))), n.w, 1, [0.5, 0.12], 5.2 + i * 0.01));      // each over the ones before it
   const red = STRINGS.map(([i, j]) => {
     const p = NOTES[i], q = NOTES[j], sag = Math.min(p.y, q.y) + Math.abs(p.y - q.y) * 0.36 - 0.1;
     return cord([[p.x, p.y - 0.02, 0.24], [(p.x + q.x) / 2, sag, 0.27], [q.x, q.y - 0.02, 0.24]], { r: 0.022, own: RED, seg: 30, parent: hang });
   });
   const since = new Array(MORE).fill(NEVER);         // seconds since you asked for each of the others. Under 0: the last one makes room first
+  const moves = (s) => s < 1.2 || (s > STAYS - 0.3 && s < NEVER);      // on its way up, or coming down
   let next = 0;
   const mid = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3();
   const spot = touch.spot({
     at: () => mid.set(P[7].x, T + 2.6, P[7].z + 0.4), w: 4.4, h: 4.6, label: 'Pin another note',
-    tap() { since[next] = ctx.reduced ? 2 : since[next] < 90 ? -0.25 : 0; next = (next + 1) % MORE; },
+    tap() {
+      for (let n = 0; n < MORE && moves(since[next]); n++) next = (next + 1) % MORE;
+      if (moves(since[next])) return;                // all of them are on the move
+      since[next] = ctx.reduced ? 2 : since[next] < 90 ? -0.25 : 0; next = (next + 1) % MORE;
+    },
   });
 
   return {

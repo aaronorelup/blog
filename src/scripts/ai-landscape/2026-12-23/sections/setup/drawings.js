@@ -1,5 +1,6 @@
 // What the workshop draws by hand, once each, on a canvas: the wood of the bench, the front of a drawer, paper labels, the
 // pages of the notebook, the cards and the notes. Every …Art is a drawing (g, w, h) to hand to sheet().
+import { blurred } from '../../scene/textures.js';
 
 export const sheet = (w, h, draw) => {
   const c = document.createElement('canvas');
@@ -100,11 +101,13 @@ export const fadeArt = (g, w, h) => {
 };
 // the sun through the window's bars, falling to the right
 export const sunArt = (g, w, h) => {
-  g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(7px)';
-  for (const [x, ww] of [[70, 92], [196, 78], [312, 86], [560, 60], [700, 110]]) {
-    g.fillStyle = '#fff'; g.globalAlpha = x > 500 ? 0.45 : 0.9;
-    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + ww, 0); g.lineTo(x + ww + 130, h); g.lineTo(x + 130, h); g.fill();
-  }
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  blurred(g, 7, '#fff', () => {
+    for (const [x, ww] of [[70, 92], [196, 78], [312, 86], [560, 60], [700, 110]]) {
+      g.globalAlpha = x > 500 ? 0.45 : 0.9;
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + ww, 0); g.lineTo(x + ww + 130, h); g.lineTo(x + 130, h); g.fill();
+    }
+  });
 };
 export const weaveArt = (g, w, h) => { g.fillStyle = '#DCC08A'; g.fillRect(0, 0, w, h); grain(g, w, h, 9, 700); };
 // a petal of the cherry outside the window

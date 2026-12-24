@@ -59,7 +59,7 @@ export function createNotebook(ctx, { kit, bench, things: { P }, five: { figs, h
     update() {
       const { f, dt } = now, q = P[1], A = now.age[1], w = q.near;
       spot.on = now.at === 1;
-      book.visible = q.show > 0; book.position.set(q.x, q.y, q.z); book.scale.setScalar(q.w);
+      book.visible = q.show > 0 && !!cover.material.uniforms.uMap.value; book.position.set(q.x, q.y, q.z); book.scale.setScalar(q.w);
       book.rotation.y = -0.2 * (1 - 0.1 * w); lean.rotation.x = -lerp(0.16, 0.5, w);
       if (w > 0.4 && A > 0.9 && goal < 1) goal = 1;
       if (w > 0.4 && A > 2.7 && goal < 2) goal = 2;
@@ -115,11 +115,11 @@ export function createRepos(ctx, { kit, things: { P }, five: { figs }, touch, no
         set(plan[i], c, out * smooth(s / 0.15), 1.7 * SMALL * lerp(0.6, 1, fly), turn); shade(a.x, a.z, 1.5 * SMALL, 0.34 * fly * out);
         // what the one before built is already on the card. Then this one adds to it
         const y = c.y + 0.3 * SMALL, before = i ? kept[i - 1] : null, grow = pop(s - 0.95, 0.5);
-        if (before && grow < 0.4) set(before, c.set(c.x, y, c.z + 0.05), out, BIG[i - 1] * SMALL * lerp(0.6, 1, fly) * (1 - grow), turn);
+        if (before && grow < 0.4) set(before, c.set(c.x, y, c.z + 0.05), out * smooth(s / 0.15), BIG[i - 1] * SMALL * lerp(0.6, 1, fly) * (1 - grow), turn);
         if (grow > 0) set(built[i], c.set(a.x, T + 0.3 * SMALL, a.z + 0.06), out, BIG[i] * SMALL * grow, 0);
         const g = figs[i];
         g.lift += 0.28 * Math.abs(Math.sin(clamp01((s - 0.8) / 0.8) * Math.PI * 2)) * near; g.turn += 0.1 * near * win01(s, 0.7, 1.7);
-        if (home > 0 && home < 1 && kept[i]) { arc(c, a, b, easeIO(home), 1.3); set(kept[i], c, out, BIG[i] * SMALL * lerp(0.8, 0.35, home), 0); }
+        if (home > 0 && home < 1 && kept[i]) { a.y += 0.3 * SMALL; arc(c, a, b, easeIO(home), 1.3); set(kept[i], c, out, BIG[i] * SMALL * lerp(0.8, 0.35, home), 0); }
       }
       // and it goes on, out of the box and back in
       if (A > 7.2 && near > 0.97) for (let i = 0; i < 3; i++) {
@@ -164,7 +164,7 @@ export function createSkills(ctx, { kit, bench, things: { P, things }, five: { f
     update() {
       const near = now.near(3), A = now.age[3] * near, out = near * now.stay(3), q = P[3], time = now.time;
       const up = (phone ? 1.6 : 1.76) * q.near, s = q.w / 3.5;      // how high the post lifts it
-      if (now.stay(3) === 1) skill = wish;                          // once the old ones are gone
+      if (!now.away(3)) skill = wish;                               // once the old ones are gone
       q.y += 0.42 * s + up; things[3].y = q.y;
       block.visible = q.show > 0; block.scale.setScalar(s); block.position.set(q.x, q.y - 0.12 * s, q.z + 0.16);
       post.visible = plinth.visible = up > 0.05 && q.show > 0;
@@ -193,7 +193,7 @@ export function createSkills(ctx, { kit, bench, things: { P, things }, five: { f
           const m = made[i][skill]; a.set(g.x + 1.24 * PX, T, g.z + 0.35);
           set(m, a, out, MADEW[skill] * (phone ? 0.68 : 1) * grow, 0); dimTo(m, skill === STAR ? 0.45 + 0.55 * on : 1);
           shade(a.x, a.z, 0.8 * SMALL, 0.36 * out * grow);
-          if (skill === STAR) glow(a.x, T + 0.55, i < 3 ? a.z - 0.1 : Z + 0.3, 2.5, 0.75 * out * on * grow * (1 + 0.08 * Math.sin(time * 3 + i)));
+          if (skill === STAR) glow(a.x, T + 0.55, i < 3 ? a.z - 0.1 : Z + 0.3, 2.5, 0.75 * out * on * grow * (1 + still * 0.08 * Math.sin(time * 3 + i)));
         }
         g.lift += 0.25 * near * hump((s2 - 0.9) / 0.7);
       }
