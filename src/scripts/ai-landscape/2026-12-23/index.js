@@ -78,7 +78,7 @@ function stop3D() {
   raf = 0; shown = null; pending = null; mounts++;
   if (scene) { scene.dispose(); scene = null; }
   restore();
-  root.classList.remove('ail-3d');
+  root.classList.remove('ail-3d'); history.scrollRestoration = 'auto';
   for (const name of ['data-chrome', 'data-full']) root.removeAttribute(name);
   for (const el of $$('.is-on')) el.classList.remove('is-on');
   for (const el of $$('main [style]')) el.removeAttribute('style');
@@ -271,7 +271,7 @@ function enter3D(where) {
   // a canvas that had a context keeps it, lost: a new scene draws on a fresh one
   if (scene) { scene.dispose(); scene = null; }
   if (canvasUsed) { const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh); replaced(canvas, fresh); canvas = fresh; canvasUsed = false; }
-  root.classList.add('ail-gl');
+  root.classList.add('ail-gl'); history.scrollRestoration = 'manual';      // (the place is kept in the story, not in pixels: keep())
   clock.measure(); guide.measure();
   size = { w: innerWidth, h: innerHeight };
   const sec = typeof where === 'string' && clock.sections.find((x) => x.id === where);
