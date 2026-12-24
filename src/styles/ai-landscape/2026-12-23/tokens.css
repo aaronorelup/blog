@@ -1,6 +1,6 @@
-/* The AI landscape's own tokens and faces, on the root class .ail. Two neutrals and no hue: every colour on the page
-   is some company's colour, written into <head> from the world configurations (--ail-own-*). The faces are SIL OFL,
-   Latin subsets, self-hosted beside this snapshot: League Gothic for big words, Karla for everything read. */
+/* The AI landscape's own tokens and faces, on the root class .ail: the tea house's paper and ink. A company's own colour is
+   written into <head> from the world configurations (--ail-own-*). The faces are SIL OFL, Latin subsets, self-hosted beside
+   this snapshot: Instrument Serif for the words, League Gothic for names and numbers, Karla for small labels. */
 @font-face { font-family: 'League Gothic'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/LeagueGothic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Karla'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/Karla.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Instrument Serif'; src: url('../../../assets/ai-landscape/2026-12-23/fonts/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -50,10 +50,6 @@
   --ail-bg: var(--ail-night);
   --ail-hair: #33363D;
   --ail-veil: rgba(14, 15, 19, .92);
-}
-/* paper stays paper with the lights out: whatever sits on a sheet reads in ink */
-.ail .ail-paper, .ail .ail-sheet, .ail .ail-receipt, .ail .ail-leaf, .ail .ail-proof, .ail .ail-answers, .ail .ail-folders a {
-  --ail-fg: var(--ail-ink); --ail-fg-2: var(--ail-ink-2); --ail-bg: #FFFFFF; --ail-hair: var(--ail-line); color: var(--ail-ink);
 }
 .ail [data-p='anthropic'], .ail [data-own='anthropic'] { --own: var(--ail-own-anthropic); }
 .ail [data-p='openai'], .ail [data-own='openai'] { --own: var(--ail-own-openai); }

@@ -6,7 +6,7 @@ import '../../../styles/ai-landscape/2026-12-23/tokens.css';
 import '../../../styles/ai-landscape/2026-12-23/base.css';
 import '../../../styles/ai-landscape/2026-12-23/stops.css';
 import displayFont from '../../../assets/ai-landscape/2026-12-23/fonts/LeagueGothic-Regular.woff2?url';
-import textFont from '../../../assets/ai-landscape/2026-12-23/fonts/Karla.woff2?url';
+import textFont from '../../../assets/ai-landscape/2026-12-23/fonts/InstrumentSerif-Regular.woff2?url';
 import Chrome from './Chrome.astro';
 import { COPY, DATE, day, json } from './data/view.js';
 import { COMMIT } from '../../../lib/build.js';
@@ -57,7 +57,6 @@ const A = COPY.a11y;
     <main id="ail-main" class="ail-main" data-say-text={A.text} data-say-next={A.next} data-say-wide={A.sideways}>
       {sections.map((Section) => <Section dated={dated} snapshots={snapshots} />)}
     </main>
-    <svg class="ail-leaders" id="ail-leaders" aria-hidden="true"></svg>
     <script type="application/json" id="ail-data" set:html={json}></script>
     <script>
       import '../../../scripts/ai-landscape/2026-12-23/index.js';

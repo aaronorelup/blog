@@ -8,7 +8,6 @@ import { $, $$, announce, lazy, readData, toggle } from './core/dom.js';
 import { createInput } from './core/input.js';
 import { remember, replaced, restore } from './core/markup.js';
 import { pickRung } from './core/quality.js';
-import { markExpired } from './ui/expiry.js';
 import { createNav } from './ui/nav.js';
 import { markWide } from './ui/wide.js';
 
@@ -87,8 +86,6 @@ function stop3D() {
   for (const el of $$('main [inert]')) el.inert = false;
   for (const el of $$('main [data-faint]')) el.removeAttribute('data-faint');
   for (const el of $$('.ail-next')) el.remove();
-  const leaders = $('#ail-leaders');
-  if (leaders) leaders.replaceChildren();
 }
 
 // The text version (SPEC 7.3): the page as Astro built it. Also where a lost context, a slow machine or a lost chunk
@@ -317,7 +314,6 @@ function onResize() {
 }
 
 function boot() {
-  markExpired();
   nav = createNav();
   for (const skip of $$('[data-ail-text]')) {
     skip.addEventListener('click', (e) => {
