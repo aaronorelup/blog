@@ -34,14 +34,14 @@ export function create(ctx, el, sec) {
   };
   const note = { x: 0.1, y: 0.445, w: 0.255, depth: 12, skip: 'number' }, low = { ...note, y: 0.53 };
   // the words of a high floor stand beside its number, so all of them are on the wall. In a window too narrow for both they stand under it
-  const wide = () => innerWidth / innerHeight > 1.7, besideX = () => 0.1 + 0.285 * (innerHeight / innerWidth);
-  const high = { ...note, get x() { return wide() ? besideX() : note.x; }, get y() { return wide() ? 0.128 : note.y; }, get w() { return wide() ? Math.min(0.255, 0.49 - besideX()) : note.w; } };
+  const wide = () => innerWidth / innerHeight > 1.55, besideX = () => 0.1 + 0.285 * (innerHeight / innerWidth);
+  const high = { ...note, get x() { return wide() ? besideX() : note.x; }, get y() { return wide() ? 0.128 : note.y; }, get w() { return wide() ? Math.min(0.255, (innerWidth / innerHeight > 1.7 ? 0.49 : 0.47) - besideX()) : note.w; } };
   // the number is paint on the far wall: big, quiet, and slow to move
   const number = { x: 0.096, y: 0.1, w: 0.4, depth: 30, only: 'number', order: -5, depthTest: false, tone: ['#DDBB8C', '#474C82'] };
   const end = () => (ctx.phone ? rig.orbit(-8, 26, 3.4, [0, 1.6, 0], { cy: 0.3 }) : rig.orbit(-9, 17.5, 3.6, [0, 1.75, 0], { cx: 0.68, cyd: 0.55 }));
   // someone asks the very top for an app. Then where they are, and where it would be built
   const ask = () => (ctx.phone ? rig.orbit(-8, 22, 3.4, [0, 2.4, 0], { cy: 0.3 }) : rig.orbit(-17, 15.4, 3.7, [0.1, 2.75, 0], { cx: 0.64, cyd: 0.56 }));
-  const wrong = () => (ctx.phone ? rig.orbit(8, 21, 2.7, [0, 1.8, 0], { cy: 0.3 }) : rig.orbit(-29, 13.8, 2.3, [0.1, 2.0, 0], { cx: 0.62, cyd: 0.55 }));
+  const wrong = () => (ctx.phone ? rig.orbit(8, 21, 2.7, [0, 1.8, 0], { cy: 0.3 }) : rig.orbit(-29, 13.8 * (1 + 0.6 * Math.max(0, 1.6 - ctx.camera.aspect)), 2.3, [0.1, 2.0, 0], { cx: 0.62 - 0.2 * clamp01(1.85 - ctx.camera.aspect), cyd: 0.55 }));
   const places = [{ cam: ask, note: { ...note, y: 0.22 }, night: 0 }, { cam: wrong, note: { ...note, y: 0.24 }, night: 0 }, ...VIEWS.map((_, k) => ({ cam: () => cam(k), note: k < 5 ? high : low, also: [number], night: [0, 0, 0.1, 0.24, 0.36, 0.74, 0.9, 1, 1][k] })), { cam: end, note: { ...note, y: 0.42, w: 0.36 }, night: 1 }];
   const seam = () => rig.stops.row;
   const walk = createWalk(ctx, el, sec, places, { from: seam, to: seam });

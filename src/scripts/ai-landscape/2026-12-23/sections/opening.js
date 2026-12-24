@@ -12,7 +12,10 @@ export function create(ctx, el, sec) {
   // the camera comes in from further off while the doors open. here: where it is on that way
   const far = [near.pos[0] * 2.6, near.pos[1] + 1.4, near.pos[2] + 9], here = { ...near, pos: [...near.pos] };
   let coming = false;
-  const walk = createWalk(ctx, el, sec, [{ cam: () => (coming ? here : near), note: { x: 0.2, y: 0.115, w: 0.36, depth: 40, order: -4 } }], { to: () => rig.stops.row, arc: false });
+  // a window narrower than 16 to 9 gives the title the room it needs to stay on one line, clear of the figures under it
+  const tight = () => clamp01((1.78 - ctx.camera.aspect) / 0.45);
+  const note = { get x() { return lerp(0.2, 0.11, tight()); }, get y() { return lerp(0.115, 0.07, tight()); }, get w() { return lerp(0.36, 0.47, tight()); }, depth: 40, order: -4 };
+  const walk = createWalk(ctx, el, sec, [{ cam: () => (coming ? here : near), note }], { to: () => rig.stops.row, arc: false });
   const branch = house.prop('branch', { w: 8.6, pivot: [1, 0], sway: 0.012, order: 12 });
   return {
     stops: walk.stops,

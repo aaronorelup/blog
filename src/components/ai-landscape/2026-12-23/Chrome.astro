@@ -10,7 +10,7 @@ const rows = CHAPTERS.flatMap((c) => (c === 'rooms' ? FIVE.map((f) => ({ id: f.i
 ---
 <a class="ail-skip" href="#ail-main" data-ail-text>{WORDS.skip}</a>
 <header class="ail-bar" data-at="top">
-  <h1><a href="#top">{WORDS.title}</a> <time datetime={DATE}>{day(DATE)}</time></h1>
+  <p class="ail-bar__name"><a href="#top">{WORDS.title}</a> <time datetime={DATE}>{day(DATE)}</time></p>
   <button type="button" class="ail-bar__menu" aria-expanded="false" aria-controls="ail-nav"><span data-now>{WORDS.menu}</span></button>
   <nav class="ail-nav" id="ail-nav" data-own-touch aria-label={WORDS.chapters}>
     <ol>

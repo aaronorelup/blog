@@ -134,7 +134,7 @@ test('the built page reads whole without a script: every word of the story, the 
   const text = flat(textOf(html));
   // the rows that are words. What is left out is names of things: ids, faces, company ids, art
   const { OPENING, MISTAKE, SAID, LAYERS, LAYERS_END, HEARING, KINDS, STEPS, ROOMS, HAS, SESSIONS, SKY, SHOW_OPEN, SHOW, SHOW_END, PRICES, TIES, TIE_WORDS, RELEASES, SETUP_OPEN, SETUP, ENDING, PICK, LINKS } = STORY;
-  const rows = [OPENING, ...MISTAKE, LAYERS_END, ...HEARING, ...Object.values(ROOMS).flat(), ...SESSIONS, SHOW_OPEN, SHOW_END, ...PRICES, ...TIES.map((x) => x.rows), ...RELEASES.map((x) => x.rows), SETUP_OPEN, ...ENDING].flat().map(([, words]) => words);
+  const rows = [OPENING, ...MISTAKE, LAYERS_END, ...HEARING, ...Object.values(ROOMS).flat(), ...SESSIONS, SHOW_OPEN, SHOW_END, ...PRICES, ...TIES.map((x) => x.rows), ...RELEASES.map((x) => x.rows), SETUP_OPEN, ...ENDING].flat().flatMap(([, words, , plain]) => [words, plain].filter(Boolean));
   const words = [...rows, ...SAID, ...LAYERS.flatMap((l) => [l.name, l.line, l.more]), ...KINDS.map((k) => k[1]), ...STEPS.flat(), ...Object.values(HAS).flat(), ...strings(SKY).map(([s]) => s),
     ...SHOW.flatMap((a) => [a.title, a.test, a.you]), ...Object.values(TIE_WORDS), ...RELEASES.flatMap((x) => x.strips.flatMap((s) => s.slice(1))), ...SETUP.flatMap((s) => [s.name, s.where, s.title, s.voice, s.roman].filter(Boolean)), ...Object.values(PICK).flat(), ...Object.values(LINKS)];
   const lower = text.toLowerCase();

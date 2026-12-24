@@ -2,9 +2,9 @@
 .ail-skip { position: fixed; left: 12px; top: -80px; z-index: 80; padding: 12px 18px; background: var(--ail-ink); color: #FFFFFF; border-radius: 0 0 8px 8px; }
 .ail-skip:focus { top: 0; }
 .ail-bar { padding: 22px var(--ail-margin) 0; color: var(--ail-fg); }
-.ail-bar h1 { display: flex; align-items: baseline; gap: .6em; font: 400 clamp(21px, 1.25vw, 30px)/1 var(--ail-serif); letter-spacing: -.005em; }
-.ail-bar h1 a { text-decoration: none; }
-.ail-bar h1 time { font: italic 400 .72em/1 var(--ail-serif); opacity: .72; }
+.ail-bar .ail-bar__name { display: flex; align-items: baseline; gap: .6em; font: 400 clamp(21px, 1.25vw, 30px)/1 var(--ail-serif); letter-spacing: -.005em; }
+.ail-bar .ail-bar__name a { text-decoration: none; }
+.ail-bar .ail-bar__name time { font: italic 400 .72em/1 var(--ail-serif); opacity: .72; }
 .ail-bar__menu { display: none; }
 .ail-nav ol { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 14px; }
 .ail-nav a { display: inline-flex; align-items: center; gap: .5em; min-height: 34px; text-decoration: none; }
@@ -13,9 +13,9 @@
 
 .ail-gl .ail-bar { position: fixed; inset: 0; z-index: 40; pointer-events: none; padding: clamp(18px, 2.4svh, 30px) clamp(20px, 1.7vw, 42px); transition: color 500ms; }
 /* the title is a strip of the page's own paper, so it reads over a bookshelf and over the night. The opening has it on the wall already */
-.ail-gl .ail-bar h1 { width: max-content; padding: .34em .7em .4em .6em; background: #FBF5E6; color: #1B1713; box-shadow: 0 .3em .9em -.3em rgba(26, 15, 8, .4); rotate: -.6deg; transform-origin: 0 50%; transition: opacity 400ms, translate 500ms var(--ail-ease); }
-.ail-gl .ail-bar h1 time { display: none; }
-.ail-gl .ail-bar[data-at='top'] h1 { opacity: 0; visibility: hidden; translate: -14px 0; transition: opacity 300ms, translate 300ms, visibility 0s 300ms; }
+.ail-gl .ail-bar .ail-bar__name { width: max-content; padding: .34em .7em .4em .6em; background: #FBF5E6; color: #1B1713; box-shadow: 0 .3em .9em -.3em rgba(26, 15, 8, .4); rotate: -.6deg; transform-origin: 0 50%; transition: opacity 400ms, translate 500ms var(--ail-ease); }
+.ail-gl .ail-bar .ail-bar__name time { display: none; }
+.ail-gl .ail-bar[data-at='top'] .ail-bar__name { opacity: 0; visibility: hidden; translate: -14px 0; transition: opacity 300ms, translate 300ms, visibility 0s 300ms; }
 .ail-gl .ail-bar :is(a, button) { pointer-events: auto; }
 @media (min-width: 900px) {
   .ail-gl .ail-nav { position: absolute; right: clamp(8px, .8vw, 20px); top: 50%; translate: 0 -50%; font: italic 400 clamp(17px, .95vw, 23px)/1 var(--ail-serif); }
@@ -30,7 +30,7 @@
   .ail-gl .ail-nav a:hover span { color: #B4532A; }
 }
 @media (max-width: 899px) {
-  .ail-gl .ail-bar h1 { padding: .3em .6em .36em .5em; margin: -4px 0 0 -4px; }
+  .ail-gl .ail-bar .ail-bar__name { padding: .3em .6em .36em .5em; margin: -4px 0 0 -4px; }
   .ail-gl .ail-bar__menu { position: absolute; top: 8px; right: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font: italic 400 19px/1 var(--ail-serif); text-shadow: 0 0 12px var(--ail-halo); }
   .ail-gl .ail-bar__menu::after { content: ''; margin-left: 9px; width: 16px; height: 7px; border-block: 1.5px solid currentColor; }
   .ail-gl .ail-nav { position: absolute; right: 12px; top: 56px; width: min(300px, 84vw); max-height: calc(100svh - 80px); overflow: auto; padding: 10px 18px; border-radius: 3px; background: #FBF4E4; color: #2A2018; box-shadow: 0 24px 60px -18px rgba(30, 16, 4, .5); pointer-events: auto; font: 400 20px/1 var(--ail-serif); }
