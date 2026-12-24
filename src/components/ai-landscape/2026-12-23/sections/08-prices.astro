@@ -1,0 +1,40 @@
+---
+// What you pay, in a tea merchant's shop: the five price tags, the endless receipt, the scales, the four tins.
+// sections/prices.js draws it and reads the prices and the four plans from the lists here.
+import Stop from '../Stop.astro';
+import { FIVE, money, planAt } from '../data/view.js';
+import { MINE, PRICES } from '../data/story.js';
+const steps = ['Free', 'About $20', '$100 and up'], name = (id) => FIVE.find((c) => c.id === id).brand;
+const plan = (c, k) => { const p = planAt(c, k); return { price: p ? money(p.usdPerMonth) : '', name: p && p.usdPerMonth ? p.name : '' }; };
+---
+<section id="prices" class="ail-sec" data-sec="prices" data-screens="3.35" data-stops="0.66 1.36 2.06 2.76" data-rail="What you pay" aria-labelledby="prices-h">
+  <div class="ail-stage">
+    <h2 id="prices-h" class="ail-vh">What you pay</h2>
+    <Stop rows={PRICES[0]} as={{ 'data-beat': 's0' }}>
+      <table class="ail-prices">
+        <caption class="ail-vh">What each company asks a month</caption>
+        <thead><tr><td></td>{steps.map((s) => <th scope="col">{s}</th>)}</tr></thead>
+        <tbody>{FIVE.map((c) => <tr data-co={c.id}><th scope="row">{c.brand}</th>{steps.map((_, k) => { const p = plan(c, k); return <td><b>{p.price}</b>{p.name && <i>{p.name}</i>}</td>; })}</tr>)}</tbody>
+      </table>
+    </Stop>
+    <Stop rows={PRICES[1]} as={{ 'data-beat': 's1' }}><ul class="ail-shop"><li class="ail-job">Run one more job</li><li class="ail-flat">a month</li></ul></Stop>
+    <Stop rows={PRICES[2]} as={{ 'data-beat': 's2' }}><p class="ail-others ail-vh" aria-hidden="true">Weigh it again</p></Stop>
+    <Stop rows={PRICES[3]} as={{ 'data-beat': 's3' }}>
+      <ul class="ail-mine">{MINE.map(([id, usd]) => <li data-co={id}><span>{name(id)}</span> <b>{money(usd)}</b> <i>a month</i></li>)}</ul>
+    </Stop>
+  </div>
+</section>
+<style>
+  .ail-shop { display: none; }
+  .ail-prices { margin-top: .9em; border-collapse: collapse; font: 400 clamp(17px, 1.4vw, 21px)/1.25 var(--ail-serif); }
+  .ail-prices :is(th, td) { padding: .3em 1.3em .3em 0; text-align: left; vertical-align: baseline; font-weight: 400; border-bottom: 1px solid color-mix(in srgb, var(--ail-fg) 18%, transparent); }
+  .ail-prices b { font-weight: 400; } .ail-prices i { margin-left: .4em; opacity: .72; }
+  .ail-mine { margin-top: .8em; display: flex; flex-wrap: wrap; gap: .2em 1.2em; font: 400 clamp(17px, 1.4vw, 21px)/1.3 var(--ail-serif); }
+  .ail-mine b { font-weight: 400; }
+  /* on a phone the tags and the tins in the scene say it, so under the words only the three prices stay */
+  @media (max-width: 899px) {
+    :global(.ail-gl) .ail-prices { margin-top: .5em; font-size: 16px; line-height: 1.1; }
+    :global(.ail-gl) .ail-prices i { display: none; }
+    :global(.ail-gl) .ail-mine { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

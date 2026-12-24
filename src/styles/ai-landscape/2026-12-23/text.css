@@ -1,0 +1,23 @@
+/* The text version, for a machine or a window that cannot hold the scene: the same walk as a page to read. The painting of
+   each place opens its chapter (a background, so the 3D page never fetches it), then its name and its stops, one by one. */
+.ail:not(.ail-gl) .ail-sec { max-width: 940px; padding-block: clamp(28px, 4vw, 52px); border-top: 0; }
+.ail:not(.ail-gl) .ail-sec::before { content: ''; display: block; aspect-ratio: 5 / 2; margin-bottom: clamp(20px, 3vw, 34px); border-radius: 3px; background: var(--place) center 45% / cover no-repeat; box-shadow: 0 .6em 1.8em -.8em rgba(58, 36, 16, .45); }
+.ail:not(.ail-gl) :is(#top, #ending) { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/tea-day-s.webp'); }
+.ail:not(.ail-gl) :is(#layers, #hearing) { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/tea-night-s.webp'); }
+.ail:not(.ail-gl) #anthropic { --place: url('../../../assets/ai-landscape/2026-12-23/art/anthropic/plate-s.webp'); }
+.ail:not(.ail-gl) #openai { --place: url('../../../assets/ai-landscape/2026-12-23/art/openai/plate-s.webp'); }
+.ail:not(.ail-gl) #google { --place: url('../../../assets/ai-landscape/2026-12-23/art/google/plate-s.webp'); }
+.ail:not(.ail-gl) #meta { --place: url('../../../assets/ai-landscape/2026-12-23/art/meta/plate-s.webp'); }
+.ail:not(.ail-gl) #xai { --place: url('../../../assets/ai-landscape/2026-12-23/art/xai/plate-s.webp'); }
+.ail:not(.ail-gl) #sessions { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/sky-s.webp'); }
+.ail:not(.ail-gl) #show { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/stage-s.webp'); }
+.ail:not(.ail-gl) #prices { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/shop-s.webp'); }
+.ail:not(.ail-gl) #ties { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/pond-s.webp'); }
+.ail:not(.ail-gl) #releases { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/bamboo-s.webp'); }
+.ail:not(.ail-gl) #setup { --place: url('../../../assets/ai-landscape/2026-12-23/art/house/bench-s.webp'); }
+/* a room says its company's name itself */
+.ail:not(.ail-gl) .ail-sec:not(.ail-world) h2.ail-vh { position: static; width: auto; height: auto; margin: 0 0 1em; overflow: visible; clip-path: none; white-space: normal; font-size: clamp(40px, 5vw, 60px); }
+.ail:not(.ail-gl) .ail-stop + .ail-stop { margin-top: clamp(30px, 3.4vw, 44px); }
+.ail:not(.ail-gl) .ail-mark { margin-bottom: 14px; }
+.ail:not(.ail-gl) .ail-names { display: flex; flex-wrap: wrap; gap: .4em .7em; margin-top: .9em; font: 400 clamp(17px, 1.4vw, 21px)/1.3 var(--ail-serif); }
+.ail:not(.ail-gl) .ail-names li { padding: .05em .55em .15em; background: #FBF1DA; box-shadow: 0 .15em .5em -.2em rgba(58, 36, 16, .4); }

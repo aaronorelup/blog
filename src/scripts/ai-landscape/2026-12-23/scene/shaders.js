@@ -3,14 +3,17 @@
 // every material shares, so a world opens out of the studio with no render target (SPEC 4.4).
 // materials.js owns the uniforms these read.
 
-// Shared by every fragment shader: the iris, lights out, and a dither for soft edges on opaque things.
+// Shared by every fragment shader: the iris, the light of lamps, and a dither for soft edges on opaque things.
 export const COMMON = /* glsl */ `
 uniform vec4 uIris;      // xy centre in buffer pixels, z radius (0 closed, 9 and over fully open), w 1 / half the buffer height
 uniform vec3 uIrisTint;  // the world's colour: the bright band at the iris edge
 uniform float uTime;
-uniform vec4 uDark;      // x lights-out sweep 0..1, y world x of the room, z glow radius, w glow amount
+uniform vec2 uGlow;      // x radius, y amount
 uniform vec3 uGlowPos;
 uniform vec3 uGlowCol;
+uniform vec4 uLantP[3];  // the lanterns of the house: where each hangs, and how far its light reaches
+uniform vec3 uLantC[3];  // their light
+uniform float uNight;    // how far into the evening the house is, 0..1. A room behind the iris keeps its own hour
 uniform float uLamp;     // 0: the glow blooms from its point with a long tail. 1: a lamp's pool, even inside, with an edge
 float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 float vnoise(vec2 p) {
@@ -38,15 +41,19 @@ float irisKeep(float side, out float band) {
   band = side > 0.0 ? ib.y : 0.0;
   return side > 0.0 ? ib.x : 1.0 - ib.x;
 }
-// lights out: a falloff that sweeps the room from left to right, then colour blooming from one point, or (uLamp) one
-// pool of light with an edge: even across, a soft rim a third of its radius wide, and a tenth of the bloom past it
-float darkAt(vec3 w) { return uDark.x <= 0.0 ? 0.0 : smoothstep(0.0, 1.0, (uDark.x * 84.0 - (clamp(w.x - uDark.y, -34.0, 42.0) + 34.0)) / 8.0); }
+// colour blooming from one point, or (uLamp) one pool of light with an edge: even across, a soft rim a third of its radius wide, and a tenth of the bloom past it
 vec3 glowAt(vec3 w) {
-  float r = max(uDark.z, 0.001), d = distance(w, uGlowPos);
+  float r = max(uGlow.x, 0.001), d = distance(w, uGlowPos);
   float bloom = 1.0 / (1.0 + (d * d) / (r * r) * 2.0);
   float pool = (1.0 - smoothstep(r * 0.8, r * 1.12, d)) * (1.0 - 0.16 * (d * d) / (r * r)) + 0.1 * bloom;
-  return uGlowCol * uDark.w * mix(bloom, pool, uLamp);
+  vec3 lit = uGlowCol * uGlow.y * mix(bloom, pool, uLamp);
+  for (int i = 0; i < 3; i++) { vec3 o = w - uLantP[i].xyz; lit += uLantC[i] / (1.0 + 2.0 * dot(o, o) / max(uLantP[i].w * uLantP[i].w, 0.001)); }
+  return lit;
 }
+// the house by lamplight: a little blue from the moon, and whatever the lanterns reach
+float nightAt() { return uNight <= 0.0 ? 0.0 : uNight * (1.0 - irisAt().x); }
+const vec3 MOON = vec3(0.23, 0.25, 0.37);
+vec3 floorLit(vec3 base, vec3 w, float n) { return mix(base, base * (MOON * 1.5 + glowAt(w) * 1.15), n); }
 `;
 
 export const worldVert = /* glsl */ `
@@ -124,30 +131,27 @@ void main() {
   col = mix(col, milk * mix(0.84, 1.0, wrap) + chamfer * 0.05, uFrost);
   a = mix(a, 0.97, uFrost);
 
-  float n = darkAt(vW);
-  if (n > 0.0) {
-    vec3 g = glowAt(vW);
-    // in the dark a stack is its rim and whatever the room's colour catches on it. A frosted floor glows through
-    vec3 night = base * 0.05 + uRim * (fres * fres * 0.35 + chamfer * 0.55 + pow(e, 8.0) * 0.16) * (1.0 - top * 0.8) + g * (0.03 + 0.08 * top + fres * 0.25);
-    night = mix(night, uGlowCol * uDark.w * 0.85 + vec3(0.04), uFrost * 0.85);
-    col = mix(col, night, n);
-    a = mix(a, max(a, 0.92), n);
+  float nh = nightAt();
+  if (nh > 0.0) {
+    // by lamplight glass glows from inside where the light falls, and its edges catch the lanterns
+    vec3 g = glowAt(vW), warm = vec3(1.0, 0.78, 0.46);
+    vec3 eve = col * MOON * 1.15 + base * g * (0.85 + 0.5 * wrap) + g * (fres * 0.55 + chamfer * 0.4 + strip * 0.3) + (base + 0.05) * warm * (0.5 + 0.55 * pow(e, 3.0) + 0.25 * top);
+    col = mix(col, eve, nh);
   }
   // a request passing through lights the floor. Dimmed floors fade toward the paper behind them
   col = mix(col, uHot, uPulse * 0.75);
   a = mix(a, 1.0, uPulse * 0.7);
-  col = mix(col, mix(uPaper * 0.97, uPaper * 1.6 + 0.02, n), uDim * 0.9);
+  col = mix(col, uPaper * 0.97 * mix(vec3(1.0), MOON + glowAt(vW) * 0.5, nh), uDim * 0.9);
   a *= mix(1.0, 0.5, uDim);
   col += uIrisTint * band * 1.5;
   gl_FragColor = vec4(col, a * keep);
   #include <colorspace_fragment>
 }`;
 
-// Solid things inside the glass: model cores, lamps. uHatch 1 hatches it (announced). uFade under 1 makes it a
-// ghost seen through frosted glass (the material is then blended and drawn over the floor).
+// Solid things inside the glass: model cores, lamps. uHatch 1 hatches it (announced).
 export const coreFrag = /* glsl */ `${COMMON}
 uniform vec3 uColor; uniform vec3 uRim; uniform vec3 uLight;
-uniform float uActive; uniform float uShow; uniform float uSide; uniform float uHatch; uniform float uFade;
+uniform float uActive; uniform float uShow; uniform float uSide; uniform float uHatch;
 varying vec3 vN; varying vec3 vW; varying vec3 vO;
 void main() {
   float band;
@@ -162,14 +166,13 @@ void main() {
   if (uHatch > 0.5 && s > 0.5) col = mix(col, vec3(0.93), 0.82);
   vec3 hot = mix(uColor, uRim, 0.3) * 1.25 + 0.08;
   col = mix(col, hot, uActive);
-  float n = darkAt(vW);
-  vec3 night = uColor * (0.3 + uActive * 1.5) + uRim * fres * (0.5 + uActive) + vec3(0.02);
-  col = mix(col, night, n);
-  gl_FragColor = vec4(col, uFade * min(1.0, keep * 1.5));
+  float nh = nightAt();
+  if (nh > 0.0) col = mix(col, col * (MOON * 1.3 + glowAt(vW)) + uColor * uActive * 0.8, nh);
+  gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
 
-// Paper: the plate, the portrait, props and cut-out characters. Unlit, and darkened only by lights out.
+// Paper: the plate, the portrait, props and cut-out characters. Unlit, and darkened only by the evening (uSelf: a mark's plate keeps its own light).
 // uMode 1 reads the texture as an ink mask (titles, glyphs) and prints it in uTint. uMode 2 is plain paper in
 // uTint with 3 percent grain and no texture. uTorn tears the upright edges (x: depth in uv) or the top edge (y).
 // uEdge darkens plain paper beside and behind a plate that hangs in front of it (x0, x1, width, in uv).
@@ -177,6 +180,8 @@ export const paperFrag = /* glsl */ `${COMMON}
 uniform sampler2D uMap; uniform vec3 uTint; uniform vec3 uGround;
 uniform float uSide; uniform float uOpacity; uniform float uFade; uniform float uMode; uniform float uDither; uniform float uSelf;
 uniform vec4 uTorn; uniform vec3 uEdge; uniform vec2 uFoot; uniform float uSoft;
+uniform vec2 uWrite;      // ink writing itself on: x how much is written (1 all of it), y a seed for its ragged front
+uniform vec3 uTint2;      // the second ink of a mask: where its blue is left out
 varying vec3 vW; varying vec2 vUv;
 void main() {
   float band;
@@ -184,6 +189,10 @@ void main() {
   vec4 t = uMode > 1.5 ? vec4(1.0) : texture2D(uMap, vUv);
   float a = (uMode > 0.5 ? t.r : t.a) * uOpacity;
   vec3 col = uMode > 0.5 ? uTint : t.rgb * uTint;
+  if (uMode > 0.5 && uMode < 1.5) {
+    col = mix(uTint, uTint2, clamp((t.r - t.b) / max(t.r, 0.02), 0.0, 1.0));
+    if (uWrite.x < 1.0) { float e = vUv.x * 0.88 + 0.12 * vnoise(vec2(vUv.x * 34.0, vUv.y * 5.0) + uWrite.y); a *= 1.0 - smoothstep(uWrite.x * 1.12 - 0.12, uWrite.x * 1.12, e); }
+  }
   if (uMode > 1.5) {
     col *= 1.0 + (ign(gl_FragCoord.xy) - 0.5) * 0.03;
     if (uFoot.x > 0.0) col *= 1.0 - uFoot.y * (1.0 - smoothstep(0.0, uFoot.x, vUv.y));      // a wall darkens a little toward the floor
@@ -198,82 +207,9 @@ void main() {
     a *= keep; if (a < 0.004) discard;
   }
   col = mix(col, uGround, uFade);
-  float n = darkAt(vW);
-  if (n > 0.0 && uSelf < 0.5) col = mix(col, col * (vec3(0.03, 0.034, 0.044) + glowAt(vW) * 1.05), n);      // uSelf: a mark's plate keeps its own light
+  if (uSelf < 0.5) { float nh = nightAt(); if (nh > 0.0) col = mix(col, col * (MOON * 1.5 + glowAt(vW) * 0.95), nh); }
   col += uIrisTint * band * 1.5;
   gl_FragColor = vec4(col, a);
-  #include <colorspace_fragment>
-}`;
-
-// The studio floor. Each caster throws a coloured shadow along the lamp direction, softer the further it falls,
-// in one piece (stripes there read as a second hatch), and is mirrored faintly in the polish, in one piece too.
-export const groundFrag = /* glsl */ `${COMMON}
-#define N_T 8
-uniform vec3 uNear; uniform vec3 uFar; uniform vec3 uInkColor; uniform vec3 uLight; uniform vec3 uWorld;
-uniform sampler2D uInk; uniform vec4 uInkRect; uniform float uInkAmt; uniform float uFloorH; uniform float uHalf;
-uniform vec2 uTPos[N_T]; uniform vec3 uTCol[N_T]; uniform float uTH[N_T]; uniform float uTGap[N_T];
-uniform float uTAmt[N_T]; uniform float uTIn[N_T];
-varying vec3 vW;
-void main() {
-  vec2 P = vW.xz;
-  vec2 ib = irisAt();
-  float dist = length(P - cameraPosition.xz * 0.15);
-  vec3 base = mix(mix(uNear, uFar, smoothstep(4.0, 34.0, dist)), uWorld, ib.x);
-  vec3 lit = vec3(1.0);
-  vec2 S = -uLight.xz / max(uLight.y, 0.1);
-  vec3 Vd = normalize(vW - cameraPosition);
-  vec3 Rr = reflect(Vd, vec3(0.0, 1.0, 0.0));
-  float F = 0.05 + 0.5 * pow(1.0 - clamp(Rr.y, 0.0, 1.0), 4.0);
-  vec3 refl = vec3(0.0); float reflA = 0.0;
-  for (int i = 0; i < N_T; i++) {
-    float amt = uTAmt[i] * mix(1.0, uTIn[i], ib.x);
-    if (amt < 0.004) continue;
-    vec2 T = uTPos[i];
-    vec2 Sv = S * uTH[i];
-    float t = clamp(dot(P - T, Sv) / max(dot(Sv, Sv), 1e-4), 0.0, 1.0);
-    float d = length(P - (T + Sv * t));
-    float pen = mix(0.1, 0.9, t);
-    float I = 1.0 - smoothstep(uHalf - pen * 0.4, uHalf + pen, d);
-    float cell = uFloorH + uTGap[i];
-    float gapVis = smoothstep(0.05, 0.2, uTGap[i]);
-    I *= mix(1.0, uFloorH / cell, gapVis) * amt * (1.0 - t * 0.4);       // a stack pulled apart lets light through: a paler shadow, never a striped one
-    lit *= mix(vec3(1.0), uTCol[i] * 0.9 + 0.06, I * 0.86);
-    lit *= 1.0 - (1.0 - smoothstep(uHalf * 0.7, uHalf * 1.9, length(P - T))) * 0.14 * amt;
-    // a polished floor: mirror the view ray and see whether it meets this caster
-    vec2 o = P - T;
-    float tb = -dot(o, Rr.xz) / max(dot(Rr.xz, Rr.xz), 1e-5);
-    float hy = Rr.y * tb;
-    float m = (1.0 - smoothstep(uHalf * 0.72, uHalf * 1.08, length(o + Rr.xz * tb))) * step(0.0, tb) * (1.0 - smoothstep(uTH[i] * 0.55, uTH[i], hy));
-    m *= mix(1.0, uFloorH / cell, gapVis);
-    refl += (uTCol[i] * 0.85 + 0.1) * m * amt;
-    reflA += m * amt;
-  }
-  vec3 day = base * lit;
-  day = mix(day, refl / max(reflA, 1e-3), clamp(reflA, 0.0, 1.0) * F);
-  vec2 uv = (P - uInkRect.xy) / uInkRect.zw;
-  float ink = 0.0;
-  if (uInkAmt > 0.0 && uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) ink = texture2D(uInk, uv, -0.8).r * (1.0 - ib.x);
-  day = mix(day, uInkColor * (lit * 0.6 + 0.4), ink * uInkAmt);
-  float n = darkAt(vW);
-  vec3 night = vec3(0.0030, 0.0036, 0.0050) + glowAt(vW) * (base * 0.75 + 0.05) + refl * F * 0.4 * (0.2 + dot(glowAt(vW), vec3(0.4)));
-  vec3 col = mix(day, night, n) + uIrisTint * ib.y * 1.5;
-  gl_FragColor = vec4(col, 1.0);
-  #include <colorspace_fragment>
-  // a grain of noise so the long studio gradient never bands
-  gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0 * 1.6;
-}`;
-
-// The cyclorama: the paper wall the ground curves up into, with 3 percent grain.
-export const cycFrag = /* glsl */ `${COMMON}
-uniform vec3 uFar; uniform vec3 uTop; uniform vec3 uWorld;
-varying vec3 vW;
-void main() {
-  vec2 ib = irisAt();
-  vec3 col = mix(mix(uFar, uTop, smoothstep(0.0, 26.0, vW.y)), uWorld * 0.985, ib.x);
-  col *= 1.0 + (ign(gl_FragCoord.xy) - 0.5) * 0.03;
-  float n = darkAt(vW);
-  col = mix(col, vec3(0.0030, 0.0036, 0.0050) + glowAt(vW) * col * 0.5, n);
-  gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
 
@@ -318,9 +254,6 @@ void main() {
   float strip = (1.0 - smoothstep(0.0, 0.07, abs(R.y - 0.5 + R.x * 0.25))) * smoothstep(0.1, 0.7, -R.x) * 0.2 * clear;
   vec3 col = uBody + vec3(1.0) * (key * 0.9 + soft + strip + fres * 0.34);
   col = mix(col, vec3(0.97), clamp(eyes, 0.0, 1.0));
-  float dk = darkAt(vW);
-  vec3 night = vec3(0.004) + vec3(1.0) * fres * 0.85 + glowAt(vW) * (0.02 + fres * 0.5) + vec3(0.97) * clamp(eyes, 0.0, 1.0);
-  col = mix(col, night, dk);
   gl_FragColor = vec4(col + uIrisTint * band, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -344,8 +277,8 @@ uniform vec3 uColor; uniform float uOpacity; uniform float uSide;
 varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.0, d);
+  float a = 1.0 - smoothstep(0.0, 0.5, d);
   float keep = uSide < 0.0 ? 1.0 - irisAt().x : irisAt().x;      // a world's motes inside the iris, the studio's outside
-  gl_FragColor = vec4(uColor, a * a * vA * uOpacity * keep * (1.0 - uDark.x * 0.6));
+  gl_FragColor = vec4(uColor, a * a * vA * uOpacity * keep);
   #include <colorspace_fragment>
 }`;

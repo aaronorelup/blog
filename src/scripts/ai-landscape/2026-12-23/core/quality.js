@@ -24,7 +24,9 @@ export function pickRung(query, phone) {
 export const LIMIT_MS = 21;
 export const HOPELESS = 4;
 export function createWatchdog(rung, { apply, onStatic }, cadence = 0) {
-  const q = { ...rung, ratio: Math.min(window.devicePixelRatio || 1, rung.ratio) };
+  const full = () => Math.min(window.devicePixelRatio || 1, rung.ratio);
+  let whole = full();
+  const q = { ...rung, ratio: whole };
   const limit = Math.max(LIMIT_MS, Math.min(45, cadence * 1250));      // (no display is slower than 30 a second: a stall while loading is not a pace)
   const undo = [];
   let t = 0;
@@ -35,6 +37,13 @@ export function createWatchdog(rung, { apply, onStatic }, cadence = 0) {
   apply(q);
   return {
     quality: q, limit,
+    // the window was zoomed, or dragged to another monitor: the new full ratio, less the steps already taken
+    refit() {
+      const now = full(), d = now - whole;
+      if (!d) return;
+      whole = now;
+      for (const u of [q, ...undo]) if (u.ratio) u.ratio = Math.max(Math.min(1, now), u.ratio + d);
+    },
     sample(dt) {
       if (rung.pinned || document.hidden) return;
       t += dt; n++;
@@ -51,7 +60,7 @@ export function createWatchdog(rung, { apply, onStatic }, cadence = 0) {
       const hopeless = ms > limit * HOPELESS;
       if (hopeless && (q.ratio > 1 || q.dust > 0 || q.props > 0)) {
         undo.push({ ratio: q.ratio, dust: q.dust, props: q.props });
-        Object.assign(q, { ratio: 1, dust: 0, props: 0 });
+        Object.assign(q, { ratio: Math.min(1, q.ratio), dust: 0, props: 0 });
         leapt = true;
       } else if (q.ratio > 1) { undo.push({ ratio: q.ratio }); q.ratio = Math.max(1, q.ratio - 0.25); }
       else if (q.dust > 0) { undo.push({ dust: q.dust }); q.dust = 0; }

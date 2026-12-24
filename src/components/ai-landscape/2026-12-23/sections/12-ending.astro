@@ -1,0 +1,73 @@
+---
+// The end. The five sit down at the low table and each says once more what it is for. Then the room as it was at the
+// start, by lamplight, with the ways out on slips of paper. sections/ending.js draws it.
+import Stop from '../Stop.astro';
+import { ENDING, LINKS, PICK } from '../data/story.js';
+import { BEFORE, DATE, FIVE } from '../data/view.js';
+const ways = [
+  [LINKS.sources, `/ai-landscape/${DATE}/sources/`],
+  [LINKS.text, '#ail-main', true],
+  [LINKS.before, `/ai-landscape/${BEFORE}/`],
+  ['Back to the blog', '/'],
+];
+---
+<section id="ending" class="ail-sec ail-bye" data-sec="ending" data-screens="1.5" data-stops="0.72 1.46" data-rail="Which one to open" aria-labelledby="ending-h">
+  <div class="ail-stage">
+    <h2 id="ending-h" class="ail-vh">Which one to open</h2>
+    <Stop rows={ENDING[0]} as={{ 'data-beat': 's0' }}>
+      <ul class="ail-picks">
+        {FIVE.map((c) => <li data-p={c.id}><b>{c.brand}</b> <i>{PICK[c.id][0]}</i> <span>{PICK[c.id][1]}</span></li>)}
+      </ul>
+    </Stop>
+    <Stop rows={ENDING[1]} class="ail-bye__last" as={{ 'data-beat': 's1' }} />
+    <nav class="ail-ways" data-beat="s1" aria-label="From here">
+      {ways.map(([name, href, text]) => <a href={href} data-ail-text={text ? '' : undefined}>{name}</a>)}
+    </nav>
+  </div>
+</section>
+<style is:global>
+  .ail-bye .ail-picks { margin-top: 1.1em; font: 400 clamp(19px, 1.7vw, 25px)/1.25 var(--ail-serif); }
+  .ail-bye .ail-picks li + li { margin-top: .6em; }
+  .ail-bye .ail-picks b { font: 400 1.1em/1 var(--ail-display); letter-spacing: .04em; text-transform: uppercase; margin-right: .4em; }
+  .ail-bye .ail-picks i { font-style: normal; color: var(--ail-second); }
+  .ail-bye .ail-picks span { display: block; font-style: italic; }
+  .ail-bye .ail-ways { display: flex; flex-wrap: wrap; gap: .2em 1.6em; margin-top: 2em; font: 400 clamp(18px, 1.5vw, 23px)/1.3 var(--ail-serif); }
+  /* in the text version itself there is no other text version to open */
+  .ail:not(.ail-gl) .ail-bye .ail-ways a[data-ail-text] { display: none; }
+  /* on a desktop the scene draws these on slips of paper on the front of the table. The links lie over them, and only their focus ring is their own */
+  @media (min-width: 900px) and (orientation: landscape) {
+    .ail-gl .ail-bye .ail-ways { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+    .ail-gl .ail-bye .ail-ways a { position: absolute; left: 0; top: 0; overflow: hidden; color: transparent; text-decoration: none; white-space: nowrap; border-radius: 3px; }
+  }
+  /* a phone holds one of the five at a time: the one that has stepped forward */
+  @media (max-width: 899px) {
+    .ail-gl .ail-bye .ail-picks { position: relative; min-height: 5.4em; margin-top: .8em; font-size: 20px; }
+    .ail-gl .ail-bye .ail-picks li { position: absolute; inset: 0 0 auto; margin: 0; opacity: 0; transition: opacity 260ms; }
+    .ail-gl .ail-bye .ail-picks li.is-now { opacity: 1; }
+    .ail-gl .ail-bye .ail-picks i { position: absolute; clip-path: inset(50%); }      /* written on the scroll in the scene */
+    .ail-gl .ail-bye .ail-stage > .ail-stop.ail-bye__last { padding-bottom: 132px; }
+    .ail-gl .ail-bye .ail-ways { position: absolute; inset: auto 0 0; margin: 0; gap: 0 22px; padding: 0 22px max(16px, env(safe-area-inset-bottom)); font-size: 18px; }
+    .ail-gl .ail-bye .ail-ways a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  /* an upright tablet has room at its foot: larger words, and the ways out are slips of paper there, in one row where they fit */
+  @media (min-width: 600px) and (orientation: portrait) {
+    .ail-gl .ail-bye .ail-ways { position: absolute; inset: auto 0 0; margin: 0; gap: 10px 1.4vw; padding: 0 22px 40px; font-size: clamp(18px, 2.75vw, 27px); }
+    .ail-gl .ail-bye .ail-ways a {
+      display: inline-flex; align-items: center; min-height: 48px; padding: .4em .55em; white-space: nowrap;
+      color: #1B1713; background: #FBF5E6; text-decoration: none; box-shadow: 0 .3em .7em rgb(26 15 8 / .4); rotate: -.6deg;
+    }
+    .ail-gl .ail-bye .ail-ways a:nth-child(even) { rotate: .5deg; }
+    .ail-gl .ail-bye .ail-ways a:hover { color: #B4532A; }
+  }
+  @media (min-width: 900px) and (orientation: portrait) { .ail-gl .ail-bye .ail-ways { justify-content: center; } }
+  @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
+    .ail-gl .ail-bye .ail-stop [data-ink='title'] { font-size: 5.4vw; }
+    .ail-gl .ail-bye .ail-stop [data-ink='voice'] { font-size: 3.4vw; }
+    .ail-gl .ail-bye .ail-picks { min-height: 2.7em; font-size: 3.3vw; }
+    .ail-gl .ail-bye .ail-stage > .ail-stop { padding-bottom: 40px; }
+    .ail-gl .ail-bye .ail-stage > .ail-stop.ail-bye__last { padding-bottom: 196px; }
+  }
+  @media (min-width: 760px) and (max-width: 899px) and (orientation: portrait) {
+    .ail-gl .ail-bye .ail-stage > .ail-stop.ail-bye__last { padding-bottom: 136px; }
+  }
+</style>

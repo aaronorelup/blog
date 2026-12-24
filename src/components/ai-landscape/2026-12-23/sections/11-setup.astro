@@ -1,0 +1,19 @@
+---
+// My setup: one long workbench. First all of it in a row with the five around it, then the walk goes along the bench, one
+// thing at a time. sections/setup.js draws it. The names on the drawers are the list in the first stop.
+import Stop from '../Stop.astro';
+import { SETUP, SETUP_OPEN } from '../data/story.js';
+const first = 0.8, stops = [first, ...SETUP.map((_, i) => first + 0.76 + i * 0.72)].map((v) => v.toFixed(2));
+---
+<section id="setup" class="ail-sec" data-sec="setup" data-screens={(Number(stops.at(-1)) + 0.62).toFixed(2)} data-stops={stops.join(' ')} data-rail="My setup" aria-labelledby="setup-h">
+  <div class="ail-stage">
+    <h2 id="setup-h" class="ail-vh">My setup</h2>
+    <Stop rows={SETUP_OPEN} as={{ 'data-beat': 's0' }}>
+      <ul class="ail-has ail-kit">{SETUP.map((s) => <li data-thing={s.thing}><i>{s.name}</i> <span>{s.where}</span></li>)}</ul>
+    </Stop>
+    {SETUP.map((s, i) => <Stop rows={[['title', s.title], ['voice', s.voice], s.roman && ['roman', s.roman]]} as={{ 'data-beat': `s${i + 1}`, 'data-kit': s.id }} />)}
+  </div>
+</section>
+<style>
+  .ail-kit { display: flex; flex-wrap: wrap; gap: 0.1em 1em; }
+</style>

@@ -1,128 +1,70 @@
-// One company's room, the same for all five. The camera comes along the row, the room opens around the stack, and its
-// wall carries the name and one line. The sheet has three pages: the scroll turns them and so do the tabs. On the last
-// one the stack comes apart and its nine parts carry their names. Looks and places come from worlds/<id>.js.
+// One company's room. It opens around its stack as a growing hole in the tea house (the iris), the picture of who runs it
+// hangs on its wall, and its words are ink on that wall. Three places: who it is, what you get (the nine floors come apart
+// and each says its name), how to use it, with one thing to touch (toys/<id>.js).
 import { Vector3 } from 'three';
 import { easeIO, smooth, span } from '../core/clock.js';
-import { $, $$, announce, rove, setBeat, toggle } from '../core/dom.js';
-import { block } from '../scene/print.js';
-import { HOURS } from '../scene/studio.js';
+import { $$ } from '../core/dom.js';
+import { createTouch } from '../core/touch.js';
+import { createWalk } from '../core/walk.js';
+import { FLOOR } from '../scene/stack.js';
+import { SUN } from '../scene/studio.js';
 import { world } from '../worlds/index.js';
 
-const OPEN = [0.22, 0.56];                          // screens over which the room opens
-const PAGES = [0.6, 1.14, 1.64, 2.24];              // where each page of the sheet begins, and where the last one ends
-export const pageAt = (i) => (PAGES[i] + PAGES[i + 1]) / 2;
+const OPEN = [0.26, 0.82];                          // screens over which the room opens
+const TOYS = import.meta.glob('../toys/*.js', { eager: true });
 
 export function create(ctx, el, sec) {
-  const { rig, row, studio, print } = ctx;
-  const id = el.dataset.world, cfg = world(id), data = ctx.data.p[id], order = ctx.data.order;
-  const tower = row.tower(id), n = order.indexOf(id);
-  const before = n ? row.tower(order[n - 1]) : null, last = n === order.length - 1;
+  const { rig, row, studio, house } = ctx;
+  const id = el.dataset.world, cfg = world(id), order = ctx.data.order, n = order.indexOf(id);
+  const tower = row.tower(id), before = n ? row.tower(order[n - 1]) : null, last = n === order.length - 1;
   const inst = ctx.worlds.mount(cfg, tower);
-  const root = document.documentElement;
-  const sheet = $('.ail-sheet', el), tabs = $$('.ail-tabs button', el), pages = $$('.ail-page', el), rows = $$('.ail-floors li', el);
-  const lamp = new Vector3(), hero = new Vector3(...HOURS.hero);
-  const st = { page: -1, over: -1, dark: null };
+  const x = tower.x;
+  const lamp = new Vector3();
+  const dark = cfg.theme.chrome === 'dark', tone = [dark ? '#F8F4EA' : cfg.theme.ink], accent = [cfg.ink2 || (dark ? '#F5C76A' : cfg.theme.line)];
 
-  // ---- the words of the wall
-  // A narrower window shows less of the wall's left side: the words move in with it. Under 3 to 2 there is no room left of
-  // the stack, and the sheet carries them instead (rooms.css)
-  const ink = cfg.theme.ink;
-  function hang() {
-    print.strip(inst);
-    st.aspect = ctx.camera.aspect;
-    if (ctx.phone || st.aspect < 1.5) return;
-    const { name, line, bar, cover } = cfg.wall, edge = 7.2 + 22.7 * Math.max(0, 2.11 - st.aspect);
-    const at = ([x0, y0, x1, y1]) => (cfg.backdrop.flip ? [x0, y0, Math.min(x1, 100 - edge), y1] : [Math.max(x0, edge), y0, x1, y1]);
-    print.onWall(inst, { at: at(name) }, (g, w, h) => block(g, data.name, { w, h, size: h * 1.12, min: 20, lines: 1, lead: 0.9, face: 'display', fill: ink }));
-    print.onWall(inst, { at: at(line), px: 90 }, (g, w, h) => {
-      const pad = cover ? w * 0.05 : 0;                 // (a patch of the wall's own paper over what the picture has there)
-      if (cover) { g.fillStyle = cover; g.fillRect(0, 0, w, h); }
-      block(g, data.one, { x: pad, y: pad, w: w - 2 * pad, h: h - 2 * pad, size: h * 0.3, min: 12, lead: 1.24, weight: 500, fill: ink });
-    });
-    if (bar) print.onWall(inst, { at: bar, px: 90 }, (g, w, h) => block(g, `Ask ${data.name}`, { x: w * 0.08, y: h * 0.22, w: w * 0.9, size: h * 0.5, lines: 1, lead: 1, fill: '#6A6E77' }));
-  }
-  hang();
-  const names = print.faces(tower, { side: 1, ground: cfg.theme.ground });
-  names.set(ctx.data.parts);
+  // three places to stand, from the room's own file, and where its words hang there (cfg.notes: a getter is read again when the window changes)
+  const cam = (k, at = x) => (ctx.phone ? { ...rig.world(at, k === 1 ? 'open' : 'enter'), cy: [0.35, 0.312, 0.27][k] } : cfg.cams[k](rig, at));
+  const spec = (k) => Object.defineProperties({ x: 0.085, y: 0.3, w: k === 1 ? 0.2 : 0.27, depth: 17, side: 1, order: 4, tone, accent, night: 0 }, Object.getOwnPropertyDescriptors(cfg.notes[k]));
+  const walk = createWalk(ctx, el, sec, [0, 1, 2].map((k) => ({ cam: () => cam(k), note: spec(k), night: 1 })), {
+    from: () => (before ? cam(2, before.x) : rig.stops.row),
+    to: () => (last ? rig.stops.row : cam(2)),
+    early: ctx.phone ? 0.74 : 0,                                // on a phone the words lie at the foot, where the iris comes last
+  });
 
-  function turn(i) {
-    if (i === st.page) return;
-    st.page = i;
-    setBeat(el, i < 0 ? '' : `p${i}`);
-    tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === Math.max(0, i))); b.tabIndex = k === Math.max(0, i) ? 0 : -1; });
-    if (i >= 0) announce(`${data.name}. ${tabs[i].textContent}`);
-  }
-  const onTab = (e) => { const b = e.target.closest('.ail-tabs button'); if (b) ctx.scrollTo(sec.id, pageAt(Number(b.dataset.page))); };
-  el.addEventListener('click', onTab);
-  const unrove = rove($('.ail-tabs', el), 'button');
-  // a row of the last page and its floor of the stack light each other
-  const onRow = (e) => { const li = e.target.closest('.ail-floors li'); st.over = li ? Number(li.dataset.part) : -1; };
-  sheet.addEventListener('pointerover', onRow);
-  const offRow = () => { st.over = -1; };
-  sheet.addEventListener('pointerleave', offRow);
-
-  const dark = (on) => { if (on === st.dark) return; st.dark = on; if (on) root.dataset.chrome = 'dark'; else delete root.dataset.chrome; };
-  const stop = (kind) => (ctx.phone
-    ? { ...rig.world(tower.x, kind), cy: 0.27 }
-    : kind === 'enter'
-      ? { pos: [tower.x - 1.3, 2.7, 15.4], look: [tower.x + 0.8, 2.5, 0], fov: 24, cx: 0.53 }
-      : { pos: [tower.x - 1.6, 3.2, 17.6], look: [tower.x + 1.05, 3.0, 0], fov: 24, cx: 0.53 });
-  const past = before && (ctx.phone ? { ...rig.world(before.x, 'open'), cy: 0.27 } : { pos: [before.x - 1.6, 3.2, 17.6], look: [before.x + 1.05, 3.0, 0], fov: 24, cx: 0.53 });
-  const end = sec.screens;
+  // what stands on each floor, named beside it
+  const v = new Vector3(), upward = new Vector3();
+  const beside = (k) => v.set(x + FLOOR.w / 2 + 0.12, tower.floors[k].y, (FLOOR.w / 2) * (cfg.names || 1));      // names: -1, at the back corner, for a room seen from the right
+  const label = (li) => [{ t: `*${li.children[0].textContent}* ${li.children[1].textContent}`, face: 'tag', rule: 0.03 }];
+  const names = ctx.phone ? [] : $$('.ail-has li', el).map((li, k) => ctx.ink.note(label(li), { w: 0.36, side: 1, order: 5, slip: '#FBF5E6', tone: ['#1B1713'], accent: [cfg.tag || (dark ? '#1F5FBF' : accent[0])], night: 0, at: () => beside(k) }));
+  const touch = createTouch(ctx, el);
+  const toy = TOYS[`../toys/${id}.js`]?.create({ ctx, el, inst, tower, x, touch, cam: () => cam(2), tone, accent }) || null;
 
   return {
-    stops: [0, 1, 2].map((i) => pageAt(i) / end),
-    enter() { st.page = -2; if (Math.abs(ctx.camera.aspect - st.aspect) > 0.02) hang(); },
-    leave() { dark(false); turn(-1); toggle(sheet, false); rows.forEach((r) => r.classList.remove('is-lit')); names.show = 0; names.update(); ctx.canvas.style.cursor = ''; },
+    stops: walk.stops,
+    leave() { walk.leave(); touch.leave(); for (const note of names) note.on = false; if (toy && toy.leave) toy.leave(); },
     update(t, dt, u) {
-      const open = smooth(span(u, ...OPEN)) * (1 - smooth(span(u, end - 0.2, end - 0.02)));
-      const from = past || rig.stops.row, near = stop('enter'), wide = stop('open');
-      if (u < 0.26) rig.mix(from, near, easeIO(u / 0.26));
-      else if (last && u > end - 0.24) rig.mix(wide, rig.stops.row, easeIO((u - end + 0.24) / 0.24));
-      else rig.mix(near, wide, easeIO(span(u, 0.45, 0.8)));
-      rig.yaw = 0.05; rig.pitch = 0.02;
-
-      const on = open > 0.6;
-      toggle(sheet, on);
-      const page = !on ? -1 : u < PAGES[1] ? 0 : u < PAGES[2] ? 1 : 2;
-      turn(page);
-      // a page longer than its sheet moves up with the scroll, so nothing on it needs a scrollbar
-      if (page >= 0) {
-        const p = pages[page], over = p.scrollHeight - p.clientHeight;
-        const k = span(u, PAGES[page] + 0.14, PAGES[page + 1] - 0.08);
-        const y = over > 2 ? Math.round(over * k) : 0;
-        if (Math.abs(p.scrollTop - y) > 0.5) p.scrollTop = y;
-      }
-
+      walk.update(u);
+      const end = sec.screens, open = easeIO(span(u, ...OPEN)) * (1 - smooth(span(u, end - (last ? 0.5 : 0.3), end - (last ? 0.24 : 0.02))));
       inst.open = open;
-      for (const tw of row.towers) if (tw !== tower) tw.side = -1;
-      studio.lamp.copy(hero).lerp(lamp.set(...cfg.hour.lamp), open);
-      studio.warmth = cfg.hour.warmth * open;
-      studio.roomX = tower.x;
+      for (const tw of row.towers) { if (tw !== tower) tw.side = -1; tw.char.from = tw.char.to = 'top'; tw.lid.show = 1; }
+      studio.lamp.set(...SUN).lerp(lamp.set(...cfg.hour.lamp), open);
       tower.lid.show = 1 - smooth(open / 0.08);
-      tower.tell = open;
-
-      // shut for the first two pages with the figure on its lid, apart for the last with the figure beside it
-      const apart = smooth(span(u, PAGES[2] - 0.12, PAGES[2] + 0.2)) * (1 - smooth(span(u, end - 0.3, end - 0.1)));
-      tower.open = apart;
-      const c = tower.char, up = smooth(span(u, 0.24, 0.6)), out = easeIO(span(u, PAGES[2] - 0.12, PAGES[2] + 0.16));
-      if (out > 0) { c.from = 'top'; c.to = 'front'; c.t = out; } else { c.from = 'floor'; c.to = 'top'; c.t = up; }
-      c.step = 2.75;
-      const gone = smooth(span(u, end - 0.22, end - 0.04));
-      if (gone > 0) c.scale = 1 - gone;
-
-      const free = page === 2 && !ctx.input.touch;
-      const hit = free && ctx.input.moved ? row.pick(ctx.input.px, ctx.input.py, tower) : null;
-      if (free && ctx.input.moved) { st.pointed = hit ? hit.i : -1; ctx.canvas.style.cursor = hit ? 'help' : ''; }
-      const lit = page === 2 ? (st.over >= 0 ? st.over : st.pointed ?? -1) : -1;
-      tower.floors.forEach((f, i) => { if (lit >= 0) { if (i === lit) f.lit = 0.25; else f.dim = 0.3; } });
-      rows.forEach((r, i) => r.classList.toggle('is-lit', i === lit));
-      names.show = smooth(span(apart, 0.35, 0.9)); names.only = lit; names.update();
-      dark(open > 0.5 && cfg.theme.chrome === 'dark');
+      const c = tower.char, down = easeIO(walk.to(0, 0.1, 0.9)), up = u > walk.at[2] ? 1 - easeIO(span(u, end - 0.45, end - 0.1)) : 1;
+      c.from = 'top'; c.to = 'front'; c.t = down * up; c.step = 2.7;
+      tower.open = 0.92 * smooth(walk.to(0, 0.2, 1)) * (1 - smooth(walk.to(1, 0.1, 0.9)));
+      house.at('tea', { night: 1 });
+      if (last) ctx.doors.k = Math.max(ctx.doors.k, span(u, end - 0.24, end - 0.02));       // the last room leaves through the doors
+      // the names, one floor after the other from the top down
+      names.forEach((note, k) => {
+        const was = note.on;
+        note.on = walk.i === 1 && tower.open > 0.5 + k * 0.045;
+        if (note.on && !was) note.hang(() => cam(1));
+        if (note.on) note.group.position.copy(beside(k)).addScaledVector(upward.setFromMatrixColumn(ctx.camera.matrixWorld, 1), (note.h / 2) * note.H);
+      });
+      // toy.update(dt, on: you are at the last stop, near: 0..1 around it, u)
+      if (toy) toy.update(dt, walk.i === 2, smooth(1 - Math.abs(walk.f - 2) * 1.6) * (u > walk.at[2] ? 1 - smooth(span(u, walk.at[2] + 0.25, end - 0.25)) : 1), u);
+      touch.update(dt);
     },
-    dispose() {
-      el.removeEventListener('click', onTab); sheet.removeEventListener('pointerover', onRow); sheet.removeEventListener('pointerleave', offRow);
-      unrove(); names.dispose(); ctx.worlds.unmount(id);
-    },
+    dispose() { walk.dispose(); touch.dispose(); for (const note of names) note.drop(); if (toy && toy.dispose) toy.dispose(); ctx.worlds.unmount(id); },
   };
 }

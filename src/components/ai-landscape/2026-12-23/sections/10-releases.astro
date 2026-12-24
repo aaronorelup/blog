@@ -1,0 +1,28 @@
+---
+// What came out since November: every release a paper strip on the bamboo. sections/releases.js hangs them, and reads what
+// is written on them from these lists. On a phone the words at the foot name the strip that is turned round.
+import Stop from '../Stop.astro';
+import { RELEASES } from '../data/story.js';
+---
+<section id="releases" class="ail-sec" data-sec="releases" data-screens="2.15" data-stops="0.72 1.52" data-rail="New since November" aria-labelledby="releases-h">
+  <div class="ail-stage">
+    <h2 id="releases-h" class="ail-vh">New since November</h2>
+    {RELEASES.map((r, i) => (
+      <Stop rows={r.rows} as={{ 'data-beat': `s${i}` }}>
+        <ul class="ail-strips">{r.strips.map(([co, name, day, line]) => <li data-co={co}><b>{name}</b> <i>{day}</i> <span>{line}</span></li>)}</ul>
+      </Stop>
+    ))}
+  </div>
+</section>
+<style>
+  .ail-strips { margin-top: 1em; }
+  .ail-strips li { padding: .5em 0; border-top: 1px solid var(--ail-line); }
+  .ail-strips b { font: 400 1.35em/1.1 var(--ail-serif); }
+  .ail-strips i { margin-left: .35em; color: var(--ail-fg-2); font: italic 400 1.1em/1.1 var(--ail-serif); }
+  .ail-strips span { display: block; }
+  /* on a phone: one place for all of them, so nothing jumps when the next one turns */
+  :global(.ail-gl) .ail-strips { display: grid; margin-top: .7em; }
+  :global(.ail-gl) .ail-strips li { grid-area: 1 / 1; padding: .55em 0 0; opacity: 0; transition: opacity 260ms; font: 400 18px/1.22 var(--ail-serif); }
+  :global(.ail-gl) .ail-strips li:global(.is-on) { opacity: 1; }
+  :global(.ail-gl) .ail-strips i { font-size: 1em; }
+</style>

@@ -43,10 +43,12 @@ export function createClock({ touch = false, reduced = false } = {}) {
   clock.pixels = (s) => clock.top + s * clock.vh;
   clock.jump = () => { clock.s = clock.target; };
 
-  clock.update = (dt) => {
+  // held: the position the guide's flight is at (core/guide.js). The clock then takes it as it is
+  clock.update = (dt, held = null) => {
     clock.target = Math.min(clock.max, Math.max(0, (window.scrollY - clock.top) / clock.vh));
     const before = clock.s;
-    clock.s = reduced ? clock.target : damp(clock.s, clock.target, touch ? 7 : 4.5, dt);
+    if (held != null) clock.target = held;
+    clock.s = held != null ? held : reduced ? clock.target : damp(clock.s, clock.target, touch ? 7 : 4.5, dt);
     if (Math.abs(clock.target - clock.s) < 0.0004) clock.s = clock.target;
     clock.current = clock.at(clock.s);
     clock.moving = Math.abs(clock.s - before) > 0.00005;

@@ -1,4 +1,4 @@
-// /ai-landscape/2026-12-23/facts.json : every claim of the page with its sources, for the proof card (ui/proof.js) and
+// /ai-landscape/2026-12-23/facts.json : every claim the essay and its sources page rest on, with its sources,
 // for anyone who wants the data. c: { id: [sentence, 1 confirmed or 0 reported, read, holds until, [source numbers]] },
 // s: [[url, title, publisher, dated]]. It never imports the page: that once turned the order of its stylesheets round.
 import { CLAIMS, SOURCES } from '../../../components/ai-landscape/2026-12-23/data/view.js';

@@ -1,0 +1,14 @@
+---
+// The words of one stop. In the 3D page the scene paints them in the room (scene/ink.js reads the rows). On a phone, in
+// the text version and for a screen reader they are what you see here. rows: [face, words with *second ink*, tag, the words where there is no scene to touch]
+const { rows = [], class: cls = '', as = {} } = Astro.props;
+const split = (t) => t.split('*').map((part, i) => ({ part, on: i % 2 === 1 }));
+---
+<div class:list={['ail-stop', cls]} data-stop {...as}>
+  {rows.filter(Boolean).map(([face, text, tag, plain]) => {
+    const Tag = tag || (face === 'title' || face === 'display' ? 'h3' : 'p');
+    const ink = (t) => split(t).map((s) => (s.on ? <em>{s.part}</em> : s.part));
+    return <Tag data-ink={face} data-words={text}>{plain ? <><span class="ail-with3d">{ink(text)}</span><span class="ail-no3d">{ink(plain)}</span></> : ink(text)}</Tag>;
+  })}
+  <slot />
+</div>

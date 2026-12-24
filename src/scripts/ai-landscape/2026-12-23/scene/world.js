@@ -1,5 +1,4 @@
-// A world: the paper theatre behind one stack (SPEC 4.1, 4.4). The plate on a curved wall with its
-// words printed on it (scene/print.js onWall), cut-out props at three depths, a foreground edge and dust. Everything
+// A world: the paper theatre behind one stack (SPEC 4.1, 4.4). The plate on a curved wall, cut-out props at three depths, a foreground edge and dust. Everything
 // here is drawn only inside the iris, which opens from the stack: the grey studio is simply still there outside.
 // One generic scene for all five: a world is this plus its configuration (worlds/<id>.js) and its pictures.
 import { BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, Group, Mesh, PlaneGeometry, Points, Vector3 } from 'three';
@@ -17,7 +16,7 @@ export function createWorlds(ctx) {
   const sh = mats.shared;
   const mounted = new Map();
   const v = new Vector3();
-  const HOUSE = new Color('#E6E8ED');
+  const HOUSE = new Color('#F1E8D4');
   const size = { w: 1, h: 1, ratio: 1 };
 
   function build(cfg, tower) {
@@ -55,23 +54,6 @@ export function createWorlds(ctx) {
       wall.material.uniforms.uMap.value = tex; wall.visible = true;
     });
 
-    // a piece drawn in code that hangs flat on the curved wall, placed by the world's file (sign)
-    if (cfg.sign) {
-      const s = cfg.sign;
-      const mesh = new Mesh(new PlaneGeometry(s.w, s.h), mats.paper(textures[s.draw](), { side: 1, blended: true }));
-      mesh.position.set(s.x, s.y, WALL.radius - WALL.behind - Math.sqrt(WALL.radius * WALL.radius - s.x * s.x) + 0.18);
-      mesh.rotation.y = -Math.asin(s.x / WALL.radius);
-      mesh.renderOrder = -7.5;
-      group.add(mesh);
-      inst.parts.sign = mesh;
-    }
-    // a line painted on the floor itself, across the room (stripe)
-    if (cfg.stripe) {
-      const mesh = new Mesh(new PlaneGeometry(70, cfg.stripe.w), mats.paper(null, { side: 1, plain: true, tint: cfg.stripe.colour, depthTest: false }));
-      mesh.rotation.x = -Math.PI / 2; mesh.position.set(0, 0.02, cfg.stripe.z); mesh.renderOrder = -6.8;
-      group.add(mesh);
-    }
-
     // props: flat cut-outs parallel to the screen at their depths, like a paper theatre. The far ones fade a little.
     // One that stands on the ground gets a soft contact shadow, and the foreground piece fades toward its quad's edge
     const dusk = cfg.theme.chrome === 'dark' ? '#000000' : cfg.theme.ink;
@@ -84,17 +66,33 @@ export function createWorlds(ctx) {
         if (!tex || !inst.group.parent) return;
         mesh.material.uniforms.uMap.value = tex;
         mesh.scale.set(place.w, (place.w * tex.image.height) / tex.image.width, 1);
-        mesh.visible = true;
+        mesh.visible = mesh.userData.up = true;
         if (order === 12 || place.shadow === false || place.y - mesh.scale.y / 2 > 0.35) return;
         const shade = new Mesh(new PlaneGeometry(1, 1), mats.paper(textures.soft(true), { side: 1, blended: true, mask: true, tint: dusk, opacity: 0.22 }));
         shade.rotation.x = -Math.PI / 2; shade.position.set(place.x, 0.03, place.z + 0.08);
         shade.scale.set(place.w * 1.5, place.w * 0.42, 1); shade.renderOrder = -6.5;
-        group.add(shade);
+        group.add(shade); mesh.userData.shade = shade;
       });
       return mesh;
     };
     inst.parts.props = cfg.props.slice(0, ctx.quality.props).map((p, k) => cut(cfg.art.props[(p.file || k + 1) - 1], p, -6 + k));
     if (cfg.fore && cfg.art.fore) inst.parts.fore = cut(cfg.art.fore, cfg.fore, 12);
+    // who runs it: the picture in its frame, on the room's own wall (cfg.portrait: x, y, z, h, turn)
+    if (cfg.portrait && cfg.art.portrait) {
+      const p = cfg.portrait;
+      textures.framed(cfg.art.portrait, cfg.alt.person, cfg.portrait.frame).then((tex) => {
+        if (!tex || !inst.group.parent) return;
+        const w = (p.h * tex.image.width) / tex.image.height;
+        const hang = new Group();
+        hang.position.set(p.x, p.y, p.z ?? -13); hang.rotation.y = p.turn || 0;
+        const shade = new Mesh(new PlaneGeometry(w * 1.42, p.h * 1.34), mats.paper(textures.soft(), { side: 1, blended: true, mask: true, tint: dusk, opacity: 0.3 }));
+        shade.position.set(w * 0.05, -p.h * 0.05, -0.08); shade.renderOrder = -7.2;
+        const pic = new Mesh(new PlaneGeometry(w, p.h), mats.paper(tex, { side: 1, blended: true }));
+        pic.renderOrder = -7;
+        hang.add(shade, pic); group.add(hang);
+        inst.parts.portrait = hang; inst.parts.portraitTex = tex;
+      });
+    }
     // dust: slow motes in the world's light colour
     if (ctx.quality.dust > 0) {
       const n = ctx.quality.dust;
@@ -115,7 +113,7 @@ export function createWorlds(ctx) {
 
     inst.dispose = () => {
       group.traverse((o) => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.dispose(); } });
-      (inst.printed || []).forEach((p) => p.texture.dispose());
+      if (inst.parts.portraitTex) inst.parts.portraitTex.dispose();
       scene.remove(group);
       urls.forEach((u) => textures.release(u));
     };
@@ -154,8 +152,12 @@ export function createWorlds(ctx) {
       sh.uIrisTint.value.set(top.cfg.theme.line).multiplyScalar(top.open >= 0.999 ? 0 : 1);
       sh.uWorld.value.set(top.cfg.theme.ground);
       sh.uPaper.value.copy(HOUSE).lerp(sh.uWorld.value, Math.min(1, top.open * 1.5));
-      if (top.parts.dust) top.parts.dust.material.uniforms.uPx.value = size.ratio * size.h * 0.26;      // motes about 0.25 units across, soft
-
+      const { dust, props } = top.parts;
+      if (dust) { dust.visible = ctx.quality.dust > 0; dust.material.uniforms.uPx.value = size.ratio * size.h * 0.26; }      // motes about 0.25 units across, soft
+      for (let k = 0; k < props.length; k++) {
+        const p = props[k], show = k < ctx.quality.props;
+        if (p.userData.up && p.visible !== show) { p.visible = show; if (p.userData.shade) p.userData.shade.visible = show; }
+      }
     },
   };
   return worlds;

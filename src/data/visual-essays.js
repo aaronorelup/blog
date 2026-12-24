@@ -1,5 +1,5 @@
-// The visual essays, newest first: pages that explain one subject in pictures you scroll through, with a source behind
-// every fact. /visual-essays/ (components/essays/EssaysView.astro) hangs one scroll for each. To add one: an entry here
+// The visual essays, newest first: pages that explain one subject in pictures you scroll through, with their sources on
+// a page of their own. /visual-essays/ (components/essays/EssaysView.astro) hangs one scroll for each. To add one: an entry here
 // and its picture, 1600x900 WebP, in public/media/visual-essays/. Plain data only.
 //   answers: what a reader knows afterwards, three to five short lines. checked: the day its facts were last read.
 //   links: its other doors (sources, older editions).
@@ -12,17 +12,17 @@ const landscape = {
   slug: 'ai-landscape',
   title: 'The AI landscape',
   href: '/ai-landscape/',
-  line: 'Claude, ChatGPT, Gemini, Meta AI and Grok side by side. Which one to open for each job, what it costs and what is inside.',
+  line: 'Which AI to open, and why. First the nine layers under the chat box, then the rooms of Claude, ChatGPT, Gemini, Meta AI and Grok.',
   answers: [
-    'Which AI to open for twelve everyday jobs',
-    'What you get for free, for about $20 and for $100 and up',
-    'Which agents keep working after you close your laptop',
-    'What each company does with your chats',
+    'Why talking to the top layer goes badly, and what to do',
+    'What each of the five is good at, and the catch',
+    'What you get for free, for $20 and for $100',
+    'How I set mine up',
   ],
   checked: newest.date,
   picture: {
     src: '/media/visual-essays/ai-landscape.webp',
-    alt: 'Five stacks of slabs on a white floor, one each for Claude, ChatGPT, Gemini, Meta AI and Grok, over the title AI Landscape',
+    alt: 'A tea house with a round window. Five stacks of coloured glass stand on the mats, each with its AI’s little figure on top: Claude, ChatGPT, Gemini, Meta AI and Grok',
   },
   links: [
     { label: 'Every source', href: `/ai-landscape/${newest.date}/sources/` },

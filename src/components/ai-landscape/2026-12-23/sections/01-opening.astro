@@ -1,34 +1,11 @@
 ---
-// The opening: the title printed on the floor, the five stacks with the names people know, one promise, two ways on.
-// .ail-open__proof is the poster in plain lines, shown until the scene has drawn it (sections/opening.js).
-import '../../../../styles/ai-landscape/2026-12-23/opening.css';
-import Mark from '../Mark.astro';
-import { COPY, DATE, FIVE } from '../data/view.js';
-const O = COPY.open;
-const { snapshots = [] } = Astro.props;
-const newer = snapshots.some((s) => s.date > DATE);
+// The door: the title, and what this page is for. sections/opening.js draws it.
+import Stop from '../Stop.astro';
+import { OPENING } from '../data/story.js';
+import { DATE, day } from '../data/view.js';
 ---
-<section id="top" class="ail-sec ail-open" data-sec="opening" data-screens="1.5" data-rail={O.chapter} aria-labelledby="top-h">
+<section id="top" class="ail-sec" data-sec="opening" data-screens="0.85" data-stops="0" data-rail="Come in" aria-label="The AI landscape">
   <div class="ail-stage">
-    <div class="ail-open__proof" aria-hidden="true">
-      <p class="ail-print"><span>{COPY.open.print}</span></p>
-      {FIVE.map((c) => <i data-p={c.id}></i>)}
-    </div>
-    <div class="ail-open__words">
-      <h2 id="top-h">{O.promise}</h2>
-      <p>{O.more}{newer && <Fragment>{' '}<a href="/ai-landscape/">{COPY.end.newest}</a></Fragment>}</p>
-      <p class="ail-open__go">
-        <a class="ail-btn ail-btn--ink" href="#jobs">{O.walk}</a>
-        <button type="button" class="ail-btn" data-ail-open="answers">{O.answers}</button>
-      </p>
-    </div>
-    <ol class="ail-open__five">
-      {FIVE.map((c) => (
-        <li class="ail-open__co" data-p={c.id}>
-          <Mark provider={c.id} name={c.brand} />
-          <a href={`#${c.id}`}><b>{c.brand}</b><span>{c.maker}</span></a>
-        </li>
-      ))}
-    </ol>
+    <Stop rows={[['display', OPENING[0][1], 'h1'], [...OPENING[1], 'p'], OPENING[2], ['small', day(DATE)]]} as={{ 'data-beat': 's0' }} />
   </div>
 </section>

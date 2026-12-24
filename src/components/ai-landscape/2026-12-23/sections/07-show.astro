@@ -1,0 +1,29 @@
+---
+// Who wins what, as an evening at the paper theatre: the curtain, ten contests one after the other, a bow at the end.
+// Each act's figure and object come from its row in story.js, who stands where from the tests (data/view.js). sections/show.js draws it.
+import Stop from '../Stop.astro';
+import { SHOW, SHOW_END, SHOW_OPEN } from '../data/story.js';
+import { JOBS, ORDER, RANK } from '../data/view.js';
+const first = 0.74, act = (i) => first + 0.58 + i * 0.5, last = act(SHOW.length - 1) + 0.66;
+const stops = [first.toFixed(2), ...SHOW.map((_, i) => `${act(i).toFixed(2)}q`), last.toFixed(2)];
+// what each company sent to a contest, first to last
+const field = (id) => { const j = JOBS.find((x) => x.id === id), r = j ? RANK(j) : {}; return ORDER.filter((co) => r[co]).map((co) => ({ co, ...r[co] })).sort((a, b) => a.place - b.place); };
+---
+<section id="show" class="ail-sec ail-show" data-sec="show" data-screens={(last + 0.86).toFixed(2)} data-stops={stops.join(' ')} data-rail="Who wins what" aria-labelledby="show-h">
+  <div class="ail-stage">
+    <h2 id="show-h" class="ail-vh">Who wins what</h2>
+    <Stop rows={SHOW_OPEN} as={{ 'data-beat': 's0' }} />
+    {SHOW.map((a, i) => (
+      <Stop rows={[['label', a.label], ['title', a.title], ['roman', a.test], ['voice', a.you]]} as={{ 'data-beat': `s${i + 1}`, 'data-act': a.id, 'data-co': a.co, 'data-thing': a.thing }}>
+        <ol class="ail-field" aria-label="From first to last">{field(a.id).map((r) => <li data-co={r.co}>{r.name}</li>)}</ol>
+      </Stop>
+    ))}
+    <Stop rows={SHOW_END} as={{ 'data-beat': `s${SHOW.length + 1}` }} />
+  </div>
+</section>
+<style>
+  .ail-show :global(.ail-stop [data-ink='label']) { font: 400 17px/1.2 var(--ail-display); letter-spacing: .07em; text-transform: uppercase; opacity: .8; }
+  .ail-field { margin: .6em 0 0; padding-left: 1.3em; font: 400 17px/1.35 var(--ail-serif); }
+  /* on a phone the stacks say who stands where */
+  @media (max-width: 899px) { :global(.ail-gl) .ail-field { display: none; } }
+</style>

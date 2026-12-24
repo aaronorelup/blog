@@ -1,0 +1,26 @@
+---
+// How it hears you: everything is cut into tokens and each model takes some kinds of them, then the two kinds of voice, one
+// that reads aloud and one that hears the sound itself. sections/hearing.js draws it.
+import Stop from '../Stop.astro';
+import { HEARING, KINDS, ROOMS, STEPS, TAKES } from '../data/story.js';
+const who = Object.keys(TAKES), name = (id) => ROOMS[id][0][0][1];
+const takes = (kind) => who.filter((id) => TAKES[id].includes(kind));
+---
+<section id="hearing" class="ail-sec" data-sec="hearing" data-screens="3.15" data-stops="0.8 1.6 2.36" data-rail="How it hears you" aria-labelledby="hearing-h">
+  <div class="ail-stage">
+    <h2 id="hearing-h" class="ail-vh">How it hears you</h2>
+    <Stop rows={HEARING[0]} as={{ 'data-beat': 's0' }}>
+      <ul class="ail-kinds">{KINDS.map(([kind, label]) => <li data-takes={takes(kind).join(' ')}><b>{label}</b>: {takes(kind).map(name).join(', ')}</li>)}</ul>
+    </Stop>
+    {STEPS.map((steps, i) => (
+      <Stop rows={HEARING[i + 1]} as={{ 'data-beat': `s${i + 1}` }}><ol class="ail-steps">{steps.map((t) => <li>{t}</li>)}</ol></Stop>
+    ))}
+  </div>
+</section>
+<style>
+  .ail-kinds, .ail-steps { margin: .7em 0 0; padding: 0; list-style: none; font: 400 17px/1.4 var(--ail-serif); }
+  .ail-kinds b { font-weight: 400; color: var(--ail-second, #B4532A); }
+  .ail-steps { display: flex; flex-wrap: wrap; column-gap: .45em; }
+  .ail-steps li + li::before { content: '\2192'; margin-right: .45em; color: var(--ail-second, #B4532A); }
+  :global(.ail-gl) .ail-kinds { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

@@ -1,32 +1,20 @@
 ---
-// The bar across the top: what the page is, the chapters in plain words, and the two ways out of the tour (the
-// answers on one sheet, the sources). ui/nav.js marks the chapter on screen. Under 1200 px the chapters fold into a sheet.
+// Almost nothing: the title in the corner and a thin rail at the right edge, a tick for each chapter and each company's
+// mark for its room. A name shows when you point at it, and for the one you are in. On a phone the rail folds into a sheet.
 import '../../../styles/ai-landscape/2026-12-23/chrome.css';
-import { COPY, DATE, day, FIVE } from './data/view.js';
+import { DATE, day, FIVE } from './data/view.js';
+import { CHAPTERS, WORDS } from './data/story.js';
 import { world } from '../../../scripts/ai-landscape/2026-12-23/worlds/index.js';
-
-const N = COPY.nav;
-const before = [['jobs', COPY.jobs.chapter], ['inside', COPY.hood.chapter]];
-const after = [['prices', COPY.pay.chapter], ['away', COPY.away.chapter], ['ties', COPY.ties.chapter], ['changes', COPY.changes.chapter]];
+const mark = (id) => world(id).marks.icon;
+const rows = CHAPTERS.flatMap((c) => (c === 'rooms' ? FIVE.map((f) => ({ id: f.id, name: f.brand, mark: mark(f.id) })) : [{ id: c[0], name: c[1] }]));
 ---
-<a class="ail-skip" href="#ail-main" data-ail-text>{N.skip}</a>
-<header class="ail-bar">
-  <div class="ail-bar__title">
-    <h1><a href="#top">{COPY.title}</a></h1>
-    <span><i>{N.checked} </i><time datetime={DATE}>{day(DATE)}</time></span>
-  </div>
-  <button type="button" class="ail-bar__menu" aria-expanded="false" aria-controls="ail-nav"><span data-now>{N.open}</span></button>
-  <nav class="ail-nav" id="ail-nav" aria-label={N.label}>
+<a class="ail-skip" href="#ail-main" data-ail-text>{WORDS.skip}</a>
+<header class="ail-bar" data-at="top">
+  <p class="ail-bar__name"><a href="#top">{WORDS.title}</a> <time datetime={DATE}>{day(DATE)}</time></p>
+  <button type="button" class="ail-bar__menu" aria-expanded="false" aria-controls="ail-nav"><span data-now>{WORDS.menu}</span></button>
+  <nav class="ail-nav" id="ail-nav" data-own-touch aria-label={WORDS.chapters}>
     <ol>
-      {before.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
-      <li class="ail-nav__five">
-        <ol>{FIVE.map((c) => <li><a href={`#${c.id}`} data-p={c.id}><img src={world(c.id).marks.icon} alt="" width="20" height="20" /><span>{c.brand}</span></a></li>)}</ol>
-      </li>
-      {after.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
+      {rows.map((r) => <li><a href={`#${r.id}`} data-p={r.mark ? r.id : undefined}><span>{r.name}</span>{r.mark ? <img src={r.mark} alt="" width="20" height="20" /> : <i></i>}</a></li>)}
     </ol>
   </nav>
-  <p class="ail-bar__end">
-    <button type="button" class="ail-btn ail-btn--ink" data-ail-open="answers" aria-label={N.answers}><span>{N.answers}</span><span>{N.short}</span></button>
-    <a class="ail-btn" href={`/ai-landscape/${DATE}/sources/`}>{N.sources}</a>
-  </p>
 </header>

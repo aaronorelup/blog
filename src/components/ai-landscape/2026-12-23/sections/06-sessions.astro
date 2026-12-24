@@ -1,0 +1,29 @@
+---
+// Where the work happens: a session is a sky lantern, a gold string is who can see it. sections/sessions.js draws it.
+import Stop from '../Stop.astro';
+import { SESSIONS, SKY } from '../data/story.js';
+const first = 0.8, stops = SESSIONS.map((_, i) => first + i * 0.74).map((v) => v.toFixed(2));
+// the names in the scene, stop by stop
+const names = [[], [SKY.home], [SKY.home, SKY.cloud], [...SKY.windows, SKY.headless], [...SKY.agent, SKY.forgot, SKY.lost], [SKY.lead, SKY.other], SKY.prompt];
+const split = (t) => t.split('*').map((part, i) => ({ part, on: i % 2 === 1 }));
+---
+<section id="sessions" class="ail-sec" data-sec="sessions" data-screens={(Number(stops.at(-1)) + 0.66).toFixed(2)} data-stops={stops.join(' ')} data-rail="Where the work happens" aria-labelledby="sessions-h">
+  <div class="ail-stage">
+    <h2 id="sessions-h" class="ail-vh">Where the work happens</h2>
+    {SESSIONS.map((rows, i) => (
+      <Stop rows={rows} as={{ 'data-beat': `s${i}` }}>
+        {names[i].length > 0 && <ul class="ail-names">{names[i].map((t) => <li data-words={t}>{split(t).map((s) => (s.on ? <em>{s.part}</em> : s.part))}</li>)}</ul>}
+      </Stop>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* on a phone the names are pinned to their things in the scene, each on its slip of paper; the last list is written on the slips there */
+  @media (max-width: 899px) {
+    :global(.ail-gl) .ail-names { list-style: none; margin: 0; padding: 0; }
+    :global(.ail-gl) .ail-names li { box-sizing: border-box; width: max-content; max-width: 43vw; padding: 0 5px 1px; background: #FBF1DA; color: #1B1713; font: 400 15px/1.2 var(--ail-serif); text-align: center; pointer-events: none; transition: opacity .35s; }
+    :global(.ail-gl) .ail-names em { color: #B4532A; }
+    :global(.ail-gl) .ail-names li:not(:global(.ail-pin)) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

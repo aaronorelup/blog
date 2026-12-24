@@ -41,8 +41,10 @@ dated path (the unit tests fail on a leftover), add `src/pages/ai-landscape/<dat
 `public/ai-landscape/<date>/og.jpg`, put the date first in `SNAPSHOTS` (`src/data/ai-landscape.js`) and point
 `src/pages/ai-landscape/index.astro` at the new `Page.astro`. Never edit an old snapshot's facts, words or pictures;
 a fix that changes none of them may go into old snapshots' code. `LISTED` in the same file lists or hides the page.
-Copy from the newest edition (2026-12-23, the visual essay); 2026-11-10 has an older shape. Then update the essay's
-entry in `src/data/visual-essays.js`: `checked`, and its picture when the opening changed.
+Copy from the newest edition (2026-12-23, the visual essay); 2026-11-10 has an older shape. In the newest
+one the words are `data/story.js`: advice in Aaron's voice, few words a stop, no scores and no source marks (sources have
+their own page). Then update the essay's entry in `src/data/visual-essays.js`: `checked`, and its picture when the
+opening changed.
 
 ## Visual essays
 
