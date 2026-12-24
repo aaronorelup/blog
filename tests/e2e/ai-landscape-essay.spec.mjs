@@ -221,6 +221,32 @@ test('essay-6 the guided scroll: a turn of the wheel, a flick with its long tail
   expect(await page.evaluate(() => { const g = window.__landscape.guide, k = window.__landscape.clock; return Math.abs(k.target - g.stops[2].s); })).toBeLessThan(0.01);
 });
 
+test('essay-6b during a ride: another push the same way waits for it, a push the other way turns it round, and the page never jumps', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a wheel');
+  test.setTimeout(120_000);
+  await open(page, HOME, 'low', true);
+  await page.mouse.move(300, 300);
+  // the ride that leaves the last stop of a part: a wheel turn, another push `after` ms later, and where it lands
+  const ride = async (id, push) => {
+    const from = await page.evaluate((id) => { const L = window.__landscape, g = L.guide, i = g.stops.findLastIndex((s) => s.sec.id === id); g.stop(); scrollTo(0, L.clock.pixels(g.stops[i].s)); return i; }, id);
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { const L = window.__landscape, seen = window.__seen = []; const f = () => { seen.push(L.clock.s); if (window.__seen === seen) requestAnimationFrame(f); }; f(); });
+    await page.mouse.wheel(0, 100); await page.waitForTimeout(1100);
+    expect(await page.evaluate(() => window.__landscape.guide.flying), `${id}: still on the way`).toBe(true);
+    await push();
+    await expect.poll(() => page.evaluate(() => window.__landscape.guide.flying), { timeout: 15_000 }).toBe(false);
+    const end = await page.evaluate(() => { const L = window.__landscape, g = L.guide, seen = window.__seen; window.__seen = null; return { i: g.i, off: Math.abs(L.clock.target - g.stops[g.i].s), jump: Math.max(...seen.slice(1).map((s, k) => Math.abs(s - seen[k]))) }; });
+    expect(end.off, `${id}: stands on a stop`).toBeLessThan(0.01);
+    expect(end.jump, `${id}: the longest way between two frames, in screens`).toBeLessThan(0.3);
+    return end.i - from;
+  };
+  for (const id of ['sessions', 'anthropic']) {
+    expect(await ride(id, () => page.mouse.wheel(0, 100)), `${id}: a push the same way`).toBe(1);
+    expect(await ride(id, () => page.mouse.wheel(0, -100)), `${id}: a push back`).toBe(0);
+    expect(await ride(id, () => page.keyboard.press('ArrowUp')), `${id}: the up key`).toBe(0);
+  }
+});
+
 test('essay-7 what can be touched is a real button with a name, inside the window, and touching it breaks nothing', async ({ page }) => {
   test.setTimeout(600_000);
   const errors = [];

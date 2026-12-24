@@ -166,4 +166,4 @@ export const PICK = {
   meta: ['A free first try', 'When you are curious and do not want to pay.'],
   xai: ['A team of bots', 'When you want coworkers, or want to know what X is saying.'],
 };
-export const LINKS = { sources: 'Where this comes from', text: 'Read it as plain text', before: 'The November edition' };
+export const LINKS = { home: 'Back to my homepage', sources: 'Sources', text: 'As plain text', before: 'The November edition' };

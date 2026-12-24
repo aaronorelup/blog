@@ -142,6 +142,7 @@ test('the built page reads whole without a script: every word of the story, the 
   for (const c of FIVE) for (const p of [1, 2]) assert.ok(text.includes(`$${planAt(c, p).usdPerMonth}`), `${c.id}: the price of ${planAt(c, p).name}`);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'one h1');
   for (const door of ['/ai-landscape/2026-11-10/', `/ai-landscape/${DATE}/sources/`]) assert.ok(html.includes(`href="${door}"`), door);
+  assert.match(html, /<nav class="ail-ways"[^>]*>\s*<a href="\/"/, 'the first way out at the end is the homepage');
 });
 
 test('the ride into the next place: the doors and the circle take the seconds the page gives them, it never turns back, and it is the same both ways', { skip: !html && 'no dist/' }, async () => {

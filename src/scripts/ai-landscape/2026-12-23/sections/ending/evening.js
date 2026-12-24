@@ -54,7 +54,7 @@ export function createEvening(ctx, el, room, guests, views) {
   // ---- the ways out, on slips of paper on the table's front, with the real links laid over them. In an upright window the
   // table is too small for that, and the links are slips of their own at the foot of it (12-ending.astro)
   const ways = phone ? [] : $$('.ail-ways a', el).map((a) => {
-    const w = { ...write(ctx, a.textContent, 'tag', 0.026, onFront(0, 0.74), { ...SLIP, tone: [INK] }), a, over: false, hover: 0, box: [0, 0, 0, 0] };
+    const w = { ...write(ctx, a.textContent, 'tag', a.matches('.ail-ways__home') ? 0.044 : 0.026, onFront(0, 0.74), { ...SLIP, tone: [INK] }), a, over: false, hover: 0, box: [0, 0, 0, 0] };
     const on = () => { w.over = true; }, off = () => { w.over = false; };
     w.hears = [['pointerenter', on], ['focus', on], ['pointerleave', off], ['blur', off]];
     for (const [e, f] of w.hears) a.addEventListener(e, f);
@@ -92,7 +92,9 @@ export function createEvening(ctx, el, room, guests, views) {
   return {
     fit() {
       // a tablet shows less floor at its foot: the second on the way stands farther in, and the last would be cut off under the links
-      if (phone) { lamps[3].x = views.tablet ? -4.2 : -5.3; lamps[4].away = views.tablet; }
+      // A short phone has its words where the two nearest would stand
+      const short = phone && !views.tablet && views.shape() > 0.52;
+      if (phone) { lamps[3].x = views.tablet ? -4.2 : -5.3; lamps[3].away = short; lamps[4].away = short || views.tablet; }
       // the dark is whole (43 percent along the sheet) where a phone's words begin
       const long = phone ? Math.min(104, Math.max(24, (views.floorAt(0.72) - 14) / 0.43)) : 104;
       dusk.scale.y = long; dusk.position.set(0, 0.012, 14 + long / 2);

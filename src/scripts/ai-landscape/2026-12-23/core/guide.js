@@ -35,7 +35,7 @@ export function createGuide({ clock, off = false }) {
     if (!p) return;
     let from = clock.s, d = Math.abs(p.s - from);
     const same = clock.current === p.sec;
-    if (d < 0.002) { guide.i = guide.stops.indexOf(p); return; }
+    if (d < 0.002) { guide.stop(); guide.i = guide.stops.indexOf(p); return; }
     // a link to another part of the page does not run past everything between: it cuts to just before it, and glides in
     if (d > FAR) { from = Math.max(0, Math.min(clock.max, p.s - Math.sign(p.s - from) * 0.55)); d = Math.abs(p.s - from); if (guide.onCut) guide.onCut(); }
     const dur = p.quick ? 600 : 900 + 460 * d;
@@ -96,8 +96,10 @@ export function createGuide({ clock, off = false }) {
     const last = guide.stops.at(-1);
     if (!last || (window.scrollY > clock.pixels(last.s) + 6 && dir < 0 && !flight) || (window.scrollY > clock.pixels(last.s) + 6 && dir > 0)) return false;      // in the foot of the page
     const next = guide.stops[guide.i + dir];
+    // a ride takes its time, so another push the same way waits for it. A new push the other way turns it round
+    const turn = flight && !streaming && (flight.to - clock.s) * dir < 0;
     const quick = next && next.quick && guide.stops[guide.i].quick && now - lastStep > RUN;
-    if (quick) { if (flight) { clock.s = flight.to; guide.stop(); } locked = false; } else if (flight || (locked && streaming && !steady)) { if (!streaming) bump(dir); return true; }
+    if (quick) { if (flight) { clock.s = flight.to; guide.stop(); } locked = false; } else if (!turn && (flight || (locked && streaming && !steady))) { if (!streaming) bump(dir); return true; }
     locked = false;
     return step(dir);
   }
