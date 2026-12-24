@@ -95,7 +95,7 @@ export const SKY = {
 };
 
 // The show. id is the job in the data file (its places and its test). test: what the contest is. you: what it means for you
-export const SHOW_OPEN = [['title', 'Now, *who wins what?*'], ['voice', 'Ten contests between these five. Scroll fast and enjoy the show. *Slow down when one is about you.*']];
+export const SHOW_OPEN = [['title', 'Now, *who wins what?*'], ['voice', 'Ten contests between these five. Scroll fast and enjoy the show. *Slow down when one is about you.*', null, 'Ten contests between these five. *Slow down when one is about you.*']];
 export const SHOW = [
   { id: 'code', co: 'anthropic', thing: 'show-1', label: 'Code', title: 'Claude takes *coding*.', test: 'Each tool has to fix real software on its own.', you: 'If you want to build something, *start here*. Gemini is only a step behind.' },
   { id: 'documents', co: 'anthropic', thing: 'show-4', label: 'Paperwork', title: 'Claude takes *paperwork*.', test: 'Long office projects with thousands of files.', you: 'Give it the messy folder. An older Sonnet won this, *ahead of the top model*.' },
@@ -130,7 +130,7 @@ export const TIE_WORDS = { 'rents-computers-from': 'rents computers', 'owns-part
 
 // New since November: paper strips on the bamboo. [company, name, day, what it means]
 export const RELEASES = [
-  { rows: [['title', 'New *models*.'], ['voice', 'All of this in six weeks. *Touch a strip* to see what it is.']], strips: [
+  { rows: [['title', 'New *models*.'], ['voice', 'All of this in six weeks. *Touch a strip* to see what it is.', null, 'All of this in six weeks.']], strips: [
     ['anthropic', 'Opus 5.6', 'Dec 21', 'The best Claude there is. So good at 3D.'], ['anthropic', 'Sonnet 5.6', 'Dec 21', 'The new Claude on the free plan.'],
     ['openai', 'GPT-6.3 Astra', 'Dec 11', 'OpenAI’s top public model. $20 and up.'], ['google', 'Gemini Helium', 'Dec 18', 'Fast, for everyday questions.'],
     ['meta', 'Muse Video 2', 'Dec 16', 'Clips up to 30 seconds, with sound.'], ['meta', 'Muse Image 2', 'Dec 16', 'Meta’s new picture maker.'],
@@ -156,7 +156,7 @@ export const SETUP = [
 
 // The end: all five again, and what each is for. pick: under its figure. more: when you touch it
 export const ENDING = [
-  [['title', 'So which one do you *open*?'], ['voice', 'You have seen all five from the inside. *Touch one.*']],
+  [['title', 'So which one do you *open*?'], ['voice', 'You have seen all five from the inside. *Touch one.*', null, 'You have seen all five from the inside. *Here is what each is for.*']],
   [['title', 'Start with *one*.'], ['voice', 'Give it something small today. When that feels easy, go one floor down. *You know where everything is now.*']],
 ];
 export const PICK = {

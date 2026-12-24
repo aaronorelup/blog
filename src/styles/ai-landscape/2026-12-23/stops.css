@@ -2,7 +2,7 @@
    engines and a screen reader. On a phone they stand at the foot of the scene. In the text version they are the page. */
 .ail-stop :is(h3, p) { text-wrap: pretty; }
 .ail-stop em { font-style: inherit; color: var(--ail-second, #B4532A); }
-.ail-stop [data-ink='number'] { display: none; }
+.ail-stop [data-ink='number'], .ail-gl .ail-no3d, .ail:not(.ail-gl) .ail-with3d { display: none; }
 .ail-stop [data-ink='display'] { font: 400 clamp(38px, 5vw, 64px)/.95 var(--ail-display); }
 .ail-stop [data-ink='title'] { font: 400 clamp(27px, 3.4vw, 44px)/1.04 var(--ail-serif); letter-spacing: -.01em; }
 .ail-stop [data-ink='voice'] { margin-top: .5em; font: italic 400 clamp(20px, 1.9vw, 27px)/1.2 var(--ail-serif); }
