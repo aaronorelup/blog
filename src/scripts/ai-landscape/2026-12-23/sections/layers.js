@@ -13,7 +13,7 @@ const N = 9, GAP = 1.42, M = 2;                      // M: the places before the
 const TEA = ['#F6E9C4', '#F0D79A', '#E7C06D', '#DCA54A', '#CB8833', '#B26C26', '#91511E', '#6F3B19', '#4C2816'];
 // where the camera stands for each floor: degrees around the stack, how far, how high over the floor
 // (high floors are seen from about their own height, with the words on the wall. The low ones from above, with the words on the mats)
-const VIEWS = [[-15, 13.2, 1.15], [-26, 12.6, 0.95], [-20, 12.8, 1.0], [-4, 12.2, 0.85], [-34, 11.8, 0.8], [24, 12.6, 2.3], [-31, 12.8, 2.2], [-22, 12.6, 2.3], [-12, 12.8, 2.4]];
+const VIEWS = [[-15, 13.2, 1.15], [-26, 12.6, 0.95], [-20, 12.8, 1.0], [-4, 12.2, 0.85], [-24, 11.8, 0.8], [24, 12.6, 2.3], [-31, 12.8, 2.2], [-22, 12.6, 2.3], [-12, 12.8, 2.4]];
 const LATE = [-0.62, 0.42, -0.5];                    // where the lamp stands further down
 // each floor's object: how wide it stands, how far right of the middle
 const THINGS = [['layer-interface', 1.02], ['layer-voice', 1.12], ['layer-router', 1.42], ['layer-harness', 1.2], ['layer-model', 1.16], ['layer-tools', 1.42], ['layer-compute', 1.08], ['layer-delegation', 1.0], ['layer-memory', 0.98]];
@@ -33,13 +33,16 @@ export function create(ctx, el, sec) {
     return ctx.phone ? rig.orbit(az * 0.5, r * 1.5, y + up, [0, y + 0.35, 0], { cy: 0.32 }) : rig.orbit(az, r, y + up, [0, y + 0.62, 0], { cx: 0.655, cyd: 0.55 });
   };
   const note = { x: 0.1, y: 0.445, w: 0.255, depth: 12, skip: 'number' }, low = { ...note, y: 0.53 };
+  // the words of a high floor stand beside its number, so all of them are on the wall. In a window too narrow for both they stand under it
+  const wide = () => innerWidth / innerHeight > 1.7, besideX = () => 0.1 + 0.285 * (innerHeight / innerWidth);
+  const high = { ...note, get x() { return wide() ? besideX() : note.x; }, get y() { return wide() ? 0.128 : note.y; }, get w() { return wide() ? Math.min(0.255, 0.49 - besideX()) : note.w; } };
   // the number is paint on the far wall: big, quiet, and slow to move
   const number = { x: 0.096, y: 0.1, w: 0.4, depth: 30, only: 'number', order: -5, depthTest: false, tone: ['#DDBB8C', '#474C82'] };
   const end = () => (ctx.phone ? rig.orbit(-8, 26, 3.4, [0, 1.6, 0], { cy: 0.3 }) : rig.orbit(-9, 17.5, 3.6, [0, 1.75, 0], { cx: 0.68, cyd: 0.55 }));
   // someone asks the very top for an app. Then where they are, and where it would be built
   const ask = () => (ctx.phone ? rig.orbit(-8, 22, 3.4, [0, 2.4, 0], { cy: 0.3 }) : rig.orbit(-17, 15.4, 3.7, [0.1, 2.75, 0], { cx: 0.64, cyd: 0.56 }));
   const wrong = () => (ctx.phone ? rig.orbit(8, 21, 2.7, [0, 1.8, 0], { cy: 0.3 }) : rig.orbit(-29, 13.8, 2.3, [0.1, 2.0, 0], { cx: 0.62, cyd: 0.55 }));
-  const places = [{ cam: ask, note: { ...note, y: 0.22 }, night: 0 }, { cam: wrong, note: { ...note, y: 0.24 }, night: 0 }, ...VIEWS.map((_, k) => ({ cam: () => cam(k), note: k < 5 ? note : low, also: [number], night: [0, 0, 0.1, 0.24, 0.36, 0.74, 0.9, 1, 1][k] })), { cam: end, note: { ...note, y: 0.42, w: 0.36 }, night: 1 }];
+  const places = [{ cam: ask, note: { ...note, y: 0.22 }, night: 0 }, { cam: wrong, note: { ...note, y: 0.24 }, night: 0 }, ...VIEWS.map((_, k) => ({ cam: () => cam(k), note: k < 5 ? high : low, also: [number], night: [0, 0, 0.1, 0.24, 0.36, 0.74, 0.9, 1, 1][k] })), { cam: end, note: { ...note, y: 0.42, w: 0.36 }, night: 1 }];
   const seam = () => rig.stops.row;
   const walk = createWalk(ctx, el, sec, places, { from: seam, to: seam });
 
