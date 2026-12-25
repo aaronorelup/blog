@@ -44,7 +44,11 @@ async function sheetOf(png, share, file, quality) {
 // What the page adds to a painting's addresses, so a browser that kept the old one asks again.
 export function madeOf(name) {
   const hash = createHash('sha256');
-  for (const kind of ['.avif', '-s.avif', '.webp', '-parts.avif', '-parts-s.avif', '-parts.json']) if (fs.existsSync(path.join(OUT, name + kind))) hash.update(fs.readFileSync(path.join(OUT, name + kind)));
+  for (const kind of ['.avif', '-s.avif', '.webp', '-parts.avif', '-parts-s.avif', '-parts.json']) {
+    const file = path.join(OUT, name + kind);
+    // git may check the text one out with other line ends
+    if (fs.existsSync(file)) hash.update(kind.endsWith('.json') ? fs.readFileSync(file, 'utf8').replaceAll('\r', '') : fs.readFileSync(file));
+  }
   return hash.digest('hex').slice(0, 8);
 }
 
