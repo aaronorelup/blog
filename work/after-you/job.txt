@@ -27,15 +27,22 @@ STEP 1, PICTURES
   dollar line, so no yes is needed; tell him the amount. Never touch another session's pod or files.
 - Order: the four *_full figures first. Pick the best of each, then everything that has it as a ref. Then props, rooms,
   textures.
+- THE CAST CHANGED on 25 Dec 2026, in Aaron's words: "you've got to make the characters themselves looks more unique. As in,
+  not that style". So no ordinary people in uniforms. The staff are things a hotel gives you: the singer's head is a
+  silver room-service dome that rises when she sings, the red band are cocktail sausages, the blue band are toothbrushes,
+  the old man is a boiled egg. The hotel itself slowly turns out to be a person: tongue carpet, hair curtains, eyelid
+  windows, teeth for tiles, an eye for a moon. Make the four *_full figures FIRST, put them side by side on an HQ review
+  for him (options: Yes, Change some, No) and carry on with the props and rooms while he looks. Make the parts of a figure
+  only after his yes to it.
 - Look at every picture before you accept it. What matters most:
-  1. The look: cheap, glossy, plain hobbyist 3D computer animation with adult human proportions, plainly lit, completely
-     deadpan. Not a photo, not Pixar, not anime, no outlines.
-  2. Faces are real modelled faces with cheeks that join the jaw. Known failure: a person wearing an actual mask. The
-     singer has straight, bell-shaped, dark green hair: never red, never curls. No fish heads, no shrimp hair.
+  1. The look: glossy, wet-looking, solid 3D computer animation, plainly lit, completely deadpan, like the crew on his
+     High Bid page (/labs/strange-signals/play/10/). Not a photo, not a drawing, no outlines, not cute.
+  2. Every silhouette can be told apart at thumbnail size. Faces are modelled into the material, never a mask on it. No
+     fish heads, no shrimp hair, no red curls.
   3. Puppet parts are clean, vertical, seen from the front, and match the full figure in colour and light. Limb ends that
      go into a joint are smooth round caps. If an edit keeps the whole body, reword it, or cut the part out of the full
      figure with SAM 3.1 and round the ends yourself.
-  4. The singer heads (singer_head, singer_head_blink, singer_mouth_*) line up exactly: they are swapped on every sung
+  4. The singer heads (singer_head, singer_head_blink, singer_mouth_*) line up exactly at the neck: they are swapped on every sung
      vowel. If an edit moves the head, paste only the mouth or eyes back onto singer_head with a soft mask. Same for the
      other *_blink heads.
   5. No readable writing anywhere. Rooms have no people in them.
@@ -54,12 +61,13 @@ STEP 2, SEE IT TOGETHER
   ride.js / scene.js (the anchor numbers sit next to each part). Nothing on the page may read as a missing picture.
 
 STEP 3, FILM AND SITE FILES
-- The finished audio cannot be in git. It is on Aaron's laptop in C:\Users\soulo\Videos\After You\audio\ (master wav and
+- The finished audio cannot be in git. It is on Aaron's laptop in C:\Users\soulo\Videos\After You\After You audio\ (master wav and
   flac, mp3, cue file, 14 stems, the matched before and after pair). If it is not there and you cannot get it, stop after
   step 2, report "waiting" and say that the audio folder is missing.
 - python work/after-you/finish.py <checkout of after-you-live> <that audio folder> <an out folder>. It films the page
   frame by frame, makes the 1080p60 film, the thumbnail and the share picture, and puts the site's copies in public/.
-- Watch the film in stills, at least four per chapter, and check three hits against the sound: 0:36, 1:00, 1:55.
+- Watch the film in stills, at least four per chapter, and check three hits against the sound: 0:36, 1:00, 1:55. The puppets' proportions differ from
+  the drawn stand-ins: set the joints and the scale of each figure in ride.js before you film.
 
 STEP 4, FILE IT
 - studio push under project music: lossless master, MP3, 14 stems, cue file, the film, the thumbnail, before.wav and
@@ -79,6 +87,9 @@ STEP 5, LIVE
 - Look at the live page on a desktop and a phone size: it loads, plays, seeks, and the music page shows song and video.
 - after-you.mp3 stays in R2 and in the manifest. Undo is: git revert <commit>, push.
 
+THE SONG IS VERSION 2. Aaron listened to version 1 on 25 Dec 2026 and asked for 0:36 to 1:00 as in his original; it is again,
+note for note, with the original synths in front. His rule: the music does not act out the floors, it only marks a change.
+
 LAST: tell Aaron in a few plain sentences what was wrong, what changed, what is still weak, what it cost and how to undo
-it. Known weak spots of the song: "floor", "nine" and "higher" are hard to make out without the words on screen, and no
-person has listened to it.
+it. Known weak spots of the song: "floor", "nine" and "higher" are hard to make out without the words on screen and version 2
+has not been heard by anyone we know of.

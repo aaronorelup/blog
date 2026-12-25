@@ -3,7 +3,7 @@
 const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,exp=Math.exp,abs=Math.abs,min=Math.min,max=Math.max,PI=Math.PI
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,u)=>a+(b-a)*u,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},D2=PI/180
 const back=u=>{u=clamp(u);return 1+2.7*(u-1)**3+1.7*(u-1)**2},hash=n=>{n=sin(n*127.1)*43758.5453;return n-Math.floor(n)}
-export const CH=[['The lobby',0],['Breakfast in bed',4],['Power failure',12],['Table for one',20],['Fourth floor',28],['Battle of the bands',36],['Between floors',52],['The skybridge',60],['Penthouse express',76],['Ninth floor',80],['The rooftop',92],['Doors closing',115]]
+export const CH=[['The lobby',0],['Breakfast in bed',4],['Power failure',12],['Table for one',20],['Fourth floor',28],['The ballroom',36],['Quiet hours',52],['The skybridge',60],['Penthouse express',76],['Ninth floor',80],['The rooftop',92],['Doors closing',115]]
 class Track{constructor(e){this.e=e}
  i(t){let a=0,b=this.e.length;while(a<b){const m=(a+b)>>1;this.e[m].t<=t?a=m+1:b=m}return a-1}
  last(t){return this.e[this.i(t)]}

@@ -62,6 +62,9 @@ def play():
     X['relay']=C('relay',SC.RELAY,lambda:lift(None,L)); X['doors']=C('doors',[SC.DOORS,2],lambda:doors(None,L)); X['ding']=C('ding',SC.DING,lambda:ding(None,L)); X['back']=C('back',SC.BACK,lambda:back(None,L))
     ld=lambda n:(lambda y:np.pad(y[:n_(L)],((0,max(0,n_(L)-len(y))),(0,0))))(soxr.resample(np.fromfile(f'stems/vox_{n}.f32','<f4').reshape(-1,2),28000,48000).astype(np.float32))
     X['singer']=ld('dry')+1.9*ld('cons')+.4*ld('room'); X['echo']=ld('echo1')+ld('echo2')+.7*ld('echoroom')
+    # 0:36 to 1:00: the original's own synths, straight from the page's code, with the room they were sent to
+    ld3=lambda n:soxr.resample(np.fromfile(f'orig/mid_{n}.f32','<f4').reshape(-1,3),28000,48000).astype(np.float32)
+    for k,n in dict(a_ep='n0',a_vib='n1',a_bass='n2',a_pluck='n3',a_brass='n5',a_kick='hk',a_snare='hs',a_hats='hh',a_relay='hr',a_doors='hd',a_air='hf').items(): y=ld3(n); X[k]=y[:,:2].copy(); X['r_all']=X.get('r_all',0)+y[:,2:]; del y
     # recorded players speak a little after they are asked: put them back on the beat
     for k,ms in (('lead',22),('tenor',14),('mute',10),('strings',18),('pad',20),('brass',7)): n=n_(ms/1000); X[k]=np.concatenate([X[k][n:],np.zeros((n,2),np.float32)])
     return X

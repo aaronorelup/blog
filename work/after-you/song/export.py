@@ -33,13 +33,12 @@ ev.sort(key=lambda q:(q['t'],q['part'])); ev=[q for q in ev if q['t']<120]
 OW=dict(brass='red',pluck='blue',box='lift',mute='red',tenor='house',harp='blue')
 tn={}
 for t,d,i,p in SC.HOOKS: k=round(float(G.sec(t)),3); tn.setdefault((k,i),[round(d*.5,3),set()])[1].add(OW.get(p,'house'))
-for s in (2.75,34.75,42.75,54.4,94.75,102.75,110.75,114.0):
+for s in (2.75,34.75,94.75,102.75,110.75,114.0):
     for i,o,d in ((8,0,.42),(9,.5,.22),(10,.735,1.)):
-        if s==42.75 and i==10: continue
         tn[(round(s+o,3),i)]=[d,{'singer'}]
 for i,s in enumerate((0,3,6,9,12,15)): tn[(round(float(G.sec(4*29+s/4)),3),i)]=[.3,{'house'}]
 tune=[dict(t=k[0],i=k[1],d=v[0],who=('both' if {'red','blue'}<=v[1] else sorted(v[1],key=lambda q:['red','blue','singer','lift','house'].index(q))[0])) for k,v in sorted(tn.items())]
-C=dict(title='After You',bpm=120,length=120.0,sample_rate=48000,chapters=[dict(name=n,t=t) for n,t in (('The lobby',0),('Breakfast in bed',4),('Power failure',12),('Table for one',20),('Fourth floor',28),('Battle of the bands',36),('Between floors',52),('The skybridge',60),('Penthouse express',76),('Ninth floor',80),('The rooftop',92),('Doors closing',115))],
+C=dict(title='After You',bpm=120,length=120.0,sample_rate=48000,chapters=[dict(name=n,t=t) for n,t in (('The lobby',0),('Breakfast in bed',4),('Power failure',12),('Table for one',20),('Fourth floor',28),('The ballroom',36),('Quiet hours',52),('The skybridge',60),('Penthouse express',76),('Ninth floor',80),('The rooftop',92),('Doors closing',115))],
  key_by_floor={'0':0,'76':0,'80':1,'92':2},scoop=dict(t=107.0,d=.96),tune=tune,events=ev)
 json.dump(C,open('dist/after-you-cues.json','w'),separators=(',',':'))
 from collections import Counter; print(Counter(q['part'] for q in ev)); print(subprocess.run('ls -la dist dist/stems',shell=True,capture_output=True,text=True).stdout)

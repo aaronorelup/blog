@@ -6,8 +6,6 @@ def ay(s,tr=0,hold=1.0,oct=0,**o): S.append(["afteryou",s,[x+tr+oct for x in AY]
 ay(2.75,0,1.15,g=.8)                                   # lobby: the only clean one for a long time
 S.append(["floor",28.27,65]); S.append(["four",30.36,62])
 ay(34.75,0,.95)                                         # she lets the bands in
-ay(42.75,0,.3,cut=1,g=1.05)                             # battle: they take the last word from her
-ay(54.4,0,1.0,oct=0,dry=0,echo=2.6)                     # stuck between floors: only the shaft answers
 for b in (30,34):                                       # skybridge oohs, as written
     a,c=(61,64) if b==30 else (63,66); d,e=(59,57) if b==30 else (61,58)
     S.append(["sing",2*b+.69,1.42,[[0,a],[.35,c]],[[0,"oo"],[.68,"aw"],[1.42,"oo"]],{"glide":.22,"word":"ooh","echo":.35}])

@@ -238,3 +238,32 @@ for b in range(4,56):
     if b%4==3 and b>13: st('funk',b,"x.",'triangle_mute',at=1.75,vel=.5)
 for b in (15,17,41,43,45,47,49,55): st('funk',b,".x.x.x.x.x.x.x.x",'shaker',vel=.4 if b<20 else .6)
 BACK=[(28.0,14,.9),(60.0,30,1.),(80.0,40,.7),(92.0,46,1.)]
+
+# =============================================================== 0:36 to 1:00 is the original song again, note for note (Aaron, 25 Dec 2026)
+import json as _j
+_g=np.arange(70,122,.005); _s=np.array([G.sec(q) for q in _g]); beat=lambda t: float(np.interp(t,_s,_g))
+A0,A1=71.9,119.9; mid=lambda q: A0<=q<A1
+for _k in list(P): P[_k]=[r for r in P[_k] if not mid(r[0])]
+HOOKS[:]=[h for h in HOOKS if not mid(h[0])]
+EV[:]=[(k,[e for e in z if not 35.9<=e[0]<59.95]) for k,z in EV]
+OC=[c for c in _j.load(open('orig/cues.json')) if 35.9<=c['t']<59.95]; OEV=[]
+for c in OC:
+    p,t,v=c['part'],c['t'],c['v']; b=beat(t); d=c['d']*2
+    if p=='n0': add('ep',[(b,max(d,.3),c['p'],min(.8,.34+v*8),{})])
+    elif p=='n1' and v>.03: add('vibes',[(b,d,c['p'],min(.9,.35+v*5),{})])
+    elif p=='n2': add('bass_fing',[(b,max(d,.36),c['p'],min(.95,.5+v*2.3),{"slide_from":-1} if c['slide'] else {})])
+    elif p=='n3': add('pluck',[(b,d,c['p'],min(.95,.3+v*6.5),{})])
+    elif p=='n5': add('brass',[(b,max(d*1.15,.24),c['p'],min(.98,.32+v*6),{"scoop":.4} if v>.08 else {})])
+    elif p=='hk': OEV.append((t,'kick',.92))
+    elif p=='hs': OEV.append((t,'snare',.9 if v>.1 else .32))
+    elif p=='hh': OEV.append((t,'hat',min(.8,v*10)))
+OEV+=[(G.sec(B(b,14)),'ohat',.42) for b in (19,21,23)]+[(G.sec(B(21,s)),'snare',.45+.08*i) for i,s in enumerate((13,14,15))]+[(G.sec(B(25,s)),'tom2' if i<2 else 'tom3',.6+.07*i) for i,s in enumerate((12,13,14,15))]+[(36.0,'crash',.6),(44.0,'crash',.5)]
+EV.append(('funk',sorted(OEV)))
+_main,_rep=range(11),None
+for bar,al,who in ((18,0,'vibes'),(20,1,'pluck'),(22,0,'brass'),(24,1,'vibes')):
+    s=ALT if al else ST
+    for i in range(11): HOOKS.append((B(bar,s[i]),((s[i+1] if i<10 else 32)-s[i])/4*.9,i,who))
+RELAY=[(t,a,p) for t,a,p in RELAY if not 35.9<=t<51.95]+[(c['t'],c['v']*4.6,c['pan']) for c in OC if c['part']=='hr' and c['t']<51.95]
+DOORS=[q for q in DOORS if not (35.9<=q[0]<59.95 and q[1]>=.7 and q[0]<52)]
+DING.append((36,84,.42)); DING.append((52,81,.4))
+BACK.append((36.0,18,.8))
