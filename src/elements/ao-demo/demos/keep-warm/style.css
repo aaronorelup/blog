@@ -1,0 +1,104 @@
+/* How Keep Warm was made (index.js beside it). Panel tokens, so day and night both work. */
+ao-demo[name="keep-warm"] { display: block; container-type: inline-size; margin: 20px 0 36px; }
+.kw {
+  --rhythm: #e2795c; --harmony: #e0ae4e; --tune: #a9b9de; --voice: #f0a6b8;
+  font: 400 15px/1.45 var(--font-body); color: var(--pc-body);
+  border-block: 1px solid var(--pc-line2); padding: 16px 0 14px;
+}
+:root[data-mode='day'] .kw { --rhythm: #b5592f; --harmony: #b08a2e; --tune: #5b6c8f; --voice: #c4708a; }
+.kw *, .kw *::before, .kw *::after { box-sizing: border-box; min-width: 0; }
+.pc-prose .kw h3 { font: 700 18px/1.25 var(--font-display); color: var(--pc-strong); margin: 26px 0 0; }
+.pc-prose .kw > h3:first-child { margin-top: 0; }
+.pc-prose .kw p { font: inherit; color: inherit; margin: 6px 0 0; }
+.kw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.kw-row[hidden] { display: none; }
+.kw > .kw-row:first-child { margin-top: 0; }
+.kw button, .kw select {
+  font: 600 15px/1.2 var(--font-body); color: var(--pc-strong); background: transparent;
+  border: 1px solid var(--pc-line2); border-radius: 999px; min-height: 42px; padding: 8px 16px;
+  cursor: pointer; touch-action: manipulation; text-align: left;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.kw select { background: var(--pc-page); }
+.kw button:hover { border-color: var(--pc-head); }
+.kw :is(button, select, input):focus-visible { outline: 3px solid var(--pc-head); outline-offset: 2px; }
+.kw button:disabled { opacity: .45; cursor: default; }
+.kw button[aria-pressed='true'] { background: var(--pc-head); color: var(--pc-page); border-color: var(--pc-head); }
+.kw .kw-clip { position: relative; overflow: hidden; padding-left: 36px; }
+.kw-clip::before {
+  content: ''; position: absolute; left: 16px; top: 50%; translate: 0 -50%;
+  border: 6px solid transparent; border-left: 10px solid var(--pc-accent); border-right: 0;
+}
+.kw-clip[aria-pressed='true']::before { border: 0; width: 10px; height: 10px; background: var(--pc-page); }
+.kw-clip::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--pc-accent); }
+.kw-clip.wait { opacity: .6; }
+.kw .kw-main { border-color: var(--pc-head); }
+.pc-prose .kw .kw-note { font-size: 14px; color: var(--pc-soft); margin-top: 10px; }
+.kw-row .kw-note { margin-top: 0; }
+.pc-prose .kw .kw-said {
+  font: 14px/1.5 ui-monospace, Consolas, monospace; color: var(--pc-strong); background: var(--pc-code);
+  border: 1px solid var(--pc-line); padding: 12px 14px; margin-top: 12px; overflow-wrap: anywhere;
+}
+.kw-foot { display: flex; gap: 14px; align-items: center; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--pc-line); min-height: 68px; }
+.kw-foot button { flex: none; }
+.pc-prose .kw .kw-say { font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--pc-strong); margin: 0; }
+.kw label { display: inline-flex; gap: 8px; align-items: center; min-height: 42px; font-weight: 600; color: var(--pc-strong); }
+.kw input[type='checkbox'] { width: 20px; height: 20px; margin: 0; accent-color: var(--pc-head); }
+.kw .kw-speed { display: flex; width: 100%; margin-top: 8px; }
+.kw-speed span { flex: none; width: 104px; font-variant-numeric: tabular-nums; }
+.kw-speed input { flex: 1; height: 42px; accent-color: var(--pc-accent); }
+
+.kw-lanes { margin-top: 14px; position: relative; }
+.kw-lane { display: grid; grid-template-columns: 172px minmax(0, 1fr) 62px; gap: 10px; align-items: center; border-top: 1px solid var(--pc-line); }
+.kw .kw-lane .kw-mute { border: 0; border-radius: 0; background: none; color: var(--pc-strong); padding: 3px 0 3px 20px; min-height: 46px; line-height: 1.15; position: relative; }
+.kw-mute small { display: block; font-weight: 400; font-size: 13px; color: var(--pc-soft); }
+.kw-mute::before { content: ''; position: absolute; left: 0; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 2px solid var(--c); }
+.kw .kw-lane.off .kw-mute { color: var(--pc-soft); }
+.kw-lane.off .kw-mute::before { background: none; }
+.kw-lane svg { display: block; width: 100%; height: 38px; fill: var(--c); cursor: pointer; transition: opacity .2s; }
+.kw-lane.off svg { opacity: .16; }
+.kw .kw-lane .kw-solo { padding: 4px 0; font-size: 14px; min-height: 38px; text-align: center; }
+.kw-head { position: absolute; inset: 0 72px 0 182px; pointer-events: none; }
+.kw-head i { position: absolute; inset-block: 0; width: 2px; background: var(--pc-strong); display: none; }
+
+.kw-roll {
+  position: relative; height: 370px; margin-top: 12px; border: 1px solid var(--pc-line2); overflow: hidden;
+  touch-action: pan-y; cursor: crosshair; user-select: none;
+  background: repeating-linear-gradient(var(--pc-line) 0 1px, transparent 1px 16px) var(--pc-page);
+}
+.kw .kw-n {
+  position: absolute; height: 16px; min-height: 0; padding: 0 4px; border: 0; border-radius: 4px; background: var(--tune); color: var(--pc-page);
+  font: 600 12px/16px var(--font-body); overflow: hidden; white-space: nowrap; touch-action: none; cursor: grab; transition: none;
+}
+.kw .kw-n.short { padding: 0; }
+.kw-n::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 9px; max-width: 34%; cursor: ew-resize; }
+.kw .kw-n.sel { background: var(--pc-accent); }
+.kw .kw-n.hit { background: var(--pc-head); }
+.kw-bar { position: absolute; inset-block: 0; width: 1px; background: var(--pc-line2); pointer-events: none; }
+.kw-rhead { position: absolute; inset-block: 0; width: 2px; background: var(--pc-strong); pointer-events: none; display: none; z-index: 1; }
+.kw .kw-tools button { padding-inline: 13px; font-size: 14px; min-height: 40px; }
+
+.kw-pads { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.kw .kw-pads button { border-radius: 8px; height: 84px; padding: 0 0 10px; display: flex; align-items: end; justify-content: center; background: var(--pc-tile); }
+.kw .kw-pads button:active { background: var(--pc-head); color: var(--pc-page); }
+.kw-syl { display: block; width: 100%; height: 210px; margin-top: 12px; background: var(--pc-code); border: 1px solid var(--pc-line); }
+.kw-syl g { transition: transform .35s cubic-bezier(.4, 0, .2, 1); }
+.kw-syl rect { fill: var(--voice); }
+.kw-syl .hit rect { fill: var(--pc-head); }
+.kw-syl text { fill: var(--pc-strong); font: 600 15px var(--font-body); }
+.kw-takes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; }
+.kw-takes > div { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+.kw-takes .kw-said { width: 100%; flex: 1; }
+
+/* The prompt: its lines wrap, and it scrolls in its own box. */
+.pc-prose .kw-prompt pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 560px; padding-top: 44px; overflow-y: auto; font-size: 14px; }
+
+@container (max-width: 640px) { .kw-takes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 480px) {
+  .kw-lane { grid-template-columns: 112px minmax(0, 1fr) 52px; gap: 8px; }
+  .kw-head { inset-inline: 120px 60px; }
+  .kw-takes { grid-template-columns: minmax(0, 1fr); }
+  .kw-pads { gap: 4px; }
+  .kw-foot { flex-direction: column; align-items: start; gap: 8px; min-height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .kw *, .kw { transition: none !important; } }

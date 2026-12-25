@@ -98,7 +98,7 @@ An interactive demo written for one post. Attributes: `name="synthid"`, `part="t
 Code: `src/elements/ao-demo/demos/<name>/index.js` exporting `mount(host, part)` that returns `{ destroy }`, and its
 `style.css`; the element's text is the no-JS fallback. The code loads when the reader is within a screen and a half
 of the demo, else a few quiet seconds after the page has loaded. Demos today: `synthid`, `cf`, `goobie-lab`, `candy-card`,
-`tablecloth`, `night-shift`. The Night Shift demo plays samples and timed passages of the nine finished songs.
+`tablecloth`, `night-shift`, `keep-warm` (seven parts that share one Web Audio player, `sound.js`). The Night Shift demo plays samples and timed passages of the nine finished songs.
 `goobie-lab` only replays recorded model calls;
 `candy-card` never fetches the live command centre card or its API.
 
