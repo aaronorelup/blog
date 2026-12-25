@@ -45,6 +45,9 @@ const audit = { steps: 0, same: 0, picks: 0, picksSame: 0, first: null, limit: n
 
 let ctx = null;
 let out = null;
+let level = 1;
+let recording = null;              // the published run's recording, sounding here until the training has reached its place
+let ahead = false;                 // standing at a second the listener came with, which the training may not have reached
 const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 worker.postMessage({ type: 'init' });
 fetch(new URL('./published.json', import.meta.url)).then((r) => r.json()).then((p) => { state.published = p; redraw(); showAudit(); }).catch(() => {});
@@ -65,6 +68,7 @@ worker.onmessage = (e) => {
     playBtn.disabled = false;
     app.dataset.state = 'ready';
     say('Ready. The training starts when you press Play.');
+    carryOn();
   } else if (m.type === 'measuring') {
     state.measuring = true;
   } else if (m.type === 'bar') {
@@ -149,24 +153,24 @@ function makeContext() {
   let c;
   try { c = new AC({ sampleRate: 44100 }); } catch (e) { c = new AC(); }
   out = c.createGain();
-  out.gain.value = 1;
+  out.gain.value = level;
   out.connect(c.destination);
   return c;
 }
 const barAt = (pos) => (pos >= PROGRAMME_S ? BARS : Math.max(0, Math.floor(pos / BAR_S)));
 const barStart = (bar) => bar * BAR_S;
-const now = () => (state.playing && !state.waiting && ctx ? Math.min(TOTAL_S, Math.max(0, ctx.currentTime - state.origin)) : state.pos);
+const now = () => (recording ? Math.min(TOTAL_S, recording.currentTime) : state.playing && !state.waiting && ctx ? Math.min(TOTAL_S, Math.max(0, ctx.currentTime - state.origin)) : state.pos);
 function stopSources() {
   for (const s of state.sources.values()) { s.onended = null; try { s.stop(); } catch (e) { /* not started */ } }
   state.sources.clear();
 }
-function startFrom(pos) {
+function startFrom(pos, lead = 0.06) {
   stopSources();
   state.pos = pos;
   state.need = null;
   if (!state.buffers[barAt(pos)]) { state.waiting = true; return; }
   state.waiting = false;
-  state.origin = ctx.currentTime + 0.06 - pos;
+  state.origin = ctx.currentTime + lead - pos;
   schedule();
 }
 function schedule() {
@@ -187,11 +191,13 @@ function schedule() {
   }
 }
 document.addEventListener('ao-tape-play', () => { if (state.playing) pause(); });
-function play() {
+function play(lead) {
   document.dispatchEvent(new Event('ao-tape-pause'));
+  if (recording) { recording = null; redraw(); }
+  ahead = false;
   if (state.pos >= TOTAL_S - 0.05) state.pos = 0;
   state.playing = true;
-  startFrom(state.pos);
+  startFrom(state.pos, lead);
 }
 function pause() {
   state.pos = now();
@@ -207,23 +213,74 @@ function madeUntil() {
 }
 function seek(pos) {
   const p = Math.max(0, Math.min(pos, Math.max(0, madeUntil() - 0.05)));
-  if (state.playing) startFrom(p); else state.pos = p;
+  if (recording) takeOver(p); else if (state.playing) startFrom(p); else state.pos = p;
   frame();
 }
 
+function train() {
+  if (state.started) return;
+  state.started = true;
+  app.dataset.state = 'running';
+  worker.postMessage({ type: 'run', sr: ctx.sampleRate, push: state.settings.push, climb: state.settings.climb });
+  showAudit();
+}
 playBtn.addEventListener('click', async () => {
   if (!state.ready) return;
   if (!ctx) ctx = makeContext();
   if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) { /* stays suspended until the next press */ } }
-  if (!state.started) {
-    state.started = true;
-    app.dataset.state = 'running';
-    worker.postMessage({ type: 'run', sr: ctx.sampleRate, push: state.settings.push, climb: state.settings.climb });
-    showAudit();
-  }
-  if (state.playing) pause(); else play();
+  train();
+  if (recording) recording.pause();
+  else if (state.playing) pause();
+  else if (!unmade()) play();
+  else { try { await window.aoCarryOn.lend(state.pos); } catch (e) { play(); } }
   frame();
 });
+
+// ---------- the song carried over from /music/ (public/joy/carry-on.js) ----------
+// It can arrive at a second this browser has not trained up to. The recording of the published run sounds there, with
+// the playhead on it, while the training catches up, and the bars made here then take over from it.
+const unmade = () => ahead && isPublished(state.settings) && madeUntil() < Math.min(state.pos + BAR_S, TOTAL_S);
+// From the recording to the page's own sound, wherever the training is.
+function takeOver(pos) {
+  const was = recording;
+  state.pos = pos;
+  play();
+  was.pause();
+}
+function carryOn() {
+  window.aoCarryOn?.({
+    time: now,
+    playing: () => state.playing,
+    ended: () => now() >= TOTAL_S - 0.05,
+    seek(t) {
+      if (state.playing) pause();
+      if (recording) { recording = null; redraw(); }
+      state.pos = Math.min(t, TOTAL_S);
+      ahead = true;
+    },
+    pause,
+    level: () => level,
+    loud(v) { level = v; if (out) out.gain.value = v; },
+    bridged(audio) {
+      recording = audio;
+      if (!ctx) ctx = makeContext();
+      train();
+      redraw();
+    },
+    async cue(t) {
+      while (recording && (ctx.state !== 'running' || madeUntil() < Math.min(t + 4 * BAR_S, TOTAL_S))) await new Promise((done) => setTimeout(done, 100));
+      if (recording) state.pos = t;
+    },
+    play: () => (unmade() ? window.aoCarryOn.lend(state.pos) : begin()),
+  });
+}
+async function begin() {
+  if (!ctx) ctx = makeContext();
+  for (let i = 0; ctx.state !== 'running' && i < 25; i++) await new Promise((done) => setTimeout(done, 20));
+  if (ctx.state !== 'running') return;      // the browser wants a press first: it stands where it is
+  train();
+  play(0.02);
+}
 
 // ---------- the push at 20:00 ----------
 const pushIn = $('pushIn');
@@ -270,7 +327,8 @@ function applySettings() {
   worker.postMessage({ type: 'ending', push: state.settings.push, climb: state.settings.climb });
   if (now() >= barStart(BREAK_BAR) - 0.001) {     // already past 20:00: go back to 19:35 and hear the new ending arrive
     const p = barStart(BREAK_BAR - 1);
-    if (state.playing) startFrom(p); else state.pos = p;
+    if (recording) takeOver(p);
+    else if (state.playing) startFrom(p); else state.pos = p;
   }
   frame();
 }
@@ -339,7 +397,12 @@ function paintNotes(c, from, to) {
     const row = state.notes[g];
     c.fillStyle = css('--surface');
     c.fillRect(xOfNote(g), q.rollTop, cw + 0.5, q.rollH);
-    if (!row) continue;
+    if (!row) {
+      // under the recording, the notes that are sounding: the published run's, in grey until this browser gets here
+      const tok = recording ? state.published?.picks[g] : -1;
+      if (tok >= 0 && tok <= state.P) { c.fillStyle = css('--muted'); c.fillRect(xOfNote(g), yOfTok(q, tok) + q.rowH * 0.2, Math.max(1, cw), Math.max(1.5, q.rowH * 0.6)); }
+      continue;
+    }
     for (let i = 0; i <= state.P; i++) {
       const p = row.p[i];
       if (!(p > 0.003)) continue;
@@ -383,7 +446,8 @@ function paintCurves(c) {
     c.stroke();
   };
   // grey: the published ending, when yours is a different push
-  if (state.published && !isPublished(state.settings)) curve((g) => state.published.held[g], css('--muted'), 1.5, BREAK - 1);
+  if (state.published && recording) curve((g) => state.published.held[g], css('--muted'), 1.5, 0);
+  else if (state.published && !isPublished(state.settings)) curve((g) => state.published.held[g], css('--muted'), 1.5, BREAK - 1);
   curve((g) => (state.notes[g] ? state.notes[g].held : null), css('--aqua'), 2, 0);
 }
 function paintBreak(c) {
@@ -435,10 +499,11 @@ function readout(t) {
   canvas.setAttribute('aria-valuetext', fmtClock(Math.min(t, PROGRAMME_S)));
   if (g === lastNote) return;
   lastNote = g;
-  const row = state.notes[g];
+  let row = state.notes[g];
+  if (!row && recording) row = state.notes[barAt(madeUntil()) * 6 - 1];     // the training itself, wherever it is
   if (!row) return;
   let h = row;
-  for (let k = g; k >= 0 && (h.held === undefined || h.held === null); k--) h = state.notes[k] || h;
+  for (let k = row.g; k >= 0 && (h.held === undefined || h.held === null); k--) h = state.notes[k] || h;
   $('rSteps').textContent = n(row.step);
   if (h.held !== undefined && h.held !== null) {
     $('rErr').textContent = h.held >= 100 ? h.held.toFixed(0) : h.held.toFixed(2);
@@ -451,7 +516,8 @@ function status() {
   if (state.error) return;
   if (!state.started) return;
   const made = madeUntil();
-  if (state.playing && state.waiting) say(state.measuring ? '20:00 reached. Measuring the limit.' : 'Waiting for the training to catch up.');
+  if (recording) say(`This is the published run while your browser trains its own. It has reached ${fmtClock(Math.min(made, PROGRAMME_S))}.`);
+  else if (state.playing && state.waiting) say(state.measuring ? '20:00 reached. Measuring the limit.' : 'Waiting for the training to catch up.');
   else if (made < TOTAL_S) say(state.measuring ? `Trained up to 20:00. Measuring the limit.` : `Training. It has reached ${fmtClock(Math.min(made, PROGRAMME_S))} of the programme.`);
   else say(state.fullMs ? `Trained in ${Math.round(state.fullMs / 1000)} seconds in your browser. Change the push and the ending plays again.` : 'Trained. Change the push and the ending plays again.');
 }
@@ -465,10 +531,12 @@ function frame() {
   g2d.fillStyle = css('--head');
   g2d.fillRect(x - 1, 0, 2, H);
   readout(t);
-  const label = state.playing ? 'Pause' : state.pos >= TOTAL_S - 0.05 ? 'Play again' : 'Play';
+  const label = state.playing || recording ? 'Pause' : state.pos >= TOTAL_S - 0.05 ? 'Play again' : 'Play';
   if (playBtn.textContent !== label) playBtn.textContent = label;
 }
 function tick() {
+  // The recording has the published ending only.
+  if (recording && !isPublished(state.settings) && now() >= barStart(BREAK_BAR) - 0.05) takeOver(barStart(BREAK_BAR));
   if (state.playing && !state.waiting) {
     const t = now();
     if (t >= TOTAL_S - 0.01) { state.playing = false; state.pos = TOTAL_S; stopSources(); }

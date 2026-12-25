@@ -23,7 +23,7 @@ body.expand header{position:absolute;top:max(6px,env(safe-area-inset-top));right
 </head>
 <body>
 <header>
-<a href="../#work/11">← Gallery</a>
+<a href="/music/#songs">← Music</a>
 <h1>Draw by Ear</h1>
 <a href="../../records/" aria-label="Night Shift, nine more songs">Night Shift</a>
 <button type="button" id="expand" aria-label="Full screen" aria-pressed="false"><span>Full screen</span>
@@ -31,8 +31,10 @@ body.expand header{position:absolute;top:max(6px,env(safe-area-inset-top));right
 </header>
 <main>
 <div role="status" id="message">Opening Draw by Ear…</div>
-<iframe hidden data-tape-player title="Draw by Ear" sandbox="allow-scripts" allow="camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer"></iframe>
+<iframe hidden data-tape-player title="Draw by Ear" sandbox="allow-scripts" allow="autoplay *; camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer"></iframe>
 </main>
+<script src="/joy/carry-on.js" data-song="/media/music/gallery/draw-by-ear-original.mp3" data-bridge></script>
+<script src="/joy/carry-on-frame.js"></script>
 <script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
 <script>// The player is sandboxed without same-origin access. Use a one-way signal
 // to ask the cassette to yield, and a dedicated channel to stop overlapping sound.
@@ -121,7 +123,7 @@ async function show(){
   if(!res.ok)throw Error();
   const plates=await res.json();
   html=html.replace(/\$\^plate\.(\d+)\^\$/g,(_,i)=>plates[Number(i)]);
-  protect+=window.aoPlayerHandshake();
+  protect+=window.aoPlayerHandshake()+window.aoCarryOnFrame(frame);
   frame.onload=()=>{info.hidden=true;frame.focus({preventScroll:true})};
   frame.hidden=false;
   await new Promise(resolve=>{
@@ -135,6 +137,7 @@ async function show(){
   frame.srcdoc=/<head(?:\s[^>]*)?>/i.test(html)?html.replace(/<head(?:\s[^>]*)?>/i,v=>v+protect):html.replace(/^(?:\s*<!doctype[^>]*>)?(?:\s*<html[^>]*>)?/i,v=>v+protect);
 }
 show().catch(()=>{
+  window.aoCarryOn?.fail();
   frame.hidden=true;info.hidden=false;info.textContent='The artwork didn’t load. ';
   const retry=document.createElement('button');retry.textContent='Try again';retry.onclick=()=>location.reload();info.append(retry)
 });

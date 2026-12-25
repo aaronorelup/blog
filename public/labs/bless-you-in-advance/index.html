@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#271832">
 <title>Bless You in Advance · Aaron Orelup</title>
+<script src="/joy/carry-on.js" data-song="/media/music/bless-you-in-advance-v4.mp3" data-before="/media/music/bless-you-in-advance-v3.mp3 /media/music/bless-you-in-advance-v2.mp3 /media/music/bless-you-in-advance.mp3" data-quiet="#rap-test #voices"></script>
 <script defer src="/joy/resume.js"></script>
 <meta property="og:image" content="https://aaronorelup.com/labs/bless-you-in-advance/cover.webp">
 <link rel="icon" href="./icon.webp">
@@ -150,7 +151,7 @@ footer{flex-wrap:wrap}#tryVoice{display:inline-flex;border-bottom:1.5px solid cu
 footer{flex-wrap:wrap}#take03{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}#download{white-space:nowrap}
 </style></head>
 <body>
-<header><a class="flex" href="/music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4 1 12l9 8v-5h13V9H10z"/></svg>Music</a>
+<header><a class="flex" href="/music/#bless-you-in-advance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4 1 12l9 8v-5h13V9H10z"/></svg>Music</a>
 <div class="flex by">Aaron Orelup<svg class="mark" viewBox="0 0 52 36" aria-hidden="true"><path d="M1 32L18 3h10L12 32zm16 0 13-23 10 23z"/><circle cx="37" cy="18" r="14" fill="#fc6237" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="18" r="5"/></svg></div></header>
 <div class="smallTitle">Bless You in Advance</div>
 <main class="record"><div class="above">
@@ -788,61 +789,11 @@ function gotoHash(){
  if(m)jump((+m[1]-1)*120,false)
 }
 addEventListener('hashchange',gotoHash)
-// Continue the Music deck's copy here. A different song stays with the site deck.
-function acceptDeck() {
- if (location.protocol==='file:' || window!==top) return
- const key='ao:tape:v1', src=a.getAttribute('src'), loader=document.currentScript
- const previous=[
-   '/media/music/bless-you-in-advance-v3.mp3',
-   '/media/music/bless-you-in-advance-v2.mp3',
-   '/media/music/bless-you-in-advance.mp3'
- ]
- const clamp=(v,hi=1)=>Math.max(0,Math.min(hi,v))
- let owning=false,away=false,lastSave=0
- function read(){
-  try{
-   const s=JSON.parse(sessionStorage.getItem(key))
-   if(previous.includes(s?.track))s.track=src
-   if(s?.track===src && Number.isFinite(s.t) && Number.isFinite(s.v))return s
-  }catch{}
- }
- function save(){
-  if(!owning || away)return
-  const s=read()
-  if(!s)return
-  s.t=a.ended?0:clamp(seekIntent??a.currentTime,1199.98)
-  s.play=!a.paused&&!a.ended
-  s.v=a.muted?0:a.volume
-  try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}
-  lastSave=performance.now()
- }
- function restore(returning){
-  if(window.aoOpenTape)return
-  const state=read()
-  away=false
-  // Quiet entry to either listening guide, even if another set was playing.
-  const guide=location.hash==='#rap-test'||location.hash==='#voices'
-  if(!state){
-   owning=false
-   if(guide)loader.dataset.tapeLoader='guide'
-   else delete loader.dataset.tapeLoader
-   return
-  }
-  owning=true
-  loader.dataset.tapeLoader='performance'
-  const explicit=!returning && /^#track-0?([1-9]|10)$/.test(location.hash)
-  if(!explicit)jump(clamp(state.t,1199.98),false)
-  try{a.muted=state.v===0;a.volume=clamp(state.v)}catch{}
-  a.onvolumechange()
-  if(state.play&&!explicit&&!guide)a.play().catch(()=>{transport();save()})
- }
- restore(false)
- for(const event of ['pause','playing','ended','volumechange','seeked'])a.addEventListener(event,save)
- a.addEventListener('timeupdate',()=>{if(performance.now()-lastSave>950)save()})
- window.addEventListener('pagehide',()=>{save();away=true;if(owning)a.pause()})
- window.addEventListener('pageshow',e=>{if(e.persisted)restore(true)},true)
-}
-acceptDeck()
+// Carry on from the music page at the same second, and take the place back there. A link to a track opens at the track.
+window.aoCarryOn?.({
+ audio:a, time:()=>seekIntent??a.currentTime, seek:t=>jump(Math.min(t,1199.98),false),
+ volume(v){a.muted=!v;a.volume=v}, stay:/^#track-0?([1-9]|10)$/.test(location.hash)
+})
 refresh();gotoHash()
 </script>
 <script>

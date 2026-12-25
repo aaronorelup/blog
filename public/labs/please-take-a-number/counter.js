@@ -39,12 +39,11 @@ const lines = [
 ];
 const $ = id => document.getElementById(id);
 const a = $('audio'), seek = $('seek'), toggle = $('toggle');
-const storageKey = 'ao:tape:v1', track = a.getAttribute('src');
 const total = 1200;
 const pad = x => String(x).padStart(2,'0');
 const clock = s => pad(Math.floor(s/60)) + ':' + pad(Math.floor(s%60));
 const limit = (n, max) => Math.min(Math.max(n, 0), max);
-let chapter = -1, selected = null, want = null, live = false, leaving = false, oldVolume = 1;
+let chapter = -1, selected = null, want = null, live = false, oldVolume = 1;
 let shown = false, ticked = -1;
 const position = () => want ?? Math.min(total,a.currentTime);
 function tag(parent, node, copy) {
@@ -137,11 +136,6 @@ function mode(){
   ticked=-1;
   lights();
 }
-function save(){
-  if (leaving || !live) return;
-  const s = {track, t:a.ended ? 0 : limit(position(),1199.98), v:a.muted?0:a.volume, play:!a.ended&&!a.paused, view:'slim'};
-  try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}
-}
 function play(){
   live = true;
   $('problem').textContent='';
@@ -149,7 +143,6 @@ function play(){
     if(e.name==='AbortError') return;
     if (e.name!=='NotAllowedError') $('problem').textContent='Playback failed. Try the MP3 link above.';
     mode();
-    save();
   });
 }
 function jump(t,run){
@@ -172,7 +165,6 @@ function volume(){
   $('volume').setAttribute('aria-label',v?'Mute':'Unmute');
   $('wave').setAttribute('d', v ? 'M15 8Q19 12 15 16M18 5Q25 12 18 19' : 'M15 9L21 15M15 15L21 9');
   if(v) oldVolume=v;
-  save();
 }
 $('volume').onclick=()=>{
   if (a.muted||!a.volume){a.volume=oldVolume;a.muted=false}
@@ -199,26 +191,16 @@ a.addEventListener('loadedmetadata',()=>{
   if (want!==null) { a.currentTime=want; want=null }
   update();
 });
-a.addEventListener('timeupdate',()=>{update();save()});
+a.addEventListener('timeupdate',update);
 a.addEventListener('error',()=>{$('problem').textContent='Couldn’t load the set. Try the MP3 link above.'});
 for (const ev of ['play','playing','pause','ended','seeked']) {
-  a.addEventListener(ev,()=>{update();mode();save()});
+  a.addEventListener(ev,()=>{update();mode()});
 }
-function restore(){
-  leaving=false;
-  let s;
-  try{s=JSON.parse(sessionStorage.getItem(storageKey))}catch{}
-  if(s?.track===track && Number.isFinite(s.t) && Number.isFinite(s.v)){
-    live=true;
-    a.volume=limit(s.v,1);
-    a.muted=!s.v;
-    jump(s.t,s.play===true);
-  } else {
-    live=false;
-  }
-  volume();update();mode();
-}
-window.addEventListener('pagehide',()=>{save();leaving=true;a.pause()});
-window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 setInterval(()=>{if(!a.paused && !document.hidden)lights()},65);
-restore();
+volume();update();mode();
+// Carry on from the music page at the same second, and take the place back there.
+window.aoCarryOn?.({
+  audio:a, time:position, play,
+  seek(t){live=true;jump(t,false)},
+  volume(v){a.volume=v;a.muted=!v;volume()},
+});

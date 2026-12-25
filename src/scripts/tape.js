@@ -34,7 +34,9 @@ export function startDeck(library) {
   }
   const init = window.aoFirstTape;
   delete window.aoFirstTape;
-  let state = init ? fresh() : read();
+  // A page with a player of its own for the saved song has it (public/joy/carry-on.js): no deck for that one.
+  const elsewhere = () => !library && !!document.querySelector('script[data-tape-loader="performance"]');
+  let state = init ? fresh() : elsewhere() ? null : read();
   const clamp = (n, hi) => Math.max(0, Math.min(n, hi));
   const stamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t) % 60).padStart(2, '0');
   const host = document.createElement('aside');
@@ -237,6 +239,12 @@ export function startDeck(library) {
   }
   function toggle() { if (moving() || (busy && state.play)) pause(); else play(); }
   function eject(returnFocus = true) {
+    putAway();
+    library?.sync(null, false);
+    try { sessionStorage.removeItem(key); } catch {}
+    if (returnFocus) document.getElementById('pull-chair')?.focus({ preventScroll: true });
+  }
+  function putAway() {
     generation++;
     state = null;
     busy = false;
@@ -244,11 +252,10 @@ export function startDeck(library) {
     audio.removeAttribute('src');
     audio.load();
     hideCassette();
-    library?.sync(null, false);
     releaseMedia();
-    try { sessionStorage.removeItem(key); } catch {}
-    if (returnFocus) document.getElementById('pull-chair')?.focus({ preventScroll: true });
   }
+  // The page's own player has the session now, and keeps it.
+  document.addEventListener('ao-tape-aside', () => { if (!library && state) putAway(); });
   function hideCassette() {
     host.remove();
     document.documentElement.removeAttribute('data-tape');
@@ -360,6 +367,7 @@ export function startDeck(library) {
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
     away = false;
+    if (elsewhere()) return putAway();
     state = read();
     if (state) mount(false);
     else eject(false);

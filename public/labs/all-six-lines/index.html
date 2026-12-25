@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title> All Six Lines Are Open • Take 03 • Night School FM</title>
+<script src="/joy/carry-on.js" data-song="/media/astra-as-a-dj/all-six-lines-are-open.mp3"></script>
 <script defer src="/joy/resume.js"></script>
 <style>
 *{box-sizing:border-box}html{overflow-x:hidden;background:#e9d4a3;color:#231d1a;--ink:#211b19;--red:#d53d15;--paper:#f6e5bd}
@@ -88,11 +89,14 @@ body{font-size:1vw;overflow-x:hidden;min-height:max(100svh,199em)}
 .line.hit .lens{background:#fff8c2;box-shadow:0 0 2em 1em #ffc62996}
 @media(max-aspect-ratio: 10/11){#mixer{font-size:2.37em;left:2.52em;top:28em;transform:rotate(-3.3deg)}#mixer button{font-size:1.67em;padding:.43em .6em}#mixer small{font-size:1.07em}}
 body{flex-direction:column;font-size:min(1vw,calc((100svh - 62px) / 62))}
-#shortcuts{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,760px);font:900 clamp(12px,1.86vw,16px)/1.11 Arial,sans-serif;gap:5px;padding:5px 10px 10px}
-#shortcuts button{flex:1;min-height:43px;text-align:left;border-top:2px solid currentColor;padding:.28em .08em;letter-spacing:-.02em}
-#shortcuts b{display:block;font-size:.86em;margin-bottom:.24em;color:#a6310e;font-family:monospace}
-#shortcuts button:hover,#shortcuts button:focus-visible{color:#a6310e}
-#shortcuts button:focus-visible{outline-color:#a6310e;outline-offset:1px}
+#foot{display:flex;justify-content:center;align-items:flex-start;width:min(100%,850px)}.inpost #back{display:none}
+#shortcuts,#back{font:900 clamp(12px,1.86vw,16px)/1.11 Arial,sans-serif}
+#shortcuts{position:relative;display:flex;flex:1;max-width:760px;justify-content:center;gap:clamp(3px,.6vw,5px);padding:5px 10px 10px clamp(6px,1.2vw,12px)}
+#shortcuts button,#back{min-height:43px;text-align:left;border-top:2px solid currentColor;padding:.28em .08em;letter-spacing:-.02em}#shortcuts button{flex:1}
+#back{flex:none;min-width:clamp(3em,6vw,5em);margin:5px 0 10px 10px;color:inherit;text-decoration:none}
+#shortcuts b,#back b{display:block;font-size:.86em;margin-bottom:.24em;color:#a6310e;font-family:monospace}#back b{font:900 1.15em/.8 Arial,sans-serif}
+#shortcuts button:hover,#shortcuts button:focus-visible,#back:hover{color:#a6310e}
+#shortcuts button:focus-visible,#back:focus-visible{outline:3px solid #a6310e;outline-offset:1px}
 @media(max-aspect-ratio:10/11){
  body{font-size:min(1vw,calc((100svh - 60px) / 199));min-height:100svh}
  .inpost{font-size:min(1vw,calc((100svh - 58px) / 140))}
@@ -198,12 +202,15 @@ body{flex-direction:column;font-size:min(1vw,calc((100svh - 62px) / 62))}
 </div></section>
 <canvas id="sparks"></canvas>
 </main>
+<div id="foot">
+<a id="back" href="/music/#all-six-lines"><b>←</b>Music</a>
 <nav id="shortcuts" aria-label="Listen to moments in the mix">
 <button data-start="186"><b>3:06</b>The singer</button>
 <button data-start="251.43"><b>4:11</b>Open mic</button>
 <button data-start="297.14"><b>4:57</b>Birds + Sea</button>
 <button data-start="417.5"><b>6:57</b>Last build</button>
 </nav>
+</div>
 <script>
 
 
@@ -317,7 +324,7 @@ function analyze(){
  }
  if(ac&&ac.state==='suspended')ac.resume()
 }
-function play(){analyze();a.play().catch(()=>{$('toggle').textContent='RETRY'})}
+function play(){analyze();return a.play().catch(e=>{$('toggle').textContent=e.name==='NotAllowedError'?'PLAY':'RETRY'})}
 function toggle(){a.paused?play():a.pause()}
 function jump(i){if(a.readyState>0)a.currentTime=starts[i];else awaiting=i;play();burst(i)}
 $('power').onclick=toggle
@@ -403,6 +410,7 @@ function draw(now){
  }
 }
 a.ondurationchange=wake;wake()
+window.aoCarryOn?.({audio:a,play,moved:sync,level:()=>vol,volume(v){$('gain').value=v;gain()}})
 
 const lengths=[41520, 23280, 37417, 32353, 24480, 32400, 12193, 25320, 13680, 34560, 21840, 25920]
 let rawPads, loading

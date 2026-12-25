@@ -555,48 +555,11 @@ function returnToArt(){
 }
 el('list').addEventListener('click',e=>{if(e.target.closest('button'))returnToArt()});
 liner.addEventListener('click',e=>{if(e.target.closest('button'))returnToArt()});
-// The same recording can arrive already playing from Music. Give this console
-// the deck's position, volume and handoff so there is only one source of sound.
-// Other recordings stay with the ordinary site player, which yields on Play.
-function acceptDeck(){
- if(location.protocol==='file:'||window!==top)return;
- const key='ao:tape:v1',src=a.getAttribute('src'),loader=document.currentScript;
- let owning=false,away=false,lastSave=0;
- function read(){
-  try{
-   const s=JSON.parse(sessionStorage.getItem(key));
-   if(s?.track===src&&Number.isFinite(s.t)&&Number.isFinite(s.v))return s
-  }catch{}
- }
- function save(){
-  if(!owning||away)return;
-  const s=read();if(!s)return;
-  s.t=a.ended?0:clamp(a.currentTime,0,1199.98);
-  s.play=!a.paused&&!a.ended;s.v=a.muted?0:a.volume;
-  try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}
-  lastSave=performance.now();
- }
- function restore(returning){
-  if(window.aoOpenTape)return;
-  const state=read();away=false;
-  if(!state){
-   if(owning){owning=false;delete loader.dataset.tapeLoader}
-   return
-  }
-  owning=true;loader.dataset.tapeLoader='performance';
-  const explicit=!returning&&/^#t=(\d+)$/.test(location.hash);
-  if(!explicit)a.currentTime=clamp(state.t,0,1199.98);
-  try{a.muted=false;a.volume=clamp(state.v)}catch{}
-  update();gain();
-  if(state.play&&!explicit)a.play().catch(()=>{controls();flash('Press play to continue from '+mm(state.t)+'.')});
- }
- restore(false);
- for(const event of ['pause','playing','ended','volumechange','seeked'])a.addEventListener(event,save);
- a.addEventListener('timeupdate',()=>{if(performance.now()-lastSave>950)save()});
- window.addEventListener('pagehide',()=>{save();away=true;if(owning)a.pause()});
- window.addEventListener('pageshow',e=>{if(e.persisted)restore(true)},true);
-}
-acceptDeck();
+// Carry on from the music page at the same second, and take the place back there. A link to a second opens at that second.
+window.aoCarryOn?.({
+ audio:a,volume(v){a.muted=false;a.volume=v},moved(){update();gain()},stay:/^#t=(\d+)$/.test(location.hash),
+ refused(){controls();flash('Press play to continue from '+mm(aoCarryOn.arriving.t)+'.')}
+});
 window.addEventListener('hashchange',fromHash);
 fromHash();update();gain();controls();measure();if(a.error)problem();
 

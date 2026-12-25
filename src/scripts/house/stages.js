@@ -1,15 +1,15 @@
 // Which rooms are awake: a painting on screen gets its lights, one that scrolled away gives its textures back. Draws
 // 30 times a second while music plays, on every frame while the page moves, and not at all when nothing changes.
-import { renderer } from './light.js';
+import { FLAT, nearAt, renderer } from './light.js';
 
 const DARK = [0, 0, 0];
-const LEAN = [.017, .024];   // how far the nearest things shift, of the painting's width and height
+const LEAN = [.036, .05];   // how far the front of the floor shifts, of the painting's width and height. The wall stays
 
 export function stages(house, scroller, levelsOf) {
   const gl = renderer();
   const list = [...house.querySelectorAll('.view')].map((view) => ({
     view, stage: view.querySelector('.stage'), seen: false, on: 0, level: [...DARK], lean: [0, 0],
-    hops: hopsOf(JSON.parse(view.dataset.hops || '[]')),
+    hops: hopsOf(JSON.parse(view.dataset.hops || '[]')), fade: 0,
   }));
   const byView = new Map(list.map((s) => [s.view, s]));
   let scale = Math.min(2, devicePixelRatio || 1);
@@ -30,22 +30,35 @@ export function stages(house, scroller, levelsOf) {
       await null; // a picture that was just given another size says so first
       const img = s.view.querySelector('picture img');
       if (!img.complete) await new Promise((ok) => { img.onload = img.onerror = ok; });
-      const bitmap = (url) => fetch(url).then((r) => r.blob()).then((b) => createImageBitmap(b));
-      const [art, deep] = await Promise.all([bitmap(img.currentSrc), s.view.dataset.depth && bitmap(s.view.dataset.depth)]);
+      const { parts, sheet } = s.view.dataset, get = (url) => fetch(url).then((r) => { if (!r.ok) throw r; return r; });
+      const relief = parts ? await get(parts).then((r) => r.json()) : FLAT;
+      // The sheet of parts, in the size this window can show. A room that is only bent has none and uses the painting.
+      const url = sheet === undefined ? img.currentSrc : parts.replace('.json', s.stage.clientWidth * scale > sheet * 1.08 ? '.avif' : '-s.avif');
+      const art = await get(url).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: 'premultiply' }));
       if (s.seen && !still) {
-        s.set = gl.hang(art, deep);
+        s.set = gl.hang(art, relief);
+        for (const prop of s.stage.querySelectorAll('[data-on]')) prop.style.setProperty('--z', nearOf(prop, relief));
         if (!s.pen) {
           const canvas = document.createElement('canvas');
           canvas.setAttribute('aria-hidden', 'true');
-          s.pen = canvas.getContext('2d', { alpha: false });
+          s.pen = canvas.getContext('2d', { alpha: !!s.view.closest('.roof') });
         }
+        s.fade = fadeOf(s);
         s.fresh = true;
         wake();
       }
       art.close();
-      deep?.close();
     } catch { /* The still painting stays. */ }
     s.hanging = false;
+  }
+  // How much of each side of the roof's sky thins out into the city: --fade in city.css.
+  const fadeOf = (s) => +getComputedStyle(s.view).getPropertyValue('--fade') || 0;
+  // A lamp or a screen the page lays over the painting leans with the thing it is on.
+  function nearOf(prop, { parts }) {
+    const part = parts.findLast((p) => p.name === prop.dataset.on);
+    if (!part) return 0;
+    const [x0, y0, x1, y1] = part.rest, { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h, offsetParent: on } = prop;
+    return nearAt(part, ((x + w / 2) / on.clientWidth - x0) / (x1 - x0), ((y + h / 2) / on.clientHeight - y0) / (y1 - y0)).toFixed(3);
   }
   function drop(s) {
     if (s.pen) {   // phones count the memory of every canvas, also one that is off the page
@@ -112,7 +125,7 @@ export function stages(house, scroller, levelsOf) {
       const { canvas } = s.pen;
       if (!heard && s.on < .01 && !turned && !s.fresh && canvas.width === width && canvas.height === height) continue;   // at rest
       const lean = [s.lean[0] * LEAN[0], s.lean[1] * LEAN[1]];
-      gl.draw(s.pen, s.set, { width, height, lean, level: s.level, on: s.on, t: now / 1000 % 3600, hops: s.hops });
+      gl.draw(s.pen, s.set, { width, height, lean, level: s.level, on: s.on, t: now / 1000 % 3600, hops: s.hops, fade: s.fade });
       s.stage.style.setProperty('--dx', (lean[0] * r.width).toFixed(1) + 'px');
       s.stage.style.setProperty('--dy', (lean[1] * r.height).toFixed(1) + 'px');
       if (s.fresh) { s.fresh = false; s.stage.querySelector('picture').after(s.pen.canvas); }
@@ -137,10 +150,11 @@ export function stages(house, scroller, levelsOf) {
     pointer[1] = e.clientY / innerHeight * 2 - 1;
     wake();
   };
+  const size = () => { for (const s of list) if (s.set) s.fade = fadeOf(s); wake(); };
   if (!still) {
     addEventListener('pointermove', point, { passive: true });
     scroller.addEventListener('scroll', wake, { passive: true });
-    addEventListener('resize', wake);
+    addEventListener('resize', size);
   }
   return {
     wake,
@@ -159,7 +173,7 @@ export function stages(house, scroller, levelsOf) {
       lit.disconnect();
       removeEventListener('pointermove', point);
       scroller.removeEventListener('scroll', wake);
-      removeEventListener('resize', wake);
+      removeEventListener('resize', size);
       stop();
       gl?.end();
     },

@@ -41,6 +41,8 @@ body.render .app, body.render noscript { display: none; }
 /* ---- the theatre: stage + controls, x-ray beside on wide screens ------------------------------------- */
 .app { min-height: 100vh; }
 .head { max-width: 1280px; margin: 0 auto; padding: 14px 16px 10px; }
+.back { display: inline-block; margin: 0 0 4px; padding: 4px 0; color: var(--body); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--head); text-decoration: underline; }
 .head h1 {
   margin: 0; font: 700 20px/1.25 "Zen Maru Gothic", Karla, system-ui, sans-serif; color: var(--head); letter-spacing: -0.01em;
 }

@@ -6,6 +6,7 @@
 //   -- --only <words>          only recordings whose address holds these words
 //   -- --again               also those already done
 //   -- --room <name> <png>     put a painting in every size the page asks for (docs/MUSIC.md)
+//            --parts <dir>    with the parts relief.py cut it into, so they slide past each other
 // Then npm run media:push sends the clips to R2. Unpressed releases still play: they only miss the extras.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ const option = (name) => { const i = args.indexOf(name); return i < 0 ? null : a
 
 if (args.includes('--room')) {
   const i = args.indexOf('--room');
-  console.log(await hang(args[i + 1], args[i + 2]));
+  console.log(await hang(args[i + 1], args[i + 2], option('--parts')));
   process.exit(0);
 }
 

@@ -74,7 +74,30 @@ export function mount(root) {
   Object.assign(skipTo, { className: 'skip', href: '#', textContent: 'Skip to the player', hidden: deck.hidden });
   skipTo.addEventListener('click', e => { e.preventDefault(); toggle.focus(); });
   document.querySelector('.skip')?.after(skipTo);
-  root.addEventListener('mu:play', ({ detail }) => player.select(detail.file, detail.t));
+  // Through a door that slides open the recording comes up with it, not all at once. A press on anything louder ends that.
+  const sound = deck.querySelector('audio');
+  let rising = false;
+  function swell() {
+    if (rising || !sound.volume) return;
+    const to = sound.volume;
+    let set = 0;
+    rising = true;
+    sound.volume = 0;
+    sound.addEventListener('playing', () => {
+      const from = performance.now();
+      const rise = setInterval(() => {
+        const share = Math.min(1, (performance.now() - from) / 1300), ours = Math.abs(sound.volume - set) < .01;
+        if (ours) sound.volume = set = to * share;
+        if (share < 1 && ours) return;
+        clearInterval(rise);
+        rising = false;
+      }, 30);
+    }, { once: true });
+  }
+  root.addEventListener('mu:play', ({ detail }) => {
+    player.select(detail.file, detail.t);
+    if (detail.swell) swell();
+  });
   root.addEventListener('mu:hello', () => {
     tell('mu:sync', last);
     if (current) tell('mu:tick', { t: Number(slider.value), duration: Number(slider.max) });

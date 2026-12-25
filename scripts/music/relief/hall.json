@@ -1,0 +1,16 @@
+{
+ "wall": [2, 20, 98, 55],
+ "floor": 78,
+ "deep": [{"at": [0, -10, 100, 14.3], "back": [0, -10, 100, 0], "k": 0.95}],
+ "steps": [
+  [
+   {"name": "chair", "reach": 24, "over": 250, "is": [{"find": "wooden chair", "in": [42, 60, 58, 92]}, {"find": "necktie", "in": [44, 60, 52, 78]}], "gaps": 8, "round": 0.4},
+   {"name": "recorder", "reach": 24, "over": 250, "is": [{"find": "reel to reel tape recorder", "in": [58, 68, 72, 90]}], "round": 0.6},
+   {"name": "outer horns", "reach": 24, "over": 250, "is": [{"find": "horn loudspeaker:2", "in": [0, 0, 32, 58]}, {"find": "horn loudspeaker:2", "in": [68, 0, 100, 58]}, {"shape": [[27, 0], [45, 0], [45, 50], [30.2, 50], [30.2, 38], [29.4, 30], [27, 23]], "not": true}, {"shape": [[73, 0], [55, 0], [55, 50], [70, 50], [70, 38], [70.6, 30], [73, 23]], "not": true}], "each": true, "z": 0.74, "round": 0.45}
+  ],
+  [
+   {"name": "middle horn", "reach": 50, "over": 250, "is": [{"find": "horn loudspeaker", "in": [40, 0, 60, 44]}], "z": 0.72, "round": 0.45},
+   {"name": "inner horns", "reach": 24, "over": 250, "is": [{"find": "horn loudspeaker", "in": [26, 2, 43, 48]}, {"find": "horn loudspeaker", "in": [57, 2, 73, 48]}], "each": true, "z": 0.54, "round": 0.45}
+  ]
+ ]
+}

@@ -97,7 +97,7 @@ async function master(){
 async function show(){
   const [sound,pictures]=await Promise.all([master(),config.extra?get(config.extra.url,config.extra.integrity).then(r=>r.json()):[]]);
   const html=config.html.replace(/\[\[record-data:(\d+)\]\]/g,(_,index)=>index==='0'?sound:pictures[Number(index)-1]);
-  const head='<meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="no-referrer">'+window.aoPlayerHandshake();
+  const head='<meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="no-referrer">'+window.aoPlayerHandshake()+(window.aoCarryOnFrame?.(frame)||'');
   frame.onload=()=>{info.hidden=true;if(document.activeElement===document.body)frame.focus({preventScroll:true})};
   frame.hidden=false;
   await new Promise(resolve=>{
@@ -112,6 +112,7 @@ async function show(){
 }
 retry.onclick=()=>location.reload();
 show().catch(()=>{
+  window.aoCarryOn?.fail();
   frame.hidden=true;info.hidden=false;
   message.textContent='We couldn’t open the illustrated track.';retry.hidden=false;
 });

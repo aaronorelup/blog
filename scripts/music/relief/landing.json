@@ -1,0 +1,18 @@
+{
+ "wall": [2, 10, 36, 60],
+ "floor": 76.5,
+ "deep": [{"at": [55.6, 14.6, 73.4, 75], "back": [61.2, 21, 71.2, 58.5], "k": -0.5}],
+ "steps": [
+  [
+   {"name": "ash", "is": [{"find": "brass ashtray stand", "in": [40, 44, 50, 84]}], "reach": 90, "only": [[41, 36, 48, 84]], "round": 0.3},
+   {"name": "fern", "is": [{"find": "fern in a pot", "in": [80, 36, 100, 86]}], "gaps": 7, "round": 1.5},
+   {"name": "left door", "is": [{"box": [50, 11.5, 55.6, 80], "in": [47, 8, 59, 84]}], "solid": 4},
+   {"name": "right door", "is": [{"box": [73.6, 11.5, 79, 80], "in": [70, 8, 82, 84]}], "solid": 4}
+  ],
+  [
+   {"name": "bass", "is": [{"find": "double bass", "in": [64, 18, 75, 64]}]},
+   {"name": "picture", "is": [{"find": "picture frame", "in": [36, 12, 50, 44]}], "round": 0, "nearer": 0.03},
+   {"name": "buttons", "is": [{"find": "elevator button panel", "in": [79, 24, 86, 50]}], "round": 0, "nearer": 0.03}
+  ]
+ ]
+}

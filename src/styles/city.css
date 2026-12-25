@@ -1,0 +1,49 @@
+/* The city beside the tower, once the window is wider than the building: far roofs that hardly move, two rows of houses
+   that rise as you go down, and the ground next to the cellars. scripts/house/city.js says how far down you are
+   (--down, 0 on the roof, 1 in the street) and where the pointer is (--side). Nothing here loads in a smaller window. */
+.city, .city i { display:none; }
+@media (min-width:1690px) {
+  .pc-scroll:has(.house) { overflow-x:clip; }
+  .mu.house { isolation:isolate; position:relative; --out:calc(50% - 50vw); }
+  .city { display:block; position:absolute; z-index:-1; inset:0 var(--out) auto; height:100%; background:var(--air); }
+  .city > div { position:sticky; top:0; height:var(--window,100vh); overflow:hidden; container-type:size; }
+  .is-built i { display:block; }
+  .city i { position:absolute; top:0; background-repeat:repeat-x; will-change:transform; animation:city-in 1.2s ease both; }
+  @keyframes city-in { from { opacity:0; } }
+  .far { inset-inline:-30px; height:max(100cqh + 160px,58cqw); background:url(/music/city/far.avif) 50% 0/max(100%,178cqh) auto; transform:translate(calc(var(--side) * -8px),calc(var(--down) * -150px)); }
+  .city { --air:#22346e; --mid:max(1800px,170cqh); --near:max(960px,84cqh); }
+  /* The columns: from the edge of the window to a little behind the building. */
+  .city :is(.a,.b) { width:calc(50cqw - 842px + 70px); }
+  .a { left:0; } .b { right:0; }
+  .mid { height:calc(var(--mid) / 1.98); background:url(/music/city/mid.avif) 0 0/var(--mid) auto repeat-x;
+    transform:translate(calc(var(--side) * -18px),calc(52cqh + var(--down) * (50cqh - var(--mid) / 1.98))); }
+  .near { height:calc(var(--near) * 1.7778); background-size:var(--near) auto;
+    transform:translate(calc(var(--side) * -34px),calc(76cqh + var(--down) * (24cqh - var(--near) * 1.7778))); }
+  .near.a { background-image:url(/music/city/left.avif); background-position:right calc(var(--near) * -.4) top; margin-left:-36px; }
+  .near.b { background-image:url(/music/city/right.avif); background-position:left calc(var(--near) * -.36) top; margin-right:-36px; }
+  .mid.a { background-position:right calc(var(--mid) * -.33) top; margin-left:-20px; }
+  .mid.b { margin-right:-20px; }
+  :root[data-mode='day'] .city { --air:#f6c8b8; }
+  :root[data-mode='day'] .far { background-image:url(/music/city/far-day.avif); }
+  :root[data-mode='day'] .mid { background-image:url(/music/city/mid-day.avif); }
+  :root[data-mode='day'] .near.a { background-image:url(/music/city/left-day.avif); }
+  :root[data-mode='day'] .near.b { background-image:url(/music/city/right-day.avif); }
+
+  /* The tower stands in front of all that. */
+  .building { box-shadow:-9px 0 var(--concrete),9px 0 var(--concrete),-10px 0 var(--concrete-edge),10px 0 var(--concrete-edge),0 60px 90px 10px #06071299; }
+  .roof nav { background:#12111c; }
+  .roof { background:none; }
+  .roof .view { --fade:.13; }   /* the sky of the roof thins out to both sides into this one: light.js does the same to its parts */
+  .roof .view img {
+    -webkit-mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000),linear-gradient(#0000 73.5%,#000 76.5%);
+    mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000),linear-gradient(#0000 73.5%,#000 76.5%);
+  }
+  .roof .stage:has(canvas) picture { visibility:hidden; }
+
+  /* Under the street. */
+  .earth { position:absolute; z-index:-1; inset:var(--street,100%) var(--out) 0; background:#17100d; overflow:hidden; }
+  .ground { background:none; }
+  .is-built + .earth::before, .is-built + .earth::after { content:''; position:absolute; top:0; bottom:0; width:calc(50% - 842px + 30px); background:linear-gradient(#0000 70%,#17100dcc),url(/music/city/earth.avif) 100% 0/auto 100% repeat-x; }
+  .earth::before { left:0; }
+  .is-built + .earth::after { right:0; background-position:0 0; }   /* the same pipes come out on the other side */
+}

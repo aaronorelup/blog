@@ -8,25 +8,25 @@ import ART from '../../data/room-art.json';
 // the layout to ask for it, and a hidden one is never fetched.
 interface Props { name: string; first?: boolean; hero?: boolean; cover?: string; alt?: string; class?: string }
 const { name, first = false, hero = false, cover, class: extra } = Astro.props;
-const { ratio, large, small, depth } = ART[name];
+const { ratio, large, small, parts, sheet, made } = ART[name];
 const { at = [60, 50], hops = [], props = [], alt = '' } = ROOMS[name] ?? {};
-const src = `/music/rooms/${name}`;
+const src = (kind) => `/music/rooms/${name}${kind}?${made}`;
 const wide = ratio > 1.9;
-const box = ({ box: [x, y, w, h], z = 0 }) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%;--z:${z}`;
+const box = ({ box: [x, y, w, h] }) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 ---
-<div class:list={['view', extra]} data-stage={name} data-hops={JSON.stringify(hops)} data-depth={depth ? `${src}-depth.webp` : undefined}
+<div class:list={['view', extra]} data-stage={name} data-hops={JSON.stringify(hops)} data-parts={parts ? src('-parts.json') : undefined} data-sheet={sheet}
   style={`--ratio:${ratio};--fx:${at[0] / 100};--fy:${at[1] / 100}`}>
   <div class="stage">
     <picture>
-      <source type="image/avif" media="(max-width:760px)" srcset={`${src}-s.avif`} />
-      <source type="image/avif" srcset={`${src}-s.avif ${small}w, ${src}.avif ${large}w`} sizes={wide ? 'min(100vw,1580px)' : '(max-width:900px) 60vw, 34vw'} />
-      <img src={`${src}.webp`} alt={Astro.props.alt ?? alt} width={large} height={Math.round(large / ratio)}
+      <source type="image/avif" media="(max-width:760px)" srcset={src('-s.avif')} />
+      <source type="image/avif" srcset={`${src('-s.avif')} ${small}w, ${src('.avif')} ${large}w`} sizes={wide ? 'min(100vw,1580px)' : '(max-width:900px) 60vw, 34vw'} />
+      <img src={src('.webp')} alt={Astro.props.alt ?? alt} width={large} height={Math.round(large / ratio)}
         loading={first ? 'eager' : 'lazy'} fetchpriority={first || hero ? 'high' : 'auto'} decoding="async" />
     </picture>
     <div class="props" aria-hidden="true">
       {props.map((p) => p.kind === 'cover'
-        ? cover && <img class="prop prop-cover" src={cover} alt="" loading="lazy" style={box(p)} />
-        : <i class={`prop prop-${p.kind}${p.kind === 'sign' ? ' is-off' : ''}`} data-kind={p.kind} data-nth={p.nth} style={box(p)}>{p.kind === 'sign' && 'APPLAUSE'}</i>)}
+        ? cover && <img class="prop prop-cover" data-on={p.on} src={cover} alt="" loading="lazy" style={box(p)} />
+        : <i class={`prop prop-${p.kind}${p.kind === 'sign' ? ' is-off' : ''}`} data-kind={p.kind} data-on={p.on} data-nth={p.nth} style={box(p)}>{p.kind === 'sign' && 'APPLAUSE'}</i>)}
       <slot name="props" />
     </div>
   </div>

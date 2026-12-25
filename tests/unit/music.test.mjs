@@ -6,6 +6,7 @@ import test from 'node:test';
 import { artOf, clipUrl, hashOf, slugOf, tracksOf } from '../../src/lib/music/tracks.js';
 import { roomOf } from '../../src/lib/music/rooms.js';
 import { ROOMS } from '../../src/data/rooms.js';
+import { madeOf } from '../../scripts/music/rooms.mjs';
 
 const root = new URL('../../', import.meta.url);
 const json = (rel) => JSON.parse(fs.readFileSync(new URL(rel, root), 'utf8'));
@@ -67,8 +68,17 @@ test('a release with no painting moves into the empty room', () => {
 
 test('every painting has its files, and every room with moving things has a painting', () => {
   for (const name of Object.keys(ROOMS)) assert.ok(art[name], `${name} is painted`);
-  for (const [name, { depth, wall }] of Object.entries(art)) {
-    for (const kind of ['.avif', '-s.avif', '.webp', ...(depth ? ['-depth.webp'] : [])]) assert.ok(has(`public/music/rooms/${name}${kind}`), name + kind);
+  for (const [name, { parts, sheet, wall, made }] of Object.entries(art)) {
+    for (const kind of ['.avif', '-s.avif', '.webp', ...(parts ? ['-parts.json'] : []), ...(sheet ? ['-parts.avif', '-parts-s.avif'] : [])]) assert.ok(has(`public/music/rooms/${name}${kind}`), name + kind);
     assert.match(wall, /^#[0-9a-f]{6}$/);
+    assert.equal(made, madeOf(name), `${name} was changed by hand: hang it with npm run music:press -- --room`);
   }
+});
+
+test('what the music drives in a painting is on a part that painting was cut into', () => {
+  const partsOf = (name) => JSON.parse(fs.readFileSync(new URL(`../../public/music/rooms/${name}-parts.json`, import.meta.url), 'utf8')).parts.map((p) => p.name);
+  for (const [name, { props }] of Object.entries(ROOMS)) for (const { kind, on } of props) if (on) assert.ok(partsOf(name).includes(on), `${name}: the ${kind} is on ${on}`);
+  const page = fs.readFileSync(new URL('../../src/pages/music/index.astro', import.meta.url), 'utf8'), named = [...page.matchAll(/data-on="([^"]+)"/g)].map((m) => m[1]);
+  const all = new Set(Object.keys(art).filter((name) => art[name].parts).flatMap(partsOf));
+  for (const on of named) assert.ok(all.has(on), `no painting has a part named ${on}`);
 });

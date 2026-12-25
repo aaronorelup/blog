@@ -415,6 +415,12 @@ function translations(t) {
 $('english').onchange=()=>{dirty=true};
 $('mp3').href=song.src;
 level();maxDuration();cover(0);requestAnimationFrame(tick);
+window.aoCarryOn?.({
+ audio:song,time:position,playing:isPlaying,pause(){song.pause();pauseDance()},
+ play(){try{soundOn()}catch(e){}return song.play()},
+ moved(t){leaveDance(t,false);if(!played)setup();seek.value=t;loopScale(seek);dirty=true},
+ level:()=>song.muted?0:+volume.value,volume(v){volume.value=v;song.muted=false;level()}
+});
 function prepare(){if(!view)view=window.engrave(drawing,score)}
 if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:1800});else setTimeout(prepare,520);
 })();

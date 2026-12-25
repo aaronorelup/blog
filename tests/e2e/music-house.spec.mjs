@@ -18,7 +18,7 @@ test('music-7 · a part starts its set at that second, and the dock names it', a
   await page.goto('/music/');
   const spin = page.locator('#keep-warm .part').nth(5);
   await expect(spin).toHaveRole('button');
-  await spin.click();
+  await spin.click({ position: { x: 8, y: 20 } });   // on its number
   await expect(page.locator('.mu-player strong')).toHaveText(/Keep Warm|Could not load|Press Play/);
   await expect(page.locator('.mu-part')).toHaveText('Spin');
   expect(Math.round(Number(await slider(page).inputValue()))).toBe(602);
@@ -195,4 +195,116 @@ test('music-14 · the red buttons painted on the vending machine sell the tape b
     await page.mouse.click(picture.x + picture.width * .6675, picture.y + picture.height * (.572 + i * .0363));
     await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem('ao:tape:v1') ?? '{}').track)).toBe(tape);
   }
+});
+
+test('music-16 · a strip of parts is the whole set: press it anywhere, or drag, and the set goes there', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  const at = async () => Number(await slider(page).inputValue());
+  const spin = page.locator('#keep-warm .part').nth(5), next = page.locator('#keep-warm .part').nth(8);
+  await spin.scrollIntoViewIfNeeded();
+  const span = async (part) => [Number(await part.getAttribute('data-at')), Number(await part.getAttribute('data-end'))];
+  const [from, end] = await span(spin), box = await spin.boundingBox();
+  await page.mouse.move(box.x + box.width * .75, box.y + box.height / 2);
+  await expect(page.locator('#keep-warm .needle')).toHaveCSS('opacity', '1');
+  await page.mouse.click(box.x + box.width * .75, box.y + box.height / 2);
+  await expect(page.locator('.mu-part')).toHaveText('Spin');
+  expect(Math.abs(await at() - (from + (end - from) * .75))).toBeLessThan(3);
+  const [far, last] = await span(next), to = await next.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width * .3, to.y + 10, { steps: 4 });
+  await page.mouse.move(to.x + to.width * .5, to.y + 10, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator('.mu-part')).toHaveText('Defrost');
+  expect(Math.abs(await at() - (far + (last - far) * .5))).toBeLessThan(3);
+});
+
+test('music-17 · listening at the walls, the page rides down by itself until somebody takes over', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  const top = () => page.evaluate(() => document.querySelector('.pc-scroll').scrollTop);
+  const ride = page.locator('.hearing .ride');
+  await page.locator('.ear').click();
+  await expect(ride).toHaveAttribute('aria-label', 'Stay on this floor');
+  await expect.poll(top).toBeGreaterThan(60);
+  await page.mouse.move(400, 300);
+  await page.mouse.wheel(0, 40);
+  await expect(ride).toHaveAttribute('aria-label', 'Ride down');
+  await page.waitForTimeout(400);
+  const rest = await top();
+  await page.waitForTimeout(500);
+  expect(await top()).toBe(rest);
+  await expect(page.locator('.ear')).toHaveAttribute('aria-pressed', 'true');   // still listening
+  await ride.click();
+  await expect.poll(top).toBeGreaterThan(rest + 40);
+  await page.locator('.hearing .leave').click();
+  await expect(page.locator('.hearing')).toBeHidden();
+  const left = await top();
+  await page.waitForTimeout(400);
+  expect(Math.abs(await top() - left)).toBeLessThan(3);
+});
+
+test('music-18 · the elevator goes down the window as you go down the building, and names the floor beside it', async ({ page }) => {
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  const car = (share) => page.evaluate(async (share) => {
+    const s = document.querySelector('.pc-scroll');
+    s.scrollTop = share * (s.scrollHeight - s.clientHeight);
+    await new Promise((ok) => setTimeout(ok, 200));
+    const box = s.getBoundingClientRect(), r = document.querySelector('.car').getBoundingClientRect(), y = (r.top + r.bottom) / 2;
+    const beside = [...document.querySelectorAll('.floor[data-floor]')].find((f) => f.getBoundingClientRect().bottom > y);
+    return { y: (y - box.top) / box.height, says: document.querySelector('.car b').textContent, beside: beside.dataset.floor };
+  }, share);
+  const stops = [];
+  for (const share of [.12, .35, .6, .85, 1]) stops.push(await car(share));
+  for (const [i, stop] of stops.entries()) {
+    expect(stop.says).toBe(stop.beside);
+    if (i) expect(stop.y).toBeGreaterThan(stops[i - 1].y);
+  }
+  expect(stops[0].y).toBeLessThan(.4);
+  expect(stops.at(-1).y).toBeGreaterThan(.65);
+  expect(stops.at(-1).says).toBe('B2');
+});
+
+test('music-19 · every release hangs its own cover, and a window wider than the tower looks out on the city', async ({ page }, { project }) => {
+  test.skip(project.use.isMobile === true, 'a phone is never that wide');
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  const covers = await page.locator('.framed img').evaluateAll((all) => all.map((i) => i.getAttribute('src')));
+  expect(covers.length).toBe(await page.locator('.mu-set, .flat').count());
+  expect(new Set(covers).size).toBe(covers.length);
+  await expect(page.locator('.city')).toBeHidden();
+  await page.setViewportSize({ width: 2300, height: 1100 });
+  await expect(page.locator('.city')).toHaveClass(/is-built/);
+  const near = page.locator('.city .near.a');
+  const roof = (await near.boundingBox()).y;
+  const wide = () => page.evaluate(() => { const s = document.querySelector('.pc-scroll'); return s.scrollWidth - s.clientWidth; });
+  expect(await wide()).toBe(0);
+  // On the way down the houses rise, and their street ends where the cellars begin.
+  await page.locator('#race').evaluate((el) => el.scrollIntoView());
+  await expect.poll(async () => (await near.boundingBox()).y).toBeLessThan(roof - 400);
+  const street = await near.boundingBox(), cellar = await page.locator('#race').boundingBox();
+  expect(Math.abs(street.y + street.height - cellar.y)).toBeLessThan(3);
+});
+
+test('music-20 · through the opened door the recording comes up to full volume, not all at once', async ({ page }) => {
+  await page.route(/\.mp3$/, (route) => route.fulfill({ contentType: 'audio/wav', body: silence(route.request().url().includes('/walls/') ? 13 : 1300, 3000) }));
+  await page.goto('/music/');
+  const deck = (what) => page.evaluate((key) => document.querySelector('.mu-player audio')[key], what);
+  await page.locator('.ear').click();
+  await expect(page.locator('.part.is-heard')).toHaveCount(1);
+  await page.evaluate(() => {
+    window.heard = [];
+    document.querySelector('.mu-player audio').addEventListener('volumechange', (e) => window.heard.push(e.target.volume));
+  });
+  await page.locator('.hearing').getByRole('button', { name: 'Open the door' }).click();
+  await expect.poll(() => deck('paused')).toBe(false);
+  await expect.poll(() => deck('volume'), { timeout: 5000 }).toBe(1);
+  const heard = await page.evaluate(() => window.heard);
+  expect(heard.filter((v) => v > .05 && v < .95).length).toBeGreaterThan(5);
+  await page.locator('#keep-warm .part').nth(1).press('Space');     // chosen by hand: at once
+  await page.waitForTimeout(150);
+  expect(await deck('volume')).toBe(1);
 });

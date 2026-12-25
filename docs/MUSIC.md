@@ -20,7 +20,8 @@ the `notes` name floors, so renumber them.
 3. `npm run music:press`, then `npm run media:push`.
 4. Add a twenty minute set to `sets` in `public/tea-room/collections.js` too: the tea room keeps its own shelf.
    `npm test` says so when one is missing.
-5. Commit.
+5. Its page links back to its room and carries the song on (next section).
+6. Commit.
 
 `music:press` measures the recording and writes its skyline and clip starts (`src/data/music-pressed.json`), the levels
 that move the lights (`public/music/levels/<slug>.bin`, 20 a second) and the short clips heard through the walls
@@ -35,19 +36,49 @@ A song is the same line in `singles` or `night`, without movements. Any number o
 `art` and `context`. A film goes in `films`, which makes its page too, unless it is `standalone` and
 brings its own.
 
+## A song's own page
+
+Every page `/music/` opens has a visible link that reads "← Music" and goes to its room: `/music/#<slug>` for a set,
+`#songs`, `#night`, `#tapes`, `#music-box` or `#films` for the rest. A page that is also framed in a post hides it there.
+
+The song goes on across the click, both ways, at the second it had reached. The music page keeps that place in this tab's
+session, and `public/joy/carry-on.js` hands it to the page's own player and back; the cassette stays away meanwhile. Put
+this in the page before its other scripts (`resume.js` included), with `data-song` exactly as `audio` is in `music.json`:
+
+```html
+<script src="/joy/carry-on.js" data-song="/media/music/<slug>.mp3"></script>
+```
+
+and once the page's player is ready:
+
+```js
+window.aoCarryOn?.({ audio });
+```
+
+That is all an `<audio>` needs. Give `seek`, `play`, `volume` and the rest beside it when the page has its own functions
+for them. The top of `carry-on.js` lists them, and the attributes for older takes, several tapes on one page and
+addresses that open on something else. A player that makes its sound as it goes, or a slow one, sets `data-bridge`: the
+recording sounds by itself at once, and the page's player takes over when it is ready (`play/12`, the training run). One
+in a sandboxed frame uses `carry-on-frame.js` (`records/sleeve.js`). Nothing is fetched unless a session says so.
+A browser that wants a press first (Safari, on every new page) leaves the player standing at that second.
+
+`tests/e2e/carry-on.spec.mjs` plays every kind of page both ways, takes the sets from `music.json`, and looks for the
+link on every page the music page opens. A new set needs the selector of its `<audio>` in `SETS` there.
+
 ## Give it a painting
 
 One wide picture, 21:9 (3:2 for a song's room), at least 2000 px wide. Then:
 
 `npm run music:press -- --room <name> <picture.png>`
 
-That writes every size the page asks for, the wall colour, and a depth map for the lean (when Python has `onnxruntime`,
-`numpy` and `pillow`; without it the room does not lean). A name is small letters, numbers and dashes. Set
-`"room":"<name>"` on the release. Lamps need no work: warm
-bright paint glows by itself.
+That writes every size the page asks for, the wall colour, and a depth map that bends the picture a little when the
+reader's mouse moves (when Python has `onnxruntime`, `numpy` and `pillow`; without it the room stays still). A name is
+small letters, numbers and dashes. Set `"room":"<name>"` on the release. Lamps need no work: warm bright paint glows by
+itself. Then cut it into parts, below: that is what makes a room look deep.
 
 Add an entry to `src/data/rooms.js` only for more: what to look at on a phone, what hops on the bass, a painted
-clock or lamp the music drives (`src/scripts/house/props.js`) with its place and how near it is, and the words for people who can't see it.
+clock or lamp the music drives (`src/scripts/house/props.js`) with its place and the painted part it is on, and the words
+for people who can't see it.
 
 The house style, so rooms belong to one building. References: the Keep Warm cover and an earlier room.
 
@@ -57,8 +88,34 @@ The house style, so rooms belong to one building. References: the Keep Warm cove
 > riso grain, one warm light source. THE ROOM: … THE LEFT THIRD of the picture is almost empty: plain dark <colour>
 > wall and quiet floor in shadow, nothing on it. No people, no animals, no lettering or numbers anywhere, no border.
 
-The title stands on that empty third. When the painting's own empty part is narrower, give the room a smaller `--copy`
+Paint things big and near: a small thing far away can only slide, it has no sides to turn. The title stands on that empty third. When the painting's own empty part is narrower, give the room a smaller `--copy`
 in `src/styles/house.css`.
+
+## Cut it into parts
+
+A picture bent by a depth map tears where a near thing ends, because nobody painted what is behind it. So a room is a
+stack of cut-outs, each with its own depth, over a room that is painted behind all of them. Four steps:
+
+1. **Paint what is behind.** Give the painting to an image editor (GPT Image on Higgsfield did these) and ask for the same
+   picture without its front things, everything else unmoved; then the same again, until only the bare room is left. Save
+   them as `<work dir>/<name>/0.png` (the painting), `1.png`, `2.png` and so on, all one size.
+2. **Say what the parts are** in `scripts/music/relief/<name>.json`: for each step the things that are gone from the next
+   picture, farthest first. `is` finds a thing (`find` in words, `on` and `off` as points, `box`, or `shape` by hand),
+   `round` is how much it bulges, `z` how near it stands (0 the wall, 1 the front of the floor). Without `z` it stands
+   where it touches the floor. `tickets.json` and `studio.json` show most of it.
+3. **Cut.** On the laptop, under a GPU lease: `GPU=1 <ComfyUI's python> scripts/music/relief.py <work dir> <name>`. Look at
+   `look.png`, the room leant all the way to each side: no torn edge, no second copy of a thing on the wall behind it. Change
+   the JSON and run it again; without `GPU=1` it uses what the models said last time and takes seconds.
+4. **Hang it:** `npm run music:press -- --room <name> <picture.png> --parts <work dir>/<name>`.
+
+`src/scripts/house/light.js` draws the parts back to front as little meshes, and `LEAN` there is how far the room turns.
+
+## The city beside the tower
+
+On a window wider than the house the city stands on both sides (`src/scripts/house/city.js`, `src/styles/city.css`): a far
+sky, the middle distance and two near streets, one screen tall, that rise past the window as the reader goes down, from
+the roof to the street. They know nothing of floors, so a new set changes nothing. `scripts/music/city.mjs` makes the
+files from the paintings, night and day.
 
 ## Staying in a room
 
@@ -69,9 +126,12 @@ rooms, so when one of its songs comes up the page goes there instead.
 
 ## What it may cost
 
-No audio is asked for before somebody presses something. Only paintings near the window load, each under about 120 KB.
-The windows, tickets and player show small covers. Paintings, covers and levels keep their names, so a browser may show
-an old one for a day after it was made again (`public/_headers`). The lights run at 30 frames a second only while music plays, and stop for reduced motion, save-data, software WebGL or
+No audio is asked for before somebody presses something. Only paintings near the window load: the picture first (under
+about 120 KB), then its parts (under about 170 KB). The city is about 500 KB, only on windows with room for it and only
+after the page has loaded.
+The windows, tickets and player show small covers. Covers and levels keep their names, so a browser may show
+an old one for a day after it was made again (`public/_headers`); a painting's address ends in the `made` of
+`room-art.json`, so a new one shows at once. The lights run at 30 frames a second only while music plays, and stop for reduced motion, save-data, software WebGL or
 a machine that can't keep up. The still paintings are the whole page then.
 
 The player's queue is the order of `music.json` (`src/lib/music/tracks.js`), and the tea room keeps its own copy of the

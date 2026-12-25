@@ -1,25 +1,41 @@
 // The floors with a trick of their own: the elevator, the cinema and the lobby's vending machine.
 
-// The car knows which floor is beside it, and opens the directory.
-export function elevator(house, scroller, open) {
+// The car goes down the window as you go down the building: high up beside the top floor, at the foot of the window in
+// the cellar. Wherever it is, that is where you stand. It knows the floor beside it, and opens the directory.
+export function elevator(house, scroller, open, arrive) {
   const floors = [...house.querySelectorAll('.floor[data-floor]')];
   const car = house.querySelector('.car'), sign = car.querySelector('b');
-  let here = null, frame = 0;
+  let here = null, frame = 0, fall = 0;
+  const middle = () => { const c = car.getBoundingClientRect(); return c.top + c.height / 2; };
   function look() {
     frame = 0;
-    const c = car.getBoundingClientRect(), y = c.top + c.height / 2;
+    const { scrollTop, scrollHeight, clientHeight } = scroller, gone = scrollTop / Math.max(1, scrollHeight - clientHeight);
+    const box = car.getBoundingClientRect(), top = box.top - fall, foot = car.parentElement.getBoundingClientRect().bottom;
+    // The shaft ends a little above the end of the page, and the car above that.
+    const under = scrollHeight - scrollTop - (foot - scroller.getBoundingClientRect().top);
+    fall = Math.max(0, Math.min(1, gone) * (clientHeight - under - box.height - 28));
+    const y = top + fall + box.height / 2;
     const next = floors.find((f) => f.getBoundingClientRect().bottom > y) ?? floors.at(-1);
+    car.style.transform = `translateY(${fall.toFixed(1)}px)`;
     if (next === here) return;
     here?.classList.remove('here');
     next.classList.add('here');
+    if (here) arrive(floors.indexOf(next) / (floors.length - 1));
     here = next;
     sign.textContent = next.dataset.floor;
   }
   const ask = () => { frame ||= requestAnimationFrame(look); };
+  const size = new ResizeObserver(ask);   // the player takes some of the window
+  size.observe(scroller);
   scroller.addEventListener('scroll', ask, { passive: true });
   car.addEventListener('click', open);
   look();
-  return () => { cancelAnimationFrame(frame); scroller.removeEventListener('scroll', ask); };
+  return {
+    middle,
+    // How near the car is to the middle of its floor: 1 beside it, 0 between two floors.
+    beside() { const r = here.getBoundingClientRect(); return Math.max(0, 1 - Math.abs(r.top + r.height / 2 - middle()) / (r.height / 2)); },
+    end() { cancelAnimationFrame(frame); size.disconnect(); scroller.removeEventListener('scroll', ask); },
+  };
 }
 
 // A ticket held up to the light: its still goes on the screen, and a moment later the film itself, without sound. A

@@ -1,0 +1,7 @@
+---
+// A release's own cover, framed on the wall beside its title: the painting is the building's, this is the record's.
+import { thumbOf } from '../../lib/music/art.js';
+
+const { track } = Astro.props;
+---
+<a class="framed" href={track.page} tabindex="-1" aria-hidden="true"><img src={thumbOf(track.art)} alt="" loading="lazy" decoding="async" /></a>

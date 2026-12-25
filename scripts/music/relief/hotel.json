@@ -1,0 +1,17 @@
+{
+ "wall": [2, 48, 30, 56],
+ "floor": 78,
+ "deep": [{"at": [45.4, 24.5, 58, 77], "back": [47.8, 28, 55.6, 69], "k": -0.4}],
+ "steps": [
+  [
+   {"name": "cart", "is": [{"find": "luggage cart", "in": [68, 34, 88, 86]}, {"find": "suitcase:5", "in": [68, 46, 88, 78]}], "gaps": 6},
+   {"name": "palm", "is": [{"find": "potted palm tree", "in": [80, 16, 100, 82]}], "gaps": 7, "round": 1.5},
+   {"name": "mic", "is": [{"find": "microphone stand", "in": [46, 38, 58, 76]}], "round": 0},
+   {"name": "bells", "is": [{"find": "desk bell:12", "in": [6, 46, 38, 62]}, {"find": "banker lamp", "in": [0, 38, 12, 62]}]}
+  ],
+  [
+   {"name": "desk", "is": [{"find": "reception desk", "in": [0, 50, 40, 82]}, {"box": [0.5, 57, 37, 78.3], "in": [0, 50, 40, 84]}], "solid": 5},
+   {"name": "armchair", "is": [{"find": "red armchair", "in": [10, 46, 22, 60]}]}
+  ]
+ ]
+}

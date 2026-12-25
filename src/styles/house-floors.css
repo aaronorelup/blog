@@ -14,7 +14,9 @@
 .flat .mu-art { position:absolute; inset:0; }
 /* The last song takes the places left on its row, so any number of them fills a floor. */
 @media (min-width:761px) { .two .flat:last-child:nth-child(even) { grid-column:1 / -1; } .two .flat:last-child:nth-child(even) .view { aspect-ratio:21/9; } }
-.plate { padding:18px 22px 24px; }
+.plate { padding:18px 22px 24px; position:relative; }
+.plate:has(.framed) { padding-left:170px; min-height:158px; }
+.plate .framed { position:absolute; left:24px; top:16px; } .plate .framed img { width:104px; }
 .plate h3 { flex:1; }
 .plate p, .window p { font:15.5px/1.5 var(--font-serif); margin:12px 0 10px; }
 .plate time { color:var(--in-soft); }
@@ -154,6 +156,7 @@
   .room > .view, #films .room > .view, #race .room > .view { position:relative; inset:auto; height:clamp(250px,46vw,430px); }
   .room > .room-copy, .low > .room > .room-copy { width:auto; min-height:0; padding:24px 24px 28px; background:linear-gradient(#0003,#0000 40px),var(--wall); }
   .room-copy p { font-size:16.5px; max-width:60ch; }
+  .room-copy:has(> .framed) { display:block; } .room-copy > .framed { float:right; margin:0 2px 14px 28px; } .room-copy > .framed img { width:128px; }
   .now-showing { display:none; }
   .mu .parts, .mu .parts.many { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); height:auto; } .parts li { min-width:0; height:54px; }
   .part { border-bottom:1px solid #35324a; }
@@ -170,12 +173,12 @@
 @media (max-width:760px) {
   .mu.house { --shaft:34px; --slab:10px; }
   .roof .view { --fx:.62!important; }
-  .car { width:31px; top:28vh; } .car::before { inset-inline:6%; border-width:0 1px; } .car b { font-size:11.5px; top:46%; }
+  .car { width:31px; } .car::before { inset-inline:6%; border-width:0 1px; } .car b { font-size:11.5px; top:46%; }
   .floor-no { padding-top:10px; } .floor-no span { font-size:14px; padding-inline:2px; }
   .roof { height:auto; background:linear-gradient(#1d2a5a,#1f2c5e 40%); padding-bottom:clamp(270px,78vw,360px); }
   :root[data-mode='day'] .roof { background:linear-gradient(#f1d9bd,#f0d3b4 40%); }
   .roof .view { inset:auto 0 48px; height:clamp(230px,70vw,330px); -webkit-mask:linear-gradient(#0000,#000 26%); mask:linear-gradient(#0000,#000 26%); }
-  .roof-copy { padding:22px 18px 4px; }
+  .roof-copy { padding:22px 18px 4px; max-width:none; }
   .roof nav { padding:0 6px; }
   .roof-actions :is(a,button):not([hidden]) { padding:0 16px; font-size:15px; min-height:44px; }
   .room > .view, #films .room > .view, #race .room > .view { height:clamp(230px,68vw,330px); }
@@ -185,7 +188,8 @@
   .mu .parts, .mu .parts.many { display:flex; height:52px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; } .parts li { flex:none; height:auto; min-width:0; }
   .part { padding:0 16px 0 14px; font-size:14px; border-bottom:0; } .part span { display:block; white-space:nowrap; }
   .flats.two { grid-template-columns:1fr; gap:var(--slab) 0; }
-  .plate { padding:16px 18px 22px; }
+  .plate { padding:16px 18px 22px; } .plate:has(.framed) { padding-left:128px; min-height:128px; } .plate .framed { left:16px; } .plate .framed img { width:80px; }
+  .room-copy > .framed { margin:0 -4px 8px 14px; } .room-copy > .framed img { width:80px; }
   .mu .sign { left:14px; font-size:16px; padding:7px 14px 8px; }
   .windows { grid-template-columns:1fr; gap:30px; }
   .tickets { gap:26px; }
@@ -194,11 +198,8 @@
   .ground { padding-left:calc(var(--shaft) + 18px); }
   .hearing { padding-left:16px; } .hearing button { padding:0 14px; }
 }
-/* Wider than the building: its sky goes on to the edges of the window. */
+/* Wider than the building: the city goes on to the edges of the window (city.css). */
 @media (min-width:1690px) {
-  .pc-scroll:has(.house) { overflow-x:hidden; }
   .roof { overflow:visible; }
-  .roof::before { content:''; position:absolute; inset:0 calc(50% - 50vw); background:var(--sky); }
-  .roof .view { -webkit-mask:linear-gradient(90deg,#0000,#000 11%,#000 89%,#0000); mask:linear-gradient(90deg,#0000,#000 11%,#000 89%,#0000); }
   .roof nav { inset-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50% + 40px); }
 }

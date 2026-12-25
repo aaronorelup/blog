@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101220">
 <title>Keep Warm · Aaron Orelup</title>
+<script src="/joy/carry-on.js" data-song="/media/music/keep-warm.mp3"></script>
 <script defer src="/joy/resume.js"></script>
 <meta name="description" content="Two people make music in a kitchen at two in the morning while the rice cooks. Ten songs in one twenty-minute set.">
 <link rel="canonical" href="https://aaronorelup.com/labs/keep-warm/">
@@ -56,7 +57,7 @@ footer{padding:26px 0 44px;color:var(--soft);font-size:15px;border-top:1px solid
 @media(min-width:1700px){body{font-size:18px}.tracks button{padding:12px 8px}.tracks i,.tracks time,.seek,.now span,.l div{font-size:16px}.now b{font-size:21px}.play{width:80px;height:80px}.clock svg{height:42px;width:121px}.l p{font-size:22px}.l .en{font-size:19px}}
 </style></head>
 <body>
-<header><a href="/music/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4 1 12l9 8v-5h13V9H10z"/></svg>Music</a><span>Aaron Orelup</span></header>
+<header><a href="/music/#keep-warm"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4 1 12l9 8v-5h13V9H10z"/></svg>Music</a><span>Aaron Orelup</span></header>
 <main>
 <section class="top" aria-label="Keep Warm">
 <div class="cover"><img src="./cover.webp" data-copies="(max-width: 900px) min(100vw - 28px, 520px), min(100svh - 130px, 940px)" width="1200" height="1200" alt="A small kitchen at night. A rice cooker counts down on the counter. The fridge is open and there is a frosted saxophone and a trombone inside, between the milk and the leftovers."><div class="painted" aria-hidden="true"><svg id="c1" viewBox="0 0 98 34"></svg></div></div>
@@ -108,11 +109,7 @@ setInterval(()=>{if(!a.paused)clock(now())},120);
 addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')go(Math.min(DUR,now()+10));if(e.key==='ArrowLeft')go(Math.max(0,now()-10))});
 if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Keep Warm',artist:'Aaron Orelup',artwork:[{src:'./cover.webp',sizes:'1200x1200',type:'image/webp'}]})}
 function hash(){const m=location.hash.match(/^#track-0?([1-9]|10)$/);if(m)go(TRACKS[+m[1]-1][1],false)}addEventListener('hashchange',hash);
-// The site deck may already be playing this record: carry on from there. A different record stays with the deck.
-function acceptDeck(){if(location.protocol==='file:'||window!==top)return;const key='ao:tape:v1',src=a.getAttribute('src'),loader=document.currentScript,clamp=(v,hi=1)=>Math.max(0,Math.min(hi,v));let own=false,away=false,saved=0;
-const read=()=>{try{const s=JSON.parse(sessionStorage.getItem(key));if(s?.track===src&&Number.isFinite(s.t)&&Number.isFinite(s.v))return s}catch{}};
-const save=()=>{if(!own||away)return;const s=read();if(!s)return;s.t=a.ended?0:clamp(now(),DUR-.02);s.play=!a.paused&&!a.ended;s.v=a.muted?0:a.volume;try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}saved=performance.now()};
-const restore=back=>{if(window.aoOpenTape)return;const s=read();away=false;if(!s){own=false;delete loader.dataset.tapeLoader;return}own=true;loader.dataset.tapeLoader='performance';const explicit=!back&&/^#track-/.test(location.hash);if(!explicit)go(clamp(s.t,DUR-.02),false);try{a.muted=s.v===0;a.volume=clamp(s.v)}catch{}if(s.play&&!explicit)a.play().catch(()=>save())};
-restore(false);for(const e of ['pause','playing','ended','volumechange','seeked'])a.addEventListener(e,save);a.addEventListener('timeupdate',()=>{if(performance.now()-saved>950)save()});addEventListener('pagehide',()=>{save();away=true;if(own)a.pause()});addEventListener('pageshow',e=>{if(e.persisted)restore(true)},true)}
-acceptDeck();state();tick();hash();
+// Carry on from the music page at the same second, and take the place back there. A link to a track opens at the track.
+window.aoCarryOn?.({audio:a,time:now,seek:t=>go(Math.min(t,DUR-.02),false),volume(v){a.muted=!v;a.volume=v},stay:/^#track-/.test(location.hash)});
+state();tick();hash();
 </script></body></html>

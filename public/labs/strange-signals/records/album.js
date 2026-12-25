@@ -94,11 +94,12 @@ function start(){
   if(audio.ended||time>=w.duration-.05)time=0;
   if(Math.abs(time-audio.currentTime)>.06)audio.currentTime=time;
   started=true;
-  audio.play().catch(()=>{
+  const playing=audio.play().catch(e=>{
     if(now!==serial)return;
-    indicate();announce('Playback stopped. Press play to retry, or download the MP3.')
+    indicate();if(e.name!=='NotAllowedError')announce('Playback stopped. Press play to retry, or download the MP3.')
   });
-  indicate()
+  indicate();
+  return playing
 }
 function stopSample(){
   ++clipSerial;snippet.pause();preview=-1;
@@ -236,4 +237,10 @@ window.addEventListener('resize',()=>{needle=-1;draw()});
 if('ResizeObserver' in window)new ResizeObserver(()=>{needle=-1;draw()}).observe($('scrubber'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){needle=-1;draw()}});
 sky();openHash();
+// Four of the nine are on the music page. Those keep their place between the two.
+const shared=['01','03','05','08'];
+window.aoCarryOn?.({
+  audio,song:()=>shared.indexOf(w.id),time:()=>audio.paused||held?time:audio.currentTime,
+  seek(t,i){load(tracks.findIndex(w=>w.id===shared[i]));pos(t)},play:start
+});
 })();

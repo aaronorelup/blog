@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-CqMYM8A3aX6i50RO1RPhfLc/gqxcspmBSAGtNbpor+I=' 'sha256-GYieMk6rU3IEX4qO1bLvztkBJjD2qcplPN03sJ7JJX8=' 'sha256-HDkiBAJOsyrB1+P8nnbx9WhDxEAxxB7Ia0lm2AYQDjk='; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-CqMYM8A3aX6i50RO1RPhfLc/gqxcspmBSAGtNbpor+I=' 'sha256-HDkiBAJOsyrB1+P8nnbx9WhDxEAxxB7Ia0lm2AYQDjk=' 'sha256-NCCcC9xH6k3fYc8TrOMqw5jGhxq3WtgSmwxV3DkRjyE='; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>The Airborne Slipper Cup</title>
 <style>
 /* Noto Sans CJK JP subset. Copyright 2010-2012 Google Corporation
@@ -103,7 +103,8 @@ footer{position:absolute;inset:auto 0 0;display:flex;align-items:center;backgrou
 button{color:#fff;font:bold 1.6cqw Arial,sans-serif;background:none;border:0;padding:0 1cqw;height:100%;cursor:pointer}
 button:focus-visible{outline:2px solid #ffd263;outline-offset:-3px}
 #play{background:#f8ce53;color:#101824;min-width:10cqw;height:74%;border-radius:.25cqw}
-#play::before{content:"";display:inline-block;margin-right:.62cqw;border:.55cqw solid transparent;border-left:.82cqw solid currentColor;border-right:0}#play.running::before{width:1.05cqw;height:1.05cqw;border:0;background:currentColor}#again{margin-left:auto;color:#ffe7a7}
+#play::before{content:"";display:inline-block;margin-right:.62cqw;border:.55cqw solid transparent;border-left:.82cqw solid currentColor;border-right:0}#play.running::before{width:1.05cqw;height:1.05cqw;border:0;background:currentColor}#back{margin-left:auto;display:flex;align-items:center;height:100%;padding:0 1cqw;color:#fff;font:bold 1.6cqw Arial,sans-serif;text-decoration:none}#back:hover{color:#ffe7a7}#back:focus-visible{outline:2px solid #ffd263;outline-offset:-3px}
+#again{color:#ffe7a7}#back[hidden]{display:none}#back[hidden]+#again{margin-left:auto}
 
 @media(max-width:640px){
  body{display:block}
@@ -112,13 +113,14 @@ button:focus-visible{outline:2px solid #ffd263;outline-offset:-3px}
  footer{position:static;width:100%;height:42px;padding:0 4px;gap:4px;white-space:normal;line-height:1.1;font-size:12px;justify-content:space-between}
  footer strong{display:none}
  footer span, #controls{display:block;min-width:0;text-align:center;font-size:clamp(10px,3.1vw,13px);white-space:normal}
- footer button, #play,#again,#restart,#reset,#control{height:40px;min-width:52px;width:auto;padding:0 6px;margin:0;flex-shrink:0;font:600 13px/1.1 Arial,sans-serif}
+ footer button, footer a, #play,#again,#back,#restart,#reset,#control{height:40px;min-width:52px;width:auto;padding:0 6px;margin:0;flex-shrink:0;font:600 13px/1.1 Arial,sans-serif}
  #again{font-size:11px}
  #restart{font-size:20px}
 }
 </style>
 <script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
-<main><canvas width="1600" height="900" aria-label="Indoor slipper championship"></canvas><footer><button id="play">PLAY</button><span>Tap or press Space to kick when the ring turns gold.</span><button id="again">↻ RESTART</button></footer></main>
+<main><canvas width="1600" height="900" aria-label="Indoor slipper championship"></canvas><footer><button id="play">PLAY</button><span>Tap or press Space to kick when the ring turns gold.</span><a id="back" href="/music/#tapes">← MUSIC</a><button id="again">↻ RESTART</button></footer></main>
+<script src="/joy/carry-on.js" data-song="/labs/strange-signals/media/audio/slipper-mix-v1.mp3"></script>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d',{alpha:false}), PI=Math.PI, TAU=2*PI, {sin,cos,sqrt,abs,max,min}=Math;
@@ -1163,7 +1165,7 @@ const sound=(()=>{
   for(let tr of [red,blue,all])for(let j=Math.floor(48*beat*sr)-150;j<tr.length;j++)tr[j]*=max(0,min(1,(48*beat*sr-j)/140));
   return {tracks,catching,slip,shoe,slide};
  }
- let bank=null,live=null;
+ let bank=null,live=null,level=1;
  // One echo off the stage wall, then the broader decay of varnished timber.
  function reflect(ctx){
   const sr=ctx.sampleRate,ir=ctx.createBuffer(2,Math.floor(sr*.88),sr);
@@ -1185,9 +1187,9 @@ const sound=(()=>{
   if(ctx)ctx.close().catch(()=>{});
  }
  function prepare(){if(!bank)bank=render()}
- function start(){
+ function start(from=0){
   stop();prepare();
-  const stamp=performance.now();
+  const stamp=performance.now()-from*1000;
   live={stamp,paused:false};
   try{
    document.dispatchEvent(new Event('ao-tape-pause'));
@@ -1200,23 +1202,23 @@ const sound=(()=>{
     return a<.72?x:Math.sign(x)*(.72+.25*sat((a-.72)*4));
    });
    guard.connect(ctx.destination);
-   let master=bus(guard,.415),music=bus(master,1),hall=reflect(ctx);
+   let master=bus(guard,.415*level),music=bus(master,1),hall=reflect(ctx);
    hall.connect(master);
    let wet=bus(hall,.33);music.connect(wet);
    let game=bus(master,1);game.connect(bus(hall,.81));
    let volumes=[bus(music,1),bus(music,.045)];
    let buffers=new Map();
-   function play(data,to,at,amp=1,rate=1){
+   function play(data,to,at,amp=1,rate=1,skip=0){
     if(!buffers.has(data)){
      let b=ctx.createBuffer(1,data.length,sr);
      b.getChannelData(0).set(data);buffers.set(data,b);
     }
     const s=ctx.createBufferSource();s.buffer=buffers.get(data);s.playbackRate.value=rate;
-    s.connect(bus(to,amp));s.start(at);
+    s.connect(bus(to,amp));s.start(at,skip);
    }
-   const origin=ctx.currentTime+.012;
+   const origin=ctx.currentTime+.012-from;
    Object.assign(live,{volumes,origin,game,play,music});
-   bank.tracks.forEach((track,i)=>play(track,[...volumes,music,game][i],origin));
+   bank.tracks.forEach((track,i)=>play(track,[...volumes,music,game][i],origin+from,1,1,from));
   }catch(e){if(live.ctx)live.ctx.close().catch(()=>{});live.ctx=null}
  }
  function time(){
@@ -1254,7 +1256,7 @@ const sound=(()=>{
  function end(){
   if(live&&live.ctx)live.music.gain.setTargetAtTime(0,live.ctx.currentTime,.002);
  }
- return {prepare,start,stop,time,team,pause,resume,hit,end};
+ return {prepare,start,stop,time,team,pause,resume,hit,end,running:()=>live?.ctx?.state==='running',level(v){if(v!=null)level=v;return level}};
 })();
 
 const ink='#0d1b31',cream='#fff9de',gold='#ffe166',sides=['#b61921','#1549a0'];
@@ -1346,8 +1348,9 @@ function broadcast(round,b,red,blue,team,ready,over,heroX,feet){
  else caption(team===0?['見事な履き心地！','空中で履きました！','入っています！','', 'まだ脱げません！','これが久喜です！'][round]:'顔での着用は 反則です。')
 }
 
+if(window!==top)document.querySelector('#back').hidden=true;
 const play=document.querySelector('#play'),again=document.querySelector('#again'),beatLen=60/128;
-let mode='ready',frame=0,clock=0,zeroTime=0,pausedTime=0,usingAudio=false,loaded=false;
+let mode='ready',from=0,frame=0,clock=0,zeroTime=0,pausedTime=0,usingAudio=false,loaded=false;
 let kicks=[],calls=[],win=[],team=0,red=18,blue=18;
 let dry=false,icons=[];
 function shoePrints(){
@@ -1491,14 +1494,29 @@ function tick(){
  clock=max(0,timeNow());draw(clock);
  if(clock>=23.65){
   mode='ended';if(usingAudio)sound.stop();play.classList.remove('running');play.textContent='PLAY';
-  badge(1142,615,red>=blue,(red-18)+' / 6 CAUGHT');return
+  badge(1142,615,red>=blue,(red-before)+' / '+(6-joined)+' CAUGHT');return
  }
  frame=requestAnimationFrame(tick)
 }
-function start(){
+// Joined part of the way through, the match so far went as it does on the record. Only the rounds left are the player's.
+const record=[true,false,true,false,true,true];
+let joined=0,before=18;
+function join(t){
+ reset();from=t;joined=0;
+ for(let j=0;j<6&&t/beatLen>=j*8+closeBeat;j++){
+  calls[j]=true;win[j]=record[j];team=win[j]?0:1;joined++;
+  if(win[j])red++;else blue++
+ }
+ before=red
+}
+function stand(t){
+ cancelAnimationFrame(frame);if(usingAudio)sound.stop();usingAudio=false;
+ join(t);clock=pausedTime=t;mode='joining';play.classList.remove('running');play.textContent='PLAY';draw(t)
+}
+function start(t=0){
  if(!loaded)return;
- cancelAnimationFrame(frame);if(usingAudio)sound.stop();reset();mode='playing';zeroTime=performance.now()/1000;
- try{sound.start();usingAudio=true}catch{usingAudio=false}
+ cancelAnimationFrame(frame);if(usingAudio)sound.stop();join(t);mode='playing';zeroTime=performance.now()/1000-t;
+ try{sound.start(t);if(team)sound.team(team);usingAudio=true}catch{usingAudio=false}
  play.classList.add('running');play.textContent='STOP';tick()
 }
 function toggle(){
@@ -1506,14 +1524,14 @@ function toggle(){
   pausedTime=timeNow();if(usingAudio)sound.pause();cancelAnimationFrame(frame);mode='paused';play.classList.remove('running');play.textContent='PLAY'
  }else if(mode==='paused'){
   if(usingAudio){document.dispatchEvent(new Event('ao-tape-pause'));sound.resume();}zeroTime=performance.now()/1000-pausedTime;mode='playing';play.classList.add('running');play.textContent='STOP';tick()
- }else start()
+ }else start(mode==='joining'?from:0)
 }
 function act(){if(mode==='playing')kick();else toggle()}
 canvas.onpointerdown=document.querySelector('footer span').onpointerdown=e=>{e.preventDefault();act()};
 play.onclick=()=>{play.blur();toggle()};again.onclick=()=>{again.blur();start()};
 document.addEventListener('keydown',e=>{
  if(e.code==='Space'||e.code==='KeyR'||e.code==='Escape'||e.code==='KeyP'||e.code==='Enter'){
-  if((e.code==='Enter'||e.code==='Space')&&document.activeElement.tagName==='BUTTON')return;
+  if((e.code==='Enter'||e.code==='Space')&&/^(BUTTON|A)$/.test(document.activeElement.tagName))return;
   e.preventDefault();if(e.repeat)return;
   if(e.code==='KeyR')start();else if(e.code==='Space')act();else toggle()
  }
@@ -1521,7 +1539,16 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('ao-tape-play',()=>{if(mode==='playing')toggle()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')toggle()});
 document.fonts.load('bold 32px Kuki','久喜').catch(()=>{}).then(()=>{
- ac.translate(800,150);paintGym(ac);shoePrints();reset();draw(0,true);loaded=true;requestAnimationFrame(()=>requestAnimationFrame(sound.prepare))
+ ac.translate(800,150);paintGym(ac);shoePrints();reset();draw(0,true);loaded=true;requestAnimationFrame(()=>requestAnimationFrame(sound.prepare));
+ window.aoCarryOn?.({
+  time:()=>mode==='playing'?clock:mode==='ready'||mode==='ended'?0:pausedTime,playing:()=>mode==='playing'&&sound.running(),
+  seek:t=>stand(min(t,23.6)),pause(){if(mode==='playing')toggle()},loud:sound.level,level:sound.level,
+  async play(){
+   const t=pausedTime;start(t);
+   for(let i=0;!sound.running()&&i<25;i++)await new Promise(done=>setTimeout(done,20));
+   if(!sound.running())stand(t)
+  }
+ })
 });
 
 </script></html>

@@ -17,6 +17,10 @@ header,footer{flex:none;gap:clamp(10px,1.5vw,32px);z-index:1}
 header{height:var(--head);border-bottom:3px solid}
 .gap{flex:1}
 header .square{margin-right:-10px}
+.music{font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:inherit;text-decoration:none;padding:.7em 0;outline-offset:3px}
+@media(max-width:560px){.sign svg{display:none}.sign{margin-left:.5em}}
+@media(max-width:350px){.sign{display:none}}
+.music:hover{color:var(--darkred)}.music:focus-visible{outline:3px solid var(--darkred)}
 .sign{font-size:var(--logo);gap:.37em;letter-spacing:-.055em;white-space:nowrap}
 .sign svg{width:1.55em;height:1.22em;color:var(--red)}
 .frequency{font-weight:bold;letter-spacing:.09em;font-size:calc(var(--logo)*.61);border-left:1px solid;padding-left:1.1em}

@@ -352,6 +352,19 @@ the recording.
 | The walls, the door and the slider work by keyboard: 5 seconds an arrow, 30 a page, and focus never falls off the page. | `house/index.js`, `music-footer.js` | music-13 |
 | The painted buttons of the vending machine play the tape beside them. | `.vend-button`, `music-footer.js` | music-14 |
 | Leave It In's drawer holds what the record has dropped by that second: jumping ahead fills it, going back empties it, and the log follows. | `labs/leave-it-in/room.js`, `score.js` | music-15 |
+| The strip of parts under a set is one slider: a press or a drag anywhere in a track goes to that second. | `house/strips.js` | music-16 |
+| Listening at the walls rides the page down by itself, and stops when somebody scrolls, presses or reaches the bottom. | `house/ride.js`, `house/walls.js` | music-17 |
+| The elevator starts high in the window and is at its foot at the bottom of the page, and names the floor beside it. | `house/floors.js` | music-18 |
+| Every release hangs its own cover, and a window wider than the tower shows the city on both sides. | `Cover.astro`, `house/city.js`, `city.css` | music-19 |
+| Through the opened door the recording comes up in a second and a bit; one chosen by hand is at once at full volume. | `music-footer.js` | music-20 |
+| A song opened from the music page goes on in its page's own player at the same second, with no cassette; the page's link goes back to its room, where the song goes on from there. An `<audio>`, every set, Draw by Ear past its cover. | `public/joy/carry-on.js`, `aoCarryOn()` in each page | carry-1, carry-5, carry-8 |
+| With no press in the tab the page stands at the second, the session is left as it was, and the page's play button goes on from there. | the same | carry-2 |
+| Where the page's player is slow or makes its sound as it goes, the recording is heard at once and the player takes it over: records in a frame, After You, Normal Wear's video, the training run. | `data-bridge`, `carry-on-frame.js` | carry-3, carry-4, carry-9, carry-11 |
+| Pages with several tapes open at the one that is on. An address that names another opens that one, and the song stays in the cassette. | `data-at` | carry-6, carry-7 |
+| The Slipper Cup is joined part of the way through its broadcast. | `join()` in `slipper-cup.html` | carry-10 |
+| Another song stays in the cassette until the page plays its own, which then takes its place. | `carry-on.js` `note()`, `tape.js` `aside()` | carry-12 |
+| A page kept for Back goes on from where the song has got to since (the two events are sent by hand: Playwright keeps no pages). | `carry-on.js` `pageshow` | carry-13 |
+| Every page the music page opens shows a link back to its room there, with nothing over it. | the pages | carry-14 |
 | A finished selection of exactly that word (a long-press, a keyboard selection) opens the room | `selectionchange` with no pointer down | leaves-3 |
 
 The scene specs pin `?tier=low`, which the scene supports for slow machines, so software WebGL never drops it to

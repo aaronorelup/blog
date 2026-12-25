@@ -282,7 +282,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/music/">
+      <a href="/music/#hold-that-floor">
         <svg viewBox="0 0 24 17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M23 8.5H2M10 1L2 8.5 10 16"/>
         </svg>
@@ -352,6 +352,7 @@
       </section>
     </main>
   </div>
+  <script src="/joy/carry-on.js" data-song="/media/music/hold-that-floor.mp3"></script>
   <script>
     (() => {
       const byId = id => document.getElementById(id);
@@ -367,25 +368,6 @@
       let current = -1;
       let pending = null;
       let dragging = false;
-      const tapeKey = 'ao:tape:v1';
-      const track = audio.getAttribute('src');
-      let owned = false, leaving = false;
-      function save() {
-        if (leaving || !owned) return;
-        const data = {track, view:'slim', side:'right', v:audio.volume,
-          t:audio.ended ? 0 : pending ?? audio.currentTime, play:!audio.paused && !audio.ended};
-        try { sessionStorage.setItem(tapeKey, JSON.stringify(data)); } catch {}
-      }
-      function resume() {
-        leaving = false;
-        let data;
-        try { data = JSON.parse(sessionStorage.getItem(tapeKey)); } catch {}
-        owned = data?.track === track && Number.isFinite(data.t);
-        if (!owned) return;
-        if (data.v > 0 && data.v <= 1) audio.volume = data.v;
-        position(Math.max(0, Math.min(data.t, duration - .01)));
-        if (data.play) play();
-      }
 
       function update(time) {
         const t = Math.max(0, Math.min(duration, time));
@@ -476,11 +458,8 @@
       error.hidden = !audio.error;
       audio.hidden = true;
       deck.hidden = false;
-      audio.addEventListener('play', () => { owned = true; save(); });
-      for (const event of ['timeupdate','pause','seeked','ended']) audio.addEventListener(event, save);
-      window.addEventListener('pagehide', () => { save(); leaving = true; audio.pause(); });
-      window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
-      resume();
+      // Carry on from the music page at the same second, and take the place back there.
+      window.aoCarryOn?.({ audio, play, time: () => pending ?? audio.currentTime, seek: (t) => position(Math.min(t, duration - .01)) });
     })();
   </script>
 </body>

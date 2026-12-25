@@ -28,11 +28,11 @@
 .props > * { translate:calc(var(--dx,0px) * var(--z,0)) calc(var(--dy,0px) * var(--z,0)); }
 
 /* Roof. */
-.roof { position:relative; height:clamp(500px,41vw,660px); overflow:hidden; background:var(--sky); }
-.roof .view { position:absolute; inset:0; background:none; }
+.roof { position:relative; height:clamp(500px,46.6vw,772px); overflow:hidden; background:var(--sky); }
+.roof .view { position:absolute; inset:0 0 48px; background:none; }   /* down to the brass plate */
 .roof .view::after { display:none; }
 :root:not([data-mode='day']) .at-day, :root[data-mode='day'] .at-night { display:none; }
-.roof-copy { position:relative; padding:clamp(22px,3.2vw,46px) clamp(18px,3.6vw,56px); max-width:640px; }
+.roof-copy { position:relative; padding:clamp(22px,3.2vw,46px) clamp(18px,3.6vw,56px); max-width:min(640px,38vw); }
 .roof .mu-kicker, .roof .mu-kicker time { font-size:12px; color:#c9bfd4; letter-spacing:.06em; }
 .mu .roof h1 { font-size:clamp(52px,6.2vw,92px); line-height:.98; letter-spacing:-.03em; margin:6px 0 8px; }
 .roof p { font-size:clamp(18px,1.5vw,21px); color:#f2e7d5; }
@@ -66,7 +66,7 @@
 .floor-no span { position:relative; z-index:1; padding:4px 9px; border-radius:4px; background:#12111c; box-shadow:0 0 0 1px #35324a; font:700 26px/1.1 var(--font-display); color:#8d86a3; transition:color .3s; }
 .here > .floor-no span, .floor-no:hover span { color:#f0c06a; }
 .shaft { position:absolute; inset:0 auto 0 0; width:var(--shaft); z-index:2; overflow:clip; pointer-events:none; }
-.car { position:sticky; top:34vh; width:86px; margin:120px auto 60px; pointer-events:auto; cursor:pointer; border:0; background:none; padding:0; }
+.car { position:sticky; top:16px; width:86px; margin:26px auto 14px; pointer-events:auto; cursor:pointer; border:0; background:none; padding:0; }
 .car::before { content:''; position:absolute; inset:auto 18% 97%; height:200vh; border:solid #4b465e; border-width:0 2px; }
 .car img { display:block; width:100%; height:auto; }
 .car b {
@@ -116,6 +116,20 @@
 .mu .part:focus-visible { outline-offset:-4px; }
 .part.is-on b, .part.is-heard b { color:#f0c06a; }
 
+/* Where on the strip the pointer is, and which second that is. */
+.parts { position:relative; }
+.part { cursor:pointer; touch-action:manipulation; }
+.parts .needle { position:absolute; left:-1px; top:0; width:2px; height:100%; min-width:0; flex:none; background:#fff1cf; pointer-events:none; opacity:0; transition:opacity .15s; z-index:1; }
+.parts.is-pointed .needle { opacity:1; }
+.needle b { position:absolute; left:0; bottom:100%; padding:4px 7px; border-radius:4px 4px 4px 0; background:#fff1cf; color:#1d1a26; font:700 13px/1 var(--font-mono); }
+.needle.to-left b { left:auto; right:0; border-radius:4px 4px 0 4px; }
+
+/* The record's own cover, in a frame on the wall over its title. */
+.framed { align-self:flex-start; display:block; padding:6px; background:#efe3cb; border:3px solid #2a1c17; box-shadow:0 10px 18px -6px #000a,0 1px 0 #0006; rotate:-1.6deg; transition:rotate .3s var(--ease-panel), scale .3s var(--ease-panel); }
+.framed img { display:block; width:clamp(92px,8.6vw,146px); height:auto; }
+.framed:hover { rotate:0deg; scale:1.05; }
+.room-copy > .framed { margin:0 0 clamp(14px,1.5vw,24px); }
+
 /* What you hear, and the door. It stays at the foot of the window while you walk past the rooms. */
 .hearing {
   position:sticky; z-index:5; bottom:16px; width:fit-content; max-width:calc(100% - 24px); margin:-74px auto 16px; display:flex; align-items:center; gap:8px; padding:8px 8px 8px 22px;
@@ -129,6 +143,11 @@
 .hearing button { flex:none; border:0; border-radius:999px; min-height:42px; padding:0 18px; font:650 15px/1 var(--font-body); color:#1d1a26; background:#f0c06a; cursor:pointer; }
 .hearing button:hover { background:#ffd78a; }
 .hearing button[aria-disabled=true] { opacity:.45; cursor:default; }
+.hearing .ride { width:42px; padding:0; background:#2c2a3c; display:grid; place-items:center; }
+.hearing .ride:hover { background:#403c55; }
+.ride::before { content:''; width:16px; height:14px; background:#f0c06a; clip-path:polygon(0 12%,100% 12%,50% 100%); }
+.ride[data-way=up]::before { rotate:180deg; }
+.ride.is-on::before { rotate:none; height:15px; clip-path:polygon(8% 0,36% 0,36% 100%,64% 100%,64% 0,92% 0,92% 100%,8% 100%); }
 .hearing .leave { width:42px; padding:0; background:none; color:#f2e7d5; font-size:24px; }
 .hearing .leave:hover { background:#2c2a3c; }
 .ear i { width:16px; height:16px; border-radius:50% 50% 50% 0; border:2px solid; position:relative; }

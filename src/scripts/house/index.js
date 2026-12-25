@@ -1,14 +1,17 @@
 // The building on the music page, once a reader's browser can run it: lights that follow the music, thin walls, an
 // elevator, a street for a slider and neighbours who write notes. What plays belongs to music-footer.js; the two talk
 // through mu:sync and mu:tick (what is on), mu:play (please play this, from here) and mu:hello (what did I miss).
+import { city } from './city.js';
 import { directory } from './directory.js';
 import { cinema, elevator, lobby } from './floors.js';
 import { load, sample } from './levels.js';
 import { night } from './night.js';
 import { props } from './props.js';
+import { ride } from './ride.js';
 import { draw } from './skyline.js';
 import { stages } from './stages.js';
 import { stay } from './stay.js';
+import { secondAt, strips } from './strips.js';
 import { walls } from './walls.js';
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -19,7 +22,7 @@ export function mount(root) {
   const scroller = root.closest('.pc-scroll') ?? document.scrollingElement;
   const dock = document.querySelector('.mu-player');
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData === true;
-  const ask = (file, t) => root.dispatchEvent(new CustomEvent('mu:play', { detail: { file, t } }));
+  const ask = (file, t, swell) => root.dispatchEvent(new CustomEvent('mu:play', { detail: { file, t, swell } }));
   const links = new Map([...house.querySelectorAll('.mu-play')].map((a) => [a.pathname, a]));
   const on = { file: null, playing: false, t: 0, at: 0, duration: 1 };   // the recording in the dock
   let room = null;     // { link, door, view, parts, marks, sky } of that recording
@@ -41,7 +44,7 @@ export function mount(root) {
   const hearing = document.createElement('div');
   hearing.className = 'hearing';
   hearing.hidden = true;
-  hearing.innerHTML = '<p aria-hidden="true"><small></small><b></b></p><button type="button" class="door">Open the door</button><button type="button" class="leave" aria-label="Stop listening">×</button>';
+  hearing.innerHTML = '<p aria-hidden="true"><small></small><b></b></p><button type="button" class="ride"></button><button type="button" class="door">Open the door</button><button type="button" class="leave" aria-label="Stop listening">×</button>';
   // Which room it is, for somebody who cannot see it. The pieces change every few seconds and are not worth a word.
   const heard = document.createElement('p');
   heard.className = 'unseen';
@@ -66,8 +69,9 @@ export function mount(root) {
     rail.scrollTo({ left: rail.scrollLeft + r.left - box.left - (box.width - r.width) / 2, behavior: calm ? 'instant' : 'smooth' });
   }
   let through = null;
+  let lift = null;
   const wall = walls({
-    doors, scroller, join: ask,
+    doors, scroller, join: (file, t) => ask(file, t, true), stand: () => lift.middle(),
     onHear(what) {
       through?.door.el.classList.remove('is-heard');
       through?.clip?.el.classList.remove('is-heard');
@@ -79,7 +83,7 @@ export function mount(root) {
       through = what;
       ear.setAttribute('aria-pressed', String(wall.on));
       hearing.hidden = !wall.on;
-      if (!wall.on) heard.textContent = '';
+      if (!wall.on) { heard.textContent = ''; down.stop(); }
       hearing.querySelector('b').textContent = what?.clip?.name ?? 'Somebody is humming';
       hearing.querySelector('.door').setAttribute('aria-disabled', String(!what?.clip));
       what?.door.el.classList.add('is-heard');
@@ -89,13 +93,27 @@ export function mount(root) {
       lights.wake();
     },
   });
+  // Listening, the car goes down by itself. The button holds it at a floor, or sends it on.
+  const pull = hearing.querySelector('.ride');
+  const down = ride(scroller, {
+    beside: () => lift.beside(),
+    changed() {   // also when it stopped at the end of the way
+      pull.classList.toggle('is-on', down.on);
+      pull.dataset.way = down.way > 0 ? 'down' : 'up';
+      pull.title = down.on ? 'Stay on this floor' : `Ride ${pull.dataset.way}`;
+      pull.setAttribute('aria-label', pull.title);
+    },
+  });
+  pull.addEventListener('click', () => (down.on ? down.stop() : down.start()));
   ear.classList.remove('waiting');
   ear.hidden = !(window.AudioContext || window.webkitAudioContext) || !doors.length;
   ear.addEventListener('click', (e) => {
     if (wall.on) return wall.stop();
     document.dispatchEvent(new Event('ao-tape-pause'));
+    if (!wall.start()) return;
     // Whoever pressed a key goes on by keyboard, and the door is at the other end of the page.
-    if (wall.start() && !e.detail) hearing.querySelector('.door').focus({ preventScroll: true });
+    if (!e.detail) hearing.querySelector('.door').focus({ preventScroll: true });
+    if (!calm) down.start();
   });
   hearing.querySelector('.door').addEventListener('click', () => {
     const link = links.get(through?.clip?.file);
@@ -198,11 +216,13 @@ export function mount(root) {
 
   // ---- everything that starts something ----
   for (const a of house.querySelectorAll('.part')) {
-    const go = () => { if (!(wall.playing(a.dataset.clip) && wall.open())) ask(a.pathname, Number(a.dataset.at)); };
+    const go = (t = Number(a.dataset.at)) => { if (!(wall.playing(a.dataset.clip) && wall.open())) ask(a.pathname, t); };
     a.setAttribute('role', 'button');
-    a.addEventListener('click', (e) => { if (plain(e)) { e.preventDefault(); go(); } });
+    // A pointer says which second it means. A key means the part.
+    a.addEventListener('click', (e) => { if (plain(e)) { e.preventDefault(); go(e.detail ? secondAt(a, e.clientX) : undefined); } });
     a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
   }
+  strips(house, (a, t) => ask(a.pathname, t));
   const board = directory(house, (file, t) => {
     if (t !== undefined || file !== on.file || !on.playing) ask(file, t);
     go(links.get(file));
@@ -211,7 +231,8 @@ export function mount(root) {
     b.classList.remove('waiting');
     b.addEventListener('click', () => board.open(on.file));
   }
-  const ends = [elevator(house, scroller, () => board.open(on.file)), cinema(house, calm), paper.end, seat.end, wall.end, lights.end];
+  lift = elevator(house, scroller, () => board.open(on.file), (floor) => wall.bell(floor));
+  const ends = [lift.end, city(house, scroller, calm), down.end, cinema(house, calm), paper.end, seat.end, wall.end, lights.end];
   return () => {
     clearTimeout(beat);
     street.disconnect();

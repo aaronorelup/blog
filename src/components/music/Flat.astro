@@ -2,6 +2,7 @@
 // A song's own small room: the painting, then its plate underneath.
 import { thumbOf } from '../../lib/music/art.js';
 import { clock, roomOf } from '../../lib/music/rooms.js';
+import Cover from './Cover.astro';
 import Play from './Play.astro';
 import Stage from './Stage.astro';
 
@@ -11,6 +12,7 @@ const { name, wall } = roomOf(track);
 <article class="flat" style={`--wall:${wall}`} data-track={track.audio}>
   <Stage name={name} cover={track.art && thumbOf(track.art)}><a class="mu-art" href={track.page} tabindex="-1" aria-hidden="true"></a></Stage>
   <div class="plate">
+    {track.art && name !== 'vacant' && <Cover track={track} />}
     <div class="mu-row"><Play track={track} /><h3><a href={track.page}>{track.title}</a></h3><time>{clock(track.duration)}</time></div>
     <p>{track.context}</p>
     <a class="mu-more" href={track.page} aria-label={'Open song page for ' + track.title}>Open song page →</a>

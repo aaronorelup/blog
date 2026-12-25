@@ -37,7 +37,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
-# A painting or a cover that is made again keeps its name, so a browser may show the old one for a day (docs/MUSIC.md).
+# A cover that is made again keeps its name, so a browser may show the old one for a day (docs/MUSIC.md).
 /music/rooms/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /music/art/*

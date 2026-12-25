@@ -54,7 +54,7 @@ input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opac
 <h1 class="sr">High Bid</h1>
 <main id="stage"><canvas id="scene" role="img" aria-label="A flooding fish market at dawn. A small auctioneer in blue overalls stands on a box of ice while the tide, a tall green lady made of sea water, politely bids with a blank paddle. An eel in a shirt and tie, an elephant seal with a cat on its head, five singing scallops, four cormorants in neckties, a flatfish, a pufferfish and marching ice cubes play the band."></canvas></main>
 <audio id="song" src="/media/music/gallery/high-bid-remaster.mp3" preload="metadata"></audio>
-<a class="tag" id="back" href="../#work/10">← Gallery</a>
+<a class="tag" id="back" href="/music/#songs">← Music</a>
 <a class="tag" id="more" href="../../records/" aria-label="Night Shift, nine more songs">Night Shift</a>
 <div id="load" aria-hidden="true">Opening the market…</div>
 <div id="deck" role="group" aria-label="Player">
@@ -66,7 +66,12 @@ input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opac
 </div>
 <p id="say" class="sr" role="status"></p>
 <noscript><p style="position:fixed;left:16px;bottom:16px;background:#efe51a;padding:10px">The moving picture needs JavaScript. <a href="/media/music/gallery/high-bid-remaster.mp3">Hear the song</a></p></noscript>
+<script src="/joy/carry-on.js" data-song="/media/music/gallery/high-bid-remaster.mp3"></script>
 <script>(()=>{if(top!==window)return;function resume(){try{if(!sessionStorage.getItem("ao:tape:v1")||document.querySelector("script[data-tape-loader]"))return;const s=document.createElement("script");s.src="/joy/tape.js";s.dataset.tapeLoader="";s.onerror=()=>s.remove();document.head.append(s)}catch{}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",resume,{once:true});else resume();addEventListener("pageshow",resume)})();</script>
 <script src="high-bid.js"></script>
+<script>{
+const set=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))};
+aoCarryOn({audio:document.getElementById('song'),moved:t=>set('seek',t),volume:v=>set('vol',v*100)});
+}</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 (() => {
 const S = window.SCORE, $ = id => document.getElementById(id), body = document.body;
 const a = $('audio'), seek = $('seek'), gain = $('gain'), toggle = $('toggle');
-const key = 'ao:tape:v1', file = a.getAttribute('src'), total = S.duration, tracks = S.tracks;
+const total = S.duration, tracks = S.tracks;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const limit = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
 const stamp = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
@@ -139,7 +139,7 @@ $('latest').onclick = () => { follow = true; $('latest').hidden = true; pin(true
 new ResizeObserver(() => pin(false)).observe(lines);
 
 /* track sheet --------------------------------------------------------------------------------------------------- */
-let settle = 0, want = null, live = false, leaving = false, oldVolume = 1, now = -1, scene = '', step = 0, last = 0, choice = null;
+let settle = 0, want = null, oldVolume = 1, now = -1, scene = '', step = 0, last = 0, choice = null;
 const position = () => want ?? Math.min(total, a.currentTime);
 const rows = tracks.map((x, i) => {
   const li = el('li'), b = el('button'), num = el('b', '', String(i + 1)), name = el('span', 'name', x.title);
@@ -375,20 +375,13 @@ function loop(ms) {
 }
 const wake = () => { if (!frame) { prev = performance.now(); frame = requestAnimationFrame(loop); } };
 
-/* player. The Music page's deck and this one share a playhead through the tab's session --------------------------- */
-function save() {
-  if (leaving || !live) return;
-  const state = { track: file, t: a.ended ? 0 : limit(position(), 0, total - .02), v: a.muted ? 0 : a.volume, play: !a.ended && !a.paused, view: 'slim' };
-  try { sessionStorage.setItem(key, JSON.stringify(state)); } catch { /* This page still works. */ }
-}
+/* player ------------------------------------------------------------------------------------------------------- */
 function play() {
-  live = true;
   $('problem').textContent = '';
   if (want != null && a.readyState) { a.currentTime = want; want = null; }
   a.play().then(wake).catch(e => {
     if (e.name !== 'AbortError' && e.name !== 'NotAllowedError') $('problem').textContent = 'It would not play. Try the MP3 link at the top.';
     label(position());
-    save();
   });
 }
 function jump(t, run) {
@@ -406,7 +399,6 @@ function volume() {
   $('wave').setAttribute('d', v ? 'M16 9q2.6 3 0 6M19 6q5 6 0 12' : 'M16 9l6 6M16 15l6-6');
   if (v) oldVolume = v;
   wood();
-  save();
 }
 toggle.onclick = () => {
   if (!a.paused && !a.ended) return a.pause();
@@ -434,27 +426,17 @@ addEventListener('keydown', e => {
   if (e.code === 'Space' && !e.repeat && !e.target.closest?.('button,a,input,summary')) { e.preventDefault(); toggle.click(); }
 });
 a.addEventListener('loadedmetadata', () => { if (want != null) { a.currentTime = want; want = null; } draw(position()); });
-a.addEventListener('timeupdate', () => { if (!a.seeking) draw(position()); save(); });
+a.addEventListener('timeupdate', () => { if (!a.seeking) draw(position()); });
 a.addEventListener('error', () => { $('problem').textContent = 'The record would not load. Try the MP3 link at the top.'; label(position()); });
 for (const ev of ['play', 'playing', 'pause', 'ended', 'seeked']) {
-  a.addEventListener(ev, () => { draw(ev === 'ended' ? total : position()); wake(); save(); });
+  a.addEventListener(ev, () => { draw(ev === 'ended' ? total : position()); wake(); });
 }
-function restore() {
-  leaving = false;
-  let s;
-  try { s = JSON.parse(sessionStorage.getItem(key)); } catch { /* Storage is optional. */ }
-  if (s?.track === file && Number.isFinite(s.t) && Number.isFinite(s.v)) {
-    live = true;
-    a.volume = limit(s.v, 0, 1);
-    a.muted = !s.v;
-    jump(s.t, s.play === true);
-  } else {
-    live = false;
-    draw(position(), true);
-  }
-  volume();
-}
-addEventListener('pagehide', () => { save(); leaving = true; a.pause(); });
-addEventListener('pageshow', e => { if (e.persisted) restore(); });
-restore();
+draw(position(), true);
+volume();
+// Carry on from the music page at the same second, and take the place back there.
+window.aoCarryOn?.({
+  audio: a, time: position, play,
+  seek: t => jump(t, false),
+  volume(v) { a.volume = v; a.muted = !v; volume(); },
+});
 })();
