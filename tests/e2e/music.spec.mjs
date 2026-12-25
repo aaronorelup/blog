@@ -15,8 +15,8 @@ test('music-1 · a tab on every panel, no eager streams and a direct path to eve
   await expect(page.locator('.mu-player')).toBeHidden();
   await expect(page.locator('#tea-tape')).toHaveCount(0);
   await expect(page.locator('#night .mu-play')).toHaveCount(music.night.length);
-  await expect(page.locator('.mu-top a[href="#gallery"]')).toBeVisible();
-  await expect(page.locator('#gallery .mu-play')).toHaveCount(music.gallery.length);
+  await expect(page.locator('.mu-top a[href="#night"]')).toBeVisible();
+  await expect(page.locator('#songs .mu-play')).toHaveCount(music.singles.length);
   await expect(page.locator('#tapes .mu-play')).toHaveCount(music.tapes.length);
   await expect(page.locator('#films .mu-art')).toHaveCount(music.films.length);
   await expect(page.locator('#normal-wear')).toHaveAttribute('href', '/music/normal-wear/');

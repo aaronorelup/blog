@@ -1,13 +1,11 @@
-// What the night remembers. Neighbours push a note under the door when a set reaches their line, the clock on the roof
-// moves a minute for every set somebody hears to its end, and one floor comes back.
+// What the night remembers. Neighbours push a note under the door when a set reaches their line, and the clock on the
+// roof moves a minute for every set somebody hears to its end.
 const KEY = 'ao:building';
-const FOURTH = 'please-take-a-number';
 const SHOWN = 9500;
 
 export function night(house, dock) {
   const slip = dock.querySelector('.slip');
   const clock = house.querySelector('.house-clock');
-  const fourth = house.querySelector('.no-floor');
   let notes = [], heard = 0, timer = 0, set = null;
 
   const read = () => { try { const x = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(x) ? x : []; } catch { return []; } };
@@ -15,9 +13,6 @@ export function night(house, dock) {
     const done = read().filter((id) => house.querySelector(`.mu-set[id="${CSS.escape(String(id))}"]`));
     clock.textContent = `2:${String(done.length).padStart(2, '0')}`;
     if (done.length) clock.title = `A minute for every set you heard to the end: ${done.length}`;
-    if (!done.includes(FOURTH)) return;
-    fourth.classList.add('is-back');
-    fourth.querySelector('p').textContent = 'The fourth floor is back. Somebody saved it for you.';
   }
   function put(from, text) {
     clearTimeout(timer);

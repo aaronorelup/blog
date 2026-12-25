@@ -346,7 +346,7 @@ the recording.
 | The music page asks for no audio before a press, and a part of a set starts the set at that second. | `music.js` → `house/index.js`, `mu:play` | music-1, music-7 |
 | Listening at the walls plays a room's clip, names it, and Open the door starts the recording where the clip was. Choosing any song ends the listening. | `.ear`, `house/walls.js` | music-8 |
 | The directory lists every recording from the page's own buttons and the songs that only have films, filters without accents, finds a part of a set by its name, and shows the room of the one chosen. | `.open-directory`, `house/directory.js` | music-9 |
-| A set heard to its end moves the roof clock a minute, and Please Take a Number brings back the fourth floor. | `house/night.js`, `localStorage ao:building` | music-10 |
+| A set heard to its end moves the roof clock a minute, and the clock remembers. | `house/night.js`, `localStorage ao:building` | music-10 |
 | Stay in this room fills the window with the painting of the song that plays and follows the next song to its room. | `house/stay.js` | music-11 |
 | A neighbour's note is in front of the page, and the strips of parts fit at every width. | `.slip`, `.parts` | music-12 |
 | The walls, the door and the slider work by keyboard: 5 seconds an arrow, 30 a page, and focus never falls off the page. | `house/index.js`, `music-footer.js` | music-13 |

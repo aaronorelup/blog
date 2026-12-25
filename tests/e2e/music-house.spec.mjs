@@ -49,7 +49,7 @@ test('music-8 · listening at the walls names the room, and the door opens at th
   await expect(page.locator('.ear')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('music-9 · the directory finds a song without its accents and plays it', async ({ page }) => {
+test('music-9 · the directory finds a song and plays it', async ({ page }) => {
   await quiet(page);
   await page.goto('/music/');
   await page.getByRole('button', { name: 'Directory', exact: true }).click();
@@ -65,7 +65,7 @@ test('music-9 · the directory finds a song without its accents and plays it', a
   await expect(board.locator('li:visible')).toHaveCount(1);
   await board.getByRole('searchbox').fill('nobody at all');
   await expect(board.getByText('Nobody by that name lives here.')).toBeVisible();
-  await board.getByRole('searchbox').fill('quittez');
+  await board.getByRole('searchbox').fill('bainha');
   await board.locator('li:visible button').click();
   await expect(board).toBeHidden();
   await expect(page.locator('.mu-where')).toHaveAttribute('href', /#night$/);
@@ -73,7 +73,7 @@ test('music-9 · the directory finds a song without its accents and plays it', a
   // A part of a set can be looked up, and Enter plays it. The board forgets the last search.
   await page.getByRole('button', { name: 'Directory', exact: true }).click();
   await expect(board.locator('li:visible')).toHaveCount(songs + films);
-  await expect(board.locator('[aria-current=true]')).toContainText('Ne quittez pas');
+  await expect(board.locator('[aria-current=true]')).toContainText('A Bainha do Dia');
   await board.getByRole('searchbox').fill('toast');
   await expect(board.locator('li:visible')).toHaveText([/Keep WarmToast/]);
   await board.getByRole('searchbox').press('Enter');
@@ -88,7 +88,7 @@ test('music-9 · the directory finds a song without its accents and plays it', a
   await expect(page.locator('.mu-where')).toHaveAttribute('href', /#songs$/);
 });
 
-test('music-10 · a set heard to its end moves the clock, and one of them brings back the fourth floor', async ({ page }) => {
+test('music-10 · a set heard to its end moves the clock, and the clock remembers', async ({ page }) => {
   await quiet(page);
   await page.goto('/music/');
   await expect(page.locator('.ear')).toBeVisible();   // the script is up
@@ -100,10 +100,8 @@ test('music-10 · a set heard to its end moves the clock, and one of them brings
     for (let t = 0; t <= 1200; t += 1) tell('mu:tick', { t, duration: 1200 });
   });
   await expect(page.locator('.house-clock')).toHaveText('2:01');
-  await expect(page.locator('.no-floor')).toHaveClass(/is-back/);
   await page.reload();
   await expect(page.locator('.house-clock')).toHaveText('2:01');
-  await expect(page.locator('.no-floor p')).toHaveText('The fourth floor is back. Somebody saved it for you.');
 });
 
 test('music-11 · staying fills the window with the room that plays and follows the next song', async ({ page }) => {

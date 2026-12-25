@@ -19,9 +19,9 @@ import '../../styles/house-floors.css';
 const number = (n) => String(n + 1).padStart(2, '0');
 const songs = [...new Set(music.films.map((f) => f.song))];
 // Floors are counted from the street, so a new set goes on top and nobody's number changes.
-const top = 6 + music.sets.length;
+const top = 4 + music.sets.length;
 const wall = (name) => `--wall:${ART[name].wall}`;
-const directions = [['#sets', 'DJ sets', `${top}–7`], ['#songs', 'Singles', 6], ['#night', 'Night Shift', 5], ['#gallery', 'Gallery', 3],
+const directions = [['#sets', 'DJ sets', `${top}–5`], ['#songs', 'Singles', 4], ['#night', 'Night Shift', 3],
   ['#films', 'Videos', 2], ['#tapes', 'Cassettes', 1], ['#race', 'Jet Brigade', 'B1'], ['#music-box', 'Music box', 'B2']];
 ---
 <PanelPage {...PAGES['/music/']} image="/music/share.jpg" active="music" view="music" tagline="Music from the tea house.">
@@ -60,16 +60,16 @@ const directions = [['#sets', 'DJ sets', `${top}–7`], ['#songs', 'Singles', 6]
         {music.sets.map((track, i) => <SetRoom track={track} order={i} floor={top - i} />)}
       </section>
 
-      <section id="songs" class="floor" data-floor="6">
-        <a class="floor-no" href="#songs" tabindex="-1" aria-hidden="true"><span>6</span></a>
+      <section id="songs" class="floor" data-floor="4">
+        <a class="floor-no" href="#songs" tabindex="-1" aria-hidden="true"><span>4</span></a>
         <div class="flats two">
           <h2 class="sign">Interactive singles</h2>
           {music.singles.map((track) => <Flat track={track} />)}
         </div>
       </section>
 
-      <section id="night" class="floor" data-floor="5">
-        <a class="floor-no" href="#night" tabindex="-1" aria-hidden="true"><span>5</span></a>
+      <section id="night" class="floor" data-floor="3">
+        <a class="floor-no" href="#night" tabindex="-1" aria-hidden="true"><span>3</span></a>
         <div class="facade">
           <div class="facade-copy">
             <h2>Night Shift</h2>
@@ -83,19 +83,6 @@ const directions = [['#sets', 'DJ sets', `${top}–7`], ['#songs', 'Singles', 6]
               <p>{t.context}</p>
             </article>)}
           </div>
-        </div>
-      </section>
-
-      <div class="floor no-floor">
-        <span class="floor-no" aria-hidden="true"><span>4</span></span>
-        <p>There is no fourth floor. The ticket machine has it.</p>
-      </div>
-
-      <section id="gallery" class="floor" data-floor="3">
-        <a class="floor-no" href="#gallery" tabindex="-1" aria-hidden="true"><span>3</span></a>
-        <div class="flats three">
-          <h2 class="sign">From the gallery</h2>
-          {music.gallery.map((track) => <Flat track={track} />)}
         </div>
       </section>
 

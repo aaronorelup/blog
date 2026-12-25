@@ -108,9 +108,9 @@ test('tape-3 · choosing the chair and a Music recording replaces the other queu
   await expect(deck.locator('#song')).toHaveText('Chair Folding Finals');
   await page.goto('/music/');
   await expect(deck).toHaveCount(1);
-  await page.locator('#gallery .mu-play').last().click();
+  await page.locator('#night .mu-play').last().click();
   await expect(deck).toHaveCount(0);
-  await expect(page.locator('.mu-player strong')).toHaveText('After You');
+  await expect(page.locator('.mu-player strong')).toHaveText('Fold the Sea');
   await page.locator('.mu-player [data-step="1"]').click();
   await expect(page.locator('.mu-player strong')).toHaveText('The Airborne Slipper Cup');
 });

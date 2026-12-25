@@ -30,7 +30,7 @@ master is on this machine, and `-- --only <part of its address> --again` does on
 
 A set with no `room` gets the empty flat with its cover on the wall, so it can go out before it has a painting.
 
-A song is the same line in `singles`, `night` or `gallery`, without movements. Any number of them fills a floor. A song in
+A song is the same line in `singles` or `night`, without movements. Any number of them fills a floor. A song in
 `tapes` has a `label` too, the word or two printed on the cassette, and one in `racer` has a `style` in place of `page`,
 `art` and `context`. A film goes in `films`, which makes its page too, unless it is `standalone` and
 brings its own.

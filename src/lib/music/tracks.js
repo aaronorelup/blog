@@ -1,5 +1,5 @@
 // The queue, in the order it plays, and the names the pressed files go by (scripts/music/press.mjs).
-export const tracksOf = (m) => [...m.sets, ...m.singles, ...m.night, ...m.gallery, ...m.tapes, ...m.racer, m.musicBox];
+export const tracksOf = (m) => [...m.sets, ...m.singles, ...m.night, ...m.tapes, ...m.racer, m.musicBox];
 
 export const slugOf = (track) => track.audio.split('/').pop().replace(/\.\w+$/, '');
 

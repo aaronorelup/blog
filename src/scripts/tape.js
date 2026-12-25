@@ -3,7 +3,7 @@
 import music from '../data/music.json';
 import { drawShell, icon } from './tape-shell.js';
 
-const queue = [...music.sets, ...music.singles, ...music.night, ...music.gallery,
+const queue = [...music.sets, ...music.singles, ...music.night,
   ...music.tapes, ...music.racer, music.musicBox];
 const byFile = new Map(queue.map(track => [track.audio, track]));
 // Resume any previous mix at the same point in the current release.
