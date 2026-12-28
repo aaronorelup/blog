@@ -354,7 +354,8 @@ the recording.
 | Leave It In's drawer holds what the record has dropped by that second: jumping ahead fills it, going back empties it, and the log follows. | `labs/leave-it-in/room.js`, `score.js` | music-15 |
 | The strip of parts under a set is one slider: a press or a drag anywhere in a track goes to that second. | `house/strips.js` | music-16 |
 | Listening at the walls rides the page down by itself, and stops when somebody scrolls, presses or reaches the bottom. | `house/ride.js`, `house/walls.js` | music-17 |
-| The elevator starts high in the window and is at its foot at the bottom of the page, and names the floor beside it. | `house/floors.js` | music-18 |
+| The elevator starts high in the window and is at its foot at the bottom of the page, and names the floor beside it. | `house/elevator.js` | music-18 |
+| The elevator can be pulled: the page goes along, a ride by itself ends, and let go it stops with its floor in the window. A press still opens the directory. | `house/elevator.js` | music-21 |
 | Every release hangs its own cover, and a window wider than the tower shows the city on both sides. | `Cover.astro`, `house/city.js`, `city.css` | music-19 |
 | Through the opened door the recording comes up in a second and a bit; one chosen by hand is at once at full volume. | `music-footer.js` | music-20 |
 | A song opened from the music page goes on in its page's own player at the same second, with no cassette; the page's link goes back to its room, where the song goes on from there. An `<audio>`, every set, Draw by Ear past its cover. | `public/joy/carry-on.js`, `aoCarryOn()` in each page | carry-1, carry-5, carry-8 |

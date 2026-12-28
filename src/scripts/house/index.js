@@ -3,7 +3,8 @@
 // through mu:sync and mu:tick (what is on), mu:play (please play this, from here) and mu:hello (what did I miss).
 import { city } from './city.js';
 import { directory } from './directory.js';
-import { cinema, elevator, lobby } from './floors.js';
+import { elevator } from './elevator.js';
+import { cinema, lobby } from './floors.js';
 import { load, sample } from './levels.js';
 import { night } from './night.js';
 import { props } from './props.js';
@@ -231,7 +232,7 @@ export function mount(root) {
     b.classList.remove('waiting');
     b.addEventListener('click', () => board.open(on.file));
   }
-  lift = elevator(house, scroller, () => board.open(on.file), (floor) => wall.bell(floor));
+  lift = elevator(house, scroller, { open: () => board.open(on.file), arrive: (floor) => wall.bell(floor), taken: down.stop, calm });
   const ends = [lift.end, city(house, scroller, calm), down.end, cinema(house, calm), paper.end, seat.end, wall.end, lights.end];
   return () => {
     clearTimeout(beat);

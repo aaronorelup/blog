@@ -66,13 +66,24 @@
 .floor-no span { position:relative; z-index:1; padding:4px 9px; border-radius:4px; background:#12111c; box-shadow:0 0 0 1px #35324a; font:700 26px/1.1 var(--font-display); color:#8d86a3; transition:color .3s; }
 .here > .floor-no span, .floor-no:hover span { color:#f0c06a; }
 .shaft { position:absolute; inset:0 auto 0 0; width:var(--shaft); z-index:2; overflow:clip; pointer-events:none; }
-.car { position:sticky; top:16px; width:86px; margin:26px auto 14px; pointer-events:auto; cursor:pointer; border:0; background:none; padding:0; }
+.car { position:sticky; top:16px; width:86px; margin:26px auto 14px; pointer-events:auto; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .car::before { content:''; position:absolute; inset:auto 18% 97%; height:200vh; border:solid #4b465e; border-width:0 2px; }
 .car img { display:block; width:100%; height:auto; }
 .car b {
   position:absolute; left:0; right:0; top:47%; text-align:center; font:700 26px/1 var(--font-display); color:#fff1cf;
   text-shadow:0 0 3px #3b1d00,0 0 12px #3b1d00,0 0 22px #000;
 }
+/* It can be pulled up and down (scripts/house/elevator.js), and stops at a floor with a little bounce on its rope. */
+.car b::before, .car b::after {
+  content:''; position:absolute; left:50%; bottom:calc(100% + .3em); width:.62em; height:.4em; margin-left:-.31em; background:#fff1cf; clip-path:polygon(50% 0,100% 100%,0 100%);
+  opacity:.5; transition:opacity .2s, translate .2s var(--ease-panel);
+}
+.car b::after { bottom:auto; top:calc(100% + .3em); rotate:180deg; }
+.car:hover b::before, .car.is-held b::before { opacity:1; translate:0 -.14em; }
+.car:hover b::after, .car.is-held b::after { opacity:1; translate:0 .14em; }
+.car.is-held { cursor:grabbing; }
+.car.is-level img { animation:car-stop .55s ease-out; }
+@keyframes car-stop { 25% { translate:0 3px; } 55% { translate:0 -1.5px; } 80% { translate:0 .7px; } }
 
 /* A set's room. */
 .room { position:relative; display:grid; grid-template:1fr auto / minmax(0,1fr); color:var(--in-body); background:var(--wall); }

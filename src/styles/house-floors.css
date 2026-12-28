@@ -201,5 +201,5 @@
 /* Wider than the building: the city goes on to the edges of the window (city.css). */
 @media (min-width:1690px) {
   .roof { overflow:visible; }
-  .roof nav { inset-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50% + 40px); }
+  .roof nav { inset-inline:-10px; padding-inline:50px; }   /* as wide as the tower with its outer walls: this is its roof */
 }

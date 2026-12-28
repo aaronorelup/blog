@@ -282,6 +282,10 @@ test('music-19 · every release hangs its own cover, and a window wider than the
   const roof = (await near.boundingBox()).y;
   const wide = () => page.evaluate(() => { const s = document.querySelector('.pc-scroll'); return s.scrollWidth - s.clientWidth; });
   expect(await wide()).toBe(0);
+  // The plate with the floors is the tower's roof: as wide as the tower and its outer walls, not as the window.
+  const plate = await page.locator('.roof nav').boundingBox(), tower = await page.locator('.building').boundingBox();
+  expect(plate.x).toBeCloseTo(tower.x - 10, 0);
+  expect(plate.width).toBeCloseTo(tower.width + 20, 0);
   // On the way down the houses rise, and their street ends where the cellars begin.
   await page.locator('#race').evaluate((el) => el.scrollIntoView());
   await expect.poll(async () => (await near.boundingBox()).y).toBeLessThan(roof - 400);
@@ -307,4 +311,53 @@ test('music-20 · through the opened door the recording comes up to full volume,
   await page.locator('#keep-warm .part').nth(1).press('Space');     // chosen by hand: at once
   await page.waitForTimeout(150);
   expect(await deck('volume')).toBe(1);
+});
+
+test('music-21 · pull the elevator and the page goes along; let go and it stops at a floor', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/music/');
+  await expect(page.locator('.ear')).toBeVisible();
+  const car = page.locator('.car'), board = page.getByRole('dialog', { name: 'Directory' });
+  const now = () => page.evaluate(() => {
+    const s = document.querySelector('.pc-scroll'), box = s.getBoundingClientRect(), f = document.querySelector('.floor.here').getBoundingClientRect(), c = document.querySelector('.car').getBoundingClientRect();
+    return { top: s.scrollTop, end: s.scrollHeight - s.clientHeight, says: document.querySelector('.car b').textContent, y: c.top + c.height / 2,
+      // As much of the floor in the window as there can be, and the car beside it.
+      seen: Math.min(f.bottom, box.bottom) - Math.max(f.top, box.top), most: Math.min(f.height, box.height), beside: c.top >= f.top - 2 && c.bottom <= f.bottom + 2 };
+  });
+  const rest = async () => { let was; await expect.poll(async () => { const at = (await now()).top, still = at === was; was = at; return still; }, { intervals: [150] }).toBe(true); return now(); };
+  const grab = async () => { const b = await car.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  await page.evaluate(() => { document.querySelector('.pc-scroll').scrollTop = 1500; });
+  await page.waitForTimeout(200);
+  // Listening, it rides by itself. A hand on the car ends that.
+  await page.locator('.ear').evaluate((el) => el.click());
+  await expect(page.locator('.hearing .ride')).toHaveAttribute('aria-label', 'Stay on this floor');
+  let [x, y] = await grab();
+  await page.mouse.move(x, y + 60, { steps: 6 });
+  await page.mouse.move(x, y + 120, { steps: 6 });
+  await expect(page.locator('.hearing .ride')).toHaveAttribute('aria-label', 'Ride down');
+  const held = await rest();
+  expect(held.top).toBeGreaterThan(2200);
+  expect(Math.abs(held.y - (y + 120))).toBeLessThan(12);   // under the hand
+  await page.mouse.up();
+  const stop = await rest();
+  expect(stop.says).toBe(held.says);
+  expect(stop.beside).toBe(true);
+  expect(stop.most - stop.seen).toBeLessThan(3);
+  await expect(board).toBeHidden();   // a pull is no press
+  // Up past the top floor is the roof, and further down than the window is long the cellar.
+  [x, y] = await grab();
+  await page.mouse.move(x, y - 60, { steps: 6 });
+  await page.mouse.move(x, 2, { steps: 6 });
+  await expect.poll(async () => (await now()).top).toBeLessThan(2);
+  await page.mouse.up();
+  expect((await rest()).top).toBeLessThan(2);
+  await page.evaluate(() => { document.querySelector('.pc-scroll').scrollTop = 900; });
+  await page.waitForTimeout(200);
+  [x, y] = await grab();
+  await page.mouse.move(x, page.viewportSize().height - 2, { steps: 12 });
+  await expect.poll(async () => { const { top, end } = await now(); return end - top; }, { timeout: 15000 }).toBeLessThan(3);
+  await page.mouse.up();
+  expect((await rest()).says).toBe('B2');
+  await car.click();
+  await expect(board).toBeVisible();
 });
