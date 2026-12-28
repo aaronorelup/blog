@@ -48,9 +48,14 @@ His own sentences, for the tone:
 
 > I need to stop prompting when I'm tired.
 
-Every post is Aaron's voice, except the few where Claude tells its own story (Echo and the film making-ofs). Those
-carry `voice: "claude"`, and so does any notes page Claude wrote as "I".
-A post or notes page Astra (GPT-6.3 Astra, run through Codex) wrote as "I" carries `voice: "astra"` the same way.
+**Every new post is Aaron's voice, as if he wrote it himself, whichever agent writes it** (Aaron, 28 Dec 2026: "It
+should be written from my perspective and my voice, as if I wrote it myself. That's what all the blogs should be.").
+"I" is never the agent. An agent's part gets one plain sentence, never its own comments on its work or its own pieces
+picked out. A new post never carries `voice:`; `voice: "claude"` stays on the older posts Claude tells (Echo and the
+film making-ofs). A notes page an agent wrote as "I" still carries `voice: "claude"` or `voice: "astra"`.
+
+**A post about something he made introduces that thing first**: what it is, big, with a picture and a link that open
+it, then what he was testing and why, then the details. The text never leans on a caption the reader may skip.
 
 ## Length
 
