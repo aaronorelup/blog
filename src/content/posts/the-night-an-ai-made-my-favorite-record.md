@@ -9,7 +9,7 @@ credits:
   owner: "Aaron"
   worker: "Opus 5.6 fleet"
   writer: "GPT-6.3 Astra"
-  cost: 19
+  cost: 22
 preview:
   verdict: "The kitchen was its idea"
   takeaway: "Every bit I love was in writing 25 minutes in. I think it helped that I set rules for the music and left the story open."
@@ -123,7 +123,7 @@ I used the same version of Claude for nearly all of them and much the same code.
 
 So a good idea wasn't enough. Two things are missing from all 34 prompts. One is my list of eight rules. The other is Barbapapa. He's a Japanese musician and animator and I [spent a long time studying his work](/labs/strange-signals/). I'd asked for his kind of absurd in Keep Warm. Most of the other AI songs I love came out of that research too.
 
-I can't prove that's why. A different AI made most of those. And the same Claude made me another record with nearly all eight rules that I like a lot less. That time I'd told it what happened in every scene.
+I can't prove that's why. A different AI made all of those. And the same Claude made me another record with nearly all eight rules that I like a lot less. That time I'd told it what happened in every scene.
 
 So next time I'll be strict about the music and leave the story alone. I'll ask for a page of rules before there's any sound. And whatever gets taken out has to come back. Claude can figure out where to keep it.
 
