@@ -227,7 +227,7 @@ function music() {
     $('#music-intro').hidden=!!part
     $('#record-shelf').hidden=!part
     $('#set-note').hidden=!mix
-    $('#music-shelf').textContent=mix?'DJ sets  /  Twenty minutes each':'Songs  /  The listening room'
+    $('#music-shelf').textContent=mix?'DJ sets  /  Twenty to twenty-five minutes each':'Songs  /  The listening room'
     $('.transport').hidden=!part
     if (!part) {
       picture($('#cover'),songs[0][3])
