@@ -1,4 +1,4 @@
-// The sound every part of the Keep Warm demo shares: one audio context, the files by name, and one thing sounding at
+// The sound both Keep Warm demos share (keep-warm and keep-warm-night): one audio context, the files by name, and one thing sounding at
 // a time. It goes through claim(), so a part is one player like any other on the page (_core/player.js).
 import { claim } from '../../../_core/player.js';
 import { nowPlaying } from '../../../_core/now-playing.js';
@@ -29,13 +29,16 @@ export function wake() {
 
 export function load(name) {
   if (!bufs.has(name)) {
-    bufs.set(name, fetch(BASE + name + '.mp3')
+    bufs.set(name, fetch((name[0] === '/' ? '' : BASE) + name + '.mp3')
       .then((r) => { if (!r.ok) throw Error(name); return r.arrayBuffer(); })
       .then((b) => wake().decodeAudioData(b))
       .catch((e) => { bufs.delete(name); throw e; }));
   }
   return bufs.get(name);
 }
+
+// How loud the demo is under a voice that is telling something.
+export const duck = (v, t = 0.1) => ramp(demo.gain, v, t);
 
 export const ramp = (gain, v, t = 0.03) => {
   gain.cancelScheduledValues(ac.currentTime);
@@ -135,10 +138,11 @@ export function deckFor(host, root, title, { file, cap }) {
         while (fired < cues.length && cues[fired][0] <= t) cues[fired++][1]();
       },
     };
-    src.onended = () => { hushStory(); if (after) deck.later(250, after); };
+    src.onended = () => { hushStory(); if (deck.told) deck.told(); else if (after) deck.later(250, after); };
     run();
     nowPlaying.update(host);
   }
+  deck.tell = tell;
   btn.onclick = tell;
   press(btn, false);
   Object.assign(host, {

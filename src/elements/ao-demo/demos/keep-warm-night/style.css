@@ -1,0 +1,98 @@
+/* The night Keep Warm was made (index.js beside it). It wears the other Keep Warm demo's clothes
+   (components/post/ElementStyles.astro puts them first) and adds its own. */
+ao-demo[name="keep-warm-night"] { display: block; container-type: inline-size; margin: 20px 0 36px; }
+.kw .kw-tell { border-color: var(--pc-accent); }
+.pc-prose .kn .kn-sub { min-height: 1.5em; margin: 10px 0 0; font-size: 15px; color: var(--pc-strong); }
+.kn-sub b, .kn-now b { font-weight: 700; margin-right: 4px; }
+.kn-sub .kn-D { color: var(--voice); } .kn-sub .kn-P { color: var(--tune); } .kn-sub .kn-S, .kn-sub .kn-R { color: var(--harmony); }
+
+/* the record on the kitchen's painting: its own colours, day and night */
+.kn-is-record { border-top: 0; padding-top: 0; }
+.kn-room { position: relative; overflow: hidden; border-radius: 10px; background: #1f2f5c; color: #f7efe0; }
+.pc-prose .kn-room img { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; }
+.kn-sign { position: absolute; left: 4.5%; top: 13%; width: 31%; display: flex; flex-direction: column; align-items: start; }
+.kn-sign strong { font: 700 clamp(22px, 5.6cqi, 46px)/1 var(--font-display); color: #fff6e3; }
+.kn-sign span { font-size: clamp(12px, 2cqi, 16px); line-height: 1.35; margin: 10px 0 16px; color: #dfe4f2; }
+.kw .kn-play { background: #f3b04a; color: #1b2446; border-color: #f3b04a; padding-inline: 20px; }
+.kw .kn-play[aria-pressed='true'] { background: #1b2446; color: #ffd48a; border-color: #ffd48a; }
+.pc-prose .kn .kn-now {
+  position: absolute; left: 4.5%; bottom: 5%; max-width: 78%; margin: 0; padding: 7px 14px; border-radius: 8px;
+  background: rgb(16 22 46 / .88); color: #fff6e3; font-size: clamp(13px, 2.2cqi, 17px); line-height: 1.35; opacity: 0; transition: opacity .15s;
+}
+.kn-now.on { opacity: 1; }
+.kn-now .kn-D { color: #ffb3c4; } .kn-now .kn-P { color: #b9c9f2; } .kn-now .kn-R { color: #ffd48a; }
+.kn-strip { display: flex; gap: 3px; margin-top: 10px; }
+.kw .kn-strip button { flex: 1 1 0; min-width: 0; padding: 0; min-height: 44px; border-radius: 5px; text-align: center; font-size: 14px; position: relative; overflow: hidden; background: var(--pc-tile); font-variant-numeric: tabular-nums; }
+.kn-strip i { position: absolute; left: 0; bottom: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: var(--pc-accent); }
+.kw .kn-strip .on { border-color: var(--pc-head); }
+.pc-prose .kn .kn-song { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 2px 8px; min-height: 1.5em; }
+.kn-song b { color: var(--pc-strong); }
+.kn-song em { font-style: normal; color: var(--pc-soft); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* the night: one bar for each 20 minutes */
+.kn-bars { position: relative; display: flex; gap: 3px; align-items: end; height: 132px; padding-top: 26px; border-bottom: 1px solid var(--pc-line2); }
+.kn-bars i { flex: 1; height: calc(var(--h) * 100%); min-height: 2px; background: var(--pc-accent); border-radius: 3px 3px 0 0; }
+.kn-bars .late { background: var(--pc-line2); }
+.kn-mark { position: absolute; left: calc(var(--x) * 100%); top: 0; bottom: 0; border-left: 2px dashed var(--pc-strong); font-size: 14px; line-height: 1.2; color: var(--pc-strong); }
+.kn-mark span { padding-left: 8px; white-space: nowrap; }
+.pc-prose .kn .kn-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 14px; color: var(--pc-soft); }
+.pc-prose .kn .kn-steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.pc-prose .kn .kn-steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; margin: 0; padding: 8px 10px 8px 8px; border-top: 1px solid var(--pc-line); border-radius: 6px; transition: background-color .3s; }
+.kn-steps li::before, .kn-steps li::marker { content: none; }
+.kn-steps li > b { color: var(--pc-accent); font-variant-numeric: tabular-nums; }
+.kn-steps strong { color: var(--pc-strong); }
+.pc-prose .kn .kn-steps li.on { background: var(--pc-tile); }
+
+.kn-asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; }
+.kn-ask { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+.pc-prose .kn .kn-ask p { margin: 0; }
+.pc-prose .kn .kn-want { font: 700 18px/1.25 var(--font-display); color: var(--pc-strong); }
+.pc-prose .kn .kn-ask .kn-sub { min-height: 3em; }
+.kn-ask > p:nth-child(2) { flex: 1; }
+
+/* the saxophone: warm, shut in, frozen, thawing */
+.kn-door { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.kn-stop { padding: 14px 12px; border-radius: 8px; border: 1px solid var(--pc-line2); display: flex; flex-direction: column; align-items: start; gap: 9px; transition: border-color .2s; }
+.kn-stop.on { border-color: var(--pc-accent); }
+.kn-stop > b { font-variant-numeric: tabular-nums; color: var(--pc-soft); }
+.kw .kn-stop button { padding: 8px 12px 8px 30px; font-size: 14px; } .kn-stop .kw-clip::before { left: 13px; }
+.pc-prose .kn .kn-stop p { font-size: 14px; margin: 0; }
+.kn-s1 { background: color-mix(in srgb, var(--tune) 9%, transparent); } .kn-s2 { background: color-mix(in srgb, var(--tune) 20%, transparent); } .kn-s3 { background: color-mix(in srgb, var(--harmony) 13%, transparent); }
+
+.kn-water { display: block; width: 100%; height: 110px; background: var(--pc-code); border-radius: 8px; }
+.kn-deep { fill: var(--tune); opacity: .55; }
+.kn-water line { stroke: var(--pc-strong); stroke-width: 2; vector-effect: non-scaling-stroke; visibility: hidden; }
+.kn-water.on line { visibility: visible; }
+
+.kn-tune { display: grid; grid-template-columns: 116px minmax(0, 1fr) 74px; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--pc-line); }
+.kn-tune:first-child { border-top: 0; padding-top: 0; }
+.kn-tune svg { width: 100%; height: 48px; fill: var(--tune); }
+.kn-tune.won svg { fill: var(--pc-accent); }
+.kw .kn-pick { text-align: center; padding-inline: 8px; }
+.pc-prose .kn .kn-tune p { grid-column: 1 / -1; margin: 0; }
+.pc-prose .kn .kn-tune p[hidden] { display: none; }
+.pc-prose .kn .kn-out { font-weight: 600; color: var(--pc-strong); min-height: 3em; margin-top: 12px; }
+
+.pc-prose .kn .kn-which { margin: 0; } .kn-which b { color: var(--pc-strong); margin-right: 6px; }
+.kn-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.kw .kn-ab button { min-height: 72px; border-radius: 10px; font-size: 18px; }
+.pc-prose .kn .kn-dots { list-style: none; display: flex; gap: 7px; margin: 6px 0 0; padding: 0; }
+.pc-prose .kn .kn-dots li { width: 14px; height: 14px; margin: 0; padding: 0; border-radius: 50%; border: 2px solid var(--pc-line2); }
+.kn-dots li::before, .kn-dots li::marker { content: none; }
+.pc-prose .kn .kn-dots .on { border-color: var(--pc-head); } .pc-prose .kn .kn-dots .new { background: var(--pc-accent); border-color: var(--pc-accent); }
+.pc-prose .kn .kn-dots .old { background: var(--tune); border-color: var(--tune); } .pc-prose .kn .kn-dots .same { background: var(--pc-line2); }
+.kw .kn-next[hidden] { display: none; }
+
+@container (max-width: 600px) {
+  .kn-door { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kn-asks { grid-template-columns: minmax(0, 1fr); }
+  .kn-room { padding-bottom: 0; }
+  .pc-prose .kn-room img { width: 160%; max-width: none; margin-left: -60%; }
+  .kn-sign { top: auto; left: 0; width: 100%; position: relative; padding: 14px 16px 16px; background: #18244a; }
+  .kn-sign span { margin: 4px 0 12px; }
+  .pc-prose .kn .kn-now { bottom: auto; top: 10px; max-width: 91%; }
+  .kn-tune { grid-template-columns: 104px minmax(0, 1fr) 66px; }
+}
+/* The record's audio takes up the painting's space, unseen and out of reach: player.js stops a player that has no box
+   on the page, and Chrome gives an audio without controls none. */
+.kn-room audio { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }

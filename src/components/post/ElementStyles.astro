@@ -7,6 +7,8 @@ const CSS = import.meta.glob(['/src/elements/ao-*/style.css', '/src/elements/ao-
 const keyOf = (p: string) => (p.includes('/demos/') ? 'ao-demo/' + p.split('/').at(-2) : p.split('/').at(-2));
 const BY_TAG = Object.fromEntries(Object.entries(CSS).map(([p, css]) => [keyOf(p), css]));
 const { tags = [] } = Astro.props;
-const css = tags.map((t: string) => BY_TAG[t]).filter(Boolean).join('\n');
+// A demo that wears another demo's styles and adds its own: the other's come first.
+const WEARS: Record<string, string> = { 'ao-demo/keep-warm-night': 'ao-demo/keep-warm' };
+const css = [...new Set(tags.flatMap((t: string) => [WEARS[t], t]))].map((t) => BY_TAG[t as string]).filter(Boolean).join('\n');
 ---
 {css && <style is:inline data-ao set:html={css} />}
