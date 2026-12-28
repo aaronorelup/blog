@@ -358,6 +358,7 @@ the recording.
 | The elevator can be pulled: the page goes along, a ride by itself ends, and let go it stops with its floor in the window. A press still opens the directory. | `house/elevator.js` | music-21 |
 | Every release hangs its own cover, and a window wider than the tower shows the city on both sides. | `Cover.astro`, `house/city.js`, `city.css` | music-19 |
 | Through the opened door the recording comes up in a second and a bit; one chosen by hand is at once at full volume. | `music-footer.js` | music-20 |
+| None of Us Heard It asks for no sound before Play, and a song opened by its address plays whole while the set waits. | `labs/none-of-us-heard-it/page.js` | music-22 |
 | A song opened from the music page goes on in its page's own player at the same second, with no cassette; the page's link goes back to its room, where the song goes on from there. An `<audio>`, every set, Draw by Ear past its cover. | `public/joy/carry-on.js`, `aoCarryOn()` in each page | carry-1, carry-5, carry-8 |
 | With no press in the tab the page stands at the second, the session is left as it was, and the page's play button goes on from there. | the same | carry-2 |
 | Where the page's player is slow or makes its sound as it goes, the recording is heard at once and the player takes it over: records in a frame, After You, Normal Wear's video, the training run. | `data-bridge`, `carry-on-frame.js` | carry-3, carry-4, carry-9, carry-11 |

@@ -3,7 +3,8 @@
 Every video, song, sound and HLS stream lives in the private R2 bucket `aaronorelup-site-media`, not in git, at its
 normal URL (`/media/<slug>/clip.mp4` is the object `media/<slug>/clip.mp4`); `worker/media/serve.js` serves it with
 byte ranges and ETags. `src/data/media-manifest.json` lists every file (size, MD5): commit it. Pictures and captions
-(`.vtt`) stay in git under `public/`. Exceptions that stay in git: `public/courses/` (other repos write it) and the
+(`.vtt`) stay in git under `public/`, but for the scenes of None of Us Heard It: everything they load, pictures and
+models too, lies in R2 under `/media/music/none-of-us-heard-it/NN/` (`SCENES` in `scripts/media/files.mjs`). Exceptions that stay in git: `public/courses/` (other repos write it) and the
 live notebooks' folders (`src/data/exempt.js`).
 
 ## Adding a video or a song

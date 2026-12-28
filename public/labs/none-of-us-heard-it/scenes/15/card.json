@@ -1,0 +1,36 @@
+{
+ "nn": "15",
+ "about": "A girl counts to a hundred down a street of coats until her dad is at the door",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A night street whose houses are giant winter coats with lit pocket windows, numbered 1 to 99. Footprints run past with nobody in them. Then a wet, breathless father in a doorway, and a brick street in the rain, home.",
+  "made": "A 3D street in code, moved by the song's own notes. Coats, houses and close-ups are generated pictures; the father at the door and the four walking feet are generated films.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 87.9,
+  "focus": [
+   0.36,
+   0.45
+  ]
+ },
+ "credits": [
+  {
+   "what": "Besley (the woven name tapes and numbers)",
+   "by": "Owen Earl",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Besley"
+  },
+  {
+   "what": "Covered By Your Grace (his handwriting)",
+   "by": "Kimberly Geswein",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Covered+By+Your+Grace"
+  }
+ ]
+}

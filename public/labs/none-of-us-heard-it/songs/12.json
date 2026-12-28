@@ -1,0 +1,901 @@
+{
+ "unique": "One line from a quiet song, “leave it, I'm not done”, is blown up until it fills the remix. For the first half, its last word is missing.",
+ "from": "A remix of an earlier try of “No Rush” that Aaron didn't like, which is a different song from the one in this set.",
+ "made": "Every word she sings was mapped, down to the breaths. The big high voices are five of her quiet syllables, played like keys. The footsteps are somebody climbing a real ladder. At the end her guitar comes back.",
+ "tested": "Taking another agent's finished quiet song and remixing it around a single phrase.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6",
+ "line": "The judge asks to have that read back, so the record is pulled back by hand. What it plays next is not done yet.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 4.57,
+    "end": 7.64,
+    "who": "her",
+    "text": "The ladder's still in the front room",
+    "en": ""
+   },
+   {
+    "t": 7.99,
+    "end": 10.8,
+    "who": "her",
+    "text": "Open where you left it",
+    "en": ""
+   },
+   {
+    "t": 10.94,
+    "end": 13.9,
+    "who": "her",
+    "text": "I go around it with my coffee",
+    "en": ""
+   },
+   {
+    "t": 14.14,
+    "end": 16.7,
+    "who": "her",
+    "text": "I go around it in the dark",
+    "en": ""
+   },
+   {
+    "t": 17.29,
+    "end": 20.16,
+    "who": "her",
+    "text": "It's not in the way",
+    "en": ""
+   },
+   {
+    "t": 20.48,
+    "end": 23.86,
+    "who": "her",
+    "text": "You came down and washed your hands",
+    "en": ""
+   },
+   {
+    "t": 23.7,
+    "end": 27.02,
+    "who": "her",
+    "text": "You said, leave it, I'm not",
+    "en": ""
+   },
+   {
+    "t": 27.13,
+    "end": 28.14,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 28.35,
+    "end": 28.76,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 28.74,
+    "end": 29.74,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 29.96,
+    "end": 30.36,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 30.33,
+    "end": 30.98,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 30.9,
+    "end": 31.88,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 31.96,
+    "end": 32.7,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 33.53,
+    "end": 33.78,
+    "who": "sky",
+    "text": "leave",
+    "en": ""
+   },
+   {
+    "t": 33.54,
+    "end": 34.76,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 34.77,
+    "end": 35.16,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 35.14,
+    "end": 36.36,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 36.37,
+    "end": 36.76,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 36.74,
+    "end": 37.38,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 37.3,
+    "end": 38.39,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 38.37,
+    "end": 38.78,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 38.77,
+    "end": 39.18,
+    "who": "sky",
+    "text": "I'm not not not",
+    "en": ""
+   },
+   {
+    "t": 39.94,
+    "end": 41.04,
+    "who": "ground",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 41.17,
+    "end": 41.56,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 41.53,
+    "end": 42.64,
+    "who": "ground",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 42.76,
+    "end": 43.16,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 43.13,
+    "end": 43.78,
+    "who": "ground",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 43.7,
+    "end": 44.72,
+    "who": "ground",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 44.77,
+    "end": 45.5,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 46.34,
+    "end": 47.59,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 47.57,
+    "end": 47.96,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 47.94,
+    "end": 49.16,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 49.17,
+    "end": 49.56,
+    "who": "ground",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 49.54,
+    "end": 50.18,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 50.1,
+    "end": 51.19,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 51.17,
+    "end": 51.9,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 55.47,
+    "end": 59,
+    "who": "her",
+    "text": "There's a line across the ceiling",
+    "en": ""
+   },
+   {
+    "t": 59.39,
+    "end": 62.9,
+    "who": "her",
+    "text": "Where the new white meets the old",
+    "en": ""
+   },
+   {
+    "t": 63.64,
+    "end": 67.12,
+    "who": "her",
+    "text": "I don't bring it up with people",
+    "en": ""
+   },
+   {
+    "t": 66.8,
+    "end": 69.6,
+    "who": "her",
+    "text": "We talk about the rain",
+    "en": ""
+   },
+   {
+    "t": 70.18,
+    "end": 73.2,
+    "who": "her",
+    "text": "A man came in to fix the heat",
+    "en": ""
+   },
+   {
+    "t": 73.37,
+    "end": 75.6,
+    "who": "her",
+    "text": "He went to fold it",
+    "en": ""
+   },
+   {
+    "t": 75.98,
+    "end": 76.78,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 76.78,
+    "end": 77.58,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 77.58,
+    "end": 78.38,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 78.38,
+    "end": 78.78,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 78.74,
+    "end": 79.18,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 79.14,
+    "end": 79.58,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 79.54,
+    "end": 79.98,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 79.94,
+    "end": 80.18,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 80.14,
+    "end": 80.38,
+    "who": "fold",
+    "text": "fold it",
+    "en": ""
+   },
+   {
+    "t": 80.35,
+    "end": 80.48,
+    "who": "fold",
+    "text": "fold",
+    "en": ""
+   },
+   {
+    "t": 80.45,
+    "end": 80.58,
+    "who": "fold",
+    "text": "fold",
+    "en": ""
+   },
+   {
+    "t": 80.55,
+    "end": 80.68,
+    "who": "fold",
+    "text": "fold",
+    "en": ""
+   },
+   {
+    "t": 80.65,
+    "end": 80.78,
+    "who": "fold",
+    "text": "fold",
+    "en": ""
+   },
+   {
+    "t": 80.74,
+    "end": 81.55,
+    "who": "her",
+    "text": "I said,",
+    "en": ""
+   },
+   {
+    "t": 81.53,
+    "end": 83.72,
+    "who": "shout",
+    "text": "Leave it",
+    "en": ""
+   },
+   {
+    "t": 89.49,
+    "end": 90.44,
+    "who": "him",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 90.74,
+    "end": 93.78,
+    "who": "choir",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 90.74,
+    "end": 93.38,
+    "who": "sky",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 93.91,
+    "end": 94.92,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 95.15,
+    "end": 95.56,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 95.52,
+    "end": 96.52,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 96.73,
+    "end": 97.16,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 97.11,
+    "end": 97.76,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 97.68,
+    "end": 98.66,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 98.35,
+    "end": 98.76,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 98.73,
+    "end": 99.48,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 98.75,
+    "end": 99.52,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 99.54,
+    "end": 100.36,
+    "who": "sky",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 99.54,
+    "end": 100.36,
+    "who": "his",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 100.28,
+    "end": 100.56,
+    "who": "sky",
+    "text": "leave",
+    "en": ""
+   },
+   {
+    "t": 100.31,
+    "end": 101.54,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 101.55,
+    "end": 101.96,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 101.92,
+    "end": 103.14,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 103.13,
+    "end": 103.56,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 103.51,
+    "end": 104.16,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 104.08,
+    "end": 105.17,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 104.75,
+    "end": 105.16,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 105.15,
+    "end": 105.88,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 105.15,
+    "end": 105.92,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 105.94,
+    "end": 107.28,
+    "who": "sky",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 105.94,
+    "end": 106.98,
+    "who": "his",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 108.64,
+    "end": 111.13,
+    "who": "her",
+    "text": "It's not in the way",
+    "en": ""
+   },
+   {
+    "t": 110.38,
+    "end": 111.63,
+    "who": "choir",
+    "text": "way",
+    "en": ""
+   },
+   {
+    "t": 111.7,
+    "end": 112.09,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 112.03,
+    "end": 113.07,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 113.3,
+    "end": 113.71,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 113.66,
+    "end": 114.31,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 114.23,
+    "end": 115.21,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 114.9,
+    "end": 115.31,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 115.29,
+    "end": 116.03,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 115.3,
+    "end": 116.07,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 116.09,
+    "end": 116.91,
+    "who": "sky",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 116.09,
+    "end": 116.91,
+    "who": "his",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 116.83,
+    "end": 117.11,
+    "who": "sky",
+    "text": "leave",
+    "en": ""
+   },
+   {
+    "t": 116.86,
+    "end": 118.09,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 117.65,
+    "end": 118.49,
+    "who": "his",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 118.47,
+    "end": 119.69,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 119.35,
+    "end": 120.09,
+    "who": "his",
+    "text": "leave it it",
+    "en": ""
+   },
+   {
+    "t": 120.06,
+    "end": 120.71,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 120.63,
+    "end": 121.72,
+    "who": "sky",
+    "text": "leave it it it",
+    "en": ""
+   },
+   {
+    "t": 120.85,
+    "end": 121.69,
+    "who": "his",
+    "text": "leave it it",
+    "en": ""
+   },
+   {
+    "t": 121.7,
+    "end": 122.43,
+    "who": "sky",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 121.7,
+    "end": 122.45,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 122.49,
+    "end": 123.31,
+    "who": "sky",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 122.49,
+    "end": 123.31,
+    "who": "his",
+    "text": "done",
+    "en": ""
+   },
+   {
+    "t": 123.27,
+    "end": 124.41,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 124.5,
+    "end": 124.91,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 124.87,
+    "end": 126.01,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 126.1,
+    "end": 126.51,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 126.47,
+    "end": 127.61,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 127.7,
+    "end": 128.11,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 128.07,
+    "end": 129.21,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 129.3,
+    "end": 129.71,
+    "who": "his",
+    "text": "I'm not",
+    "en": ""
+   },
+   {
+    "t": 129.66,
+    "end": 131.24,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 131.29,
+    "end": 132.95,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 133.02,
+    "end": 134.78,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 134.86,
+    "end": 136.77,
+    "who": "sky",
+    "text": "leave it",
+    "en": ""
+   },
+   {
+    "t": 136.26,
+    "end": 139.81,
+    "who": "her",
+    "text": "There's a thumbprint near the top",
+    "en": ""
+   },
+   {
+    "t": 143.1,
+    "end": 147.06,
+    "who": "her",
+    "text": "Where you held on, coming down",
+    "en": ""
+   },
+   {
+    "t": 157.17,
+    "end": 160.86,
+    "who": "her",
+    "text": "I go around it in the dark",
+    "en": ""
+   },
+   {
+    "t": 164.04,
+    "end": 166.86,
+    "who": "her",
+    "text": "It's not in the way",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A painter's dust sheet lies on dark floorboards, held by four dents. The sung words are white paint on it. At \"done\" it rises into a morning sky, then falls over a ladder whose rungs show through.",
+  "made": "Cloth computed beforehand from the song's notes, drawn live in 3D; words from a hand-drawn brush alphabet in code; canvas, boards, wall and sky are generated pictures.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "Her voice, his second voice, the nylon guitar, their rooms and the room noise",
+   "from": "“Not in the Way”, the song it remixes, made by another agent"
+  },
+  {
+   "what": "A person opening, climbing, descending and closing a ladder",
+   "from": "freesound.org, sound 143255, 'ladder.wav' by Zabuhailo, the site's preview file"
+  }
+ ],
+ "beside": "Beside it lay the whole song it remixes: the finished song, every part on its own, the raw takes and a card that explains it.",
+ "prompt": "Another agent already made a song called \"Not in the Way\". It is slow and quiet: one voice, one nylon guitar, a ladder nobody has moved. In your folder, under `from/02`, you have all of it: the finished song, every part on its own, the raw takes and a card that explains it.\n\nRemix it into future bass, the kind that makes a stranger's grief feel like flying. Think of what WRLD did for Astronaut's \"Champions\": a remix that knows exactly which three seconds of the original to blow up to the size of the sky.\n\nSpend the first part of your time only with her voice. Map it: every word, its pitch, its length, the breath before it. Choose one phrase. That phrase is the whole remix.\n\nThen:\n- She is free, somewhere around 57 BPM. You need a grid. Decide whether you bend her to it or let the grid wait for her, and make that decision audible on purpose.\n- New chords under the same words, so they mean something they didn't mean before. Wide voicings, sevenths and ninths, a supersaw that breathes with the kick, 808 underneath. Around 140 to 150 BPM in half time.\n- The drop is made from her. Cut the phrase to syllables, repitch it, give it a rhythm she never sang, and let it answer itself.\n- The original has seven seconds of silence. Your remix has to do something about those seven seconds.\n- At the end, give her back her guitar.\n\nIf somebody who loves the original hears yours, they should be a little angry for one minute and then forgive you.\n\nThree to four minutes."
+}

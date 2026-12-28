@@ -1,0 +1,253 @@
+{
+ "unique": "All you get of this song is its echoes. An echo keeps the end of a sentence, so you hear “it's over” and “goes home alone”. Then the beginnings come back.",
+ "made": "There is one take of the lost song, sung by a computer voice, and you hear only its echoes. The chords fit a sad song and a happy one equally well, and the bass decides which it is.",
+ "tested": "One absurd rule and nothing else: the record is gone and only its echoes are left.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "twin": {
+  "slug": "save-me-the-walk-home",
+  "title": "Save Me the Walk Home (Version)",
+  "label": "Same prompt"
+ },
+ "line": "Their last word comes back as an echo. The echo gets slower and lower, and the next song comes in on its beat.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 0.28,
+    "end": 2.24,
+    "who": "her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 6.68,
+    "end": 8.64,
+    "who": "her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 41.64,
+    "end": 44.04,
+    "who": "her",
+    "text": "it's over",
+    "en": ""
+   },
+   {
+    "t": 46.59,
+    "end": 50.29,
+    "who": "her",
+    "text": "the music's gone",
+    "en": ""
+   },
+   {
+    "t": 54.45,
+    "end": 56.84,
+    "who": "her",
+    "text": "a stranger",
+    "en": ""
+   },
+   {
+    "t": 59.99,
+    "end": 63.33,
+    "who": "her",
+    "text": "goes home alone",
+    "en": ""
+   },
+   {
+    "t": 67.24,
+    "end": 69.64,
+    "who": "her",
+    "text": "it's over",
+    "en": ""
+   },
+   {
+    "t": 72.19,
+    "end": 75.89,
+    "who": "her",
+    "text": "the music's gone",
+    "en": ""
+   },
+   {
+    "t": 80.05,
+    "end": 82.44,
+    "who": "her",
+    "text": "a stranger",
+    "en": ""
+   },
+   {
+    "t": 85.59,
+    "end": 88.93,
+    "who": "her",
+    "text": "goes home alone",
+    "en": ""
+   },
+   {
+    "t": 93.08,
+    "end": 95.33,
+    "who": "her",
+    "text": "alone",
+    "en": ""
+   },
+   {
+    "t": 98.77,
+    "end": 101.73,
+    "who": "her",
+    "text": "home alone",
+    "en": ""
+   },
+   {
+    "t": 104.8,
+    "end": 108.13,
+    "who": "her",
+    "text": "goes home alone",
+    "en": ""
+   },
+   {
+    "t": 109.09,
+    "end": 114.53,
+    "who": "her",
+    "text": "Nobody goes home alone",
+    "en": ""
+   },
+   {
+    "t": 115.58,
+    "end": 120.84,
+    "who": "her",
+    "text": "Don't tell me it's over",
+    "en": ""
+   },
+   {
+    "t": 121.56,
+    "end": 127.09,
+    "who": "her",
+    "text": "Who says the music's gone",
+    "en": ""
+   },
+   {
+    "t": 127.94,
+    "end": 133.64,
+    "who": "her",
+    "text": "You're never a stranger",
+    "en": ""
+   },
+   {
+    "t": 134.77,
+    "end": 140.13,
+    "who": "her",
+    "text": "Nobody goes home alone",
+    "en": ""
+   },
+   {
+    "t": 141.18,
+    "end": 146.44,
+    "who": "her",
+    "text": "Don't tell me it's over",
+    "en": ""
+   },
+   {
+    "t": 147.05,
+    "end": 152.69,
+    "who": "her",
+    "text": "Who says the music's gone",
+    "en": ""
+   },
+   {
+    "t": 153.54,
+    "end": 159.24,
+    "who": "her",
+    "text": "You're never a stranger",
+    "en": ""
+   },
+   {
+    "t": 160.28,
+    "end": 165.73,
+    "who": "her",
+    "text": "Nobody goes home alone",
+    "en": ""
+   },
+   {
+    "t": 166.81,
+    "end": 168.56,
+    "who": "her",
+    "text": "Don't tell me",
+    "en": ""
+   },
+   {
+    "t": 169.61,
+    "end": 172.09,
+    "who": "everybody",
+    "text": "it's over",
+    "en": ""
+   },
+   {
+    "t": 172.76,
+    "end": 174.21,
+    "who": "her",
+    "text": "Who says",
+    "en": ""
+   },
+   {
+    "t": 174.64,
+    "end": 178.34,
+    "who": "everybody",
+    "text": "the music's gone",
+    "en": ""
+   },
+   {
+    "t": 179.14,
+    "end": 181.24,
+    "who": "her",
+    "text": "You're never",
+    "en": ""
+   },
+   {
+    "t": 185.89,
+    "end": 187.84,
+    "who": "her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 194.42,
+    "end": 197.78,
+    "who": "everybody",
+    "text": "goes home alone",
+    "en": ""
+   },
+   {
+    "t": 198.68,
+    "end": 200.64,
+    "who": "her",
+    "text": "Nobody",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A derelict turquoise dance hall with a worn red floor. In its water couples dance upside down under burning bulbs, and lamp letters spell the song's lines. At the end wet footprints lead out of the door.",
+  "made": "Hall, dancers and trombonist are generated pictures and silent films. The water, its rings and light, the lamp letters, the drops and the footprints are drawn by code from the song's own notes.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "The font Pacifico, the letters the lamps are bent into",
+   "by": "The Pacifico Project Authors",
+   "url": "https://github.com/googlefonts/Pacifico"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Vocal: CHiAKi (DiffSinger), voicebank v1.8.3",
+   "from": "huggingface.co/chiakic/chiaki-diffsinger"
+  },
+  {
+   "what": "bass, drums, guitar, upright piano, trombone, trumpet, tenor saxophone recordings",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "A dub reggae song. The record it is a version of was lost years ago, and all that is left are its echoes, still going around the empty dance hall.\n\nBy the end I should be able to sing the song that isn't there."
+}

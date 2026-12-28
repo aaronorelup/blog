@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101220">
+<title>None of Us Heard It · Aaron Orelup</title>
+<!-- data-quiet is written by scripts/music/none-of-us-heard-it.mjs: the address of every song. -->
+<script src="/joy/carry-on.js" data-song="/media/music/none-of-us-heard-it.mp3" data-quiet="#the-funeral-of-the-television #ill-be-up-a-while #not-in-the-way #come-out-i-give-up #just-got-here #coat-on #press-one #something-borrowed #wheres-the-moon #goes-home-alone #the-second-orchestra #still-early #fugue-for-self-checkout #say-that-again #where-the-hat-was #south-is-behind-you #half-of-whats-left #come-up-its-open #seven-flights #the-parrot-will-now-be-heard #keep-knocking #wrong-on-purpose #coffee-for-two #save-me-the-walk-home #this-time #this-one #the-bridge-at-half-step #small-towels #to-chegando #ten-minutes-fast #blink-twice #almost-home #out-by-six #no-rush"></script>
+<meta name="description" content="A DJ set of thirty-four songs, made in about five hours by AI agents that never heard them. Every song has its own scene, its whole recording, its words and the prompt it grew from.">
+<link rel="canonical" href="https://aaronorelup.com/labs/none-of-us-heard-it/">
+<meta property="og:title" content="None of Us Heard It">
+<meta property="og:type" content="music.album">
+<meta property="og:description" content="A DJ set of thirty-four songs, made in about five hours by AI agents that never heard them.">
+<meta property="og:url" content="https://aaronorelup.com/labs/none-of-us-heard-it/">
+<meta property="og:image" content="https://aaronorelup.com/labs/none-of-us-heard-it/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thirty-four pictures side by side, one for each song of the set.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.webp">
+<link rel="stylesheet" href="./page.css">
+<link rel="modulepreload" href="./set.js">
+<link rel="modulepreload" href="./scenes.js">
+<script type="module" src="./page.js"></script>
+</head>
+<body class="opening">
+<div id="stage" aria-hidden="true"></div>
+
+<a id="music" href="/music/#none-of-us-heard-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>Music</a>
+
+<main id="front" aria-labelledby="name-of-it">
+  <h1 id="name-of-it">None of Us Heard It</h1>
+  <p id="lines">Thirty-four songs, made by AI agents in about five hours. Each grew from one written prompt. Claude Opus 5.6 made 32, at its second highest effort (xhigh). GPT-6.3 Astra made two. All are here, the bad ones too.<span id="pictures"> Then each agent made the scene for its own song.</span></p>
+  <div id="ways"></div>
+  <noscript><p>The set plays with JavaScript. Without it, here is the <a href="/media/music/none-of-us-heard-it.mp3">recording</a>.</p></noscript>
+</main>
+
+<aside id="panel" hidden aria-labelledby="heading" tabindex="-1">
+  <div id="paper">
+    <header id="head">
+      <div id="top"><h2 id="heading" tabindex="-1"></h2><button id="close" class="pill">Close</button></div>
+      <p id="kind"><span></span><button id="copy" class="link">Copy link</button></p>
+      <div id="row"></div>
+      <div id="own" hidden>
+        <div class="track" id="owntrack"><div class="parts" id="heard"></div><i class="fill"></i><input type="range" min="0" step="any" value="0" aria-label="Place in the song"></div>
+        <span id="ownclock" class="clock"></span>
+        <p id="legend"><i></i>Heard in the set</p>
+      </div>
+    </header>
+    <div id="text"></div>
+  </div>
+</aside>
+
+<section id="bar" aria-label="Player">
+  <div id="keys">
+    <button id="previous" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button>
+    <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 5H19v14h-2.500zM5 5v14l10.500-7z"/></svg></button>
+  </div>
+  <div id="now"><div id="name"><b id="title"></b> <span id="genre"></span></div><span id="about"></span><span id="trouble" role="status"></span></div>
+  <div id="inside"><button id="read" class="pill">Read about it</button><button id="whole" class="pill main">Play the whole song</button></div>
+  <div class="track" id="strip"><div class="parts" id="parts"></div><i class="fill"></i><input type="range" min="0" step="any" value="0" aria-label="Place in the set"><span id="tip" hidden></span></div>
+  <span id="clock" class="clock"></span>
+  <div id="more"><button id="all" class="pill">All songs</button><button id="what" class="pill">What is this?</button></div>
+</section>
+
+<audio id="set" preload="none" src="/media/music/none-of-us-heard-it.mp3"></audio>
+</body>
+</html>

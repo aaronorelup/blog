@@ -1,0 +1,23 @@
+{
+ "nn": "24",
+ "about": "A washing machine at 4 a.m. loses your socks one by one, in time with the music.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "An instrumental. The only writing is the machine's display, counting down from 5:00."
+ },
+ "picture": {
+  "shows": "The round window of a washing machine at night, one turn a bar. Shirts, socks, a hat and a red blanket tumble. Things go missing, foam fills the glass, and at the end somebody asleep opposite is wearing the hat.",
+  "made": "Drawn live in 3D in the browser. How the cloth falls was calculated beforehand, one loop a piece; fabrics, steel, bubbles and the sleeper are generated pictures.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 25.0,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "credits": []
+}

@@ -1,0 +1,543 @@
+{
+ "unique": "Two children bury a television behind the garage. The neighbour brings a cake, because she has the wrong idea about who died. Then their father comes home and sees the hole.",
+ "made": "A trumpet gives the nine-year-old's speech, and a toy synthesizer is the seven-year-old who interrupts. The singer, a computer voice, did many takes, and some of her own ideas stayed. The crowd grows from two voices to twenty-six.",
+ "tested": "Every word was written first, about one summer day, so that the music only has to carry the story.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "A hand slows the record down on the word \"late\", and under the fast song there is the slow one it was made from. Then the disco takes over.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 1.99,
+    "end": 4.97,
+    "who": "her",
+    "text": "Ladies and gentlemen, thank you for coming",
+    "en": ""
+   },
+   {
+    "t": 5.75,
+    "end": 9.21,
+    "who": "her",
+    "text": "We're sorry to say the television's dead",
+    "en": ""
+   },
+   {
+    "t": 9.49,
+    "end": 12.73,
+    "who": "her",
+    "text": "It went pop on Sunday with the bases loaded",
+    "en": ""
+   },
+   {
+    "t": 13.7,
+    "end": 16.96,
+    "who": "her",
+    "text": "And Lou pulled a sheet up over its head",
+    "en": ""
+   },
+   {
+    "t": 25.47,
+    "end": 28.96,
+    "who": "her",
+    "text": "So it's me with the bad shovel, Lou with a spoon",
+    "en": ""
+   },
+   {
+    "t": 29.72,
+    "end": 32.96,
+    "who": "her",
+    "text": "Behind the garage, and we're up to Lou's knees",
+    "en": ""
+   },
+   {
+    "t": 33.53,
+    "end": 36.96,
+    "who": "her",
+    "text": "It's a big television. It's a nine-sandwich hole",
+    "en": ""
+   },
+   {
+    "t": 37.54,
+    "end": 41.2,
+    "who": "her",
+    "text": "And the good shovel's locked up, and Dad's got the keys",
+    "en": ""
+   },
+   {
+    "t": 41.68,
+    "end": 43.46,
+    "who": "her",
+    "text": "I've written a speech",
+    "en": ""
+   },
+   {
+    "t": 43.72,
+    "end": 45.46,
+    "who": "Lou",
+    "text": "I got the remote!",
+    "en": ""
+   },
+   {
+    "t": 45.74,
+    "end": 47.23,
+    "who": "her",
+    "text": "It's three pages long",
+    "en": ""
+   },
+   {
+    "t": 47.21,
+    "end": 48.96,
+    "who": "Lou",
+    "text": "I got the remote!",
+    "en": ""
+   },
+   {
+    "t": 49.93,
+    "end": 53.95,
+    "who": "her",
+    "text": "Let it down slow on the extension cord",
+    "en": ""
+   },
+   {
+    "t": 53.94,
+    "end": 57.71,
+    "who": "her",
+    "text": "Wait. The antenna's still sticking out",
+    "en": ""
+   },
+   {
+    "t": 57.99,
+    "end": 59.7,
+    "who": "her",
+    "text": "Big as a bath?",
+    "en": ""
+   },
+   {
+    "t": 60,
+    "end": 61.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 62,
+    "end": 63.7,
+    "who": "her",
+    "text": "Big as a boat?",
+    "en": ""
+   },
+   {
+    "t": 63.99,
+    "end": 65.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 65.88,
+    "end": 69.7,
+    "who": "her",
+    "text": "Arms out, arms out, all the way out",
+    "en": ""
+   },
+   {
+    "t": 69.97,
+    "end": 73.94,
+    "who": "her",
+    "text": "Oh, oh, bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 73.25,
+    "end": 76.45,
+    "who": "her",
+    "text": "Here's Mrs. Bell from next door with a cake",
+    "en": ""
+   },
+   {
+    "t": 77.68,
+    "end": 80.96,
+    "who": "her",
+    "text": "It's lemon. She's brought the good plates and the forks",
+    "en": ""
+   },
+   {
+    "t": 81.72,
+    "end": 84.96,
+    "who": "her",
+    "text": "It says GOODBYE RAY in blue icing on top",
+    "en": ""
+   },
+   {
+    "t": 85.98,
+    "end": 89.21,
+    "who": "her",
+    "text": "Ray is our dad. He's at work",
+    "en": ""
+   },
+   {
+    "t": 89.74,
+    "end": 92.96,
+    "who": "her",
+    "text": "I stand on a bucket and read from page one",
+    "en": ""
+   },
+   {
+    "t": 93.53,
+    "end": 96.96,
+    "who": "her",
+    "text": "You were warm, you were loud, and the cat liked you too",
+    "en": ""
+   },
+   {
+    "t": 97.43,
+    "end": 100.96,
+    "who": "her",
+    "text": "Mrs. Bell says, that's him. Oh, that's him to a T",
+    "en": ""
+   },
+   {
+    "t": 101.52,
+    "end": 104.47,
+    "who": "her",
+    "text": "And the piece that says RAY goes to Lou",
+    "en": ""
+   },
+   {
+    "t": 105.75,
+    "end": 107.23,
+    "who": "her",
+    "text": "I'm still on page one",
+    "en": ""
+   },
+   {
+    "t": 107.21,
+    "end": 108.96,
+    "who": "Lou",
+    "text": "I got the remote!",
+    "en": ""
+   },
+   {
+    "t": 109.94,
+    "end": 113.71,
+    "who": "her",
+    "text": "Wait. The antenna's still sticking out",
+    "en": ""
+   },
+   {
+    "t": 113.99,
+    "end": 115.7,
+    "who": "her",
+    "text": "Big as a bath?",
+    "en": ""
+   },
+   {
+    "t": 116,
+    "end": 117.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 118,
+    "end": 119.7,
+    "who": "her",
+    "text": "Big as a boat?",
+    "en": ""
+   },
+   {
+    "t": 119.99,
+    "end": 121.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 121.99,
+    "end": 125.7,
+    "who": "her",
+    "text": "Plates down, arms out, all the way out",
+    "en": ""
+   },
+   {
+    "t": 125.97,
+    "end": 129.94,
+    "who": "her",
+    "text": "Oh, oh, bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 137.71,
+    "end": 140.96,
+    "who": "her",
+    "text": "Here's Dad, home from work. Mrs. Bell drops her fork",
+    "en": ""
+   },
+   {
+    "t": 141.79,
+    "end": 145.46,
+    "who": "her",
+    "text": "He looks at the hole. He looks at the cake",
+    "en": ""
+   },
+   {
+    "t": 146.07,
+    "end": 148.45,
+    "who": "her",
+    "text": "All it says now is GOODBYE",
+    "en": ""
+   },
+   {
+    "t": 149.53,
+    "end": 152.18,
+    "who": "her",
+    "text": "And he takes off his hat",
+    "en": ""
+   },
+   {
+    "t": 153.74,
+    "end": 156.71,
+    "who": "her",
+    "text": "He goes in the garage. We can hear the keys",
+    "en": ""
+   },
+   {
+    "t": 157.5,
+    "end": 160.21,
+    "who": "her",
+    "text": "He comes out with the good shovel",
+    "en": ""
+   },
+   {
+    "t": 161.71,
+    "end": 163.23,
+    "who": "her",
+    "text": "He looks at the hole",
+    "en": ""
+   },
+   {
+    "t": 163.4,
+    "end": 165.46,
+    "who": "her",
+    "text": "He says, bigger than that",
+    "en": ""
+   },
+   {
+    "t": 165.99,
+    "end": 167.7,
+    "who": "her",
+    "text": "Big as a bath?",
+    "en": ""
+   },
+   {
+    "t": 168,
+    "end": 169.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 170,
+    "end": 171.7,
+    "who": "her",
+    "text": "Big as a boat?",
+    "en": ""
+   },
+   {
+    "t": 171.99,
+    "end": 173.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 173.99,
+    "end": 177.7,
+    "who": "her",
+    "text": "Hats off, arms out, all the way out",
+    "en": ""
+   },
+   {
+    "t": 177.99,
+    "end": 181.94,
+    "who": "her",
+    "text": "Oh, oh, bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 182.01,
+    "end": 183.48,
+    "who": "her",
+    "text": "Here come the Kellys",
+    "en": ""
+   },
+   {
+    "t": 184,
+    "end": 185.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 186.01,
+    "end": 187.7,
+    "who": "her",
+    "text": "Here comes the bus",
+    "en": ""
+   },
+   {
+    "t": 188,
+    "end": 189.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 189.96,
+    "end": 191.7,
+    "who": "her",
+    "text": "Big as the yard",
+    "en": ""
+   },
+   {
+    "t": 192,
+    "end": 193.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 193.97,
+    "end": 195.7,
+    "who": "her",
+    "text": "Big as the street",
+    "en": ""
+   },
+   {
+    "t": 196,
+    "end": 197.7,
+    "who": "her",
+    "text": "Bigger than that!",
+    "en": ""
+   },
+   {
+    "t": 197.93,
+    "end": 201.7,
+    "who": "her",
+    "text": "Hands on hands on hands on the cord",
+    "en": ""
+   },
+   {
+    "t": 201.99,
+    "end": 208.65,
+    "who": "her",
+    "text": "Down, down, all the way down",
+    "en": ""
+   },
+   {
+    "t": 209.99,
+    "end": 212.96,
+    "who": "her",
+    "text": "Dad says that'll do, and he puts on his hat",
+    "en": ""
+   },
+   {
+    "t": 213.48,
+    "end": 216.96,
+    "who": "her",
+    "text": "Mrs. Bell gets her plates and the Kellys their chairs",
+    "en": ""
+   },
+   {
+    "t": 217.68,
+    "end": 220.96,
+    "who": "her",
+    "text": "The bus pulls away with the last of the cake",
+    "en": ""
+   },
+   {
+    "t": 221.49,
+    "end": 225.2,
+    "who": "her",
+    "text": "Lou stays with the spoon and pats the grass flat",
+    "en": ""
+   },
+   {
+    "t": 225.5,
+    "end": 228.69,
+    "who": "her",
+    "text": "The antenna's still sticking out",
+    "en": ""
+   },
+   {
+    "t": 229.49,
+    "end": 233.2,
+    "who": "her",
+    "text": "Lou says, leave it up. There might be a game",
+    "en": ""
+   },
+   {
+    "t": 233.73,
+    "end": 235.66,
+    "who": "her",
+    "text": "You sleep",
+    "en": ""
+   },
+   {
+    "t": 236.3,
+    "end": 237.96,
+    "who": "her",
+    "text": "I've got the remote",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "You are the television, lying in a hole in the garden and looking up. Two children, a neighbour, their father and then a whole street lean over the edge. A finger writes the words in the dust on the glass.",
+  "made": "Photographs made by an image model, cut out and placed around a hole in 3D. Every movement follows a note of the song. The handwriting is a small alphabet drawn for this scene.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "The lead singer and the child's shouted line",
+   "from": "ElevenLabs music model (music_v2), performing this song's own words and tune from guides made for it"
+  },
+  {
+   "what": "The crowd: twenty-six speaking voices, laid on the notes here",
+   "from": "Kokoro text-to-speech, open voices"
+  },
+  {
+   "what": "Drums and percussion",
+   "from": "Karoryfer Big Rusty Drums and Swirly Drums, Versilian Studios VCSL and Virtuosity Drums"
+  },
+  {
+   "what": "Electric bass",
+   "from": "Project16 Rickenbacker 4001, and Growlybass, Swagbass and Meatbass by Karoryfer"
+  },
+  {
+   "what": "Electric guitars",
+   "from": "FreePats electric guitar (Stratocaster type) and Damien's Funky Guitar muted notes"
+  },
+  {
+   "what": "Electric pianos",
+   "from": "jRhodes3d by Jeff Learman and the CP80 from E-Pianos by Greg Sullivan"
+  },
+  {
+   "what": "Strings",
+   "from": "Sonatina Symphonic Orchestra by Mattias Westlund and Versilian Studios chamber strings"
+  },
+  {
+   "what": "Trumpet and brass",
+   "from": "Versilian Studios VSCO 2 and VCSL, saxophones by Weresax"
+  },
+  {
+   "what": "Choir pad behind the street",
+   "from": "VocalSet recordings of single singers"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "The Funeral of the Television\n\nWrite the words first, all of them, before a single note. The music's only job is to carry them.\n\nWhat happened: it is August and two kids, nine and seven, have decided that the broken television deserves a funeral. They dig the hole behind the garage. It takes all day because it is a big television. The neighbor comes with a cake because she misunderstood who had died. The older one gives a speech. The younger one has brought the remote. Their father comes home from work, looks at the hole, looks at the cake, takes off his hat, and goes to get the good shovel.\n\nIt is the best day of that summer and at least one of them knows it.\n\nSo the words come first:\n- Two verses, a pre-chorus, a chorus and a short bridge. Real things in every line: the cake, the hat, the antenna, the extension cord. No line about memories, childhood or time. We will get there by ourselves.\n- The chorus has to work as something forty people shout at a wedding while knowing nothing about any television. Short words, open vowels, one phrase that comes back.\n- The remote gets the last line.\n- Read it all out loud. Every line where you have to push a word to fit, rewrite.\n\nThen make it nu disco. The feeling I want is in Rhodz and Besnine's \"Kids\": sunny, a little bit out of breath, moving the whole time. Yours needs its own tune. A live-sounding disco bass that walks and pops, clean guitar scratching on the offbeats, strings that answer the singer, a real-feeling kit with an open hat you can lean on, a filter that opens like a curtain. Between 112 and 120 BPM. Give the chords somewhere to go: a major key with one borrowed minor chord, saved for the father and his hat.\n\nCall and response. The two kids are in the band: one instrument is the nine-year-old and gives speeches, another is the seven-year-old and interrupts.\n\nThe singer comes from ElevenLabs, up to 10,000 credits. One adult voice with a smile in it, solo and dry. Ask for the chorus several times and keep the take that sounds like it is telling you a secret at a party. Follow the singer's timing where it is better than yours.\n\nThe last chorus should feel like the whole street has turned up. Then everybody goes home and one person stays to pat down the grass.\n\nThree to four minutes."
+}

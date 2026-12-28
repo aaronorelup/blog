@@ -114,6 +114,9 @@
 .mu-set .room:has(.many) { --parts:108px; }
 .mu .parts.many { display:grid; grid-template-columns:repeat(var(--half),minmax(0,1fr)); grid-auto-rows:54px; height:108px; }
 .many li { min-width:0; }
+.mu-set .room:has(.crowd) { --parts:162px; }
+.mu .parts.crowd { height:162px; }          /* and more than twenty-four take three */
+@media (max-width:1400px) { .crowd .part { padding:0 4px 0 8px; gap:6px; font-size:12px; } .mu .crowd .part b { font-size:12px; } }
 .part {
   position:relative; display:flex; align-items:center; gap:9px; height:100%; padding:0 8px 0 12px; overflow:hidden;
   font-size:13px; line-height:1.2; font-weight:600; border-right:1px solid #35324a; transition:background .18s;

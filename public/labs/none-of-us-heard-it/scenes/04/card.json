@@ -1,0 +1,60 @@
+{
+ "nn": "04",
+ "about": "A guard beatboxes for camera six, alone. His giant shadows answer, a bar late",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "An empty shopping centre at night, seen by a camera. A guard in a dry fountain sings up at us. On the walls his giant shadows do what he did seconds ago. Shop signs light up with his words.",
+  "made": "Painted hall and painted guard, drawn by the browser with light, shadows, signs, coins and dust in code. Every movement follows a list of the song's own sounds.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 187.2,
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ "credits": [
+  {
+   "what": "Font Caprasimo",
+   "by": "The DocRepair Project, Phaedra Charles, Flavia Zimbardi",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/docrepair-fonts/caprasimo-fonts"
+  },
+  {
+   "what": "Font Righteous",
+   "by": "Astigmatic",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Archivo Black",
+   "by": "Hector Gatti, Omnibus-Type",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/Omnibus-Type/ArchivoBlack"
+  },
+  {
+   "what": "Font Abril Fatface",
+   "by": "TypeTogether, Veronika Burian, José Scaglione",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Oleo Script",
+   "by": "Soytutype",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Share Tech Mono",
+   "by": "Ralph du Carrois",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://scripts.sil.org/OFL"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "nn": "12",
+ "about": "A pinned dust sheet learns to fly, and lands in the shape of a ladder.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A painter's dust sheet lies on dark floorboards, held by four dents. The sung words are white paint on it. At \"done\" it rises into a morning sky, then falls over a ladder whose rungs show through.",
+  "made": "Cloth computed beforehand from the song's notes, drawn live in 3D; words from a hand-drawn brush alphabet in code; canvas, boards, wall and sky are generated pictures.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 93.4,
+  "focus": [
+   0.5,
+   0.42
+  ]
+ },
+ "credits": []
+}

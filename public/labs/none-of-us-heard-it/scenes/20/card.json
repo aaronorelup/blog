@@ -1,0 +1,23 @@
+{
+ "nn": "20",
+ "about": "A Balinese gamelan comes closer to a pond, trying to win over its frogs.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "No words: a gamelan and frogs, two orchestras that answer each other."
+ },
+ "picture": {
+  "shows": "Night, seen by a frog, for whom only moving things exist. Frogs with swelling throats, and lamplit players who vanish whenever they stop. At the end the whole orchestra kneels silently at the water, looking at you.",
+  "made": "Ink paintings ordered from an image model in the manner of 1930s Batuan drawings, cut out and moved in three.js by every single note of the song.",
+  "by": "Claude Opus 5.6",
+  "flashes": 3
+ },
+ "still": {
+  "t": 163.7,
+  "focus": [
+   0.5,
+   0.4
+  ]
+ },
+ "credits": []
+}

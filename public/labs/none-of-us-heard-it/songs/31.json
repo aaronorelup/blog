@@ -1,0 +1,188 @@
+{
+ "unique": "“I told a story,” she sings. The horns think she said something else, and later the whole room shouts what they heard. You walk in and out through a door.",
+ "from": "Built from a soul song by Suno, the AI music maker.",
+ "made": "First the agent listed fourteen places where the original did the easiest thing. The new band answers every one. All that's left of the original is under eight seconds of its singer, including one wrong note.",
+ "tested": "Taking a finished song by an AI music maker, finding what is lazy in it and repairing that note by note.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6. Suno made the song it started from.",
+ "line": "A second band walks in under the last verse, one player at a time.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 87.6,
+    "end": 89.59,
+    "who": "her",
+    "text": "I told a story",
+    "en": ""
+   },
+   {
+    "t": 102.14,
+    "end": 103.55,
+    "who": "her",
+    "text": "Lost the middle",
+    "en": ""
+   },
+   {
+    "t": 171.43,
+    "end": 172.38,
+    "who": "at the bar",
+    "text": "What did she say?",
+    "en": ""
+   },
+   {
+    "t": 173.04,
+    "end": 174.85,
+    "who": "the room",
+    "text": "She sold a lorry!",
+    "en": ""
+   },
+   {
+    "t": 176.28,
+    "end": 176.96,
+    "who": "at the bar",
+    "text": "What lorry?",
+    "en": ""
+   },
+   {
+    "t": 177.86,
+    "end": 179.5,
+    "who": "the room",
+    "text": "Got a fiddle!",
+    "en": ""
+   },
+   {
+    "t": 179.76,
+    "end": 181.4,
+    "who": "her",
+    "text": "You filled it in",
+    "en": ""
+   },
+   {
+    "t": 182.14,
+    "end": 184.01,
+    "who": "the room",
+    "text": "We spilled the gin!",
+    "en": ""
+   },
+   {
+    "t": 188.37,
+    "end": 191.15,
+    "who": "her",
+    "text": "Then got it wrong on purpose",
+    "en": ""
+   },
+   {
+    "t": 191.4,
+    "end": 193.2,
+    "who": "the room",
+    "text": "She sold a lorry!",
+    "en": ""
+   },
+   {
+    "t": 196.19,
+    "end": 197.81,
+    "who": "the room",
+    "text": "Got a fiddle!",
+    "en": ""
+   },
+   {
+    "t": 200.51,
+    "end": 202.28,
+    "who": "the room",
+    "text": "We spilled the gin!",
+    "en": ""
+   },
+   {
+    "t": 204.86,
+    "end": 207.17,
+    "who": "the room",
+    "text": "Got it WRONG on PURpose!",
+    "en": ""
+   },
+   {
+    "t": 209.58,
+    "end": 211.36,
+    "who": "the room",
+    "text": "She sold a lorry!",
+    "en": ""
+   },
+   {
+    "t": 214.32,
+    "end": 215.93,
+    "who": "the room",
+    "text": "Got a fiddle!",
+    "en": ""
+   },
+   {
+    "t": 218.52,
+    "end": 220.37,
+    "who": "the room",
+    "text": "We spilled the gin!",
+    "en": ""
+   },
+   {
+    "t": 222.93,
+    "end": 225.22,
+    "who": "the room",
+    "text": "Got it WRONG on PURpose!",
+    "en": ""
+   },
+   {
+    "t": 227.42,
+    "end": 229.7,
+    "who": "the room",
+    "text": "Got it WRONG on PURpose!",
+    "en": ""
+   },
+   {
+    "t": 231.91,
+    "end": 234.18,
+    "who": "the room",
+    "text": "Got it WRONG on PURpose!",
+    "en": ""
+   },
+   {
+    "t": 245.54,
+    "end": 247.31,
+    "who": "the room",
+    "text": "She sold a lorry!",
+    "en": ""
+   },
+   {
+    "t": 250.26,
+    "end": 251.87,
+    "who": "the room",
+    "text": "Got a fiddle!",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Hundreds of dancers seen from above, a big band in white on red boards. Holes open when the bass stops. The dancers spell the words, become a lorry, a fiddle, a gin bottle, and end up in the singer's blue.",
+  "made": "Twelve painted dancers, cut out and recoloured in code, placed three and a half thousand times. Every step, hand, key and hole follows the notes of the song.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "7.76 seconds of the original's singer, four cuts",
+   "from": "“A Nice Day with Somebody Nice”, made by Suno, taken apart with Demucs"
+  },
+  {
+   "what": "spoken lines of the crowd and the two people at the bar",
+   "from": "Kokoro 82M speech model"
+  },
+  {
+   "what": "recorded singers behind the crowd",
+   "from": "VocalSet"
+  },
+  {
+   "what": "saxophone recordings",
+   "from": "MTG SoloSax, and Weresax by Karoryfer"
+  }
+ ],
+ "beside": "Beside it lay the soul song it talks about.",
+ "prompt": "Better Than Fine\n\n`from/suno-song.mp3` was made by a machine that writes a complete song in under a minute. It was asked for the most agreeable soul song in the world, and it delivered. There is nothing wrong with it. That's what is wrong with it.\n\nThis is for people who spend all day online arguing about whether AI can make music. Give them something they can't use as an example for either side.\n\nFirst, be a mechanic. Separate it into parts as well as you can with free tools, transcribe the tune, the chords, the form and the words, and write a diagnosis: every place where it did what came easiest. The bar where nothing happens because it is time for nothing to happen. The rhyme you could see from across the street. The drummer who never listens to the singer. Number them. Be exact and be funny.\n\nThen rebuild it as Afrobeat, long and stubborn, in the tradition that runs from Lagos: two guitars that never play the same thing, a bass line with a hole in it that you could fall into, drums that talk all the way through and hardly ever crash, a horn section that enters late and means it, an electric piano that argues. Find your tempo between 100 and 118. Read about how those bands stack their parts before you write yours.\n\nRules for the rebuild\n- At most eight seconds of the machine's own audio may survive, anywhere, in as many pieces as you like. Everything else is played by you.\n- Every numbered fault from your diagnosis has to be answered by something you can point to.\n- Keep the one thing in it that is truly good. There is one. Finding it is the hardest part of this job.\n- Its singer becomes a call. Your horns are the response, and they don't agree with her.\n- Let the groove stand for a full minute before anything like a verse arrives.\n\nHand in the diagnosis with the song.\n\nAbout four minutes, and it should feel like you walked in on something that started before you came and will go on after you leave."
+}

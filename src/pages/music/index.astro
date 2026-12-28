@@ -19,7 +19,7 @@ import '../../styles/city.css';
 
 const number = (n) => String(n + 1).padStart(2, '0');
 const songs = [...new Set(music.films.map((f) => f.song))];
-// Floors are counted from the street, so a new set goes on top and nobody's number changes.
+// Floors are counted from the street, so a new set on top changes nobody's number.
 const top = 4 + music.sets.length;
 const wall = (name) => `--wall:${ART[name].wall}`;
 const directions = [['#sets', 'DJ sets', `${top}–5`], ['#songs', 'Singles', 4], ['#night', 'Night Shift', 3],

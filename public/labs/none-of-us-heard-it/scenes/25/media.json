@@ -1,0 +1,12 @@
+{
+ "face-lamp.webp": [0, 96],
+ "face-star.webp": [0, 161],
+ "head-back.webp": [156, 212],
+ "eyes.webp": [0, 161],
+ "sky.webp": [0, 212],
+ "rim.webp": [0, 212],
+ "lamp-on.webp": [0, 96],
+ "lamp-off.webp": [92, 212],
+ "hands.webp": [0, 212],
+ "cloud.webp": [36, 212]
+}

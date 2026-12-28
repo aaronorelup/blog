@@ -1,8 +1,11 @@
 # The music page
 
 `/music/` is one apartment building at two in the morning, cut open. Every release is a room. A new DJ set goes
-on the top floor, and floors are counted from the street, so it never changes another one's number. Moving a set does:
-the `notes` name floors, so renumber them.
+on the top floor, and floors are counted from the street, so it never changes another one's number. Putting one further
+down or moving one does: the `notes` name floors, so renumber those of every set above it. The order is Aaron's, not the
+dates': None of Us Heard It went in under The Professional Audience. The top five get the full height, the rest a lower
+ceiling, and the first set is the one the roof plays. The tea room's shelf has an order of its own
+(`public/tea-room/collections.js`).
 
 ## Add a DJ set
 
@@ -136,3 +139,16 @@ a machine that can't keep up. The still paintings are the whole page then.
 
 The player's queue is the order of `music.json` (`src/lib/music/tracks.js`), and the tea room keeps its own copy of the
 songs and sets (`docs/TEA_ROOM.md`).
+
+## None of Us Heard It
+
+Nothing of this set is written by hand but its page (`public/labs/none-of-us-heard-it/`: `index.html`, `page.css`, `page.js`,
+`scenes.js`). `scripts/music/none-of-us-heard-it.mjs` brings the songs' texts, the seconds and the 34 scenes from the set's own
+repo, and keeps this set's line in `music.json` and in the tea room in step. A scene's code goes into git, everything it loads
+to R2 (docs/MEDIA.md). `scripts/music/none-of-us-heard-it-pictures.py` makes the cover, the share picture, the icon and the
+room out of the scenes' stills. In the set's repo `python set/page/make.py [--sound]` runs both and presses the set.
+
+Where the set leaves a stretch of a song out, or somebody skips inside a song, the picture seen last stays over the scene for
+0.6 s and fades (`hold` in `scenes.js`). Steps of up to two seconds are loops of a beat or two and jump with the music. On a
+phone a song shows its scene's still, cut so that the card's `focus` lies in the middle; when the still has words the edge
+would cut off, `python set/page/phone.py NN SECOND` in the set's repo takes another second for phones only.

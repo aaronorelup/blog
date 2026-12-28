@@ -1,0 +1,23 @@
+{
+ "nn": "11",
+ "about": "Somebody hums behind the bedroom door while you fall asleep into the wallpaper",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Nobody sings words. She only hums behind the door, and in the dream six people hum along."
+ },
+ "picture": {
+  "shows": "A dark bedroom, lit only by the thin line of light under the door. An old man plays guitar, a young woman double bass. In your sleep the line becomes a road through summer wallpaper, with a cyclist in pyjamas.",
+  "made": "One mezzotint room and one block print, drawn by an image model, cut apart, relit and moved by code. The song's own notes move the light, her shadow, the strings, the road and the flowers.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 54.3,
+  "focus": [
+   0.3,
+   0.5
+  ]
+ },
+ "credits": []
+}

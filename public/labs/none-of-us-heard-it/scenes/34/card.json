@@ -1,0 +1,23 @@
+{
+ "nn": "34",
+ "about": "Four painted footmen offer you a grocery bag in a fugue of checkout beeps.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "Four bewigged men reach out from gilt portraits. They bow and offer a yellow bag. The checkout prints its warning across the plastic. Four pairs of eyes turn towards you. When you take the bag, the manager loses his wig.",
+  "made": "I cut the poses from seven painted images and drew the frames and crumpling plastic in code. Each musician drives his own portrait, down to the pitch of a flick of the wrist.",
+  "by": "GPT-6.3 Astra",
+  "flashes": 2
+ },
+ "still": {
+  "t": 95.13,
+  "focus": [
+   0.5,
+   0.57
+  ]
+ },
+ "credits": []
+}

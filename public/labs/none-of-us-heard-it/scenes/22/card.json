@@ -1,0 +1,36 @@
+{
+ "nn": "22",
+ "about": "Four self-checkouts sing a strict Baroque fugue, then dance to it",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "You lie on a supermarket floor. Its tiles fall and show a painted Baroque heaven where winged self-checkout machines sing on endless receipts, customers wait as saints in niches, and a forgotten carrier bag floats up out of the dome.",
+  "made": "A 3D dome in code. Machines, cherubs, customers, sky and wall are pictures drawn by an image model, cut out and bent like puppets by the notes of the song; the words are drawn in code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 9.6,
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ "credits": [
+  {
+   "what": "Font Cinzel (the gold inscription)",
+   "by": "Natanael Gama",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Cinzel"
+  },
+  {
+   "what": "Font VT323 (the receipts)",
+   "by": "Peter Hull",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/VT323"
+  }
+ ]
+}

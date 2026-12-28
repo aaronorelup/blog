@@ -1,0 +1,17 @@
+{
+ "canvas.webp": [0, 182.1],
+ "floor.webp": [0, 182.1],
+ "wall.webp": [0, 182.1],
+ "sky.webp": [88, 182.1],
+ "cloth-throw.webp": [0, 100],
+ "cloth-a.webp": [0, 28.2],
+ "cloth-b1.webp": [26.2, 41],
+ "cloth-b2.webp": [39, 55],
+ "cloth-c.webp": [53, 82.6],
+ "cloth-d.webp": [80.6, 91.8],
+ "cloth-e1.webp": [89.8, 101.4],
+ "cloth-e2.webp": [99.4, 111.6],
+ "cloth-f1.webp": [109.6, 124.3],
+ "cloth-f2.webp": [122.3, 136],
+ "cloth-g.webp": [134, 182.1]
+}

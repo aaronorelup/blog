@@ -3,6 +3,7 @@
   "class": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5d5443","parts":true,"sheet":1000,"made":"0fe82419"},
   "cold-room": {"ratio":1.5059,"large":1100,"small":760,"wall":"#5e5057","parts":true,"sheet":1000,"made":"af15b2e0"},
   "drawer": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#12211c","parts":true,"sheet":1400,"made":"b04b96e7"},
+  "gallery": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#2f2530","parts":true,"sheet":1400,"made":"09367264"},
   "garage": {"ratio":2.3333,"large":2000,"small":1400,"wall":"#212433","parts":true,"sheet":1400,"made":"58492304"},
   "hall": {"ratio":1.5059,"large":1100,"small":760,"wall":"#333846","parts":true,"sheet":1000,"made":"dfc813cf"},
   "hotel": {"ratio":1.5059,"large":1100,"small":760,"wall":"#462a2f","parts":true,"sheet":1000,"made":"c1522421"},

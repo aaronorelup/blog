@@ -1,0 +1,356 @@
+{
+ "unique": "It's hide-and-seek. A voice calls “come out, I give up” and the bass answers “I'm over here”. The tune starts behind a wall, and by the end it has come out.",
+ "made": "The singer was cut out of an old audiobook, syllable by syllable, and given new notes. The bass borrows the same reader's mouth. The finished song was checked against the prompt, line by line. A teacup breaks on cue.",
+ "tested": "What happens when nearly every bar is ordered in advance, down to the beat where each glitch goes?",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "She says \"you\" faster and faster until the word is a note, and the next song starts on that note.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 0,
+    "end": 4.36,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 13.09,
+    "end": 17.45,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 26.18,
+    "end": 28.64,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 30.55,
+    "end": 33.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 43.64,
+    "end": 46.09,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 47.99,
+    "end": 50.73,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 52.36,
+    "end": 54.82,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 56.71,
+    "end": 58.23,
+    "who": "girl",
+    "text": "Olly olly oxen",
+    "en": ""
+   },
+   {
+    "t": 61.08,
+    "end": 61.91,
+    "who": "girl",
+    "text": "Olly olly",
+    "en": ""
+   },
+   {
+    "t": 65.44,
+    "end": 65.86,
+    "who": "girl",
+    "text": "Olly",
+    "en": ""
+   },
+   {
+    "t": 69.82,
+    "end": 72.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 74.17,
+    "end": 77.18,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 79.3,
+    "end": 82.64,
+    "who": "girl",
+    "text": "Come out, come out, I give up",
+    "en": ""
+   },
+   {
+    "t": 82.91,
+    "end": 87.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 87.27,
+    "end": 89.73,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 90.27,
+    "end": 91.47,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 91.64,
+    "end": 94.64,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 96.76,
+    "end": 100.09,
+    "who": "girl",
+    "text": "Come out, come out, I give up",
+    "en": ""
+   },
+   {
+    "t": 100.35,
+    "end": 104.73,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 101.18,
+    "end": 102.38,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 103.09,
+    "end": 103.58,
+    "who": "hider",
+    "text": "I'm here",
+    "en": ""
+   },
+   {
+    "t": 130.91,
+    "end": 133.36,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 135.27,
+    "end": 138,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 139.64,
+    "end": 142.09,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 141.82,
+    "end": 143.32,
+    "who": "girl",
+    "text": "Olly olly oxen",
+    "en": ""
+   },
+   {
+    "t": 144,
+    "end": 144.82,
+    "who": "girl",
+    "text": "Olly olly",
+    "en": ""
+   },
+   {
+    "t": 146.17,
+    "end": 146.59,
+    "who": "girl",
+    "text": "Olly",
+    "en": ""
+   },
+   {
+    "t": 148.36,
+    "end": 150.82,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 151.36,
+    "end": 152.43,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 152.71,
+    "end": 155.73,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 157.85,
+    "end": 161.18,
+    "who": "girl",
+    "text": "Come out, come out, I give up",
+    "en": ""
+   },
+   {
+    "t": 161.44,
+    "end": 165.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 162.27,
+    "end": 163.47,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 165.82,
+    "end": 168.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 165.82,
+    "end": 168.27,
+    "who": "ox",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 168.82,
+    "end": 169.88,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 170.17,
+    "end": 173.18,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 170.18,
+    "end": 173.18,
+    "who": "ox",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 175.3,
+    "end": 178.64,
+    "who": "girl",
+    "text": "Come out, come out, it's just me",
+    "en": ""
+   },
+   {
+    "t": 175.3,
+    "end": 178.64,
+    "who": "ox",
+    "text": "Come out, come out, it's just me",
+    "en": ""
+   },
+   {
+    "t": 178.91,
+    "end": 183.27,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 178.91,
+    "end": 183.27,
+    "who": "ox",
+    "text": "Olly olly oxen free",
+    "en": ""
+   },
+   {
+    "t": 179.73,
+    "end": 180.93,
+    "who": "hider",
+    "text": "I'm over here",
+    "en": ""
+   },
+   {
+    "t": 183.27,
+    "end": 187.64,
+    "who": "girl",
+    "text": "Olly olly oxen free",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A white shop full of blue and white china. A dark red ox hides behind a curtain, a lampshade, a till, a teacup. A girl painted on a cup calls him. China paint climbs him until he is porcelain too.",
+  "made": "Pictures drawn by an image model, cut out and set on a stage in code. Every plate, cup, drawer and breath moves with one instrument of the song; all words are drawn in code.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Mansalva, the font on the plates",
+   "by": "The Mansalva Project Authors",
+   "url": "https://github.com/carolinashort/mansalva"
+  },
+  {
+   "what": "Caveat Brush, the font of the breath",
+   "by": "Google Inc.",
+   "url": "https://fontsource.org/fonts/caveat-brush"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "The voice: syllables from 'Old Mother West Wind' by Thornton W. Burgess, read by Laurie Anne Walden",
+   "from": "LibriVox, archive.org/details/old_mother_west_wind_law_librivox (chapters 1 and 2)"
+  },
+  {
+   "what": "Electric piano jRhodes3d by Jeff Learman",
+   "from": "Jeff Learman"
+  },
+  {
+   "what": "Recorded kick attack, snare, rim, hats, toms, claps and cymbals (kits 'funk' and 'house')",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "Glitch hop. This one is a specification. Follow it exactly where it is exact, and be brilliant where it leaves you room. The reference for the feeling is Stasys, \"Heart Of A Star\": heavy and bright at the same time, a beat that swaggers, a melody that means it.\n\n1. Grid\n- 110 BPM, 4/4, 88 bars, exactly 192.0 seconds of music, plus a tail of at most 4 seconds.\n- Sixteenth-note swing at 58 percent. Hats, bass and glitches all sit on the swung grid. The lead melody sits on the straight grid. The friction between the two is the groove: do not repair it.\n- Snare on 2 and 4, twelve milliseconds late, always. Kick on the grid. Hats between zero and six milliseconds early.\n\n2. Key and chords\n- F minor.\n- Main loop, one bar each: Fm9, Dbmaj7, Abmaj7 over C, then Eb7sus4 for two beats and E diminished 7 for two beats, which pulls back into F minor.\n- Drop loop, two bars each: Fm9, Bbm9, Gbmaj7, C7 sharp 9. The Gb is the lowered second and the darkest color in the piece. Give it the widest voicing.\n- Never move all voices of a chord in the same direction. Keep the top note of the pads within a fifth for the whole piece.\n\n3. Form\n| Bars | What | Rule |\n|---|---|---|\n| 1 to 8 | Intro | The last two bars of the drop melody, played very small, as if through a wall. No kick |\n| 9 to 24 | Verse A | Drums, bass, electric piano. Melody enters at bar 13, half of it, stopping on the ninth |\n| 25 to 32 | Build | Remove one element every two bars instead of adding. Bar 32 is empty except for one glitch |\n| 33 to 48 | Drop 1 | Full melody, eight bars, then the same eight bars answered by the bass |\n| 49 to 56 | Break | Electric piano alone, melody in half time, vinyl off, room on |\n| 57 to 64 | Verse B | Verse A with the bass line turned upside down |\n| 65 to 68 | Build | The same idea as before in half the time |\n| 69 to 84 | Drop 2 | Melody a third higher in its second half, new countermelody, every glitch allowed |\n| 85 to 88 | Out | The two bars of the intro, now close and clean, then stop on the E diminished chord. Do not resolve |\n\n4. Melody\n- Range: one octave plus a third. One highest note in the whole piece. It is in bar 79.\n- Eight bars built as 2 + 2 + 4. The second two bars repeat the first rhythm with a different ending. The last four contain the only leap wider than a fifth, then come down by step.\n- At least three rests of an eighth note or longer in every four bars.\n- Lead sound: two layers, one that sings and one that bites, with a slide of 40 to 70 milliseconds into any note that follows a leap up.\n\n5. Bass\n- Three sounds that take turns and never overlap: a round sub, a talking mid bass with a vowel that moves, and a metallic one that is used at most eight times.\n- The bass speaks in the holes of the melody. Measure it: in the drops, no more than 20 percent of bass attacks may fall within 60 milliseconds of a melody attack.\n\n6. Glitches: exactly here\n| Bar | Glitch |\n|---|---|\n| 12, beat 4 | The electric piano stutters in 32nds, five repeats, falling in pitch |\n| 24, beat 3 to 4 | Tape stop on everything except the reverb |\n| 32, beat 4 | One syllable of a human voice, reversed, ending exactly on the downbeat of 33 |\n| 40, last half beat | The whole mix repeats a 1/16 slice three times, left, right, center |\n| 44, beat 2 | The snare is replaced by the sound of something small breaking |\n| 56, beat 4 | Vinyl scratch made from the electric piano, not from a sample of a scratch |\n| 64, whole bar | Beat repeat that doubles its speed three times: 1/8, 1/16, 1/32, then a hole of one sixteenth |\n| 72 and 76, beat 4 | The same glitch twice, so that people learn it |\n| 80, beat 4 | They expect it a third time. Give them silence instead |\n| 84, beats 3 and 4 | Your choice. It has to be the best one |\n\n7. Mix\n- Mono below 110 Hz. Kick and sub never fight: the sub ducks for 90 milliseconds.\n- Drops between -9 and -8 LUFS short-term. Verses 4 to 6 dB under the drops.\n- The break has to be the widest moment and the quietest.\n\n8. Room to be brilliant\nThe sound design of every instrument, all drum fills, the countermelody of drop 2, the glitch in bar 84 and what breaks in bar 44.\n\nHand in a table that shows, line by line, where you followed this specification and what you measured. If you broke a line on purpose, say which one and why."
+}

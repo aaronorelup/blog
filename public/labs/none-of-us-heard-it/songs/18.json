@@ -1,0 +1,382 @@
+{
+ "unique": "The moon follows a car home. The clarinet is the moon. It copies the singer, always a little late, until the last verse, when it gets there first.",
+ "made": "Three tunes were written for the same words and scored by rules set beforehand. The agent then picked the one with the fewest points and wrote down why. A computer voice sang it, and the band followed him.",
+ "tested": "No instrument is allowed in until one of three tunes, each found in its own way, has won.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "The wedding car drives off, and a child in the back seat looks for the moon.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 4.47,
+    "end": 6.35,
+    "who": "him",
+    "text": "The moon is coming home with us",
+    "en": ""
+   },
+   {
+    "t": 8.49,
+    "end": 9.81,
+    "who": "him",
+    "text": "It hasn't got a car.",
+    "en": ""
+   },
+   {
+    "t": 10.82,
+    "end": 13.27,
+    "who": "him",
+    "text": "It hasn't got a coat, or shoes.",
+    "en": ""
+   },
+   {
+    "t": 14.38,
+    "end": 15.72,
+    "who": "him",
+    "text": "Does it know how far?",
+    "en": ""
+   },
+   {
+    "t": 18.43,
+    "end": 20.48,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 20.77,
+    "end": 22.5,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 22.93,
+    "end": 25.1,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 25.39,
+    "end": 27.12,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 27.62,
+    "end": 28.7,
+    "who": "him",
+    "text": "behind a tree",
+    "en": ""
+   },
+   {
+    "t": 29.96,
+    "end": 30.87,
+    "who": "him",
+    "text": "There!",
+    "en": ""
+   },
+   {
+    "t": 31.15,
+    "end": 34.04,
+    "who": "him",
+    "text": "coming home with me",
+    "en": ""
+   },
+   {
+    "t": 34.47,
+    "end": 35.91,
+    "who": "him",
+    "text": "The light is red.",
+    "en": ""
+   },
+   {
+    "t": 38.48,
+    "end": 39.95,
+    "who": "him",
+    "text": "And so we wait.",
+    "en": ""
+   },
+   {
+    "t": 40.89,
+    "end": 43.27,
+    "who": "him",
+    "text": "The moon is waiting too.",
+    "en": ""
+   },
+   {
+    "t": 43.8,
+    "end": 46.15,
+    "who": "him",
+    "text": "A boy looks up from the car next door.",
+    "en": ""
+   },
+   {
+    "t": 48.46,
+    "end": 51.06,
+    "who": "him",
+    "text": "Is it going home with you?",
+    "en": ""
+   },
+   {
+    "t": 53.1,
+    "end": 55.1,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 55.39,
+    "end": 57.12,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 57.71,
+    "end": 59.71,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 59.98,
+    "end": 61.73,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 62.26,
+    "end": 63.32,
+    "who": "him",
+    "text": "behind a tree",
+    "en": ""
+   },
+   {
+    "t": 66.84,
+    "end": 67.79,
+    "who": "him",
+    "text": "There!",
+    "en": ""
+   },
+   {
+    "t": 68.08,
+    "end": 70.96,
+    "who": "him",
+    "text": "coming home with me",
+    "en": ""
+   },
+   {
+    "t": 71.47,
+    "end": 72.4,
+    "who": "him",
+    "text": "We stop for gas.",
+    "en": ""
+   },
+   {
+    "t": 73.19,
+    "end": 74.42,
+    "who": "him",
+    "text": "The moon looks in",
+    "en": ""
+   },
+   {
+    "t": 75.19,
+    "end": 77.31,
+    "who": "him",
+    "text": "at the candy, row by row.",
+    "en": ""
+   },
+   {
+    "t": 78.46,
+    "end": 80.63,
+    "who": "him",
+    "text": "I think the moon wants one of those.",
+    "en": ""
+   },
+   {
+    "t": 81.81,
+    "end": 81.92,
+    "who": "him",
+    "text": "Well,",
+    "en": ""
+   },
+   {
+    "t": 82.34,
+    "end": 83.51,
+    "who": "him",
+    "text": "the moon can tell me",
+    "en": ""
+   },
+   {
+    "t": 83.84,
+    "end": 84.66,
+    "who": "him",
+    "text": "so.",
+    "en": ""
+   },
+   {
+    "t": 90,
+    "end": 92.02,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 92.31,
+    "end": 94.04,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 94.65,
+    "end": 96.64,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 96.92,
+    "end": 98.65,
+    "who": "him",
+    "text": "There's the moon!",
+    "en": ""
+   },
+   {
+    "t": 99.16,
+    "end": 101.11,
+    "who": "him",
+    "text": "behind a tree There!",
+    "en": ""
+   },
+   {
+    "t": 101.43,
+    "end": 103.41,
+    "who": "him",
+    "text": "behind a tree There!",
+    "en": ""
+   },
+   {
+    "t": 103.7,
+    "end": 107.16,
+    "who": "him",
+    "text": "behind a tree behind a tree behind a tree",
+    "en": ""
+   },
+   {
+    "t": 110.77,
+    "end": 111.64,
+    "who": "him",
+    "text": "There!",
+    "en": ""
+   },
+   {
+    "t": 111.92,
+    "end": 114.81,
+    "who": "him",
+    "text": "coming home with me",
+    "en": ""
+   },
+   {
+    "t": 117.46,
+    "end": 120,
+    "who": "him",
+    "text": "And here's our street, and here's our house,",
+    "en": ""
+   },
+   {
+    "t": 121.59,
+    "end": 123.46,
+    "who": "him",
+    "text": "the moon above the door.",
+    "en": ""
+   },
+   {
+    "t": 124.4,
+    "end": 125.63,
+    "who": "him",
+    "text": "It got here first.",
+    "en": ""
+   },
+   {
+    "t": 126.24,
+    "end": 127.5,
+    "who": "him",
+    "text": "It always does.",
+    "en": ""
+   },
+   {
+    "t": 127.91,
+    "end": 130.67,
+    "who": "him",
+    "text": "It did when I was four.",
+    "en": ""
+   },
+   {
+    "t": 131.71,
+    "end": 133.56,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 136.08,
+    "end": 138.17,
+    "who": "him",
+    "text": "Where's the moon?",
+    "en": ""
+   },
+   {
+    "t": 140.69,
+    "end": 142.99,
+    "who": "him",
+    "text": "There's the moon.",
+    "en": ""
+   },
+   {
+    "t": 143.45,
+    "end": 148.59,
+    "who": "him",
+    "text": "Home with me.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A green paper car drives home at night, a child and father inside. Moon, trees and a candy shop pass by. At home the paper slides down: the moon was a lamp above the child's bed.",
+  "made": "Pieces of torn and cut paper, made with code, are pulled past one lamp in the browser. The song's own notes move them. No film, no photographs.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Letters: a paper-cut version of the font Rubik",
+   "by": "The Rubik Project Authors",
+   "url": "https://github.com/googlefonts/rubik"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Clarinet, single notes",
+   "from": "VSCO 2 Community Edition, github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "what": "Hand claps, single claps",
+   "from": "sfzinstruments body_percussion and the Versilian Community Sample Library"
+  },
+  {
+   "what": "Nylon guitar, upright bass, and the upright piano in the notes",
+   "from": "recordings that belong to the tools every agent was given"
+  },
+  {
+   "what": "The singer",
+   "from": "ElevenLabs Music v2, following this song's own tune; the guide was made from an ElevenLabs library voice"
+  }
+ ],
+ "prompt": "A song for a four-year-old in the back seat who has just asked why the moon is following the car.\n\nIt is also for the parent in the front, who will hear it four hundred times. That is the real test.\n\nThe tune is everything here, so no instruments until it has won.\n\nRound one. Write the words: four short verses, each ending in a question or an answer, and a chorus of no more than twelve different words. The moon follows the car, waits at the red light, looks in at the gas station, and is already home when they get there. Never explain the science and never lie about it.\n\nRound two. Write three different tunes for exactly those words, each found in its own way.\n- Tune A comes from speech: have the words spoken to a sleepy child and take the notes and rhythm from that.\n- Tune B comes from play: the falling third that children sing when they call each other in from the garden, grown into a real melody.\n- Tune C comes from an old song: study three children's songs from before 1920, write down what they do with range, repeats and rests, and use only that recipe.\n\nRound three. Let them fight, on paper, with rules decided before you look. Does it fit inside one octave? Can you write it down from memory after seeing it twice? Does it have a place where a child can shout? Does the question sound like a question and the answer like an answer? Does something change the third time? Choose one winner. You may steal one good bar from a loser. Keep all three in your notes, as notation and as plain piano recordings, with one sentence on why the winner won.\n\nOnly now the band: ukulele or nylon guitar, a toy piano, a soft upright bass, hand claps, a clarinet that is the moon and always arrives a moment after everyone else. The clarinet copies the singer from a little behind and in the last verse it gets there first.\n\nThe singer comes from ElevenLabs, up to 9,000 credits. A warm adult voice that isn't performing. No children's voices, no cartoon.\n\nChange one thing in every verse so the parent stays sane. Two to three minutes."
+}

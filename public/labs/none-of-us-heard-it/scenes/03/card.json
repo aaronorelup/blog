@@ -1,0 +1,37 @@
+{
+ "nn": "03",
+ "about": "A Balkan wedding crosses the old bridge above you, until the bridge answers.",
+ "words": {
+  "kind": "unsung",
+  "lang": "en",
+  "note": "Painted on the bride's soles: her unmarried friends. Whose name is worn off first marries next.",
+  "lines": [
+   {
+    "text": "MIRA"
+   },
+   {
+    "text": "ZORA"
+   },
+   {
+    "text": "STANA"
+   },
+   {
+    "text": "VESNA"
+   }
+  ]
+ },
+ "picture": {
+  "shows": "From the river below: a plank footbridge against a painted sky. Through its cracks the soles of a dancing wedding party, names on the bride's shoes, four young swallows in a nest. At the end a small boy looks down.",
+  "made": "Oil-like pictures by an image model, cut out and moved in the browser by the song's own list of notes, drum strokes and 4,386 footsteps. Light, water and the bride's names are drawn in code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 92.3,
+  "focus": [
+   0.45,
+   0.45
+  ]
+ },
+ "credits": []
+}

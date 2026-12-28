@@ -335,7 +335,7 @@ def make(room):
         mirrored = base.copy()
         ys, xs = np.where(inner > 0)
         n, labels = cv2.connectedComponents((inner > 0).astype(np.uint8))
-        out, a = np.zeros_like(base), np.zeros((H, W), np.float32)
+        out, a, gap = np.zeros_like(base), np.zeros((H, W), np.float32), np.full((H, W), np.inf, np.float32)
         for c in range(1, n):
             ys, xs = np.where(labels == c)
             if len(ys) < 900: continue
@@ -345,8 +345,9 @@ def make(room):
             pad = [min(r, b0), min(r, H - b1), min(r, a0), min(r, W - a1)]
             big = cv2.copyMakeBorder(patch, *pad, cv2.BORDER_REFLECT_101)
             reg = np.s_[b0 - pad[0]:b1 + pad[1], a0 - pad[2]:a1 + pad[3]]
-            new = a[reg] < .5
-            out[reg] = np.where(new[..., None], big, out[reg]); a[reg] = 1
+            off = cv2.distanceTransform((labels[reg] != c).astype(np.uint8), cv2.DIST_L2, 5)
+            new = off < gap[reg]        # between two panes the nearer one goes on
+            out[reg] = np.where(new[..., None], big, out[reg]); gap[reg] = np.minimum(gap[reg], off); a[reg] = 1
             # its own panes keep their own pixels
         out = np.where(inner[..., None] > 0, base, out)
         alpha = np.minimum(alpha, 1 - soft(m.astype(np.float32) / 255, .8))

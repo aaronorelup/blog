@@ -1,0 +1,195 @@
+{
+ "unique": "A woman on a record orders coffee for one. The needle gets stuck on it and goes round and round. One groove further on, another word is waiting.",
+ "from": "Cut out of a bossa nova song that an AI model made on a home computer.",
+ "made": "The record was played on a simulated turntable, slightly off center, and sampled from there. Sixteen moments were marked and three were used. One sung word, “Stay”, became a whistle and a whole choir.",
+ "tested": "Sampling an AI model's song the way record lovers sample an old flea market find.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6. A local AI model made the record it samples.",
+ "line": "The disc stops dead. The next thing that goes round is a stuck record.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 15.17,
+    "end": 16.95,
+    "who": "her",
+    "text": "Stay a while",
+    "en": ""
+   },
+   {
+    "t": 45.37,
+    "end": 47.25,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 47.35,
+    "end": 48.69,
+    "who": "her",
+    "text": "window for two",
+    "en": ""
+   },
+   {
+    "t": 52.87,
+    "end": 54.75,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 54.85,
+    "end": 56.19,
+    "who": "her",
+    "text": "window for two",
+    "en": ""
+   },
+   {
+    "t": 105.37,
+    "end": 107.25,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 107.23,
+    "end": 109.05,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 109.03,
+    "end": 110.85,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 111.05,
+    "end": 112.87,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 112.82,
+    "end": 114.64,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 114.57,
+    "end": 116.39,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 116.34,
+    "end": 118.16,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 118.08,
+    "end": 119.91,
+    "who": "her",
+    "text": "Coffee for one a",
+    "en": ""
+   },
+   {
+    "t": 119.71,
+    "end": 121.67,
+    "who": "her",
+    "text": "Coffee for one and a",
+    "en": ""
+   },
+   {
+    "t": 122.34,
+    "end": 123.19,
+    "who": "her",
+    "text": "for one and",
+    "en": ""
+   },
+   {
+    "t": 124.34,
+    "end": 124.66,
+    "who": "her",
+    "text": "one",
+    "en": ""
+   },
+   {
+    "t": 125.11,
+    "end": 126.48,
+    "who": "her",
+    "text": "Coffee for two",
+    "en": ""
+   },
+   {
+    "t": 140.11,
+    "end": 141.48,
+    "who": "her",
+    "text": "Coffee for two",
+    "en": ""
+   },
+   {
+    "t": 151.36,
+    "end": 152.73,
+    "who": "her",
+    "text": "Coffee for two",
+    "en": ""
+   },
+   {
+    "t": 155.11,
+    "end": 156.48,
+    "who": "her",
+    "text": "Coffee for two",
+    "en": ""
+   },
+   {
+    "t": 185.11,
+    "end": 186.48,
+    "who": "her",
+    "text": "Coffee for two",
+    "en": ""
+   },
+   {
+    "t": 191.42,
+    "end": 193.2,
+    "who": "her",
+    "text": "Stay a while",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A steamed kitchen window over a dish bowl. Rubbed-in words show a woman in an orange coat at a table in the drained hotel pool. She moves closer; the window opens, the pool is full, she stands there with coffee.",
+  "made": "Oil paintings made with a picture model for this song, cut out by hand; steam, drops, words, water and light are drawn by code from the notes.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "\"Side B\", a found seven-inch single: guitar, one sung phrase and one sung line",
+   "from": "the bossa nova song that lay beside the prompt"
+  },
+  {
+   "what": "Recorded snare, cymbals, shaker and kick-drum skin",
+   "from": "Karoryfer and Versilian Studios"
+  },
+  {
+   "what": "Recorded hand claps",
+   "from": "recordings that belong to the tools every agent was given"
+  },
+  {
+   "what": "Recorded electric piano",
+   "from": "jRhodes3d by Jeff Learman"
+  }
+ ],
+ "beside": "Beside it lay the bossa nova song it talks about.",
+ "prompt": "You found a seven-inch single at a flea market, no sleeve, label half gone. Bossa nova, sung in English, one of those records that a hotel gave away. That's `from/local-song.flac`. Nobody knows who made it. (A small song model on somebody's home computer did, last night, but you never say so, and the label says only \"Side B\".)\n\nSample it the way people who love records do.\n\nListen to it with numbers first: tempo, key, the bars where the drums are nearly alone, the words that survive being cut, any chord with something strange inside it, every accident. Models like this make mistakes, a syllable that isn't a word, a chord that slides, a bar with an extra beat. To a sampler those are the gold. List at least ten finds with their times and choose three.\n\nBuild a broken beat track from those three, West London style: a kick that is never where you put your foot, a snare that comes a little late and then a little early, handclaps, a synth bass with round shoulders, chords on an electric piano that don't belong to the old record but forgive it. Somewhere between 118 and 128 BPM.\n\n- Chop, don't loop. No piece of the record may repeat more than four times without something having happened to it.\n- Pitch one voice phrase until it stops being a woman and becomes an instrument. Leave another exactly as it was.\n- Keep the crackle honest: put the song on a simulated record and play it, off center, with a little wow, before you sample it.\n- Once, let the needle jump, and build the best eight bars of the track on that jump.\n\nThree to four minutes. For people washing up after a dinner that went well."
+}

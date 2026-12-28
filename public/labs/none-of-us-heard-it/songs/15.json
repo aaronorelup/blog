@@ -1,0 +1,1184 @@
+{
+ "unique": "Last child at school, coat already on. She makes a deal: if she counts to a hundred, somebody will be there. Then she really counts. At ninety-nine she stalls.",
+ "made": "The child and the grown-ups are computer voices, bent from speech into singing. Part of the drum kit is a school cloakroom, with zips, velcro, keys and chairs. Far off in the beat, somebody is already running.",
+ "tested": "One sentence, given to two agents separately, to see how much of a song is luck.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "twin": {
+  "slug": "just-got-here",
+  "title": "Just Got Here",
+  "label": "Same prompt"
+ },
+ "line": "She counts to eight inside the dub. Then the dub is gone and she is at ninety-nine.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 2.17,
+    "end": 3.65,
+    "who": "girl",
+    "text": "If I count to a hundred,",
+    "en": ""
+   },
+   {
+    "t": 6.19,
+    "end": 6.8,
+    "who": "count",
+    "text": "one",
+    "en": ""
+   },
+   {
+    "t": 7.77,
+    "end": 8.4,
+    "who": "count",
+    "text": "two",
+    "en": ""
+   },
+   {
+    "t": 9.3,
+    "end": 10,
+    "who": "count",
+    "text": "three",
+    "en": ""
+   },
+   {
+    "t": 10.96,
+    "end": 11.6,
+    "who": "count",
+    "text": "four",
+    "en": ""
+   },
+   {
+    "t": 12.56,
+    "end": 13.2,
+    "who": "count",
+    "text": "five",
+    "en": ""
+   },
+   {
+    "t": 14.21,
+    "end": 14.8,
+    "who": "count",
+    "text": "six",
+    "en": ""
+   },
+   {
+    "t": 15.81,
+    "end": 16.6,
+    "who": "count",
+    "text": "seven",
+    "en": ""
+   },
+   {
+    "t": 17.6,
+    "end": 18,
+    "who": "count",
+    "text": "eight",
+    "en": ""
+   },
+   {
+    "t": 19.07,
+    "end": 20,
+    "who": "girl",
+    "text": "Coat on,",
+    "en": ""
+   },
+   {
+    "t": 20.17,
+    "end": 20.62,
+    "who": "count",
+    "text": "nine",
+    "en": ""
+   },
+   {
+    "t": 20.65,
+    "end": 21.6,
+    "who": "girl",
+    "text": "bag on,",
+    "en": ""
+   },
+   {
+    "t": 21.77,
+    "end": 22.22,
+    "who": "count",
+    "text": "ten",
+    "en": ""
+   },
+   {
+    "t": 22.27,
+    "end": 23.58,
+    "who": "girl",
+    "text": "shoes on the right feet.",
+    "en": ""
+   },
+   {
+    "t": 23.6,
+    "end": 23.99,
+    "who": "count",
+    "text": "eleven",
+    "en": ""
+   },
+   {
+    "t": 24.4,
+    "end": 24.62,
+    "who": "count",
+    "text": "twelve",
+    "en": ""
+   },
+   {
+    "t": 25.09,
+    "end": 26.1,
+    "who": "girl",
+    "text": "Somebody's mum.",
+    "en": ""
+   },
+   {
+    "t": 26.04,
+    "end": 26.62,
+    "who": "count",
+    "text": "thirteen",
+    "en": ""
+   },
+   {
+    "t": 26.7,
+    "end": 27.7,
+    "who": "girl",
+    "text": "Somebody's dad.",
+    "en": ""
+   },
+   {
+    "t": 27.66,
+    "end": 28.22,
+    "who": "count",
+    "text": "fourteen",
+    "en": ""
+   },
+   {
+    "t": 28.3,
+    "end": 31.2,
+    "who": "girl",
+    "text": "Somebody's gran with the car keys.",
+    "en": ""
+   },
+   {
+    "t": 29.37,
+    "end": 29.92,
+    "who": "count",
+    "text": "fifteen",
+    "en": ""
+   },
+   {
+    "t": 31.17,
+    "end": 31.72,
+    "who": "count",
+    "text": "sixteen",
+    "en": ""
+   },
+   {
+    "t": 31.7,
+    "end": 33.2,
+    "who": "girl",
+    "text": "Every time the door goes,",
+    "en": ""
+   },
+   {
+    "t": 33.07,
+    "end": 33.59,
+    "who": "count",
+    "text": "seventeen",
+    "en": ""
+   },
+   {
+    "t": 34.2,
+    "end": 34.62,
+    "who": "count",
+    "text": "eighteen",
+    "en": ""
+   },
+   {
+    "t": 35,
+    "end": 36.3,
+    "who": "girl",
+    "text": "I look up.",
+    "en": ""
+   },
+   {
+    "t": 36.25,
+    "end": 36.82,
+    "who": "count",
+    "text": "nineteen",
+    "en": ""
+   },
+   {
+    "t": 37,
+    "end": 37.42,
+    "who": "count",
+    "text": "twenty",
+    "en": ""
+   },
+   {
+    "t": 38.1,
+    "end": 39.6,
+    "who": "girl",
+    "text": "Every time the door goes,",
+    "en": ""
+   },
+   {
+    "t": 39.39,
+    "end": 39.99,
+    "who": "count",
+    "text": "twenty-one",
+    "en": ""
+   },
+   {
+    "t": 40.3,
+    "end": 41.12,
+    "who": "count",
+    "text": "twenty-two",
+    "en": ""
+   },
+   {
+    "t": 41.39,
+    "end": 42.85,
+    "who": "girl",
+    "text": "I look up!",
+    "en": ""
+   },
+   {
+    "t": 42.71,
+    "end": 43.23,
+    "who": "count",
+    "text": "twenty-three",
+    "en": ""
+   },
+   {
+    "t": 43.27,
+    "end": 44.25,
+    "who": "teacher",
+    "text": "Any minute now.",
+    "en": ""
+   },
+   {
+    "t": 43.3,
+    "end": 43.92,
+    "who": "count",
+    "text": "twenty-four",
+    "en": ""
+   },
+   {
+    "t": 44.8,
+    "end": 46.3,
+    "who": "teacher",
+    "text": "Any minute now.",
+    "en": ""
+   },
+   {
+    "t": 45.4,
+    "end": 46.4,
+    "who": "count",
+    "text": "twenty-five",
+    "en": ""
+   },
+   {
+    "t": 47.01,
+    "end": 48,
+    "who": "count",
+    "text": "twenty-six",
+    "en": ""
+   },
+   {
+    "t": 48,
+    "end": 49.5,
+    "who": "teacher",
+    "text": "Any minute now.",
+    "en": ""
+   },
+   {
+    "t": 48.61,
+    "end": 49.6,
+    "who": "count",
+    "text": "twenty-seven",
+    "en": ""
+   },
+   {
+    "t": 50.2,
+    "end": 51.2,
+    "who": "count",
+    "text": "twenty-eight",
+    "en": ""
+   },
+   {
+    "t": 51.2,
+    "end": 52.6,
+    "who": "teacher",
+    "text": "Any minute now.",
+    "en": ""
+   },
+   {
+    "t": 51.8,
+    "end": 52.8,
+    "who": "count",
+    "text": "twenty-nine",
+    "en": ""
+   },
+   {
+    "t": 52.81,
+    "end": 54.3,
+    "who": "teacher",
+    "text": "Any minute now.",
+    "en": ""
+   },
+   {
+    "t": 53.42,
+    "end": 54.1,
+    "who": "count",
+    "text": "thirty",
+    "en": ""
+   },
+   {
+    "t": 54.41,
+    "end": 56,
+    "who": "teacher",
+    "text": "Any minute, any minute,",
+    "en": ""
+   },
+   {
+    "t": 55.05,
+    "end": 56,
+    "who": "count",
+    "text": "thirty-one",
+    "en": ""
+   },
+   {
+    "t": 55.95,
+    "end": 56.5,
+    "who": "teacher",
+    "text": "now.",
+    "en": ""
+   },
+   {
+    "t": 56.66,
+    "end": 57.58,
+    "who": "count",
+    "text": "thirty-two",
+    "en": ""
+   },
+   {
+    "t": 57.49,
+    "end": 59,
+    "who": "count",
+    "text": "thirty-three",
+    "en": ""
+   },
+   {
+    "t": 59.08,
+    "end": 60.5,
+    "who": "count",
+    "text": "thirty-four",
+    "en": ""
+   },
+   {
+    "t": 60.67,
+    "end": 61.56,
+    "who": "count",
+    "text": "thirty-five",
+    "en": ""
+   },
+   {
+    "t": 61.48,
+    "end": 62.9,
+    "who": "count",
+    "text": "thirty-six",
+    "en": ""
+   },
+   {
+    "t": 63.87,
+    "end": 65.4,
+    "who": "count",
+    "text": "thirty-seven",
+    "en": ""
+   },
+   {
+    "t": 65.72,
+    "end": 67,
+    "who": "count",
+    "text": "thirty-eight",
+    "en": ""
+   },
+   {
+    "t": 67.08,
+    "end": 67.96,
+    "who": "count",
+    "text": "thirty-nine",
+    "en": ""
+   },
+   {
+    "t": 68.1,
+    "end": 69.3,
+    "who": "count",
+    "text": "forty",
+    "en": ""
+   },
+   {
+    "t": 70.26,
+    "end": 71.8,
+    "who": "count",
+    "text": "forty-one",
+    "en": ""
+   },
+   {
+    "t": 72.08,
+    "end": 73.4,
+    "who": "count",
+    "text": "forty-two",
+    "en": ""
+   },
+   {
+    "t": 73.47,
+    "end": 74.36,
+    "who": "count",
+    "text": "forty-three",
+    "en": ""
+   },
+   {
+    "t": 74.27,
+    "end": 75.6,
+    "who": "count",
+    "text": "forty-four",
+    "en": ""
+   },
+   {
+    "t": 76.67,
+    "end": 78.2,
+    "who": "count",
+    "text": "forty-five",
+    "en": ""
+   },
+   {
+    "t": 78.67,
+    "end": 79.9,
+    "who": "count",
+    "text": "forty-six",
+    "en": ""
+   },
+   {
+    "t": 79.75,
+    "end": 80.79,
+    "who": "count",
+    "text": "forty-seven",
+    "en": ""
+   },
+   {
+    "t": 80.69,
+    "end": 82.2,
+    "who": "count",
+    "text": "forty-eight",
+    "en": ""
+   },
+   {
+    "t": 83.01,
+    "end": 84.4,
+    "who": "girl",
+    "text": "Chairs on the tables.",
+    "en": ""
+   },
+   {
+    "t": 84.29,
+    "end": 84.79,
+    "who": "count",
+    "text": "forty-nine",
+    "en": ""
+   },
+   {
+    "t": 85.26,
+    "end": 85.82,
+    "who": "count",
+    "text": "fifty",
+    "en": ""
+   },
+   {
+    "t": 86.29,
+    "end": 87.5,
+    "who": "girl",
+    "text": "One light on.",
+    "en": ""
+   },
+   {
+    "t": 87.47,
+    "end": 87.99,
+    "who": "count",
+    "text": "fifty-one",
+    "en": ""
+   },
+   {
+    "t": 88,
+    "end": 88.72,
+    "who": "count",
+    "text": "fifty-two",
+    "en": ""
+   },
+   {
+    "t": 89.09,
+    "end": 90.05,
+    "who": "girl",
+    "text": "No more mums.",
+    "en": ""
+   },
+   {
+    "t": 90.07,
+    "end": 90.82,
+    "who": "count",
+    "text": "fifty-three",
+    "en": ""
+   },
+   {
+    "t": 90.7,
+    "end": 91.65,
+    "who": "girl",
+    "text": "No more dads.",
+    "en": ""
+   },
+   {
+    "t": 91.68,
+    "end": 92.42,
+    "who": "count",
+    "text": "fifty-four",
+    "en": ""
+   },
+   {
+    "t": 92.3,
+    "end": 95.06,
+    "who": "girl",
+    "text": "No more grans with the car keys.",
+    "en": ""
+   },
+   {
+    "t": 93.27,
+    "end": 94.02,
+    "who": "count",
+    "text": "fifty-five",
+    "en": ""
+   },
+   {
+    "t": 94.98,
+    "end": 95.72,
+    "who": "count",
+    "text": "fifty-six",
+    "en": ""
+   },
+   {
+    "t": 95.88,
+    "end": 97.3,
+    "who": "girl",
+    "text": "Miss has got her coat on.",
+    "en": ""
+   },
+   {
+    "t": 97.17,
+    "end": 97.66,
+    "who": "count",
+    "text": "fifty-seven",
+    "en": ""
+   },
+   {
+    "t": 97.88,
+    "end": 98.62,
+    "who": "count",
+    "text": "fifty-eight",
+    "en": ""
+   },
+   {
+    "t": 98.95,
+    "end": 100.1,
+    "who": "girl",
+    "text": "She looks up.",
+    "en": ""
+   },
+   {
+    "t": 100.07,
+    "end": 100.82,
+    "who": "count",
+    "text": "fifty-nine",
+    "en": ""
+   },
+   {
+    "t": 100.77,
+    "end": 101.32,
+    "who": "count",
+    "text": "sixty",
+    "en": ""
+   },
+   {
+    "t": 102.28,
+    "end": 105.18,
+    "who": "girl",
+    "text": "Nobody says any minute now.",
+    "en": ""
+   },
+   {
+    "t": 103.47,
+    "end": 103.99,
+    "who": "count",
+    "text": "sixty-one",
+    "en": ""
+   },
+   {
+    "t": 105.08,
+    "end": 105.59,
+    "who": "count",
+    "text": "sixty-two",
+    "en": ""
+   },
+   {
+    "t": 105.53,
+    "end": 106.22,
+    "who": "count",
+    "text": "sixty-three",
+    "en": ""
+   },
+   {
+    "t": 107.08,
+    "end": 107.82,
+    "who": "count",
+    "text": "sixty-four",
+    "en": ""
+   },
+   {
+    "t": 108.7,
+    "end": 109.4,
+    "who": "count",
+    "text": "sixty-five",
+    "en": ""
+   },
+   {
+    "t": 109.69,
+    "end": 110.2,
+    "who": "count",
+    "text": "sixty-six",
+    "en": ""
+   },
+   {
+    "t": 110.48,
+    "end": 111.18,
+    "who": "count",
+    "text": "sixty-seven",
+    "en": ""
+   },
+   {
+    "t": 111.29,
+    "end": 111.8,
+    "who": "count",
+    "text": "sixty-eight",
+    "en": ""
+   },
+   {
+    "t": 111.91,
+    "end": 112.6,
+    "who": "count",
+    "text": "sixty-nine",
+    "en": ""
+   },
+   {
+    "t": 112.68,
+    "end": 113.4,
+    "who": "count",
+    "text": "seventy",
+    "en": ""
+   },
+   {
+    "t": 113.49,
+    "end": 114.38,
+    "who": "count",
+    "text": "seventy-one",
+    "en": ""
+   },
+   {
+    "t": 114.48,
+    "end": 115.18,
+    "who": "count",
+    "text": "seventy-two",
+    "en": ""
+   },
+   {
+    "t": 115.13,
+    "end": 115.98,
+    "who": "count",
+    "text": "seventy-three",
+    "en": ""
+   },
+   {
+    "t": 115.93,
+    "end": 116.78,
+    "who": "count",
+    "text": "seventy-four",
+    "en": ""
+   },
+   {
+    "t": 116.73,
+    "end": 117.58,
+    "who": "count",
+    "text": "seventy-five",
+    "en": ""
+   },
+   {
+    "t": 117.53,
+    "end": 118.38,
+    "who": "count",
+    "text": "seventy-six",
+    "en": ""
+   },
+   {
+    "t": 118.34,
+    "end": 119.18,
+    "who": "count",
+    "text": "seventy-seven",
+    "en": ""
+   },
+   {
+    "t": 119.14,
+    "end": 119.98,
+    "who": "count",
+    "text": "seventy-eight",
+    "en": ""
+   },
+   {
+    "t": 120.07,
+    "end": 120.78,
+    "who": "count",
+    "text": "seventy-nine",
+    "en": ""
+   },
+   {
+    "t": 120.8,
+    "end": 121.3,
+    "who": "count",
+    "text": "eighty",
+    "en": ""
+   },
+   {
+    "t": 121.6,
+    "end": 121.99,
+    "who": "count",
+    "text": "eighty-one",
+    "en": ""
+   },
+   {
+    "t": 122,
+    "end": 122.39,
+    "who": "count",
+    "text": "eighty-two",
+    "en": ""
+   },
+   {
+    "t": 122.4,
+    "end": 122.79,
+    "who": "count",
+    "text": "eighty-three",
+    "en": ""
+   },
+   {
+    "t": 122.8,
+    "end": 123.19,
+    "who": "count",
+    "text": "eighty-four",
+    "en": ""
+   },
+   {
+    "t": 123.2,
+    "end": 123.59,
+    "who": "count",
+    "text": "eighty-five",
+    "en": ""
+   },
+   {
+    "t": 123.6,
+    "end": 123.99,
+    "who": "count",
+    "text": "eighty-six",
+    "en": ""
+   },
+   {
+    "t": 124.07,
+    "end": 124.4,
+    "who": "count",
+    "text": "eighty-seven",
+    "en": ""
+   },
+   {
+    "t": 124.4,
+    "end": 124.79,
+    "who": "count",
+    "text": "eighty-eight",
+    "en": ""
+   },
+   {
+    "t": 124.86,
+    "end": 125.19,
+    "who": "count",
+    "text": "eighty-nine",
+    "en": ""
+   },
+   {
+    "t": 125.31,
+    "end": 125.52,
+    "who": "count",
+    "text": "ninety",
+    "en": ""
+   },
+   {
+    "t": 125.67,
+    "end": 125.99,
+    "who": "count",
+    "text": "ninety-one",
+    "en": ""
+   },
+   {
+    "t": 125.9,
+    "end": 126.39,
+    "who": "count",
+    "text": "ninety-two",
+    "en": ""
+   },
+   {
+    "t": 126.3,
+    "end": 126.79,
+    "who": "count",
+    "text": "ninety-three",
+    "en": ""
+   },
+   {
+    "t": 126.7,
+    "end": 127.19,
+    "who": "count",
+    "text": "ninety-four",
+    "en": ""
+   },
+   {
+    "t": 127.12,
+    "end": 127.59,
+    "who": "count",
+    "text": "ninety-five",
+    "en": ""
+   },
+   {
+    "t": 127.5,
+    "end": 127.99,
+    "who": "count",
+    "text": "ninety-six",
+    "en": ""
+   },
+   {
+    "t": 127.9,
+    "end": 128.78,
+    "who": "count",
+    "text": "ninety-seven",
+    "en": ""
+   },
+   {
+    "t": 128.53,
+    "end": 129.5,
+    "who": "count",
+    "text": "ninety-eight",
+    "en": ""
+   },
+   {
+    "t": 129.62,
+    "end": 130.55,
+    "who": "girl",
+    "text": "Ninety-nine.",
+    "en": ""
+   },
+   {
+    "t": 131.67,
+    "end": 133.1,
+    "who": "girl",
+    "text": "Ninety-nine and a half.",
+    "en": ""
+   },
+   {
+    "t": 134.02,
+    "end": 135.8,
+    "who": "girl",
+    "text": "Ninety-nine and three quarters.",
+    "en": ""
+   },
+   {
+    "t": 137.32,
+    "end": 138.4,
+    "who": "girl",
+    "text": "A hundred.",
+    "en": ""
+   },
+   {
+    "t": 139.84,
+    "end": 142.3,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 143.86,
+    "end": 145.4,
+    "who": "girl",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 146.22,
+    "end": 147.5,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 147.06,
+    "end": 148.5,
+    "who": "girl",
+    "text": "Hair all wet.",
+    "en": ""
+   },
+   {
+    "t": 148.8,
+    "end": 150,
+    "who": "girl",
+    "text": "Out of breath.",
+    "en": ""
+   },
+   {
+    "t": 150.45,
+    "end": 151.9,
+    "who": "girl",
+    "text": "Buttons wrong.",
+    "en": ""
+   },
+   {
+    "t": 152.63,
+    "end": 153.9,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 153.5,
+    "end": 155,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 155.11,
+    "end": 156.5,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 156.71,
+    "end": 157.56,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 157.51,
+    "end": 158.9,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 159.02,
+    "end": 160.3,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 159.87,
+    "end": 161.4,
+    "who": "girl",
+    "text": "Somebody's mine.",
+    "en": ""
+   },
+   {
+    "t": 161.34,
+    "end": 163,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 163.11,
+    "end": 165.3,
+    "who": "girl",
+    "text": "Somebody's mine!",
+    "en": ""
+   },
+   {
+    "t": 165.43,
+    "end": 167,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 167.99,
+    "end": 169.9,
+    "who": "father",
+    "text": "Sorry. Sorry, sorry.",
+    "en": ""
+   },
+   {
+    "t": 171.1,
+    "end": 172.7,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 177.79,
+    "end": 179.15,
+    "who": "father",
+    "text": "Come on. Let's go",
+    "en": ""
+   },
+   {
+    "t": 179.05,
+    "end": 180.6,
+    "who": "father",
+    "text": "home.",
+    "en": ""
+   },
+   {
+    "t": 180.66,
+    "end": 182.2,
+    "who": "girl",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 184.62,
+    "end": 185.9,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 185.46,
+    "end": 186.9,
+    "who": "girl",
+    "text": "Hair all wet.",
+    "en": ""
+   },
+   {
+    "t": 187.2,
+    "end": 188.5,
+    "who": "girl",
+    "text": "Out of breath.",
+    "en": ""
+   },
+   {
+    "t": 191.03,
+    "end": 192.3,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 191.9,
+    "end": 193.4,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 193.51,
+    "end": 195.1,
+    "who": "girl",
+    "text": "That one's mine.",
+    "en": ""
+   },
+   {
+    "t": 200.06,
+    "end": 201,
+    "who": "girl",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 200.82,
+    "end": 203,
+    "who": "father",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 200.88,
+    "end": 203,
+    "who": "girl",
+    "text": "There you are.",
+    "en": ""
+   },
+   {
+    "t": 207.16,
+    "end": 208.6,
+    "who": "father",
+    "text": "Were you waiting long?",
+    "en": ""
+   },
+   {
+    "t": 211.77,
+    "end": 212.2,
+    "who": "girl",
+    "text": "No.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A night street whose houses are giant winter coats with lit pocket windows, numbered 1 to 99. Footprints run past with nobody in them. Then a wet, breathless father in a doorway, and a brick street in the rain, home.",
+  "made": "A 3D street in code, moved by the song's own notes. Coats, houses and close-ups are generated pictures; the father at the door and the four walking feet are generated films.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Besley (the woven name tapes and numbers)",
+   "by": "Owen Earl",
+   "url": "https://fonts.google.com/specimen/Besley"
+  },
+  {
+   "what": "Covered By Your Grace (his handwriting)",
+   "by": "Kimberly Geswein",
+   "url": "https://fonts.google.com/specimen/Covered+By+Your+Grace"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Zips, velcro, keys, chairs, a door, a car door, sneakers and somebody running on concrete (recordings 0014, 0626, 1862, 0629, 0445, 0516, 0666, 0224, 0971, 0514, 1319)",
+   "from": "Joseph Sardin, BigSoundBank.com"
+  },
+  {
+   "what": "The spoken voices, before they were sung",
+   "from": "Kokoro-82M text-to-speech model by hexgrad"
+  },
+  {
+   "what": "Piano",
+   "from": "Splendid Grand Piano and FreePats Upright Piano KW"
+  },
+  {
+   "what": "Strings",
+   "from": "Sonatina Symphonic Orchestra by Mattias Westlund"
+  },
+  {
+   "what": "Choir",
+   "from": "VocalSet"
+  },
+  {
+   "what": "Brass, the real drum kit, cymbal and knocks",
+   "from": "free libraries such as VSCO 2 CE, VCSL and Virtuosity Drums by Versilian Studios, and drums by Karoryfer"
+  }
+ ],
+ "prompt": "Make the future bass song that goes off in your chest when you look up for the hundredth time and somebody is really there."
+}

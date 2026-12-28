@@ -1,0 +1,234 @@
+{
+ "unique": "Slowed down until a squeaky voice becomes a giant. Partway through you hear the same person at real speed, on the way home, asking for the light to be left on.",
+ "made": "Everything was played at full speed first, then slowed like a tape to two thirds. So the claps started tiny and the voice started high. The words are put together from syllables of an old Brazilian novel, read aloud.",
+ "tested": "Writing a song that is wrong at its own speed and only right once it is slowed down.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "She has been picked up. They walk home, and somebody calls ahead to leave a light on.",
+ "words": {
+  "kind": "heard",
+  "lang": "pt",
+  "note": "",
+  "lines": [
+   {
+    "t": 13.83,
+    "end": 16.38,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 24.91,
+    "end": 27.46,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 35.99,
+    "end": 38.54,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 47.08,
+    "end": 49.61,
+    "who": "giant",
+    "text": "tô, tô che-chegando.",
+    "en": "I'm on, on my way."
+   },
+   {
+    "t": 71.99,
+    "end": 74.54,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 74.77,
+    "end": 77.36,
+    "who": "giant",
+    "text": "tô chegan",
+    "en": "I'm on my"
+   },
+   {
+    "t": 82.95,
+    "end": 84.21,
+    "who": "small",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 84.92,
+    "end": 86.61,
+    "who": "small",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 88.58,
+    "end": 92.94,
+    "who": "small",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 93.97,
+    "end": 96,
+    "who": "giant",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 96.91,
+    "end": 99.62,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 102.4,
+    "end": 105.02,
+    "who": "giant",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 105.23,
+    "end": 107.08,
+    "who": "giant",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 107.99,
+    "end": 110.7,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 113.48,
+    "end": 116.1,
+    "who": "giant",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 116.31,
+    "end": 118.16,
+    "who": "giant",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 119.08,
+    "end": 121.77,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 121.82,
+    "end": 123.55,
+    "who": "small",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 124.56,
+    "end": 127.17,
+    "who": "giant",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 127.39,
+    "end": 129.24,
+    "who": "giant",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 130.15,
+    "end": 132.85,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 135.63,
+    "end": 138.25,
+    "who": "giant",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 138.46,
+    "end": 140.46,
+    "who": "giant",
+    "text": "Mãe,",
+    "en": "Mum,"
+   },
+   {
+    "t": 141.23,
+    "end": 143.93,
+    "who": "giant",
+    "text": "tô chegando.",
+    "en": "I'm on my way."
+   },
+   {
+    "t": 146.71,
+    "end": 150.45,
+    "who": "giant",
+    "text": "Deixa a luz acesa.",
+    "en": "Leave the light on."
+   },
+   {
+    "t": 155.12,
+    "end": 155.45,
+    "who": "home",
+    "text": "Cheguei.",
+    "en": "I'm home."
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A small kitchen at night: fridge magnets, dinner under a plate, a phone, a dog. Everything jumps and slides. Giant feet and then a huge hood fill the window; at the end a small boy stands in the door.",
+  "made": "Generated stills cut into layers in a three.js room, lit in code. Magnets, phone and note are drawn. Falls and slides are computed from the song's notes.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Fredoka (font of the magnets)",
+   "by": "Milena Brandao, Hafontia",
+   "url": "https://github.com/hafontia/Fredoka-One"
+  },
+  {
+   "what": "Caveat (font of the paper note)",
+   "by": "Pablo Impallari",
+   "url": "https://github.com/googlefonts/caveat"
+  },
+  {
+   "what": "Roboto (font of the phone)",
+   "by": "Christian Robertson, Google",
+   "url": "https://github.com/googlefonts/roboto-3-classic"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "eleven short cuts of a spoken reading of Dom Casmurro by Machado de Assis, read by Rachel Moraes, used for all the words, the lead and the chord",
+   "from": "LibriVox, archive.org item dom_casmurro_2102_librivox"
+  },
+  {
+   "what": "hand claps, finger claps and finger snaps",
+   "from": "recordings that belong to the tools every agent was given"
+  },
+  {
+   "what": "solo claps",
+   "from": "Versilian Community Sample Library"
+  }
+ ],
+ "prompt": "Write a hard, fast funk track that is wrong at its own speed and perfect when you slow it down to about two thirds.\n\nThe slowed one is the song. Everything you do at full speed is only preparation, so think backwards. A clap that will sound huge later has to be tiny and sharp now. A bass slide that will feel like a building leaning has to be a flick. The voice has to be squeaky so that it becomes a giant. Reverb goes on after the slowing, a long one, dark.\n\nThe kind of thing I mean: \"FINA LANA (ULTRA SLOWED)\" by 6YNTHMANE and LXGHTXNG. Brazilian funk drums, a short melody that is a little out of tune with the world, and so much weight. Your melody must be your own: five notes or fewer, and one of them slightly flat on purpose.\n\nFor walking home very slowly with your hood up, feeling two meters taller than you are.\n\nTwo to three minutes at the final speed. Leave more empty space than you dare."
+}

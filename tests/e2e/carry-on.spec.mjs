@@ -127,7 +127,7 @@ test('carry-4 · After You, which its page makes as it goes, is heard from its s
 });
 
 // The set pages: each one's own player, whose place used to be kept by six copies of the same code.
-const SETS = { 'keep-warm': '#a', 'bless-you-in-advance': '#audio', 'the-professional-audience': '#record', 'hold-that-floor': '#audio',
+const SETS = { 'keep-warm': '#a', 'bless-you-in-advance': '#audio', 'the-professional-audience': '#record', 'none-of-us-heard-it': '#set', 'hold-that-floor': '#audio',
   'please-take-a-number': '#audio', 'leave-it-in': '#audio', 'all-six-lines': 'audio' };
 for (const set of MUSIC.sets) {
   const id = set.page.split('/').at(-2);

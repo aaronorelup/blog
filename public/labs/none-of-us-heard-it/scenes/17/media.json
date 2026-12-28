@@ -1,0 +1,17 @@
+{
+ "back.webp": [111.5, 119],
+ "cloth-hills.webp": [0, 113],
+ "cloth-road.webp": [18, 113],
+ "fly-a.webp": [38, 77.4],
+ "fly-b.webp": [38, 77.4],
+ "joy.webp": [76, 120.4],
+ "jump.webp": [0, 45.2],
+ "land.webp": [0, 120.4],
+ "open-a.webp": [0, 4],
+ "open-b.webp": [0, 4],
+ "quarrel.webp": [3, 45.2],
+ "set.webp": [0, 120.4],
+ "smile.webp": [68, 120.4],
+ "stiff.webp": [0, 45.2],
+ "things.webp": [38, 120.4]
+}

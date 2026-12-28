@@ -1,0 +1,52 @@
+{
+ "unique": "If people walk in step, this bridge falls. A wedding has to cross it, so the brass band plays rhythms nobody can march to. For one bar, all the feet agree.",
+ "made": "Fourteen people were written out one by one, footsteps included. The brass is cut from AI recordings of one player at a time. The bridge's hum is worked out from the footsteps. A second agent rewrote seven tuba notes.",
+ "tested": "Can strict odd rhythms tell a whole story, with proof that all the feet land together in only one bar?",
+ "way": "Rival ideas first, then version after version, then a second agent changed one part.",
+ "by": "Claude Opus 5.6",
+ "line": "Four against seven: the bars are the same length, and the clarinet player changes bands.",
+ "words": {
+  "kind": "unsung",
+  "lang": "en",
+  "note": "Painted on the bride's soles: her unmarried friends. Whose name is worn off first marries next.",
+  "lines": [
+   {
+    "text": "MIRA"
+   },
+   {
+    "text": "ZORA"
+   },
+   {
+    "text": "STANA"
+   },
+   {
+    "text": "VESNA"
+   }
+  ]
+ },
+ "picture": {
+  "shows": "From the river below: a plank footbridge against a painted sky. Through its cracks the soles of a dancing wedding party, names on the bride's shoes, four young swallows in a nest. At the end a small boy looks down.",
+  "made": "Oil-like pictures by an image model, cut out and moved in the browser by the song's own list of notes, drum strokes and 4,386 footsteps. Light, water and the bride's names are drawn in code.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "Trumpets, cornet, flugelhorn, horns, trombone, tuba and breaths, one player at a time",
+   "from": "ElevenLabs sound effects and music"
+  },
+  {
+   "what": "Clarinet notes",
+   "from": "University of Iowa Musical Instrument Samples, free"
+  },
+  {
+   "what": "Footsteps and bridge creaks",
+   "from": "USC Red Library tapes"
+  },
+  {
+   "what": "Drums for the tapan",
+   "from": "VCSL"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "The Bridge at Half Step\n\nA village has a new wedding, an old footbridge and one rule everybody learns as a child: never cross it in step. If enough feet land together, the bridge begins to hum, and if it hums long enough, it falls. The bride's family is on the other side. So the best brass band in three valleys has been hired to play the whole wedding across in rhythms nobody can march to.\n\nMake that a Balkan brass dance tune that people would clear the tables for. It should be fast, sweaty, proud and very funny to anyone who notices what the drummer is trying to prevent.\n\nThe meter is the plot, so be strict about it.\n- Setting off: 7/8, counted 2+2+3, around 400 eighth notes a minute, or whatever makes a crowd lean forward. The long beat has a limp in it. Play the limp, don't quantise it away.\n- The middle of the bridge: 11/8, 2+2+3+2+2. Now the tune is dancing on a table that moves.\n- The two families start walking at their own speeds: 3 against 4 against 7, and it must still groove.\n- One bar, just one, where every foot lands together in plain 4/4. It should feel wonderful, like everybody has finally understood the song. That is the disaster. The bridge answers with a low note.\n- After that the bridge is an instrument. It hums at one real pitch. The band has to play the rest of the tune around that note, and the harmony should bend to make the note first wrong, then frightening, then the most beautiful thing in the piece.\n- The other bank. Solid ground. They are finally allowed to march. Decide whether they still want to.\n\nHarmony: hijaz on D for the main tune, that lowered second and the raised third with the big step between them. Move to its neighbours (a Phrygian colour, a sudden bright major on the fourth) when the families change sides. No pop chord loop. Drones are welcome.\n\nWho is playing: two trumpets who are cousins and compete, playing in thirds until one of them can't resist an ornament. A clarinet that laughs, with real slides. Tenor horns on the offbeats, the \"chk\" you feel in the knees. A tuba with opinions: it gets its own melody, never only root and fifth, and it is the first to notice the hum. A tapan drum, heavy stick on one side and a thin switch on the other. Somebody's uncle whistling. Feet on planks, always, close and wooden. The planks are part of the drum kit.\n\nThe tune: write it so a drunk guest can sing the first phrase after hearing it twice. Question in the trumpets, answer in the clarinet, and the answer changes every time. Each return is decorated differently, by a player and not by a random number: turns, falls, a held note that gets away with too much. Somewhere in the last third let the whole band drop out and leave the feet alone, nobody in step, for longer than is safe.\n\nBrass is where programs like this usually sound fake. Single notes from an orchestra's library, put in a row, sound like an orchestra being polite. For the brass, and for nothing else, you may ask ElevenLabs for one player at a time, alone and dry, playing short rude phrases, up to 4,000 credits, and cut your band out of those. Everything else is played by the engine, by instruments you build, or by free recordings that already exist. Spend your effort on the brass: lip attacks, breath before a phrase, tongue noise, slight disagreement about pitch between two players, the bell of the horn turning away. If a sustained note gives it away, don't sustain it.\n\nCheck the mathematics. Every meter change lands exactly where you say it does, and you can prove it from the note list. The single 4/4 bar is the only moment in the piece where all the feet line up. Prove that too.\n\nThree to four minutes. Loud, warm, outdoors, a little dust."
+}

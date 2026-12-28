@@ -1,0 +1,302 @@
+{
+ "unique": "Eleven at night, a shop door chimes, and the chime becomes the tune. The shop offers to warm your pudding. The whole song goes into the microwave with it.",
+ "made": "Short Japanese lines were read by a computer voice and moved onto the tune, so she half talks and half sings. The door and the microwave are made in code. When the microwave's hum rises, so does the song.",
+ "tested": "Making something tiny and kind for one sort of listener: somebody after a horrible day, looking at pudding.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "words": {
+  "kind": "heard",
+  "lang": "ja",
+  "note": "",
+  "lines": [
+   {
+    "t": 3.84,
+    "end": 4.63,
+    "who": "her",
+    "text": "これ?",
+    "en": "This one?"
+   },
+   {
+    "t": 5.87,
+    "end": 7.87,
+    "who": "her",
+    "text": "やわらかいの",
+    "en": "The soft one."
+   },
+   {
+    "t": 7.81,
+    "end": 8.57,
+    "who": "her",
+    "text": "これ?",
+    "en": "This one?"
+   },
+   {
+    "t": 9.78,
+    "end": 11.8,
+    "who": "her",
+    "text": "ちょっと かたいの",
+    "en": "The slightly firm one."
+   },
+   {
+    "t": 11.73,
+    "end": 13.85,
+    "who": "her",
+    "text": "これ と",
+    "en": "This one and"
+   },
+   {
+    "t": 13.67,
+    "end": 14.59,
+    "who": "her",
+    "text": "これ?",
+    "en": "this one?"
+   },
+   {
+    "t": 36.37,
+    "end": 37.38,
+    "who": "her",
+    "text": "ピンポン",
+    "en": "Ding-dong"
+   },
+   {
+    "t": 37.34,
+    "end": 39.22,
+    "who": "her",
+    "text": "ぷるぷる プリン",
+    "en": "Jiggly jiggly pudding"
+   },
+   {
+    "t": 40.31,
+    "end": 41.19,
+    "who": "her",
+    "text": "ピンポン",
+    "en": "Ding-dong"
+   },
+   {
+    "t": 41.31,
+    "end": 43.16,
+    "who": "her",
+    "text": "スプーン ふたつ",
+    "en": "Two spoons"
+   },
+   {
+    "t": 44.24,
+    "end": 44.51,
+    "who": "her",
+    "text": "ピン",
+    "en": "Ding"
+   },
+   {
+    "t": 47.72,
+    "end": 49.08,
+    "who": "her",
+    "text": "あたためますか?",
+    "en": "Shall I warm it up?"
+   },
+   {
+    "t": 62.44,
+    "end": 62.83,
+    "who": "her",
+    "text": "ポン!",
+    "en": "Dong!"
+   },
+   {
+    "t": 62.93,
+    "end": 64.87,
+    "who": "her",
+    "text": "はなまる",
+    "en": "Full marks"
+   },
+   {
+    "t": 64.86,
+    "end": 66.97,
+    "who": "her",
+    "text": "やわらかいのも",
+    "en": "for the soft one too"
+   },
+   {
+    "t": 64.88,
+    "end": 66.97,
+    "who": "the soft one",
+    "text": "やわらかいのも",
+    "en": "for the soft one too"
+   },
+   {
+    "t": 66.83,
+    "end": 68.8,
+    "who": "her",
+    "text": "はなまる",
+    "en": "Full marks"
+   },
+   {
+    "t": 68.8,
+    "end": 70.85,
+    "who": "her",
+    "text": "ちょっと かたいのも",
+    "en": "for the slightly firm one too"
+   },
+   {
+    "t": 68.8,
+    "end": 70.75,
+    "who": "the firm one",
+    "text": "ちょっと かたいのも",
+    "en": "for the slightly firm one too"
+   },
+   {
+    "t": 70.77,
+    "end": 72.42,
+    "who": "her",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 71.71,
+    "end": 73.53,
+    "who": "the soft one",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 72.19,
+    "end": 72.39,
+    "who": "the firm one",
+    "text": "も!",
+    "en": "too!"
+   },
+   {
+    "t": 72.75,
+    "end": 74.39,
+    "who": "her",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 73.69,
+    "end": 75.49,
+    "who": "the soft one",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 74.14,
+    "end": 74.36,
+    "who": "the firm one",
+    "text": "も!",
+    "en": "too!"
+   },
+   {
+    "t": 74.7,
+    "end": 76.47,
+    "who": "her",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 75.64,
+    "end": 77.46,
+    "who": "the soft one",
+    "text": "きみも",
+    "en": "and you too"
+   },
+   {
+    "t": 76.08,
+    "end": 76.33,
+    "who": "the firm one",
+    "text": "も!",
+    "en": "too!"
+   },
+   {
+    "t": 76.71,
+    "end": 78.93,
+    "who": "her",
+    "text": "はなまる",
+    "en": "Full marks"
+   },
+   {
+    "t": 77.55,
+    "end": 78.81,
+    "who": "the soft one",
+    "text": "まる",
+    "en": "marks"
+   },
+   {
+    "t": 77.58,
+    "end": 78.32,
+    "who": "the firm one",
+    "text": "まる",
+    "en": "marks"
+   },
+   {
+    "t": 80.66,
+    "end": 82.43,
+    "who": "her",
+    "text": "あったかい",
+    "en": "Warm"
+   },
+   {
+    "t": 82.94,
+    "end": 83.2,
+    "who": "her",
+    "text": "ポン",
+    "en": "Dong"
+   },
+   {
+    "t": 83.43,
+    "end": 83.69,
+    "who": "her",
+    "text": "ポン",
+    "en": "Dong"
+   },
+   {
+    "t": 84.08,
+    "end": 84.59,
+    "who": "her",
+    "text": "ポン",
+    "en": "Dong"
+   },
+   {
+    "t": 85.56,
+    "end": 85.82,
+    "who": "her",
+    "text": "ポン",
+    "en": "Pat"
+   },
+   {
+    "t": 86.05,
+    "end": 86.43,
+    "who": "her",
+    "text": "ポン",
+    "en": "Pat"
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Three small custard puddings with faces look out of a shop's glass shelf at night. A toy hand writes the sung words into mist on the glass. After ten seconds in the microwave everything is knitted wool, with red flowers.",
+  "made": "Live 3D in the browser: puddings, hand, packets and microwave are models, the shop is one picture in plastic and once in wool, the words are drawn stroke by stroke on the misted glass when they are sung.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Stroke order of the Japanese letters (KanjiVG)",
+   "by": "Ulrich Apel",
+   "url": "https://kanjivg.tagaini.net"
+  },
+  {
+   "what": "Zen Maru Gothic (the English words)",
+   "by": "Yoshimichi Ohira",
+   "url": "https://github.com/googlefonts/zen-marugothic"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "the voice, spoken only, 25 short takes",
+   "from": "ElevenLabs, library voice “Suzu”"
+  },
+  {
+   "what": "recorded double bass, marimba, glockenspiel, nylon guitar, brushed drums, finger snaps, handclaps, shaker, tambourine and small hand drums (the spoons, cup and microwave are made in code)",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "A very small, very cute song for somebody who has had a horrible day and is standing in a convenience store at 11 p.m. looking at pudding.\n\nThe store has noticed. The store is on their side.\n\nI like \"Rakuten Point.\" by neko: tiny, silly, and it somehow feels like being patted on the head. Aim for that kind of comfort with your own tune, your own words and your own shop, a shop that has never existed.\n\nToy sounds, chiptune, little bells, a bouncy bass, a door chime that is secretly the hook. One small Japanese voice that says and half sings a few words. ElevenLabs for the voice, up to 2,000 credits; cut the syllables up and play them like keys.\n\nSeventy-five seconds to two minutes. Nothing sad happens."
+}

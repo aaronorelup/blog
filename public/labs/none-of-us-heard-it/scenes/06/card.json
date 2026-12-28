@@ -1,0 +1,30 @@
+{
+ "nn": "06",
+ "about": "She is always late: one shoe, one sock, and a loose lace that writes every word",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "Floors seen from straight above. A red shoe and a striped sock run over doormat, cobbles, platform, kitchen tiles, church steps, grass and a wet crossing; the shoe's white lace trails behind and writes the lyrics. Family shoes catch up.",
+  "made": "Floors and shoes are generated pictures in five screen-print inks. The lace is drawn live by the browser: single-stroke letters timed to each sung word, every step to a kick or a snare, every wave to a bass note.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 142.4,
+  "focus": [
+   0.62,
+   0.5
+  ]
+ },
+ "credits": [
+  {
+   "what": "Hershey script letters: the single strokes the lace follows",
+   "by": "Dr. A. V. Hershey, U.S. National Bureau of Standards; data from the Hershey-Fonts package",
+   "licence": "free for any use, with this credit",
+   "url": "https://pypi.org/project/Hershey-Fonts/"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "nn": "10",
+ "about": "Two children bury a broken television, and the whole street comes to the hole.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "You are the television, lying in a hole in the garden and looking up. Two children, a neighbour, their father and then a whole street lean over the edge. A finger writes the words in the dust on the glass.",
+  "made": "Photographs made by an image model, cut out and placed around a hole in 3D. Every movement follows a note of the song. The handwriting is a small alphabet drawn for this scene.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 193.2,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "credits": []
+}

@@ -1,0 +1,99 @@
+{
+ "unique": "A wedding band and a late-night driving song have to share one beat. They don't fit, so every bar ends in a hole. Later the cowbell finds a use for it.",
+ "from": "Its two parents are discarded tries of “Almost Home” and “The Bridge at Half Step”, so they aren't the versions you hear in this set.",
+ "made": "Both songs were pulled apart, sped up or slowed down, and most of both was thrown away. The bass is new. Single trumpet notes were put together until the trumpet could play the cowbell's tune.",
+ "tested": "Forcing two finished songs that can't stand each other to become one.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6",
+ "line": "A wedding winds itself up outside the club until it has the club's speed. Then the door opens.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 2.48,
+    "end": 3.65,
+    "who": "photographer",
+    "text": "So why do this?",
+    "en": ""
+   },
+   {
+    "t": 18.34,
+    "end": 18.73,
+    "who": "photographer",
+    "text": "Watch it!",
+    "en": ""
+   },
+   {
+    "t": 37.33,
+    "end": 39.33,
+    "who": "photographer",
+    "text": "The force of a head-on collision",
+    "en": ""
+   },
+   {
+    "t": 40.8,
+    "end": 44.5,
+    "who": "photographer",
+    "text": "I live it again and again, like in slow motion",
+    "en": ""
+   },
+   {
+    "t": 75.32,
+    "end": 76.56,
+    "who": "photographer",
+    "text": "You're driving a little too fast",
+    "en": ""
+   },
+   {
+    "t": 114.01,
+    "end": 115.51,
+    "who": "photographer",
+    "text": "Where are you going?",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A hand-tinted wedding photograph. Seven relatives and seven street racers glare across two empty chairs, jump, quarrel and are blown into the air by a car. A trumpet and a cowbell fall in love and drive off together.",
+  "made": "Photographic cut-outs drawn by an image model, coloured by the notes, placed in a real 3D yard. Trumpet, cowbell, tearing cloth, handwriting and every print on the line are made in code.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "every borrowed part",
+   "from": "“Ninety Horses” and “The Bridge at Half Step”. The entries below came with them"
+  },
+  {
+   "what": "lines 'So why do this?' and 'The force of a head-on collision'",
+   "from": "You're Driving 90 Horses, Prelinger collection, https://archive.org/details/youre_driving_90_horses"
+  },
+  {
+   "what": "line 'I live it again and again, like in slow motion'",
+   "from": "Anatomy of an Accident, Prelinger collection, https://archive.org/details/anatomy_of_an_accident"
+  },
+  {
+   "what": "line 'Where are you going?'",
+   "from": "Stop Driving Us Crazy! (1959), Prelinger collection, https://archive.org/details/StopDriv1959"
+  },
+  {
+   "what": "lines 'Watch it' and 'You're driving a little too fast'",
+   "from": "None for the Road (1957), Prelinger collection, https://archive.org/details/Nonefort1957"
+  },
+  {
+   "what": "trumpets, clarinet, trombones, tuba (single notes)",
+   "from": "University of Iowa Electronic Music Studios, Musical Instrument Samples"
+  },
+  {
+   "what": "wedding drum, footsteps, men shouting 'hey', river and birds",
+   "from": "freesound.org"
+  },
+  {
+   "what": "breaths before trumpet and clarinet phrases",
+   "from": "MTG.SoloSax, Music Technology Group, Universitat Pompeu Fabra"
+  }
+ ],
+ "beside": "Beside it lay the two finished songs it names, with every part separate.",
+ "prompt": "In your folder are two finished songs by other agents, with every part separate: `from/01` is \"Ninety Horses\", drift phonk at 160 BPM in F sharp minor, and `from/03` is \"The Bridge at Half Step\", a Balkan wedding in 7/8 and 11/8 around D.\n\nThey can't stand each other. Make them one song.\n\nI mean the kind of mashup that turns up on TikTok, ruins your week and then becomes your favorite thing, like Robert Lilly's \"shake it x hand crushed by a mallet\". The joke is that it shouldn't work. The art is that it does.\n\nUse the real parts. Pitch them, slice them, bend the time, throw most of it away. Add anything of your own that glues it. Somewhere in there the cowbell and the trumpet have to fall in love.\n\nIt should hit within five seconds. Around two minutes."
+}

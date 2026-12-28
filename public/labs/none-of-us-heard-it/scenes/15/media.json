@@ -1,0 +1,22 @@
+{
+ "breath.webp": [148.5, 150.5],
+ "brick-a.webp": [153, 217],
+ "brick-b.webp": [153, 217],
+ "buttons.webp": [150, 152.2],
+ "cloth-a.webp": [0, 166.4],
+ "cloth-b.webp": [0, 166.4],
+ "door.mp4": [139, 154],
+ "feet.mp4": [0, 220.8],
+ "feet.webp": [195, 198.6],
+ "finger.woff2": [0, 220.8],
+ "hair.webp": [147, 149],
+ "herr.webp": [166, 179.3],
+ "hook.webp": [216, 220.8],
+ "kids.webp": [50, 86],
+ "man.webp": [139, 154],
+ "shoes.webp": [133, 137.5],
+ "shoulder.webp": [153, 166.5],
+ "shut.webp": [137, 139.7],
+ "tape.woff2": [0, 220.8],
+ "wool.webp": [0, 166.4]
+}

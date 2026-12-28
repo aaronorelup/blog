@@ -1,0 +1,34 @@
+{
+ "unique": "A hotel pool at night, lit from under the water. The tune you hear first is only a reflection. The real one is sung once.",
+ "made": "The two humming voices are real singers from a free research collection, cut into tiny pieces and given a new tune. The shimmer is calculated from small waves throwing light on a ceiling. Upstairs a television is on.",
+ "tested": "The prompt describes a place and a feeling and has not one word about music in it.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6",
+ "line": "The bridge hums, the hum sinks, and it is the electricity in a hotel pool.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Two people hum and never say a word. The last thing sung is one note they share.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "The ceiling over a hotel pool at night. The light from the water gathers into a ringed planet, a hand with a wristband and a rolled towel, a towel machine, someone asleep, and lets go. A swimming ring drifts by.",
+  "made": "Drawn live: 93,000 rays bent by moving water. Where each must land to make a picture was worked out beforehand. Two ceilings, the sleeper and the hand's shape come from an image model; the rest is code.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "both voices and their breaths: two singers of VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018)",
+   "from": "doi 10.5281/zenodo.1442513, fetched from the Hugging Face copy Bill13579/vocalset-mirror"
+  },
+  {
+   "what": "the television: about a minute of the LibriVox reading of Overruled by George Bernard Shaw",
+   "from": "archive.org/details/overruled_2104_librivox"
+  },
+  {
+   "what": "the recorded vibraphone, Rhodes, upright bass and brush kit",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "There is a swimming pool on the lowest floor of a hotel. It is 1998. It is closed for the night, but somebody left the lights on under the water, so the ceiling is moving.\n\nThe carpet in the hallway had planets on it. You had a wristband. There was a machine that sold small towels. Someone you loved was upstairs, asleep with the television on, and nothing had happened yet.\n\nYou were never there. Neither was I. I miss it so much.\n\nMake that.\n\nIf you find yourself explaining it, stop. If it starts to feel like a warning, it has gone wrong: nothing in this building wants to hurt anybody. It is only that it isn't there anymore.\n\nLet me stay for about three minutes. Don't tell me when to leave."
+}

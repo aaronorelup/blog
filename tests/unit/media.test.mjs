@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serve as handle } from '../../worker/media/serve.js';
+import { belongsInR2, typeOf } from '../../scripts/media/files.mjs';
 
 globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
 const serve = (request, env) => handle(request, env, { waitUntil() {} });
@@ -104,6 +105,18 @@ test('a path with a broken %-escape answers 400 before R2 or the assets are aske
   }
   assert.equal(asked, 0);
   assert.equal((await serve(get('/media/caf%C3%A9.mp4'), env)).status, 404, 'a well-formed escape still reaches the asset');
+});
+
+test('what the scenes of None of Us Heard It load comes from R2, pictures and models too, and the page itself does not', async () => {
+  const asked = [], home = '/media/music/none-of-us-heard-it/07/', types = { 'still.webp': 'image/webp', 'media/room.webp': 'image/webp', 'media/things.json': 'application/json', 'media/hand.glb': 'model/gltf-binary', 'media/night.mp4': 'video/mp4', 'media/hand.woff2': 'font/woff2' };
+  const env = { MEDIA: { get: async (key) => { asked.push(key); return { httpEtag: '"e"', size: 4, body: new Response('data').body, writeHttpMetadata() {} }; }, head: async () => null }, ASSETS: assets(() => Response.json({})) };
+  for (const [name, type] of Object.entries(types)) {
+    assert.ok(belongsInR2(home + name), `${name} is pushed to R2`);
+    assert.equal(typeOf(home + name), type);
+    assert.equal((await serve(get(home + name), env)).headers.get('X-Media-Source'), 'r2', name);
+  }
+  assert.deepEqual(asked, Object.keys(types).map((name) => (home + name).slice(1)));
+  for (const file of ['/labs/none-of-us-heard-it/cover.webp', '/labs/none-of-us-heard-it/scenes/07/notes.json', '/music/rooms/gallery.webp']) assert.ok(!belongsInR2(file), `${file} stays in git`);
 });
 
 test('a folder that shows only some of its files answers the rest as not there, without asking R2', async () => {

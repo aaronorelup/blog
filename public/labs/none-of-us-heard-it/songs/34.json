@@ -1,0 +1,47 @@
+{
+ "unique": "The tune is a supermarket checkout asking you to take your bag. Soon four of them want the same bag. The machine itself speaks only once, and it takes its time.",
+ "made": "The rise and fall of a computer voice, saying one sentence, became the tune. Four parts were written around it by strict old rules and checked by a program. A cash drawer and a plastic bag became drums.",
+ "tested": "What GPT-6.3 Astra does with the prompt of “Fugue for Self-Checkout”: a centuries-old form built on the sentence a machine says.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "GPT-6.3 Astra",
+ "twin": {
+  "slug": "fugue-for-self-checkout",
+  "title": "Fugue for Self-Checkout",
+  "label": "Same prompt"
+ },
+ "line": "Two shop machines sing in the same key, then one of them closes.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 92.03,
+    "end": 95.41,
+    "who": "the checkout",
+    "text": "Please take your bag with you this time",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Four bewigged men reach out from gilt portraits. They bow and offer a yellow bag. The checkout prints its warning across the plastic. Four pairs of eyes turn towards you. When you take the bag, the manager loses his wig.",
+  "made": "I cut the poses from seven painted images and drew the frames and crumpling plastic in code. Each musician drives his own portrait, down to the pitch of a flick of the wrist.",
+  "by": "GPT-6.3 Astra"
+ },
+ "sounds": [
+  {
+   "what": "the voice that says the checkout line",
+   "from": "ElevenLabs, library voice “Lily”"
+  },
+  {
+   "what": "Cash drawer, bag and reader trigger",
+   "from": "ElevenLabs eleven_text_to_sound_v2, three isolated effects"
+  },
+  {
+   "what": "Bowed violin, viola and cello sections",
+   "from": "Versilian Studios, VSCO 2 Community Edition"
+  }
+ ],
+ "prompt": "Fugue for Self-Checkout\n\nWrite a strict four-voice fugue whose subject is a supermarket self-checkout asking somebody to take their bag.\n\nFirst, have the machine say it. Write one polite sentence of your own that such a machine might say, eight to fourteen syllables, and have it spoken by an ElevenLabs voice: calm, pleasant, very slightly disappointed. Up to 1,500 credits in total. Measure the rise and fall and the rhythm of that sentence. That is your subject. Clean it up only as far as it needs to become a tune with a clear sense of its key. You must still be able to speak the words along with it.\n\nThen earn the word strict.\n- G minor. Exposition with four entries, subject and answer. Work out whether the answer has to be tonal or real and say why in your notes.\n- A countersubject that works above and below the subject.\n- Episodes built only from pieces of the subject, moving by sequence.\n- A middle entry in the relative major, where for a moment the shopping is going well.\n- One entry in augmentation, in the bass: the manager has arrived.\n- Stretto near the end, entries closer and closer, because now there are four machines and they all want the same bag.\n- A dominant pedal, then home. You choose whether it ends in major.\n\nNo parallel fifths or octaves between any two voices, no unprepared nonsense on strong beats. Write a checker that reads the score, lists every fault with its bar number, and run it until the list is empty. Keep the score as text so anyone can check it.\n\nWho plays: begin with a real-sounding harpsichord or small organ and a few strings. Now and then the scanner beeps, always on a note that belongs to the harmony. As the stretto closes in, the shop joins: a cash drawer, a barcode reader, the bag itself. By the last page it should be possible to dance to it, without a single rule having been broken.\n\nThe machine says its sentence once, plainly, somewhere. Decide where it will be funniest.\n\nTwo and a half to three and a half minutes. For people who think they don't like this kind of music."
+}

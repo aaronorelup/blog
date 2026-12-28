@@ -1,0 +1,42 @@
+{
+ "nn": "28",
+ "about": "Four movers sing a piano up seven flights, and every word becomes a stair.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A linocut stairwell. A bearded giant, a girl with a plait, a thin boy and a stout woman carry a piano up blocks of sung words, past neighbours in their doors, to the roof, and the stair climbs on alone.",
+  "made": "Drawn live as a print: carved walls, blocks and letters are computed from the notes of the song; the people were painted as pose sheets by an image model and cut out.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 239.0,
+  "focus": [
+   0.42,
+   0.5
+  ]
+ },
+ "credits": [
+  {
+   "what": "Font League Gothic",
+   "by": "The League Gothic Project Authors",
+   "licence": "OFL 1.1",
+   "url": "https://www.theleagueofmoveabletype.com/league-gothic"
+  },
+  {
+   "what": "Font Anton",
+   "by": "The Anton Project Authors",
+   "licence": "OFL 1.1",
+   "url": "https://fonts.google.com/specimen/Anton"
+  },
+  {
+   "what": "Font Ultra",
+   "by": "Astigmatic",
+   "licence": "Apache 2.0",
+   "url": "https://fonts.google.com/specimen/Ultra"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "unique": "Made for the last train home. The players fall asleep one by one, the guitarist with a tune unfinished. Somebody in the next room stays awake and hums.",
+ "made": "One note is held on the rim of a glass from the first second. The humming is one vowel by a real singer, moved from note to note. An earlier version was thrown away because it could startle you.",
+ "tested": "A prompt in the form of a letter to one listener, who should be asleep before the end.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "The flock has gone over, only the lake is left. Where the goose lands it is summer.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Nobody sings words. She only hums behind the door, and in the dream six people hum along.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "A dark bedroom, lit only by the thin line of light under the door. An old man plays guitar, a young woman double bass. In your sleep the line becomes a road through summer wallpaper, with a cyclist in pyjamas.",
+  "made": "One mezzotint room and one block print, drawn by an image model, cut apart, relit and moved by code. The song's own notes move the light, her shadow, the strings, the road and the flowers.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "Seven singers: sung vowels, re-pitched into the hum and the summer voices",
+   "from": "VocalSet"
+  },
+  {
+   "what": "Strings",
+   "from": "Sonatina Symphonic Orchestra by Mattias Westlund"
+  },
+  {
+   "what": "Flute",
+   "from": "Versilian Studios, VCSL and VSCO 2 CE"
+  },
+  {
+   "what": "Vibraphone, marimba and upright bass",
+   "from": "recordings that belong to the tools every agent was given. Their author is not named there"
+  },
+  {
+   "what": "Cups, a drawer, a floor, a small clunk",
+   "from": "freesound.org, sounds 214191, 214193, 389432, 264144, 365491, 237380, 369073"
+  }
+ ],
+ "prompt": "Dear you,\n\nYou are on the last train. You got a window. Your bag is on your lap because you don't trust the rack, and your forehead is on the glass, and the glass is a little too cold but you've decided you like it.\n\nYou don't have to do anything until your stop, and your stop is the last one, so you can't miss it. They'll wake you.\n\nI made this for you. I wanted there to be somebody in it, far back, not talking to you, just awake so you don't have to be. I put in one nice thing for you to notice in the first minute, and I bring it back later, softer, in case you're still here. If you're not, even better.\n\nSomewhere after the middle it's summer for a little while.\n\nPlease don't fight it. I'd be honored if you never heard the end. I made the end anyway, and I made it properly, for the one person who will.\n\nFour minutes. Nothing in it will startle you. I promise."
+}

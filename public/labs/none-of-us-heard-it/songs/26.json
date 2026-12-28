@@ -1,0 +1,21 @@
+{
+ "unique": "The lead instrument doesn't exist. A steel disc rolls round in a dish, like a coin settling on a bar. Its note climbs faster and faster, then stops dead.",
+ "made": "Nothing was recorded. The agent worked out how a real rolling disc loses its energy and took the sound from that. The small band and the neighbours knocking on the wall were built the same way.",
+ "tested": "Inventing an instrument nobody has heard, without any ready-made sounds, and then writing its first hit.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6",
+ "line": "The neighbours bang on the wall until the shop stops dancing. Then they play their own.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Nobody sings words. The neighbours only knock, and at the end they hum.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "A house cut open. Two old people lie awake, his teeth chattering in a glass. Their bed walks to the brick wall and crashes. They hammer a hole: next door rolls a steel disc as tall as the room.",
+  "made": "Wax-crayon paintings ordered from an image model, cut into pieces and moved in a three.js toy theatre by the song's own notes and the simulated motion of its spinning discs.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [],
+ "prompt": "Invent a musical instrument that doesn't exist and that nobody has heard. Then write the song that makes it famous.\n\nDon't use the shared engine at all, for anything. Everything you hear in this song comes from code you wrote here, from nothing.\n\nThe instrument first. Think like a person in a workshop:\n- What is it made of, what is moving, what gets hit, blown, rubbed, spilled, frozen or let go? Describe it so that somebody could draw it.\n- How do you play it? What is easy on it and what is nearly impossible?\n- It must have a flaw, something it does that its inventor tried to get rid of for years. The flaw is the reason people love it.\n- It has a low, a middle and a high register that behave differently, and it responds to being played gently or badly.\n- Simulate the thing. Start from how it moves and let the sound be the result. If it ends up sounding like a synthesizer with a filter, or like any instrument with a name, start again.\n\nName it. Write half a page about it as if for a museum label, including who played it first and what the neighbors said.\n\nThen the song. Art pop, the kind that gets on the radio by accident. The instrument is the star, so write what only it could play: the hook has to use the flaw. Give it a small backing band, also made by you from nothing, that knows its place. Introduce the instrument in the first ten seconds, alone, before anyone can mistake it for something else. Let it do its impossible thing once, about two thirds of the way through, and make us wait for it.\n\nNo words, unless the instrument can say one.\n\nTwo and a half to four minutes."
+}

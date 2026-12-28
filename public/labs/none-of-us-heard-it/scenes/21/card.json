@@ -1,0 +1,30 @@
+{
+ "nn": "21",
+ "about": "Empty shoes dance all night in a courtyard and never quite leave, until dawn.",
+ "words": {
+  "kind": "heard",
+  "lang": "ar",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A small green courtyard with a striped stone floor, a red gate, a lamp. Worn slippers, gold heels, two-tone shoes and wet footprints step to the tune with nobody in them. The power fails; the sun comes up.",
+  "made": "Live 3D shoes, stepped by the score, in a courtyard painted by a picture model in three lights: lamp, moon, sunrise. The lamp's pattern, shadows, wet prints and words are drawn as it plays.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 159.2,
+  "focus": [
+   0.42,
+   0.55
+  ]
+ },
+ "credits": [
+  {
+   "what": "Rakkas (typeface, cut down to the letters used)",
+   "by": "Zeynep Akay",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Rakkas"
+  }
+ ]
+}

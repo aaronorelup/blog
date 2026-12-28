@@ -1,0 +1,22 @@
+{
+ "unique": "One bar of music, under two seconds long, goes round for four and a half minutes. Every eight times exactly one thing changes. The big moment is something being switched off.",
+ "made": "Drums, bass, chord and echo are all small programs. The bass goes round in five beats against the drums' four. Where it lands at the start of every eight bars decides what changes next.",
+ "tested": "Music for one person with closed eyes who doesn't want to be impressed, with one rule about change.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "The dance speeds up on its own until it has become the techno's beat.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "An instrumental. The only writing is the machine's display, counting down from 5:00.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "The round window of a washing machine at night, one turn a bar. Shirts, socks, a hat and a red blanket tumble. Things go missing, foam fills the glass, and at the end somebody asleep opposite is wearing the hat.",
+  "made": "Drawn live in 3D in the browser. How the cloth falls was calculated beforehand, one loop a piece; fabrics, steel, bubbles and the sleeper are generated pictures.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "Techno, 4 a.m., for one person with their eyes closed who doesn't want to be impressed.\n\nOne bar. Make it the best bar you can. Everything in this track is that bar.\n\nEvery eight bars, change exactly one thing. Never two. Never a thing they would notice while it is happening.\n\nUnderneath, a five-beat pattern goes round against the four, so that nothing is ever quite where it was.\n\nNo melody, no voice, no breakdown with a big return, no build. If you feel the need for a drop, turn one hi-hat off instead.\n\n135 BPM. Five minutes would be right; stop at four and a half."
+}

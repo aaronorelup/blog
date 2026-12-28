@@ -1,0 +1,23 @@
+{
+ "nn": "14",
+ "about": "Every chime of the café door draws another stranger: not you, not you. Then you.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A paper tablecloth from above, coffee, a blue pen. The door lets in light, strangers' shadows fall and are drawn: ninety-nine times 'not you'. The hundredth shadow fits the gap in the middle and fills with the word 'you'.",
+  "made": "Every line is one pen stroke with its own second, drawn live by the page. The strangers were drawn by an image model and traced into strokes; the handwriting is traced too.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 134.0,
+  "focus": [
+   0.5,
+   0.42
+  ]
+ },
+ "credits": []
+}

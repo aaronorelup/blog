@@ -1,0 +1,42 @@
+{
+ "nn": "09",
+ "about": "A giant stamps towards a dark kitchen. It is the child, coming home to dinner.",
+ "words": {
+  "kind": "heard",
+  "lang": "pt",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A small kitchen at night: fridge magnets, dinner under a plate, a phone, a dog. Everything jumps and slides. Giant feet and then a huge hood fill the window; at the end a small boy stands in the door.",
+  "made": "Generated stills cut into layers in a three.js room, lit in code. Magnets, phone and note are drawn. Falls and slides are computed from the song's notes.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 141.6,
+  "focus": [
+   0.5,
+   0.42
+  ]
+ },
+ "credits": [
+  {
+   "what": "Fredoka (font of the magnets)",
+   "by": "Milena Brandao, Hafontia",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/hafontia/Fredoka-One"
+  },
+  {
+   "what": "Caveat (font of the paper note)",
+   "by": "Pablo Impallari",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/caveat"
+  },
+  {
+   "what": "Roboto (font of the phone)",
+   "by": "Christian Robertson, Google",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/roboto-3-classic"
+  }
+ ]
+}

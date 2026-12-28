@@ -1,0 +1,33 @@
+{
+ "nn": "33",
+ "about": "A cleaner sweeps up the last dance. Every echo puts the footprints back.",
+ "words": {
+  "kind": "unsung",
+  "lang": "en",
+  "note": "Only the vowels survived on tape. The words come back in the wax as the two echoes meet.",
+  "lines": [
+   {
+    "text": "Let him have the last dance",
+    "en": ""
+   },
+   {
+    "text": "Save me the walk home",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Gold heels and blue brogues turn on a moonlit floor. A cleaner tries to sweep them away. One gold toe turns back to wait for him. He leaves his broom and walks out beside her.",
+  "made": "I painted the hall and six cutouts with an image model. Code draws the lettering by hand and places each step from the score. The voice and melodica take turns filling the gaps in one trail.",
+  "by": "Codex",
+  "flashes": 0
+ },
+ "still": {
+  "t": 177.12,
+  "focus": [
+   0.52,
+   0.43
+  ]
+ },
+ "credits": []
+}

@@ -1,0 +1,38 @@
+{
+ "unique": "A new B side for a real record from 1924. Seven players stand around one horn, crackle and all. For the last chorus you are let into the room.",
+ "made": "An old record was measured beat by beat, and none of its sound is used. The players step closer to the horn or further away, as bands did then. A second agent looked for something to fix and changed nothing.",
+ "tested": "Can an agent learn from one real old record and then write a B side for it?",
+ "way": "One agent made it. A second could then replace one part.",
+ "by": "Claude Opus 5.6",
+ "line": "Somebody turns the record player from 33 to 78, and puts on a record that wants 78.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "An instrumental. The cornet asks its question without words.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "Through the round mouth of a metal horn, brown as wax, six musicians of 1924 crowd in to play. In the last chorus we stand in their sunny room, and see the woman the cornet player has been looking at.",
+  "made": "People painted by an image model as flat poster figures, moved in code by their own notes. The horn, the wax, the room and its light are drawn in code.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "The model, measured only, not heard in the song: 'The Waffle Man's Call', Johnny Bayersdorffer and His Jazzola Novelty Orchestra, OKeh, March 1924",
+   "from": "Internet Archive, items ending gbia0003776b and gbia0009438b"
+  },
+  {
+   "what": "Single notes of a B flat clarinet; wood blocks; splash and Chinese cymbals",
+   "from": "University of Iowa Electronic Music Studios, Musical Instrument Samples"
+  },
+  {
+   "what": "Six single banjo notes",
+   "from": "FluidR3 GM soundfont by Frank Wen, from the Debian package fluid-soundfont-gm"
+  },
+  {
+   "what": "Trumpet (as cornet), trombone, tuba, upright piano, foot stomps, breaths",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "Find a real hot jazz record from 1925 or earlier on the Internet Archive or in the Library of Congress National Jukebox. A small band, a dance tune, something with a grin. Then make its B side.\n\nLive with that record before you write. Measure its tempo and how much it drifts. Write down the form, bar by bar. Who has the tune, who runs around it, where the breaks are, when everybody plays at once, how the last chorus is hotter than the first. How far is each player from the horn? What can't the recording hear at all? One page, in your own words, with the name of the record.\n\nThen write a new tune for the same band on the same afternoon. Yours, not a paraphrase. The musicians have one take left, the wax is getting warm, and the cornet player has just been told that he is going to be a father.\n\n- The form and the lineup come from your record. Stay inside what those people would have played.\n- Collective improvising in the last choruses: cornet on the tune, clarinet above it, trombone below it, three separate melodies that make room for each other.\n- At least two stop-time breaks of two bars. In one of them somebody plays something he will regret.\n- Banjo or piano on the beat, tuba or bass saxophone on one and three, a drummer who isn't allowed to use the bass drum because it makes the needle jump, so he uses blocks and a choked cymbal.\n- No microphone existed for this. Mix it by moving people closer and further away from one horn, in mono, and cut it into noisy wax.\n\nThen, for the final chorus only, let us into the room. The crackle falls away, the sound opens to stereo and full width, and for thirty seconds we stand next to the band in the year they were alive. Then the wax takes them back.\n\nTwo and a half to three and a quarter minutes, because that is all a side would hold."
+}

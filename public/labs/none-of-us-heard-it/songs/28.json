@@ -1,0 +1,1155 @@
+{
+ "unique": "Four people carry a piano up seven floors, because the lift is broken. They sing so everybody lifts at once. Whenever it's bumped, the piano answers. Nobody says that it's learning.",
+ "made": "The singers are four made-up computer voices. Feet, a creaking strap and a hand on the wood are the only drums. The piano is slightly out of tune, and its strings ring from the actual sound of each bump.",
+ "tested": "One idea told in full, floor by floor, while the agent of “Come Up, It's Open” got it in under forty words.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "twin": {
+  "slug": "come-up-its-open",
+  "title": "Come Up, It's Open",
+  "label": "Same idea, another prompt"
+ },
+ "line": "He knocks four times, somebody else knocks the fifth, and it is a foot on the stairs.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 3.96,
+    "end": 4.45,
+    "who": "dolores",
+    "text": "Stairs.",
+    "en": ""
+   },
+   {
+    "t": 7.96,
+    "end": 8.77,
+    "who": "wendell",
+    "text": "There's a",
+    "en": ""
+   },
+   {
+    "t": 9.03,
+    "end": 9.38,
+    "who": "wendell",
+    "text": "Sorry.",
+    "en": ""
+   },
+   {
+    "t": 9.69,
+    "end": 12.61,
+    "who": "dolores",
+    "text": "The sign on the lift says Tuesday",
+    "en": ""
+   },
+   {
+    "t": 10,
+    "end": 10.35,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 11.64,
+    "end": 11.99,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 12.2,
+    "end": 16.37,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 12.45,
+    "end": 16.39,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 14.64,
+    "end": 16.41,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 16.3,
+    "end": 19.25,
+    "who": "dolores",
+    "text": "I've carried eleven pianos",
+    "en": ""
+   },
+   {
+    "t": 16.6,
+    "end": 16.95,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 18.24,
+    "end": 18.59,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 18.88,
+    "end": 22.93,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 19.04,
+    "end": 23.01,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 21.24,
+    "end": 23.01,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 22.66,
+    "end": 25.57,
+    "who": "dolores",
+    "text": "And I haven't liked one of them yet",
+    "en": ""
+   },
+   {
+    "t": 23.21,
+    "end": 23.57,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 24.89,
+    "end": 25.24,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 25.5,
+    "end": 29.71,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 25.7,
+    "end": 29.74,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 27.93,
+    "end": 29.74,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 30.53,
+    "end": 30.94,
+    "who": "priya",
+    "text": "Twelve.",
+    "en": ""
+   },
+   {
+    "t": 33.05,
+    "end": 35.94,
+    "who": "dolores",
+    "text": "It's Lisbon, you lemon, it's Lisbon",
+    "en": ""
+   },
+   {
+    "t": 33.33,
+    "end": 33.69,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 34.98,
+    "end": 35.33,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 35.78,
+    "end": 39.77,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 37.55,
+    "end": 39.81,
+    "who": "wendell",
+    "text": "one behind you",
+    "en": ""
+   },
+   {
+    "t": 38.01,
+    "end": 39.77,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 39.69,
+    "end": 42.59,
+    "who": "dolores",
+    "text": "Oh Wendell you're missing a shoe love",
+    "en": ""
+   },
+   {
+    "t": 39.97,
+    "end": 40.33,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 41.65,
+    "end": 42,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 42.46,
+    "end": 46.52,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 42.89,
+    "end": 46.81,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 44.72,
+    "end": 46.52,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 46.17,
+    "end": 49.38,
+    "who": "dolores",
+    "text": "That's the last of the corners I promise",
+    "en": ""
+   },
+   {
+    "t": 46.74,
+    "end": 47.09,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 48.43,
+    "end": 48.78,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 49.26,
+    "end": 53.38,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 49.42,
+    "end": 53.64,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 51.53,
+    "end": 53.37,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 54.19,
+    "end": 54.59,
+    "who": "priya",
+    "text": "Twenty-four.",
+    "en": ""
+   },
+   {
+    "t": 56.74,
+    "end": 59.7,
+    "who": "dolores",
+    "text": "I'd swap the whole thing for an onion",
+    "en": ""
+   },
+   {
+    "t": 57.04,
+    "end": 57.38,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 58.68,
+    "end": 59.03,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 59.5,
+    "end": 63.52,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 59.54,
+    "end": 63.57,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 61.73,
+    "end": 63.5,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 63.45,
+    "end": 66.44,
+    "who": "dolores",
+    "text": "The sign doesn't say which Tuesday",
+    "en": ""
+   },
+   {
+    "t": 63.73,
+    "end": 64.08,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 65.42,
+    "end": 65.77,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 66.25,
+    "end": 70.35,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 66.28,
+    "end": 70.38,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 68.52,
+    "end": 70.32,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 70.66,
+    "end": 70.92,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 70.54,
+    "end": 73.28,
+    "who": "dolores",
+    "text": "Hush now there's somebody's baby",
+    "en": ""
+   },
+   {
+    "t": 72.31,
+    "end": 72.65,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 73.16,
+    "end": 77.38,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 73.19,
+    "end": 77.42,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 75.53,
+    "end": 77.36,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 78.25,
+    "end": 78.63,
+    "who": "priya",
+    "text": "Thirty-six.",
+    "en": ""
+   },
+   {
+    "t": 80.62,
+    "end": 83.82,
+    "who": "dolores",
+    "text": "It's got eighty-eight keys and no handles",
+    "en": ""
+   },
+   {
+    "t": 81.2,
+    "end": 81.54,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 82.84,
+    "end": 83.19,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 83.65,
+    "end": 87.69,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 83.68,
+    "end": 87.71,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 85.88,
+    "end": 87.56,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 87.59,
+    "end": 90.66,
+    "who": "dolores",
+    "text": "He only knows one tune the poor man",
+    "en": ""
+   },
+   {
+    "t": 87.9,
+    "end": 88.26,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 89.63,
+    "end": 89.98,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 90.49,
+    "end": 94.75,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 90.53,
+    "end": 94.69,
+    "who": "wendell",
+    "text": "There's another -hind you",
+    "en": ""
+   },
+   {
+    "t": 92.81,
+    "end": 94.62,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 94.68,
+    "end": 97.74,
+    "who": "dolores",
+    "text": "Is that the last one can you see it",
+    "en": ""
+   },
+   {
+    "t": 94.98,
+    "end": 95.32,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 96.8,
+    "end": 97.15,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 97.72,
+    "end": 101.57,
+    "who": "priya",
+    "text": "There's another one behind",
+    "en": ""
+   },
+   {
+    "t": 97.75,
+    "end": 99.64,
+    "who": "wendell",
+    "text": "There's another",
+    "en": ""
+   },
+   {
+    "t": 100.27,
+    "end": 101.38,
+    "who": "tomas",
+    "text": "behind",
+    "en": ""
+   },
+   {
+    "t": 104.41,
+    "end": 104.77,
+    "who": "priya",
+    "text": "Forty-eight.",
+    "en": ""
+   },
+   {
+    "t": 112.87,
+    "end": 113.27,
+    "who": "dolores",
+    "text": "Right.",
+    "en": ""
+   },
+   {
+    "t": 117.82,
+    "end": 118.17,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 117.83,
+    "end": 120.42,
+    "who": "dolores",
+    "text": "There goes a plate by the sound of it",
+    "en": ""
+   },
+   {
+    "t": 119.5,
+    "end": 119.85,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 120.33,
+    "end": 124.42,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 120.34,
+    "end": 124.42,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 122.62,
+    "end": 124.34,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 124.62,
+    "end": 124.98,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 126.25,
+    "end": 126.7,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 127.19,
+    "end": 131.36,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 127.2,
+    "end": 131.34,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 129.47,
+    "end": 131.27,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 131.26,
+    "end": 134.35,
+    "who": "dolores",
+    "text": "The landlord's got a bungalow",
+    "en": ""
+   },
+   {
+    "t": 131.55,
+    "end": 131.91,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 133.29,
+    "end": 133.64,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 134.15,
+    "end": 138.35,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 134.15,
+    "end": 138.37,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 136.46,
+    "end": 138.27,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 139.14,
+    "end": 139.6,
+    "who": "priya",
+    "text": "Sixty.",
+    "en": ""
+   },
+   {
+    "t": 141.89,
+    "end": 144.65,
+    "who": "dolores",
+    "text": "There's nobody living on six",
+    "en": ""
+   },
+   {
+    "t": 142.15,
+    "end": 142.51,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 143.85,
+    "end": 144.21,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 144.7,
+    "end": 148.85,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 144.7,
+    "end": 148.84,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 146.99,
+    "end": 148.77,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 148.46,
+    "end": 151.67,
+    "who": "dolores",
+    "text": "I can only feel one of my feet now",
+    "en": ""
+   },
+   {
+    "t": 149.08,
+    "end": 149.4,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 150.77,
+    "end": 151.13,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 151.63,
+    "end": 153.92,
+    "who": "priya",
+    "text": "There's another one",
+    "en": ""
+   },
+   {
+    "t": 151.64,
+    "end": 154.24,
+    "who": "wendell",
+    "text": "There's another one be-",
+    "en": ""
+   },
+   {
+    "t": 153.96,
+    "end": 156.13,
+    "who": "tomas",
+    "text": "be- ha ha ha",
+    "en": ""
+   },
+   {
+    "t": 156.51,
+    "end": 156.97,
+    "who": "dolores",
+    "text": "Tomás.",
+    "en": ""
+   },
+   {
+    "t": 157.37,
+    "end": 157.73,
+    "who": "priya",
+    "text": "Eight.",
+    "en": ""
+   },
+   {
+    "t": 158.17,
+    "end": 158.54,
+    "who": "priya",
+    "text": "Again.",
+    "en": ""
+   },
+   {
+    "t": 158.94,
+    "end": 163.29,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 158.94,
+    "end": 163.29,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 161.39,
+    "end": 163.22,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 163.2,
+    "end": 166.26,
+    "who": "dolores",
+    "text": "There's four of us on this stair love",
+    "en": ""
+   },
+   {
+    "t": 163.5,
+    "end": 163.86,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 165.28,
+    "end": 165.63,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 166.16,
+    "end": 170.54,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 166.16,
+    "end": 170.53,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 168.54,
+    "end": 170.44,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 171.84,
+    "end": 172.27,
+    "who": "priya",
+    "text": "Seventy-two.",
+    "en": ""
+   },
+   {
+    "t": 175.97,
+    "end": 176.32,
+    "who": "priya",
+    "text": "One.",
+    "en": ""
+   },
+   {
+    "t": 177.73,
+    "end": 178.08,
+    "who": "priya",
+    "text": "Two.",
+    "en": ""
+   },
+   {
+    "t": 178.61,
+    "end": 182.81,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 178.62,
+    "end": 182.82,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 180.95,
+    "end": 182.77,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 183.01,
+    "end": 183.38,
+    "who": "priya",
+    "text": "Five.",
+    "en": ""
+   },
+   {
+    "t": 184.79,
+    "end": 185.14,
+    "who": "priya",
+    "text": "Six.",
+    "en": ""
+   },
+   {
+    "t": 185.66,
+    "end": 189.87,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 185.66,
+    "end": 189.87,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 188.02,
+    "end": 189.82,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 190.07,
+    "end": 190.44,
+    "who": "priya",
+    "text": "Nine.",
+    "en": ""
+   },
+   {
+    "t": 191.85,
+    "end": 192.2,
+    "who": "priya",
+    "text": "Ten.",
+    "en": ""
+   },
+   {
+    "t": 192.72,
+    "end": 197,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 192.73,
+    "end": 197.01,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 195.12,
+    "end": 196.97,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 203.75,
+    "end": 204.11,
+    "who": "priya",
+    "text": "Eighty-four.",
+    "en": ""
+   },
+   {
+    "t": 205.52,
+    "end": 206.65,
+    "who": "priya",
+    "text": "One of them twice.",
+    "en": ""
+   },
+   {
+    "t": 219.04,
+    "end": 223.72,
+    "who": "tomas",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 226.81,
+    "end": 231.49,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 226.81,
+    "end": 231.49,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 229.39,
+    "end": 231.49,
+    "who": "tomas",
+    "text": "behind you",
+    "en": ""
+   },
+   {
+    "t": 234.57,
+    "end": 239.24,
+    "who": "tomas",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 234.6,
+    "end": 239.24,
+    "who": "dolores",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 234.61,
+    "end": 239.24,
+    "who": "wendell",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 234.62,
+    "end": 239.24,
+    "who": "priya",
+    "text": "There's another one behind you",
+    "en": ""
+   },
+   {
+    "t": 242.48,
+    "end": 247.9,
+    "who": "tomas",
+    "text": "There's another one behind",
+    "en": ""
+   },
+   {
+    "t": 242.5,
+    "end": 247.9,
+    "who": "dolores",
+    "text": "There's another one behind",
+    "en": ""
+   },
+   {
+    "t": 242.5,
+    "end": 247.9,
+    "who": "priya",
+    "text": "There's another one behind",
+    "en": ""
+   },
+   {
+    "t": 242.5,
+    "end": 247.9,
+    "who": "wendell",
+    "text": "There's another one behind",
+    "en": ""
+   },
+   {
+    "t": 254.51,
+    "end": 256.93,
+    "who": "owner",
+    "text": "Oh, lovely. And there's another one to go down.",
+    "en": ""
+   },
+   {
+    "t": 259.66,
+    "end": 260.09,
+    "who": "dolores",
+    "text": "Tuesday.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A linocut stairwell. A bearded giant, a girl with a plait, a thin boy and a stout woman carry a piano up blocks of sung words, past neighbours in their doors, to the roof, and the stair climbs on alone.",
+  "made": "Drawn live as a print: carved walls, blocks and letters are computed from the notes of the song; the people were painted as pose sheets by an image model and cut out.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Font League Gothic",
+   "by": "The League Gothic Project Authors",
+   "url": "https://www.theleagueofmoveabletype.com/league-gothic"
+  },
+  {
+   "what": "Font Anton",
+   "by": "The Anton Project Authors",
+   "url": "https://fonts.google.com/specimen/Anton"
+  },
+  {
+   "what": "Font Ultra",
+   "by": "Astigmatic",
+   "url": "https://fonts.google.com/specimen/Ultra"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "singing model SoulX-Singer (ONNX files)",
+   "from": "https://huggingface.co/pacoloco71/SoulX-Singer-ONNX"
+  },
+  {
+   "what": "speaking voices Kokoro 82M",
+   "from": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+   "what": "speaking voice Piper VCTK (Priya)",
+   "from": "https://huggingface.co/rhasspy/piper-voices"
+  },
+  {
+   "what": "the upright piano (Upright Piano KW)",
+   "from": "FreePats"
+  },
+  {
+   "what": "feet, wood, hand and kitchen sounds",
+   "from": "Freesound, body_percussion, Swirly Drums by Karoryfer and VCSL by Versilian Studios"
+  },
+  {
+   "what": "the trumpet behind the door on four",
+   "from": "recordings that belong to the tools every agent was given. Its author is not named there"
+  },
+  {
+   "what": "a baby crying, two recordings",
+   "from": "Freesound 211527 by the_yura and 151080 by PickleJones, through ESC-50"
+  },
+  {
+   "what": "a plate breaking",
+   "from": "Freesound 203375 by C_Rogers, through ESC-50"
+  }
+ ],
+ "prompt": "Seven Flights\n\nFour people have to get an upright piano to the top floor of a building whose lift has been \"out of order until Tuesday\" since March. They do what people have always done with something too heavy: they sing, so that everybody lifts at the same time. They know the song. The piano doesn't. By the seventh floor it has learned it.\n\nWrite that work song. A real one, the kind that is a tool. If four strangers sang it with their hands under something heavy, it would actually help.\n\nHow work songs work\n\nLook at sea shanties, railroad track-lining songs, waulking songs from the Hebrides, and any other tradition you find where singing moves a load. Study only what they do, and borrow no tune: who calls and who answers, where in the line the pull comes, how the caller buys time when somebody needs to rest, how long a verse is and why, how the caller teases the workers. Put half a page of notes in your folder.\n\nThe four\n\n- Dolores calls. She has moved eleven pianos and doesn't like any of them. She improvises: the calls change every flight.\n- Big Tomás has the bottom end, so he never has the breath for a whole answer. He sings the last two words of every line.\n- Priya counts. She is a little too precise, and she is right every time.\n- Wendell is the nephew. This is his first piano. He comes in early on flight one, late on flight two, and on flight five he takes a harmony nobody asked for, and it is beautiful, and Dolores says nothing, which from her is a medal.\n\nYou need four voices that can be told apart in one second. No ElevenLabs in this one. Use free speech programs that run on your machine, or the engine's own mouths and choirs, or free recordings of people singing single syllables, and make a virtue of the roughness. Keep the words simple enough that a rough voice can carry them. Work songs forgive a lot.\n\nThe piano\n\nIt is a real, old, slightly out of tune upright, and it is being carried, so it gets knocked. Whatever is hit, the strings inside answer.\n- Flight one: a bump, and a dull cloud of all the strings at once.\n- Flight two: a corner. Two or three notes jump out, all wrong.\n- Flight three: the lid falls. The notes that sound are from the song, in the wrong order.\n- Flight four: they stop to rest. One key goes down by itself, very quietly. It is the right one. Nobody looks at it.\n- Flight five: every bump lands on a note of the answer.\n- Flight six: it plays the answer before Tomás can, and he laughs, and that costs them a step.\n- Flight seven: it leads.\n\nAt no point does anyone say that the piano is playing. The strangest thing any of them allows themselves is a pause.\n\nThe building\n\nEach floor has its own room and its own neighbors, heard through a door for a few seconds and gone: a television quiz, somebody frying onions, a baby, a man practicing one phrase on a trumpet, an argument that stops as they pass, nothing at all on six. The stairwell gets brighter and more hollow as they climb. By the seventh there is weather on a skylight.\n\nThe music\n\n- The stairs set the pulse: about 72 steps a minute, two steps to a lift. It slows a little every flight, because they are human, and Dolores pulls it back.\n- One verse to a flight. Call and answer. The answer is always the same eight notes, so by flight three everybody listening knows it better than Wendell.\n- The key goes up a half step with every landing. They don't notice. It is simply higher up there. Choose the starting key so that Tomás can still sing on seven.\n- The rhythm section is feet, a strap that creaks, breath, a hand slapped flat on the wood to say \"ready\", and the wall when they misjudge it. Nothing else until the piano.\n- On seven the piano plays the song properly for the first time, all of it, with a left hand and with chords none of them had thought of, and the four of them sing it back to it, standing still, no longer lifting anything.\n\nThe words\n\nDolores's calls carry the story and the jokes. She sings about the piano, the lift, the landlord, the nephew's shoes. She never sings about life. The answer should be a phrase you would really shout to a person who can't see their own feet. Write twice as many calls as you need and keep the ones that made you put the pen down.\n\nThe ending\n\nThey set it down. Somebody opens a door. The person who ordered the piano says one ordinary sentence that you will have to write very carefully, and Dolores answers with one word.\n\nThree and a half to four and a half minutes. Warm, sweaty, funny. I'd like to be a little moved and not be sure by what."
+}

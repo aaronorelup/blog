@@ -1,0 +1,110 @@
+{
+ "bits.webp": [
+  0,
+  238.1
+ ],
+ "blood.webp": [
+  169.4,
+  182
+ ],
+ "bump.webp": [
+  133.2,
+  135.1
+ ],
+ "cloth.webp": [
+  213,
+  238.1
+ ],
+ "dig.webp": [
+  105.6,
+  117.5
+ ],
+ "drape.webp": [
+  213,
+  226.5
+ ],
+ "fence.webp": [
+  0,
+  238.1
+ ],
+ "hand.webp": [
+  0,
+  186.5
+ ],
+ "hand2.webp": [
+  212,
+  238.1
+ ],
+ "kneel.webp": [
+  213,
+  226.3
+ ],
+ "leap.webp": [
+  169.4,
+  182
+ ],
+ "lift.webp": [
+  185.2,
+  213.1
+ ],
+ "listen.webp": [
+  4,
+  137.5
+ ],
+ "pipe.webp": [
+  0,
+  238.1
+ ],
+ "place-sky.webp": [
+  163,
+  226.8
+ ],
+ "place.webp": [
+  163,
+  226.8
+ ],
+ "rail.webp": [
+  123.2,
+  185.3
+ ],
+ "reach.webp": [
+  185.2,
+  212
+ ],
+ "ring.webp": [
+  0,
+  238.1
+ ],
+ "runfront.webp": [
+  27.3,
+  170.1
+ ],
+ "runside.webp": [
+  14,
+  105.7
+ ],
+ "runsideb.webp": [
+  14,
+  105.7
+ ],
+ "sit.webp": [
+  226.1,
+  238.1
+ ],
+ "spinner.webp": [
+  74,
+  162
+ ],
+ "wheel.webp": [
+  11.5,
+  170.1
+ ],
+ "yard-sky.webp": [
+  0,
+  238.1
+ ],
+ "yard.webp": [
+  0,
+  238.1
+ ]
+}

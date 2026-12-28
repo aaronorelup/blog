@@ -1,0 +1,36 @@
+{
+ "nn": "13",
+ "about": "An ox hides badly in a china shop; the painted girl on a cup cannot find him",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A white shop full of blue and white china. A dark red ox hides behind a curtain, a lampshade, a till, a teacup. A girl painted on a cup calls him. China paint climbs him until he is porcelain too.",
+  "made": "Pictures drawn by an image model, cut out and set on a stage in code. Every plate, cup, drawer and breath moves with one instrument of the song; all words are drawn in code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 173.4,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "credits": [
+  {
+   "what": "Mansalva, the font on the plates",
+   "by": "The Mansalva Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/carolinashort/mansalva"
+  },
+  {
+   "what": "Caveat Brush, the font of the breath",
+   "by": "Google Inc.",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/caveat-brush"
+  }
+ ]
+}

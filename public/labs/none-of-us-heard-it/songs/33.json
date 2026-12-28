@@ -1,0 +1,60 @@
+{
+ "unique": "The singer is gone, and her echoes drift through an empty dance hall. Near the end two of them meet and finish each other's lines.",
+ "made": "A woman's vowels, a small blown reed and a trombone were played into echo machines, and only the echoes were kept. Bass, guitar, organ and drums play on underneath.",
+ "tested": "What GPT-6.3 Astra does with the prompt of “...Goes Home Alone”: a lost record that survives only as echoes.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "GPT-6.3 Astra",
+ "twin": {
+  "slug": "goes-home-alone",
+  "title": "...Goes Home Alone (Version)",
+  "label": "Same prompt"
+ },
+ "line": "The gamelan slows down by itself until it is dub.",
+ "words": {
+  "kind": "unsung",
+  "lang": "en",
+  "note": "Only the vowels survived on tape. The words come back in the wax as the two echoes meet.",
+  "lines": [
+   {
+    "text": "Let him have the last dance",
+    "en": ""
+   },
+   {
+    "text": "Save me the walk home",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Gold heels and blue brogues turn on a moonlit floor. A cleaner tries to sweep them away. One gold toe turns back to wait for him. He leaves his broom and walks out beside her.",
+  "made": "I painted the hall and six cutouts with an image model. Code draws the lettering by hand and places each step from the score. The voice and melodica take turns filling the gaps in one trail.",
+  "by": "Codex"
+ },
+ "sounds": [
+  {
+   "what": "Kick, side stick, snare, toms and hi-hat",
+   "from": "Karoryfer, Big Rusty Drums"
+  },
+  {
+   "what": "Conga, tumba and shaker",
+   "from": "Versilian Studios, Virtuosity Drums"
+  },
+  {
+   "what": "Flatwound bass and playing noises",
+   "from": "Karoryfer, Swagbass"
+  },
+  {
+   "what": "Bridge pickup guitar and muted strings",
+   "from": "FreePats, clean electric guitar"
+  },
+  {
+   "what": "Alto vowel samples",
+   "from": "VocalSet by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo"
+  },
+  {
+   "what": "Tenor trombone sustains",
+   "from": "Versilian Studios"
+  }
+ ],
+ "prompt": "A dub reggae song. The record it is a version of was lost years ago, and all that is left are its echoes, still going around the empty dance hall.\n\nBy the end I should be able to sing the song that isn't there."
+}

@@ -1,0 +1,41 @@
+{
+ "unique": "Put headphones on. A goose thinks she is flying south, and she's wrong. Her wings are a bass guitar. You're in the small boat she circles. Later the whole flock comes over.",
+ "made": "The wings are recorded bass notes: a thumb slap for the push, a finger pop for the pull. Each goose flies a mapped path past your ears. Harp notes lie all over the lake and sound when rain reaches them.",
+ "tested": "Sound that flies around you, with a bird's wings played on a bass guitar.",
+ "way": "Two agents each made the whole song. A third picked this one.",
+ "by": "Claude Opus 5.6",
+ "line": "The dub shrinks until it comes out of one small speaker. The next tune starts in it, and then there is water all round.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "The voices are geese. They call and sing, but they say nothing.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "Chalk on black: a face with headphones mirrored in night water, a lamp beside it. A bird made of two hands circles it. The lamp goes out, clouds rise, forty-eight pairs of hands cross and tear the face.",
+  "made": "The face, sky, clouds and lamp are drawn by an image model in three chalk colours. The hands are a 3D model bent finger by finger by the notes; water, rings and paper are computed.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "the 3D model of a hand (WebXR generic hand), posed as a wing, with skin drawn for it",
+   "by": "Amazon, WebXR Input Profiles",
+   "url": "https://www.npmjs.com/package/@webxr-input-profiles/assets"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Water against boats at night, 'Midnight at the canoe pontoon' by abyssence",
+   "from": "archive.org/details/aporee_40403_46142"
+  },
+  {
+   "what": "Ear measurements of a Neumann KU100 dummy head, TH Koeln",
+   "from": "sofacoustics.org/data/database/thk/HRIR_FULL2DEG.sofa"
+  },
+  {
+   "what": "Recordings of bass guitars, harp, marimba, vibraphone, glockenspiel, strings, choir and brass",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "Use headphones for this one. Everything in it moves.\n\nA single goose is flying south at night and has got the direction wrong. We are out on a dark lake in a small boat when she comes over.\n\nThe wings are a bass guitar. That is the job. I want to hear wings, the real muscle and air of them, each beat with its push and its pull, and I want it to be plainly a bass guitar playing. Study how large birds fly: how many beats a second, how the down stroke and the up stroke differ, how the rhythm changes when they climb, glide and turn. Study what a hand can do to a bass string: slaps, dead notes, palm mutes, harmonics, slides, the fretting hand landing. Then find where the two meet.\n\nShe climbs in whole tones. Each wingbeat carries one step of the scale, and when she glides the last note hangs, slowly falling. When she turns, the scale turns with her.\n\nThe space is as important as the notes.\n- Everything has a place and a distance, and gets from one place to another in a line you could draw. Keep that map in your notes: seconds, direction, height, meters.\n- She comes from behind the left shoulder, passes very close, right to left at one point and over the top at another. When she is near, she is dry and has weight. When she is far, she is mostly lake.\n- A thing that comes toward us rises a little in pitch and a thing that leaves us sinks. Do it at true speed. It should be felt more than noticed.\n- Real binaural cues, so it works on headphones, and still a good stereo piece on speakers. Low notes stay in the middle.\n\nAround her, slowly, an orchestra of whatever you like that behaves like weather: it gathers behind us, crosses the water, and arrives. The other geese are very far away and in tune with each other. She isn't, yet. Somebody has to change key. Don't decide too quickly who.\n\nAt the loudest moment the whole flock goes over our heads, dozens of bass guitars, front to back, and the boat rocks. Afterwards only water, and one pair of wings going the right way.\n\nThree to four minutes."
+}

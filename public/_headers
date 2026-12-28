@@ -104,5 +104,9 @@
 /ledger/
   Link: </llms.txt>; rel="alternate"; type="text/plain"
 
+# three.js for the scenes of the set: every scene asks for it again, so a browser keeps it for a day.
+/labs/none-of-us-heard-it/lib/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /labs/strange-signals/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()

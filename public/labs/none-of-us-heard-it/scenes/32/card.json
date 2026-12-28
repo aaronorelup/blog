@@ -1,0 +1,23 @@
+{
+ "nn": "32",
+ "about": "A washer-up sings at a steamed window until the one guest outside moves closer",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A steamed kitchen window over a dish bowl. Rubbed-in words show a woman in an orange coat at a table in the drained hotel pool. She moves closer; the window opens, the pool is full, she stands there with coffee.",
+  "made": "Oil paintings made with a picture model for this song, cut out by hand; steam, drops, words, water and light are drawn by code from the notes.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 129.5,
+  "focus": [
+   0.2,
+   0.5
+  ]
+ },
+ "credits": []
+}

@@ -1,0 +1,23 @@
+{
+ "nn": "23",
+ "about": "From inside the recording horn: a 1924 jazz band, one wrong note, one secret.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "An instrumental. The cornet asks its question without words."
+ },
+ "picture": {
+  "shows": "Through the round mouth of a metal horn, brown as wax, six musicians of 1924 crowd in to play. In the last chorus we stand in their sunny room, and see the woman the cornet player has been looking at.",
+  "made": "People painted by an image model as flat poster figures, moved in code by their own notes. The horn, the wax, the room and its light are drawn in code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 161.2,
+  "focus": [
+   0.5,
+   0.42
+  ]
+ },
+ "credits": []
+}

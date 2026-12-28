@@ -1,0 +1,894 @@
+{
+ "unique": "Two old bandmates go to court over a parrot, the only one who still knows their song. She gets one word wrong. The court typist reads it all back as a rap.",
+ "made": "The old song came first, as if on a cassette from 1994. The parrot is a computer voice pushed through a model of a bird's throat, with no lips. Slammed doors and typewriter keys work as drums.",
+ "tested": "Too long on purpose: a prompt that gives everything from the plot to the drums, to see whether that is too much.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "A bass walks in under the guitar and pulls it along. Then everything stops, and a woman says \"Strike that.\"",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 1.07,
+    "end": 3.8,
+    "who": "judge",
+    "text": "I have a dentist at four.",
+    "en": ""
+   },
+   {
+    "t": 4.34,
+    "end": 6.22,
+    "who": "judge",
+    "text": "Would the reporter read that back?",
+    "en": ""
+   },
+   {
+    "t": 10.6,
+    "end": 11.87,
+    "who": "crane",
+    "text": "Pruitt versus Bell.",
+    "en": ""
+   },
+   {
+    "t": 11.76,
+    "end": 13.35,
+    "who": "crane",
+    "text": "Civil part. Room nine.",
+    "en": ""
+   },
+   {
+    "t": 13.35,
+    "end": 14.68,
+    "who": "crane",
+    "text": "Filed by hand, in the rain,",
+    "en": ""
+   },
+   {
+    "t": 14.67,
+    "end": 16.04,
+    "who": "crane",
+    "text": "on a Thursday, on time.",
+    "en": ""
+   },
+   {
+    "t": 15.88,
+    "end": 17.35,
+    "who": "crane",
+    "text": "The plaintiff, Mister Pruitt,",
+    "en": ""
+   },
+   {
+    "t": 17.23,
+    "end": 18.68,
+    "who": "crane",
+    "text": "seeks sole custody",
+    "en": ""
+   },
+   {
+    "t": 18.7,
+    "end": 20.24,
+    "who": "crane",
+    "text": "of the only known recording.",
+    "en": ""
+   },
+   {
+    "t": 20.34,
+    "end": 21.89,
+    "who": "crane",
+    "text": "The recording is a PARROT.",
+    "en": ""
+   },
+   {
+    "t": 22.34,
+    "end": 23.88,
+    "who": "crane",
+    "text": "African grey. Thirty-six.",
+    "en": ""
+   },
+   {
+    "t": 23.89,
+    "end": 25.02,
+    "who": "crane",
+    "text": "The name is Counselor.",
+    "en": ""
+   },
+   {
+    "t": 24.96,
+    "end": 26.7,
+    "who": "crane",
+    "text": "Counsel objects to the name.",
+    "en": ""
+   },
+   {
+    "t": 26.68,
+    "end": 28.02,
+    "who": "crane",
+    "text": "Twice a day, she is fed.",
+    "en": ""
+   },
+   {
+    "t": 27.96,
+    "end": 29.92,
+    "who": "crane",
+    "text": "Half a cup of seed, and a...",
+    "en": ""
+   },
+   {
+    "t": 29.86,
+    "end": 30.7,
+    "who": "crane",
+    "text": "Strike that.",
+    "en": ""
+   },
+   {
+    "t": 31.97,
+    "end": 33.54,
+    "who": "crane",
+    "text": "Nineteen ninety-four. One group.",
+    "en": ""
+   },
+   {
+    "t": 33.54,
+    "end": 34.55,
+    "who": "crane",
+    "text": "One song. One tape.",
+    "en": ""
+   },
+   {
+    "t": 34.5,
+    "end": 36.35,
+    "who": "crane",
+    "text": "One Buick. The Buick was in neutral.",
+    "en": ""
+   },
+   {
+    "t": 36.35,
+    "end": 37.03,
+    "who": "crane",
+    "text": "On a hill.",
+    "en": ""
+   },
+   {
+    "t": 37.01,
+    "end": 38.87,
+    "who": "crane",
+    "text": "Mister Pruitt says Bell had the brake.",
+    "en": ""
+   },
+   {
+    "t": 38.81,
+    "end": 40.68,
+    "who": "crane",
+    "text": "Bell says Pruitt was to do it.",
+    "en": ""
+   },
+   {
+    "t": 40.68,
+    "end": 42.37,
+    "who": "crane",
+    "text": "The river was not deposed.",
+    "en": ""
+   },
+   {
+    "t": 42.65,
+    "end": 44.24,
+    "who": "crane",
+    "text": "Thirty-two years. June.",
+    "en": ""
+   },
+   {
+    "t": 44.24,
+    "end": 45.57,
+    "who": "crane",
+    "text": "There's a window upstairs,",
+    "en": ""
+   },
+   {
+    "t": 45.6,
+    "end": 46.46,
+    "who": "crane",
+    "text": "and it's singing:",
+    "en": ""
+   },
+   {
+    "t": 46.49,
+    "end": 47.92,
+    "who": "crane",
+    "text": "I kept the hall light on.",
+    "en": ""
+   },
+   {
+    "t": 48.02,
+    "end": 48.55,
+    "who": "crane",
+    "text": "Pruitt.",
+    "en": ""
+   },
+   {
+    "t": 48.26,
+    "end": 48.99,
+    "who": "leon",
+    "text": "That's my SONG.",
+    "en": ""
+   },
+   {
+    "t": 49.11,
+    "end": 49.56,
+    "who": "crane",
+    "text": "Bell.",
+    "en": ""
+   },
+   {
+    "t": 49.53,
+    "end": 50.4,
+    "who": "marcus",
+    "text": "That's MY bird.",
+    "en": ""
+   },
+   {
+    "t": 50.52,
+    "end": 52.37,
+    "who": "crane",
+    "text": "The parrot will now be heard.",
+    "en": ""
+   },
+   {
+    "t": 54.8,
+    "end": 58.02,
+    "who": "bird",
+    "text": "You said they kept you late",
+    "en": ""
+   },
+   {
+    "t": 60.84,
+    "end": 63.67,
+    "who": "bird",
+    "text": "I kept the hall light on",
+    "en": ""
+   },
+   {
+    "t": 65.5,
+    "end": 70.7,
+    "who": "bird",
+    "text": "I know, I know you're lying",
+    "en": ""
+   },
+   {
+    "t": 72.74,
+    "end": 74.03,
+    "who": "bird",
+    "text": "Come on, come on, come",
+    "en": ""
+   },
+   {
+    "t": 76.99,
+    "end": 77.88,
+    "who": "crane",
+    "text": "Line three.",
+    "en": ""
+   },
+   {
+    "t": 77.85,
+    "end": 79.02,
+    "who": "crane",
+    "text": "The bird sings, lying.",
+    "en": ""
+   },
+   {
+    "t": 79.02,
+    "end": 80.04,
+    "who": "crane",
+    "text": "Bell. State your name.",
+    "en": ""
+   },
+   {
+    "t": 80.04,
+    "end": 81.38,
+    "who": "marcus",
+    "text": "It was TIRED. I was tired.",
+    "en": ""
+   },
+   {
+    "t": 81.38,
+    "end": 82.74,
+    "who": "marcus",
+    "text": "Worked a double. Wrote TIRED.",
+    "en": ""
+   },
+   {
+    "t": 82.59,
+    "end": 84.5,
+    "who": "leon",
+    "text": "Leon Pruitt. P, R, U, I, double T.",
+    "en": ""
+   },
+   {
+    "t": 84.48,
+    "end": 85.83,
+    "who": "leon",
+    "text": "It was trying. It's on page nine,",
+    "en": ""
+   },
+   {
+    "t": 85.85,
+    "end": 86.64,
+    "who": "leon",
+    "text": "it's underlined,",
+    "en": ""
+   },
+   {
+    "t": 86.64,
+    "end": 87.84,
+    "who": "leon",
+    "text": "it's in my handwriting.",
+    "en": ""
+   },
+   {
+    "t": 88.01,
+    "end": 89.57,
+    "who": "marcus",
+    "text": "MY bird. She does the phone.",
+    "en": ""
+   },
+   {
+    "t": 89.59,
+    "end": 90.74,
+    "who": "marcus",
+    "text": "She does the DRYER.",
+    "en": ""
+   },
+   {
+    "t": 90.63,
+    "end": 91.97,
+    "who": "leon",
+    "text": "With respect, that's my lyric,",
+    "en": ""
+   },
+   {
+    "t": 91.87,
+    "end": 93.17,
+    "who": "leon",
+    "text": "my key, and my timing.",
+    "en": ""
+   },
+   {
+    "t": 93.31,
+    "end": 94.62,
+    "who": "marcus",
+    "text": "She does the DRYER.",
+    "en": ""
+   },
+   {
+    "t": 94.71,
+    "end": 96.07,
+    "who": "marcus",
+    "text": "Did HE write the dryer?",
+    "en": ""
+   },
+   {
+    "t": 95.96,
+    "end": 96.98,
+    "who": "leon",
+    "text": "I have a chart here.",
+    "en": ""
+   },
+   {
+    "t": 96.97,
+    "end": 97.65,
+    "who": "leon",
+    "text": "One moment.",
+    "en": ""
+   },
+   {
+    "t": 97.83,
+    "end": 98.7,
+    "who": "crane",
+    "text": "He drops the chart.",
+    "en": ""
+   },
+   {
+    "t": 98.68,
+    "end": 100.26,
+    "who": "marcus",
+    "text": "Who fed her? Who bathed her? Who",
+    "en": ""
+   },
+   {
+    "t": 99.93,
+    "end": 101.33,
+    "who": "leon",
+    "text": "Who wrote it? Who taught it? Who",
+    "en": ""
+   },
+   {
+    "t": 101.36,
+    "end": 102.74,
+    "who": "marcus",
+    "text": "got up in the night with her",
+    "en": ""
+   },
+   {
+    "t": 102.4,
+    "end": 103.99,
+    "who": "leon",
+    "text": "paid for the tape. It was MINE.",
+    "en": ""
+   },
+   {
+    "t": 103.98,
+    "end": 104.74,
+    "who": "marcus",
+    "text": "He left.",
+    "en": ""
+   },
+   {
+    "t": 105.25,
+    "end": 106.18,
+    "who": "leon",
+    "text": "He LET me.",
+    "en": ""
+   },
+   {
+    "t": 106.71,
+    "end": 107.4,
+    "who": "marcus",
+    "text": "I was tired.",
+    "en": ""
+   },
+   {
+    "t": 107.96,
+    "end": 108.85,
+    "who": "leon",
+    "text": "I was TRYING.",
+    "en": ""
+   },
+   {
+    "t": 109.36,
+    "end": 112.07,
+    "who": "marcus",
+    "text": "My bird! My bird! My, my!",
+    "en": ""
+   },
+   {
+    "t": 109.8,
+    "end": 112.18,
+    "who": "leon",
+    "text": "My song! My song! My, my!",
+    "en": ""
+   },
+   {
+    "t": 112.87,
+    "end": 114.55,
+    "who": "judge",
+    "text": "You both sang it.",
+    "en": ""
+   },
+   {
+    "t": 114.6,
+    "end": 115.51,
+    "who": "leon",
+    "text": "Yes, Your Honor.",
+    "en": ""
+   },
+   {
+    "t": 114.68,
+    "end": 115.59,
+    "who": "marcus",
+    "text": "Yes, Your Honor.",
+    "en": ""
+   },
+   {
+    "t": 115.71,
+    "end": 116.98,
+    "who": "judge",
+    "text": "At the same time?",
+    "en": ""
+   },
+   {
+    "t": 117.36,
+    "end": 118.96,
+    "who": "judge",
+    "text": "And nobody noticed.",
+    "en": ""
+   },
+   {
+    "t": 118.8,
+    "end": 122.02,
+    "who": "bird",
+    "text": "You said they kept you late",
+    "en": ""
+   },
+   {
+    "t": 124.84,
+    "end": 127.67,
+    "who": "bird",
+    "text": "I kept the hall light on",
+    "en": ""
+   },
+   {
+    "t": 129.5,
+    "end": 134.7,
+    "who": "bird",
+    "text": "I know, I know you're lying",
+    "en": ""
+   },
+   {
+    "t": 136.74,
+    "end": 138.03,
+    "who": "bird",
+    "text": "Come on, come on, come",
+    "en": ""
+   },
+   {
+    "t": 173.33,
+    "end": 174.68,
+    "who": "crane",
+    "text": "Where nobody speaks,",
+    "en": ""
+   },
+   {
+    "t": 174.69,
+    "end": 176.02,
+    "who": "crane",
+    "text": "I put in a caret.",
+    "en": ""
+   },
+   {
+    "t": 175.88,
+    "end": 177.7,
+    "who": "crane",
+    "text": "C. A. R. E. T.",
+    "en": ""
+   },
+   {
+    "t": 178.66,
+    "end": 180.06,
+    "who": "crane",
+    "text": "What was the fight about?",
+    "en": ""
+   },
+   {
+    "t": 181.31,
+    "end": 182.4,
+    "who": "crane",
+    "text": "Nineteen seconds.",
+    "en": ""
+   },
+   {
+    "t": 182.52,
+    "end": 184.04,
+    "who": "crane",
+    "text": "Mister Pruitt checked his notes.",
+    "en": ""
+   },
+   {
+    "t": 183.94,
+    "end": 185.25,
+    "who": "crane",
+    "text": "The bird coughed.",
+    "en": ""
+   },
+   {
+    "t": 185.57,
+    "end": 186.68,
+    "who": "crane",
+    "text": "Six seconds.",
+    "en": ""
+   },
+   {
+    "t": 186.68,
+    "end": 188.35,
+    "who": "crane",
+    "text": "Mister Bell said, that's him.",
+    "en": ""
+   },
+   {
+    "t": 188.32,
+    "end": 189.37,
+    "who": "crane",
+    "text": "Nobody had asked.",
+    "en": ""
+   },
+   {
+    "t": 189.35,
+    "end": 191.06,
+    "who": "crane",
+    "text": "The bird stops after, come.",
+    "en": ""
+   },
+   {
+    "t": 191.3,
+    "end": 192.02,
+    "who": "crane",
+    "text": "Nine seconds.",
+    "en": ""
+   },
+   {
+    "t": 191.94,
+    "end": 193.88,
+    "who": "crane",
+    "text": "Both of them, looking at the floor,",
+    "en": ""
+   },
+   {
+    "t": 193.84,
+    "end": 194.7,
+    "who": "crane",
+    "text": "moved their lips.",
+    "en": ""
+   },
+   {
+    "t": 194.57,
+    "end": 195.92,
+    "who": "crane",
+    "text": "Twenty-two years.",
+    "en": ""
+   },
+   {
+    "t": 196.01,
+    "end": 197.35,
+    "who": "crane",
+    "text": "I have not put a word in.",
+    "en": ""
+   },
+   {
+    "t": 197.36,
+    "end": 198.68,
+    "who": "crane",
+    "text": "At recess, Mister Pruitt",
+    "en": ""
+   },
+   {
+    "t": 198.69,
+    "end": 200.04,
+    "who": "crane",
+    "text": "bought Mister Bell's coffee.",
+    "en": ""
+   },
+   {
+    "t": 199.95,
+    "end": 201.06,
+    "who": "crane",
+    "text": "Two sugars.",
+    "en": ""
+   },
+   {
+    "t": 201.31,
+    "end": 202.7,
+    "who": "crane",
+    "text": "He did not have to ask.",
+    "en": ""
+   },
+   {
+    "t": 204.13,
+    "end": 207.36,
+    "who": "bird",
+    "text": "You said they kept you late",
+    "en": ""
+   },
+   {
+    "t": 210.17,
+    "end": 213.01,
+    "who": "bird",
+    "text": "I kept the hall light on",
+    "en": ""
+   },
+   {
+    "t": 214.84,
+    "end": 220.03,
+    "who": "bird",
+    "text": "I know, I know you're lying",
+    "en": ""
+   },
+   {
+    "t": 217.33,
+    "end": 220.03,
+    "who": "old_marcus",
+    "text": "tired",
+    "en": ""
+   },
+   {
+    "t": 217.33,
+    "end": 220.03,
+    "who": "old_leon",
+    "text": "trying",
+    "en": ""
+   },
+   {
+    "t": 222.07,
+    "end": 223.36,
+    "who": "bird",
+    "text": "Come on, come on, come",
+    "en": ""
+   },
+   {
+    "t": 223.75,
+    "end": 226.17,
+    "who": "both",
+    "text": "come home",
+    "en": ""
+   },
+   {
+    "t": 227.28,
+    "end": 228.83,
+    "who": "judge",
+    "text": "Joint custody.",
+    "en": ""
+   },
+   {
+    "t": 229.95,
+    "end": 231.03,
+    "who": "judge",
+    "text": "Thursdays.",
+    "en": ""
+   },
+   {
+    "t": 231.94,
+    "end": 233.85,
+    "who": "judge",
+    "text": "Same room.",
+    "en": ""
+   },
+   {
+    "t": 234.65,
+    "end": 236.68,
+    "who": "crane",
+    "text": "Whereupon, at three fifty-five,",
+    "en": ""
+   },
+   {
+    "t": 236.67,
+    "end": 237.7,
+    "who": "crane",
+    "text": "the court adjourned.",
+    "en": ""
+   },
+   {
+    "t": 243.5,
+    "end": 245.5,
+    "who": "bird",
+    "text": "Come home",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A crayon courtroom through a parrot's eyes: a fat old man in purple left, a thin one in green right, always in the same pose, a typed page between them. When the bird sings, both are twenty-five.",
+  "made": "Painted cut-outs of people and rooms, made with an image model; the light, the door, the words, the eyelids and every movement are drawn live by code from the song's notes.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Courier Prime, the typed words",
+   "by": "Alan Dague-Greene for Quote-Unquote Apps",
+   "url": "https://fonts.google.com/specimen/Courier+Prime"
+  },
+  {
+   "what": "Covered By Your Grace, the handwriting",
+   "by": "Kimberly Geswein",
+   "url": "https://fonts.google.com/specimen/Covered+By+Your+Grace"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "typewriter keys (the hi-hats)",
+   "from": "freesound.org 852748, \"Olimpia Typewriter typing1\" by ikomlino"
+  },
+  {
+   "what": "typewriter keys (the hi-hats)",
+   "from": "freesound.org 801119, \"Typewriter Typing 02\" by nvmbky"
+  },
+  {
+   "what": "typewriter keys (the hi-hats)",
+   "from": "freesound.org 455044, \"Typewriter Typing.wav\" by escritor1"
+  },
+  {
+   "what": "typewriter bell and carriage return",
+   "from": "freesound.org 345955, \"Typewriter bell & carriage reset\" by knufds"
+  },
+  {
+   "what": "typewriter bell and carriage return",
+   "from": "freesound.org 444813, \"typewriter bell\" by MasterNavigator"
+  },
+  {
+   "what": "slammed doors (the snare)",
+   "from": "freesound.org 216872, \"Doorslam.wav\" by CastIronCarousel"
+  },
+  {
+   "what": "slammed doors (the snare)",
+   "from": "freesound.org 513793, \"heavy door open and close.wav\" by lartti"
+  },
+  {
+   "what": "slammed doors (the snare)",
+   "from": "freesound.org 873021, \"Door_Close_4\" by SignatureSoundsOrg"
+  },
+  {
+   "what": "gavel",
+   "from": "freesound.org 703748, \"Gavel\" by flubberjam"
+  },
+  {
+   "what": "coin and coffee machine",
+   "from": "freesound.org 750483, \"Inserting coin into vending machine\" by Nomracer"
+  },
+  {
+   "what": "coin and coffee machine",
+   "from": "freesound.org 509825, \"Coffee Vending Machine.wav\" by tosha73"
+  },
+  {
+   "what": "chairs",
+   "from": "freesound.org 436777, \"squeaky desk chair.wav\" by Kiyoshiakira"
+  },
+  {
+   "what": "chairs",
+   "from": "freesound.org 680571, \"Chair Creak.MP3\" by 4Cairnz"
+  },
+  {
+   "what": "chairs",
+   "from": "freesound.org 573719, \"Office Chair - Sitting Down 2.wav\" by MWsfx"
+  },
+  {
+   "what": "papers, and the chart falling",
+   "from": "freesound.org 448463, \"es-papershuffle.wav\" by eddies2000"
+  },
+  {
+   "what": "papers, and the chart falling",
+   "from": "freesound.org 273340, \"Booklet_-_Throwing_down_on_wood_03_L_Close_R_Distant.wav\" by othercee"
+  },
+  {
+   "what": "papers, and the chart falling",
+   "from": "freesound.org 389441, \"Paper Throw Into Air; 3.wav\" by RossBell"
+  },
+  {
+   "what": "the cough on the 1994 tape",
+   "from": "freesound.org 272029, \"Male cough\" by aldenroth2"
+  },
+  {
+   "what": "an old man's cough in the corridor",
+   "from": "freesound.org 848383, \"old man cough\" by riippumattog"
+  },
+  {
+   "what": "laughs in the gallery",
+   "from": "freesound.org 823548, \"Man chuckling soft laughter\" by beautifuldaymonster1968"
+  },
+  {
+   "what": "laughs in the gallery",
+   "from": "freesound.org 678668, \"AF Crowd Small Laugh.wav\" by mglennsound"
+  },
+  {
+   "what": "courtroom murmur",
+   "from": "freesound.org 675054, \"S11-22 Courtroom pre-trial murmuring.wav\" by craigsmith"
+  },
+  {
+   "what": "courtroom murmur",
+   "from": "freesound.org 675168, \"S12-12 Courtroom murmur and mild surprise; multiple takes.wav\" by craigsmith"
+  },
+  {
+   "what": "surface of a record",
+   "from": "freesound.org 625771, \"LP loop record 38\" by ALEFF-ATMOS"
+  },
+  {
+   "what": "Ms. Crane (also as Marcus and as Leon)",
+   "from": "ElevenLabs, library voice \"Empress\", eleven_v4"
+  },
+  {
+   "what": "the judge",
+   "from": "ElevenLabs, library voice \"Alden\", eleven_v3"
+  },
+  {
+   "what": "the two men in the corridor, and their last \"come home\"",
+   "from": "ElevenLabs, library voices \"Otis\" and \"Charley\", eleven_v3"
+  },
+  {
+   "what": "the young and the old duo singing, retuned to the written notes",
+   "from": "ElevenLabs music_v2, solo voices without instruments, on lyrics written for this song"
+  },
+  {
+   "what": "the reading the bird copies",
+   "from": "ElevenLabs, a library voice, eleven_v4"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "The Parrot Will Now Be Heard\n\nThis brief is too long on purpose. I'm giving you everything at once: the plot, the people, the form, the flow, the drums, how to make the voices, what to avoid. I want to see whether a brief can be too much, or whether you turn into a better writer when you have more to push against. Read all of it twice before you start. Then make a plan on one page, in your own order, and work from that page.\n\n1. The song in one breath\n\nBoom bap. A courtroom. Two old bandmates are suing each other over a parrot, because the parrot is the only one who still remembers their song. The court stenographer, who has typed in silence for twenty-two years, reads the record back, and it comes out as a rap.\n\n2. What happened, which you need to know and the listener will put together\n\nIn 1994 Marcus Bell and Leon Pruitt had a duo. They wrote one perfect chorus. The tape was in a car, the car was in a river, and that was that. Marcus had a parrot named Counselor. She was in the room when they rehearsed. Parrots live a long time. Thirty-two years later, Leon walks past an open window and hears a bird sing his chorus.\n\nMarcus says: my bird. Leon says: my song. The judge has a dentist appointment at four.\n\nThe bird sings the chorus with one wrong word. Each man is certain which word is right and they are certain of different ones. The bird's version is better than both.\n\nThey haven't spoken in thirty-one years. Neither of them says so in court. It is in the record anyway, because the stenographer writes down pauses.\n\n3. The people\n\n- The stenographer, Ms. Odette Crane. She is the rapper. Fifties, exact, dry as paper, never raises her voice. She has perfect timing because it has been her job to keep up with everyone else. She doesn't comment. She only reads back what was said, but which parts she reads, and how, is the funniest and cruelest thing in the room. In the last verse she says one thing that nobody else said.\n- The judge. Three or four spoken lines in the whole song. Tired, fair.\n- Marcus. Big, wounded, theatrical. He answers questions that weren't asked.\n- Leon. Careful. Has notes. Drops them.\n- Counselor, the parrot. She has the hook. She must be funny the first time, catchy the second time and break your heart the third time, with the same recording or nearly the same.\n\n4. The hook, which decides everything\n\nThe bird's chorus is the real chorus of a real song from 1994 that never came out. So write that song first. Two men in their twenties, in love with the same radio station, wrote four lines about something simple. Waiting for someone to come home from a late shift, maybe, or a light left on. It has to be the sort of tune you could believe two people would go to court over. Eight bars. Short words, long vowels, a melody with one step you don't expect.\n\nMake a small, complete, honest recording of that chorus as the duo would have played it: cheap keyboard, drum machine, two voices. You'll need it. Pieces of it can come through the walls of the song, under the verses, in the bass line, so that by the end we have been hearing it all along.\n\nThen give it to the bird. A parrot doesn't sing notes, it copies sound. She has the melody, the room it was sung in, somebody's cough and a click where the tape was stopped, all of it squeezed through a very small throat. Read how parrots make sound and what they get wrong: no lips, so no real p or b, a tube that whistles, pitch that jumps instead of sliding. Build her from that. She must be understood. If I can't catch the words of the hook, the song is dead.\n\nThe wrong word: choose it with care. The original line should be good. Marcus's version should be good. The bird's version should be something neither of them would have dared to write.\n\n5. The form\n\nI have a form in mind. Improve it if you can defend it.\n\n- 0:00 The room. A chair, a clock, papers. \"Would the reporter read that back?\" One breath. She begins to type, and the typing is the beat.\n- Verse 1, sixteen bars. The case is read. Who is suing whom for what. Comic, quick, full of facts. The drums come in piece by piece from the typewriter, and the kick arrives on the word \"parrot\".\n- Hook 1, the bird, alone, almost without a beat. Somebody in the gallery laughs. Then the drums realize what they've got.\n- Verse 2, sixteen bars. The testimony. She does both men, line against line, faster and faster, and they start to interrupt each other inside her mouth. The rhyme scheme should fight too: his lines rhyme with his, the other's with the other's, braided.\n- Hook 2, the bird with the full band. This is the party. Everybody in court is nodding and pretending not to.\n- The recess, eight bars. No rap. The two men are in the corridor. We hear them through a door. A vending machine. One of them pays for the other's coffee. No words that we can make out.\n- Verse 3, twelve bars. The pauses. She reads back the silences: how long each one was and who was looking at what. Fewer words, more air, the drums thin and patient. In the last four bars, the thing she adds.\n- Hook 3. The bird starts. An old man joins, one octave down, not well. Then the other one. The three of them have three different words at that one place, at the same time, and it is a chord.\n- The judge rules in one sentence. Typing. The clock. It is five to four.\n\n6. How she raps\n\nThis is where songs like this fail. A list of rhymes is not a verse. Work on these one at a time.\n\n- Flow. Write the rhythm before the words. Say each verse as nonsense syllables until the rhythm alone makes you move your head. Then find words that fit it. Do that for real and leave the nonsense drafts in your notes.\n- Pocket. She sits a hair behind the snare, always, by a similar amount. When she quotes Marcus she leans further back, when she quotes Leon she is nervous and early. A listener should be able to tell who is speaking with the words switched off.\n- Rhyme. Mostly inside the lines. Multi-syllable, bent, surprising, and never at the cost of what a person would really say. At least one rhyme that takes four bars to arrive. No rhyme with \"parrot\" that a child would think of. If you use the obvious one, she should sound ashamed.\n- Breath. She is a person. Mark where she breathes and leave the breath in.\n- Change. Every four bars something about the delivery is different: density, where the line starts, a triplet, a stop, a line that runs over the bar.\n- Facts. Dates, amounts, exhibit numbers, the make of the car. Court language is full of music: let the record show, asked and answered, strike that, to the best of my recollection. Use it where it is truly funny or truly sad.\n- Stillness. She never gets excited. The funnier it is, the flatter she reads.\n\nNever let anyone explain what the song means. Nobody says \"memory\", \"friendship\" or \"forgive\".\n\n7. The voices\n\nElevenLabs, up to 13,000 credits for everything.\n\n- Pick one voice for Ms. Crane with grain and low notes, a person and not an announcer. Same voice throughout.\n- Speech models don't rap on a beat by themselves. Get the performance from short pieces. Generate two or four bars at a time, write the line the way it should be spoken, with the stress in the punctuation, and ask in the direction for a dry, rhythmic, unhurried reading with no drama. Take two or three versions of each piece. Keep the one with the best attitude even if the timing is off.\n- Then put it in the pocket yourself. Find the start of every syllable and move the stressed ones to where your rhythm wants them. Stretch vowels, never consonants. If a syllable needs moving by more than about a tenth of a second, generate the line again instead.\n- The two men and the judge can be short, one or two takes each. Their old voices in the last hook should be sung the way people sing in a car.\n- The bird is your own machine, fed with one of the voices or with the 1994 recording.\n\nSpend credits on verse 2 and on the first four bars. Spend nothing on sound effects you can find free.\n\n8. The music\n\n- 88 to 94 BPM. Drums with dust on them and weight in them, a swing you find by hand and not by typing in a percentage. The snare is the sound of the courtroom door. The hats are typewriter keys. Every carriage return is on purpose.\n- The bass is upright, short, and knows the 1994 chorus from its very first bar, though nobody will notice until later.\n- One sampled-sounding loop that you wrote and recorded yourself, as if it came from an old soul record: two bars, a chord with something unresolved on top, strings or an electric piano. Put it on wax, chop it, and change the chop in every verse.\n- The harmony stays in a minor key until the bird sings, and she tips it into the relative major every time. In hook 3 stay there.\n- Scratches, only in hook 2, made from the bird.\n- Leave holes. When the line is good, take the drums away under it.\n- The gavel happens once. Not at the end.\n\n9. In what order\n\nYou decide, but here is mine: the 1994 chorus, then the bird, then the rhythm of the three verses as nonsense, then the words, then the voices, then the drums around the voices, then the rest. If the bird isn't working after a real try, don't move on. Everything hangs from her.\n\nHave a complete rough version, all sections, early. After that, improve the weakest section, one at a time. The third verse is probably the weakest. It usually is.\n\n10. Things you can measure\n\n- A speech recognizer should get nine words out of ten from the finished mix, and every word of every hook except the disputed one.\n- The distance from each stressed syllable to where you wanted it, in milliseconds, as a table, for each speaker. Show that Ms. Crane, Marcus and Leon have different habits.\n- Show that the bass line of verse 1 contains the notes of the chorus.\n- In hook 3, name the three notes on the disputed word and the chord they make.\n- Read the whole lyric as plain text once more at the end, as if you had never seen it. Cut the two lines you are proudest of if they're there to be admired.\n\n11. For whom\n\nFor anyone who ever stopped speaking to somebody and can't remember the first reason. They came for a funny song about a parrot, and they should get one.\n\nThree and a half to four and a half minutes."
+}

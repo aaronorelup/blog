@@ -6,6 +6,9 @@
 //   alt     what is painted
 // A painting with no entry here still hangs, still glows and still leans. Sizes and wall colours: room-art.json.
 export const ROOMS = {
+  // Made by scripts/music/none-of-us-heard-it-pictures.py, not painted: it hangs the 34 pictures of the set's own page.
+  gallery: { at: [68, 46], hops: [[47, 30, 11, .3], [60, 62, 11, .25], [74, 28, 11, .3], [88, 58, 11, .25]], props: [],
+    alt: 'A dark wall hung with thirty-four framed pictures, one for each song.' },
   drawer: { at: [62, 48], hops: [[58.6, 70, 5, 1], [66.8, 70, 5, 1], [46.8, 61, 6, .7], [49, 13, 5, .5]], props: [],
     alt: 'A studio lit by one long open drawer. A saxophone, a bass, a tambourine, two wooden hands and a small open door stand in it, and two pairs of headphones hang over the edge.' },
   kitchen: { at: [82, 50], hops: [[50.4, 91, 5, 1], [60.5, 93, 5, .8]],

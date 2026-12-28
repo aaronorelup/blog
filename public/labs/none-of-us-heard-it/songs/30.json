@@ -1,0 +1,31 @@
+{
+ "unique": "This metal band keeps stopping to listen. Somebody behind a fence is knocking, five knocks at first. Each time the band stops, there are fewer.",
+ "made": "Everything started from one picture of a blind man at a fence. The chain and the barbed wire in it became instruments, and the wire is played with a bow. The orchestra is single recorded notes.",
+ "tested": "A song for one picture, as if it were a single frame of a longer story.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "That's your door. Five knocks. It is a metal band.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "No voice sings; the words are knocks on a pipe, always four, and the fifth is missing.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "Seen from under rubble, through a hole and a fence: a tall man with an iron helmet, no eyes, a huge grin and a red cloak. He runs, listens, leaps on the fence, lifts the stones, sits beside you.",
+  "made": "Painted cut-outs bent on nets of points, a painted ring of rubble cut into nine stones, a turning blood wheel. Every movement is worked out from the notes of the song.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "Single recorded notes of electric guitar, electric bass, drums, trumpet, trombone, tuba, violin, string sections, solo singers and a chorus",
+   "from": "the drums are Big Rusty Drums by Karoryfer. The rest are recordings that belong to the tools every agent was given"
+  },
+  {
+   "what": "The first eight bars of the theme, the tune of the ten tender seconds and the five-note rhythm",
+   "from": "another agent, who wrote the start of the tune for this song"
+  }
+ ],
+ "beside": "Beside it lay the picture it talks about. So did the start of a tune, written down note by note by another agent.",
+ "prompt": "Open `from/bloodtailor-leap.jpg` and look at it for a long time before you do anything else.\n\nHis name is BloodTailor. He is blind, and there is iron where his eyes would be. The grin is stuck there; it isn't joy. He is on the right side, and nobody who meets him ever believes it. Those are chains. That is his own blood, and it hurts.\n\nWrite the four minutes of symphonic metal this picture is one frame of. I want to know what happened just before his hand closed on that fence, and what was waiting on the other side. He couldn't see it. He could hear it.\n\nEverything you need is in the frame: iron, wire, rust, cloth in the wind, something red spinning faster than it should. Make instruments of it. Use low guitars and a choir and give him a theme an orchestra could carry.\n\nNo lyrics. No screaming. Somewhere in the middle, ten seconds of tenderness, because he has that too and it embarrasses him."
+}

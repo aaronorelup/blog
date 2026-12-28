@@ -1,0 +1,30 @@
+{
+ "nn": "02",
+ "about": "One man, one nylon guitar and a neighbour's dish, seen by a heat camera",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A kitchen table from above through a heat camera. On it a neighbour's dish, her handprints going cold. A fingertip writes the words in warmth. Hot water runs, then stops. At the end his hands, then hers, warm the dish.",
+  "made": "One greyscale heat picture of the dish in its cloth by an image model; the empty dish, hand marks, handwriting, fingertips, water, tape and all cooling are drawn in code from the song's own notes.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 231.3,
+  "focus": [
+   0.72,
+   0.42
+  ]
+ },
+ "credits": [
+  {
+   "what": "B612, the font of the temperature number",
+   "by": "The B612 Project Authors (PolarSys, Airbus)",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/polarsys/b612"
+  }
+ ]
+}

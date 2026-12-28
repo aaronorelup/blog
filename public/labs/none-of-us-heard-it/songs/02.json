@@ -1,0 +1,214 @@
+{
+ "unique": "A man still has his neighbour's dish. It has been clean since April. She says there's no rush. The only high note in four minutes falls on the word still.",
+ "made": "The words and the tune came first. A computer voice sang them with no band. Then every guitar note was placed around the moments where he really sang. The guitar is a program plucking recordings of single strings.",
+ "tested": "Words before tune before chords, in that order, with one existing quiet song as the measure.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "The remix slows down like a tape until it is a man with a guitar in a kitchen.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 1.26,
+    "end": 3.88,
+    "who": "him",
+    "text": "You said you'd made too much.",
+    "en": ""
+   },
+   {
+    "t": 8.2,
+    "end": 10.79,
+    "who": "him",
+    "text": "You held it in a towel.",
+    "en": ""
+   },
+   {
+    "t": 15.35,
+    "end": 18.39,
+    "who": "him",
+    "text": "You said there's no rush on the dish.",
+    "en": ""
+   },
+   {
+    "t": 25.46,
+    "end": 27.51,
+    "who": "him",
+    "text": "I told you it was lovely.",
+    "en": ""
+   },
+   {
+    "t": 32.74,
+    "end": 40.12,
+    "who": "him",
+    "text": "I couldn't tell you what was in it.",
+    "en": ""
+   },
+   {
+    "t": 47.83,
+    "end": 52.17,
+    "who": "him",
+    "text": "It's been clean since April.",
+    "en": ""
+   },
+   {
+    "t": 53.54,
+    "end": 57.16,
+    "who": "him",
+    "text": "You're scraping off the windshield.",
+    "en": ""
+   },
+   {
+    "t": 60.25,
+    "end": 64.64,
+    "who": "him",
+    "text": "You look up and I lift it:",
+    "en": ""
+   },
+   {
+    "t": 65.01,
+    "end": 68.98,
+    "who": "him",
+    "text": "I'm still hanging on to your dish.",
+    "en": ""
+   },
+   {
+    "t": 72.95,
+    "end": 75.69,
+    "who": "him",
+    "text": "You shake your head.",
+    "en": ""
+   },
+   {
+    "t": 79.76,
+    "end": 82.89,
+    "who": "him",
+    "text": "No rush.",
+    "en": ""
+   },
+   {
+    "t": 89.04,
+    "end": 92.58,
+    "who": "him",
+    "text": "I hear you on the stairs.",
+    "en": ""
+   },
+   {
+    "t": 96.58,
+    "end": 99.31,
+    "who": "him",
+    "text": "I turn the water off.",
+    "en": ""
+   },
+   {
+    "t": 106.66,
+    "end": 110.31,
+    "who": "him",
+    "text": "That's your door.",
+    "en": ""
+   },
+   {
+    "t": 114.49,
+    "end": 120.58,
+    "who": "him",
+    "text": "I'm still hanging on",
+    "en": ""
+   },
+   {
+    "t": 122.12,
+    "end": 125.17,
+    "who": "him",
+    "text": "to your dish.",
+    "en": ""
+   },
+   {
+    "t": 132.86,
+    "end": 139.17,
+    "who": "him",
+    "text": "If I brought it up you'd ask me in.",
+    "en": ""
+   },
+   {
+    "t": 143.4,
+    "end": 147.56,
+    "who": "him",
+    "text": "You'd ask me.",
+    "en": ""
+   },
+   {
+    "t": 151.27,
+    "end": 159.04,
+    "who": "him",
+    "text": "I'd tell you it was lovely.",
+    "en": ""
+   },
+   {
+    "t": 171.25,
+    "end": 175.25,
+    "who": "him",
+    "text": "It had your name on tape.",
+    "en": ""
+   },
+   {
+    "t": 178.48,
+    "end": 182.4,
+    "who": "him",
+    "text": "It came off in the water.",
+    "en": ""
+   },
+   {
+    "t": 187.68,
+    "end": 194.56,
+    "who": "him",
+    "text": "I wrote it out again.",
+    "en": ""
+   },
+   {
+    "t": 198.32,
+    "end": 204.15,
+    "who": "him",
+    "text": "I'm still",
+    "en": ""
+   },
+   {
+    "t": 213.64,
+    "end": 218.84,
+    "who": "him",
+    "text": "hanging on to your dish.",
+    "en": ""
+   },
+   {
+    "t": 226.26,
+    "end": 233.9,
+    "who": "him",
+    "text": "You said there's no rush.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A kitchen table from above through a heat camera. On it a neighbour's dish, her handprints going cold. A fingertip writes the words in warmth. Hot water runs, then stops. At the end his hands, then hers, warm the dish.",
+  "made": "One greyscale heat picture of the dish in its cloth by an image model; the empty dish, hand marks, handwriting, fingertips, water, tape and all cooling are drawn in code from the song's own notes.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "B612, the font of the temperature number",
+   "by": "The B612 Project Authors (PolarSys, Airbus)",
+   "url": "https://github.com/polarsys/b612"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "his voice, and the neighbour's two words at the end",
+   "from": "ElevenLabs music_v2, takes made for this song"
+  },
+  {
+   "what": "single recorded strings of a nylon guitar",
+   "from": "recordings that belong to the tools every agent was given. Their author is not named there"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "Write a very quiet song for somebody who has stopped telling people they are still sad.\n\nThe song I want you to measure yourself against is \"Inconsolable\" by Jonatha Brooke & The Story. Don't copy its tune or its words. What I love is that it doesn't sound complicated at all. It feels simple. It has so much room to breathe, and yet every single choice was made with intention, and that is why it is so powerful.\n\nWork in this order.\n\n1. The words. One person, one room, one ordinary object. Never name the feeling. No rhyme you can see coming.\n2. The tune, on its own, no chords. Read the words aloud first and let the way you would say them decide the rhythm. Long notes where it hurts. One high note in the whole song, and it has to be the right word.\n3. The chords. Three or four, in a key that suits the voice. Then change one chord, once, late, under a line we already know, so the same words mean something else.\n4. Only then the sound. A voice very close to the microphone, one instrument you can hear the hands on, and at most two more things in the entire song. Each of them enters once, for a reason.\n\nUse ElevenLabs for the singer. Ask for a solo voice, a cappella and dry, with breath left in. It often comes back in another key or tempo than you asked for, so measure what was really sung and move the band to the singer, never the singer to a grid. It may also sing a different tune from the one you wrote. If its tune is better, keep it and follow. If it lost the rhythm of the words or the one high note, ask again.\n\nTempo can bend. Silence is allowed to last longer than is comfortable. When you think it is finished, take something out.\n\nWrite one line in your notes for every sound in the song: what it is there for. If you can't write that line, remove the sound.\n\nThree to four and a half minutes. No drums. No glitches. No big ending."
+}

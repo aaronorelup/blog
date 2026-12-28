@@ -1,0 +1,30 @@
+{
+ "nn": "25",
+ "about": "A goose made of two hands flies round your head at night; then the whole flock.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "The voices are geese. They call and sing, but they say nothing."
+ },
+ "picture": {
+  "shows": "Chalk on black: a face with headphones mirrored in night water, a lamp beside it. A bird made of two hands circles it. The lamp goes out, clouds rise, forty-eight pairs of hands cross and tear the face.",
+  "made": "The face, sky, clouds and lamp are drawn by an image model in three chalk colours. The hands are a 3D model bent finger by finger by the notes; water, rings and paper are computed.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 157.42,
+  "focus": [
+   0.5,
+   0.38
+  ]
+ },
+ "credits": [
+  {
+   "what": "the 3D model of a hand (WebXR generic hand), posed as a wing, with skin drawn for it",
+   "by": "Amazon, WebXR Input Profiles",
+   "licence": "MIT",
+   "url": "https://www.npmjs.com/package/@webxr-input-profiles/assets"
+  }
+ ]
+}

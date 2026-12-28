@@ -1,0 +1,689 @@
+{
+ "unique": "Being late runs in this family, so the kitchen clock is set ten minutes fast. The song is sped up too. Once, in the quiet middle, the clock ticks real seconds.",
+ "made": "A complete slow song came first, sung by a computer voice. Sped up, her voice is as high as a child's. The slow song was then repaired four times so the fast one would work.",
+ "tested": "Nightcore is a normal song played too fast, so the agent had to finish the normal song first.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "The song falls into the telephone it came from. She hangs up, and the next message is somebody's grandfather.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 15.28,
+    "end": 17.02,
+    "who": "kid",
+    "text": "Sorry I'm late,",
+    "en": ""
+   },
+   {
+    "t": 18.33,
+    "end": 20.1,
+    "who": "kid",
+    "text": "you know how we are.",
+    "en": ""
+   },
+   {
+    "t": 21.13,
+    "end": 22.99,
+    "who": "kid",
+    "text": "My mom was two weeks overdue",
+    "en": ""
+   },
+   {
+    "t": 23.27,
+    "end": 25.73,
+    "who": "kid",
+    "text": "and she's never caught up so far.",
+    "en": ""
+   },
+   {
+    "t": 27.14,
+    "end": 29.59,
+    "who": "kid",
+    "text": "Mom and Dad both missed the last train home,",
+    "en": ""
+   },
+   {
+    "t": 30.4,
+    "end": 32.29,
+    "who": "kid",
+    "text": "and that is how they met.",
+    "en": ""
+   },
+   {
+    "t": 33.21,
+    "end": 35.17,
+    "who": "kid",
+    "text": "If either one had been on time",
+    "en": ""
+   },
+   {
+    "t": 35.83,
+    "end": 37.16,
+    "who": "kid",
+    "text": "I wouldn't be here",
+    "en": ""
+   },
+   {
+    "t": 37.66,
+    "end": 38.21,
+    "who": "kid",
+    "text": "yet.",
+    "en": ""
+   },
+   {
+    "t": 38.53,
+    "end": 40.99,
+    "who": "kid",
+    "text": "So the kitchen clock's ten minutes fast,",
+    "en": ""
+   },
+   {
+    "t": 41.76,
+    "end": 43.99,
+    "who": "kid",
+    "text": "but everybody's done the math.",
+    "en": ""
+   },
+   {
+    "t": 44.77,
+    "end": 46.99,
+    "who": "kid",
+    "text": "The phone rings, and it's: Where are you?",
+    "en": ""
+   },
+   {
+    "t": 47.62,
+    "end": 50.59,
+    "who": "kid",
+    "text": "And I say what we always say:",
+    "en": ""
+   },
+   {
+    "t": 50.75,
+    "end": 53.29,
+    "who": "kid",
+    "text": "Don't start without me,",
+    "en": ""
+   },
+   {
+    "t": 52.7,
+    "end": 54.04,
+    "who": "mom",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 53.81,
+    "end": 56.44,
+    "who": "kid",
+    "text": "I'm five minutes away.",
+    "en": ""
+   },
+   {
+    "t": 55.8,
+    "end": 57.3,
+    "who": "dad",
+    "text": "five minutes away",
+    "en": ""
+   },
+   {
+    "t": 56.62,
+    "end": 59.33,
+    "who": "kid",
+    "text": "I've got one shoe on,",
+    "en": ""
+   },
+   {
+    "t": 59.63,
+    "end": 62.29,
+    "who": "kid",
+    "text": "I've got jam on my face.",
+    "en": ""
+   },
+   {
+    "t": 62.75,
+    "end": 65.36,
+    "who": "kid",
+    "text": "Don't start without me,",
+    "en": ""
+   },
+   {
+    "t": 64.7,
+    "end": 66.04,
+    "who": "mom",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 65.56,
+    "end": 68.59,
+    "who": "kid",
+    "text": "put my name on a plate.",
+    "en": ""
+   },
+   {
+    "t": 68.82,
+    "end": 71.29,
+    "who": "kid",
+    "text": "It runs in the family,",
+    "en": ""
+   },
+   {
+    "t": 68.85,
+    "end": 71.29,
+    "who": "mom",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 71.62,
+    "end": 74.93,
+    "who": "kid",
+    "text": "and we're running late.",
+    "en": ""
+   },
+   {
+    "t": 71.63,
+    "end": 74.93,
+    "who": "mom",
+    "text": "and we're running late",
+    "en": ""
+   },
+   {
+    "t": 81.1,
+    "end": 83.59,
+    "who": "kid",
+    "text": "Grandpa got to his wedding at four,",
+    "en": ""
+   },
+   {
+    "t": 84.2,
+    "end": 86.29,
+    "who": "kid",
+    "text": "and the wedding was at two.",
+    "en": ""
+   },
+   {
+    "t": 87.1,
+    "end": 89.29,
+    "who": "kid",
+    "text": "Grandma read a whole book on the stairs,",
+    "en": ""
+   },
+   {
+    "t": 89.45,
+    "end": 91.76,
+    "who": "kid",
+    "text": "and she still said: I do.",
+    "en": ""
+   },
+   {
+    "t": 93.14,
+    "end": 95.33,
+    "who": "kid",
+    "text": "He taught me how to tie my shoes,",
+    "en": ""
+   },
+   {
+    "t": 96.39,
+    "end": 98.29,
+    "who": "kid",
+    "text": "it took us half of June.",
+    "en": ""
+   },
+   {
+    "t": 99.14,
+    "end": 101.21,
+    "who": "kid",
+    "text": "He'd say: We're not late for dinner, kid,",
+    "en": ""
+   },
+   {
+    "t": 101.75,
+    "end": 103.8,
+    "who": "pops",
+    "text": "We're early for the moon.",
+    "en": ""
+   },
+   {
+    "t": 101.77,
+    "end": 103.8,
+    "who": "kid",
+    "text": "we're early for the moon.",
+    "en": ""
+   },
+   {
+    "t": 104.52,
+    "end": 106.99,
+    "who": "kid",
+    "text": "So he set the clock ten minutes fast,",
+    "en": ""
+   },
+   {
+    "t": 107.76,
+    "end": 109.99,
+    "who": "kid",
+    "text": "but everybody's done the math.",
+    "en": ""
+   },
+   {
+    "t": 110.77,
+    "end": 112.99,
+    "who": "kid",
+    "text": "The phone rings, and it's him again,",
+    "en": ""
+   },
+   {
+    "t": 113.62,
+    "end": 116.48,
+    "who": "kid",
+    "text": "and I know what he's gonna say:",
+    "en": ""
+   },
+   {
+    "t": 116.94,
+    "end": 118.28,
+    "who": "pops",
+    "text": "Start without me.",
+    "en": ""
+   },
+   {
+    "t": 119.75,
+    "end": 122.29,
+    "who": "kid",
+    "text": "Don't start without me,",
+    "en": ""
+   },
+   {
+    "t": 121.72,
+    "end": 123.04,
+    "who": "pops",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 122.81,
+    "end": 125.44,
+    "who": "kid",
+    "text": "I'm five minutes away.",
+    "en": ""
+   },
+   {
+    "t": 124.79,
+    "end": 126.3,
+    "who": "pops",
+    "text": "five minutes away",
+    "en": ""
+   },
+   {
+    "t": 125.62,
+    "end": 128.32,
+    "who": "kid",
+    "text": "I've got one shoe on,",
+    "en": ""
+   },
+   {
+    "t": 128.63,
+    "end": 131.29,
+    "who": "kid",
+    "text": "I've got jam on my face.",
+    "en": ""
+   },
+   {
+    "t": 131.75,
+    "end": 134.36,
+    "who": "kid",
+    "text": "Don't start without me,",
+    "en": ""
+   },
+   {
+    "t": 133.71,
+    "end": 135.04,
+    "who": "pops",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 134.56,
+    "end": 137.59,
+    "who": "kid",
+    "text": "put my name on a plate.",
+    "en": ""
+   },
+   {
+    "t": 137.81,
+    "end": 140.29,
+    "who": "dad",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 137.82,
+    "end": 140.29,
+    "who": "kid",
+    "text": "It runs in the family,",
+    "en": ""
+   },
+   {
+    "t": 137.82,
+    "end": 140.29,
+    "who": "pops",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 137.85,
+    "end": 140.29,
+    "who": "mom",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 140.63,
+    "end": 143.93,
+    "who": "dad",
+    "text": "and we're running late",
+    "en": ""
+   },
+   {
+    "t": 140.62,
+    "end": 143.93,
+    "who": "kid",
+    "text": "and we're running late.",
+    "en": ""
+   },
+   {
+    "t": 140.62,
+    "end": 143.93,
+    "who": "pops",
+    "text": "and we're running late",
+    "en": ""
+   },
+   {
+    "t": 140.64,
+    "end": 143.93,
+    "who": "mom",
+    "text": "and we're running late",
+    "en": ""
+   },
+   {
+    "t": 147.14,
+    "end": 149.85,
+    "who": "kid",
+    "text": "My phone rang at four in the morning,",
+    "en": ""
+   },
+   {
+    "t": 150.4,
+    "end": 152.55,
+    "who": "kid",
+    "text": "and every light was green.",
+    "en": ""
+   },
+   {
+    "t": 153.02,
+    "end": 155.85,
+    "who": "kid",
+    "text": "And my whole family ran,",
+    "en": ""
+   },
+   {
+    "t": 156.4,
+    "end": 158.78,
+    "who": "kid",
+    "text": "and the nurse said: Oh.",
+    "en": ""
+   },
+   {
+    "t": 158.97,
+    "end": 161.21,
+    "who": "kid",
+    "text": "You just missed him.",
+    "en": ""
+   },
+   {
+    "t": 164.78,
+    "end": 167.78,
+    "who": "kid",
+    "text": "He was late for every single thing.",
+    "en": ""
+   },
+   {
+    "t": 167.96,
+    "end": 170.63,
+    "who": "kid",
+    "text": "He was early once.",
+    "en": ""
+   },
+   {
+    "t": 172.7,
+    "end": 173.42,
+    "who": "message",
+    "text": "Ha, kiddo.",
+    "en": ""
+   },
+   {
+    "t": 173.48,
+    "end": 173.88,
+    "who": "message",
+    "text": "It's me.",
+    "en": ""
+   },
+   {
+    "t": 173.95,
+    "end": 174.86,
+    "who": "message",
+    "text": "Start without me.",
+    "en": ""
+   },
+   {
+    "t": 175.29,
+    "end": 175.62,
+    "who": "message",
+    "text": "I'm...",
+    "en": ""
+   },
+   {
+    "t": 175.76,
+    "end": 176.86,
+    "who": "message",
+    "text": "five minutes away.",
+    "en": ""
+   },
+   {
+    "t": 178.21,
+    "end": 180.79,
+    "who": "kid",
+    "text": "So start without me,",
+    "en": ""
+   },
+   {
+    "t": 181.31,
+    "end": 183.94,
+    "who": "kid",
+    "text": "I'm years and years away.",
+    "en": ""
+   },
+   {
+    "t": 184.14,
+    "end": 186.83,
+    "who": "kid",
+    "text": "I've got one shoe on,",
+    "en": ""
+   },
+   {
+    "t": 187.14,
+    "end": 189.79,
+    "who": "kid",
+    "text": "I've got jam on my face.",
+    "en": ""
+   },
+   {
+    "t": 190.2,
+    "end": 192.79,
+    "who": "kid",
+    "text": "So start without me,",
+    "en": ""
+   },
+   {
+    "t": 192.21,
+    "end": 193.54,
+    "who": "mom",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 193.31,
+    "end": 195.94,
+    "who": "kid",
+    "text": "I'm years and years away.",
+    "en": ""
+   },
+   {
+    "t": 195.52,
+    "end": 196.91,
+    "who": "dad",
+    "text": "years and years away",
+    "en": ""
+   },
+   {
+    "t": 196.13,
+    "end": 198.6,
+    "who": "kid",
+    "text": "I've got trains to miss,",
+    "en": ""
+   },
+   {
+    "t": 198.48,
+    "end": 199.54,
+    "who": "sis",
+    "text": "trains to miss",
+    "en": ""
+   },
+   {
+    "t": 199.12,
+    "end": 201.79,
+    "who": "kid",
+    "text": "I've got Junes to waste.",
+    "en": ""
+   },
+   {
+    "t": 201.3,
+    "end": 202.43,
+    "who": "mom",
+    "text": "Junes to waste",
+    "en": ""
+   },
+   {
+    "t": 202.2,
+    "end": 204.86,
+    "who": "kid",
+    "text": "So start without me,",
+    "en": ""
+   },
+   {
+    "t": 204.21,
+    "end": 205.69,
+    "who": "mom",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 204.58,
+    "end": 205.91,
+    "who": "dad",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 204.96,
+    "end": 206.14,
+    "who": "sis",
+    "text": "start without me",
+    "en": ""
+   },
+   {
+    "t": 205.06,
+    "end": 208.09,
+    "who": "kid",
+    "text": "put my name on a plate.",
+    "en": ""
+   },
+   {
+    "t": 208.31,
+    "end": 210.79,
+    "who": "dad",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 208.32,
+    "end": 210.79,
+    "who": "kid",
+    "text": "It runs in the family,",
+    "en": ""
+   },
+   {
+    "t": 208.32,
+    "end": 210.79,
+    "who": "sis",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 208.35,
+    "end": 210.79,
+    "who": "mom",
+    "text": "it runs in the family",
+    "en": ""
+   },
+   {
+    "t": 211.12,
+    "end": 212.89,
+    "who": "kid",
+    "text": "and I'm running",
+    "en": ""
+   },
+   {
+    "t": 214.42,
+    "end": 217.31,
+    "who": "kid",
+    "text": "late.",
+    "en": ""
+   },
+   {
+    "t": 231.28,
+    "end": 233.06,
+    "who": "kid",
+    "text": "Sorry I'm late.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "Floors seen from straight above. A red shoe and a striped sock run over doormat, cobbles, platform, kitchen tiles, church steps, grass and a wet crossing; the shoe's white lace trails behind and writes the lyrics. Family shoes catch up.",
+  "made": "Floors and shoes are generated pictures in five screen-print inks. The lace is drawn live by the browser: single-stroke letters timed to each sung word, every step to a kick or a snare, every wave to a bass note.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Hershey script letters: the single strokes the lace follows",
+   "by": "Dr. A. V. Hershey, U.S. National Bureau of Standards; data from the Hershey-Fonts package",
+   "url": "https://pypi.org/project/Hershey-Fonts/"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "all the voices, sung and spoken",
+   "from": "Kokoro-82M, a free speech program"
+  },
+  {
+   "what": "drum kit, electric bass, clean electric guitar, piano and glockenspiel",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "Nightcore is a normal song played too fast. So make the normal song first, and mean it.\n\nStep 1. Write and finish a real pop-rock song at about 125 BPM, in a minor key, with a singer who sounds tired. It is about something that runs in the family. Verse, pre-chorus, chorus, verse, pre-chorus, chorus, a bridge that drops to almost nothing, a last chorus. Chords that move under a chorus tune that climbs. If the slow version isn't good, nothing after this will save it.\n\nStep 2. Speed the whole thing up like a tape, pitch and all, by a quarter to a third. Try several speeds. Find the one where the tired singer turns into somebody small and fearless, and the sad words start to sprint.\n\nStep 3. Now that you hear it as fast music, go back and fix the slow song so that the fast one works. Bass notes that vanished, drums that turned into insects, words that blur, a gap that is suddenly too short. Then speed it up again. Do that loop at least twice.\n\nStep 4. Add a few things that exist only at the fast speed: a kick you can feel, a supersaw behind the last chorus, one stutter.\n\nThe singer: speech from a free program that runs on your machine, cut into syllables and tuned to your melody. At this speed that trick turns into a style, so lean on it, but keep every word readable.\n\nFor somebody who is seventeen, has the volume too high, and has a school book open in front of them that they haven't turned a page of in an hour.\n\nThe fast version is the song. Keep the slow one with the raw parts."
+}

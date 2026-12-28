@@ -1,0 +1,70 @@
+{
+ "unique": "Four supermarket checkouts want somebody to take a bag, because they'd like to go home. They interrupt each other more and more. It starts on a harpsichord and ends as dance music.",
+ "made": "A computer voice read the request nine times, and one reading became the tune. A program checked the old rules and found no mistakes. A second one found eighteen, so those bars were written again. A carrier bag keeps time.",
+ "tested": "Writing in a strict old form, with a tune stolen from the way a machine speaks.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "twin": {
+  "slug": "this-time",
+  "title": "This Time (Fugue for Self-Checkout)",
+  "label": "Same prompt"
+ },
+ "line": "Two fugues from one prompt: the second shop starts drumming under the first, then its machine speaks and everybody dances.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 110.13,
+    "end": 111.57,
+    "who": "the machine",
+    "text": "Please take your bag;",
+    "en": ""
+   },
+   {
+    "t": 111.69,
+    "end": 113.57,
+    "who": "the machine",
+    "text": "some of us would like to go home.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "You lie on a supermarket floor. Its tiles fall and show a painted Baroque heaven where winged self-checkout machines sing on endless receipts, customers wait as saints in niches, and a forgotten carrier bag floats up out of the dome.",
+  "made": "A 3D dome in code. Machines, cherubs, customers, sky and wall are pictures drawn by an image model, cut out and bent like puppets by the notes of the song; the words are drawn in code.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Font Cinzel (the gold inscription)",
+   "by": "Natanael Gama",
+   "url": "https://fonts.google.com/specimen/Cinzel"
+  },
+  {
+   "what": "Font VT323 (the receipts)",
+   "by": "Peter Hull",
+   "url": "https://fonts.google.com/specimen/VT323"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "French and Flemish harpsichord, Renaissance organ, pipe organ pedal, timpani",
+   "from": "Versilian Community Sample Library (VCSL), github.com/sgossner/VCSL"
+  },
+  {
+   "what": "Solo violin, viola section, cello section, solo double bass",
+   "from": "VSCO 2 Community Edition, github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "what": "Bass drum, claps, cymbals, a snare under the drawer's backbeat, and the bass guitar",
+   "from": "recordings that belong to the tools every agent was given"
+  },
+  {
+   "what": "The voice (library voice Alice, eleven_v3) and the drawer, bag, printer, coins, till keys and shop hum (eleven_text_to_sound_v2)",
+   "from": "ElevenLabs, made for this song"
+  }
+ ],
+ "prompt": "Fugue for Self-Checkout\n\nWrite a strict four-voice fugue whose subject is a supermarket self-checkout asking somebody to take their bag.\n\nFirst, have the machine say it. Write one polite sentence of your own that such a machine might say, eight to fourteen syllables, and have it spoken by an ElevenLabs voice: calm, pleasant, very slightly disappointed. Up to 1,500 credits in total. Measure the rise and fall and the rhythm of that sentence. That is your subject. Clean it up only as far as it needs to become a tune with a clear sense of its key. You must still be able to speak the words along with it.\n\nThen earn the word strict.\n- G minor. Exposition with four entries, subject and answer. Work out whether the answer has to be tonal or real and say why in your notes.\n- A countersubject that works above and below the subject.\n- Episodes built only from pieces of the subject, moving by sequence.\n- A middle entry in the relative major, where for a moment the shopping is going well.\n- One entry in augmentation, in the bass: the manager has arrived.\n- Stretto near the end, entries closer and closer, because now there are four machines and they all want the same bag.\n- A dominant pedal, then home. You choose whether it ends in major.\n\nNo parallel fifths or octaves between any two voices, no unprepared nonsense on strong beats. Write a checker that reads the score, lists every fault with its bar number, and run it until the list is empty. Keep the score as text so anyone can check it.\n\nWho plays: begin with a real-sounding harpsichord or small organ and a few strings. Now and then the scanner beeps, always on a note that belongs to the harmony. As the stretto closes in, the shop joins: a cash drawer, a barcode reader, the bag itself. By the last page it should be possible to dance to it, without a single rule having been broken.\n\nThe machine says its sentence once, plainly, somewhere. Decide where it will be funniest.\n\nTwo and a half to three and a half minutes. For people who think they don't like this kind of music."
+}

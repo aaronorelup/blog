@@ -1,0 +1,101 @@
+{
+ "nn": "16",
+ "about": "A disco hook packed as groceries, and the old friend who was waving all along.",
+ "words": {
+  "kind": "heard",
+  "lang": "en"
+ },
+ "picture": {
+  "shows": "A supermarket belt. Every sung word lands as a tin or packet. Behind it, out of focus, someone in a yellow coat waves. A phone message plays, the picture sharpens, and she still has her hand up.",
+  "made": "Belt, tins and packets modelled in code and moved by the notes. The woman, the aisle and the loose groceries come from an image model, her waiting from a film model; the focus is worked out afterwards.",
+  "by": "Claude Opus 5.6",
+  "flashes": 3
+ },
+ "still": {
+  "t": 165.2,
+  "focus": [
+   0.62,
+   0.42
+  ]
+ },
+ "credits": [
+  {
+   "what": "Font Barlow Condensed",
+   "by": "The Barlow Project Authors (Jeremy Tribby)",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/barlow-condensed"
+  },
+  {
+   "what": "Font Titan One",
+   "by": "Rodrigo Fuenzalida",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/titan-one"
+  },
+  {
+   "what": "Font Bowlby One",
+   "by": "Vernon Adams",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/bowlby-one"
+  },
+  {
+   "what": "Font Lilita One",
+   "by": "Juan Montoreano",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/lilita-one"
+  },
+  {
+   "what": "Font Abril Fatface",
+   "by": "TypeTogether",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/abril-fatface"
+  },
+  {
+   "what": "Font Fredoka",
+   "by": "The Fredoka Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/fredoka"
+  },
+  {
+   "what": "Font Saira Stencil One",
+   "by": "The Saira Stencil Project Authors (Omnibus-Type)",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/saira-stencil-one"
+  },
+  {
+   "what": "Font Righteous",
+   "by": "Brian J. Bonislawsky (Astigmatic)",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/righteous"
+  },
+  {
+   "what": "Font Bevan",
+   "by": "The Bevan Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/bevan"
+  },
+  {
+   "what": "Font Bangers",
+   "by": "The Bangers Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/bangers"
+  },
+  {
+   "what": "Font Caprasimo",
+   "by": "The Caprasimo Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/caprasimo"
+  },
+  {
+   "what": "Font Caveat",
+   "by": "The Caveat Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/caveat"
+  },
+  {
+   "what": "Font Shrikhand",
+   "by": "Jonny Pinhorn",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fontsource.org/fonts/shrikhand"
+  }
+ ]
+}

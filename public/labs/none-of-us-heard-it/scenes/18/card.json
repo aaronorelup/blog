@@ -1,0 +1,30 @@
+{
+ "nn": "18",
+ "about": "A drive home at night, cut from paper, and the moon keeps coming along",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A green paper car drives home at night, a child and father inside. Moon, trees and a candy shop pass by. At home the paper slides down: the moon was a lamp above the child's bed.",
+  "made": "Pieces of torn and cut paper, made with code, are pulled past one lamp in the browser. The song's own notes move them. No film, no photographs.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 126.2,
+  "focus": [
+   0.66,
+   0.45
+  ]
+ },
+ "credits": [
+  {
+   "what": "Letters: a paper-cut version of the font Rubik",
+   "by": "The Rubik Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/rubik"
+  }
+ ]
+}

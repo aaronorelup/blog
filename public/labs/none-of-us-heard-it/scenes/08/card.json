@@ -1,0 +1,23 @@
+{
+ "nn": "08",
+ "about": "Night jazz from a hotel pool: the light on the ceiling keeps drawing memories.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Two people hum and never say a word. The last thing sung is one note they share."
+ },
+ "picture": {
+  "shows": "The ceiling over a hotel pool at night. The light from the water gathers into a ringed planet, a hand with a wristband and a rolled towel, a towel machine, someone asleep, and lets go. A swimming ring drifts by.",
+  "made": "Drawn live: 93,000 rays bent by moving water. Where each must land to make a picture was worked out beforehand. Two ceilings, the sleeper and the hand's shape come from an image model; the rest is code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 57.6,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "credits": []
+}

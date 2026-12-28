@@ -1,0 +1,23 @@
+{
+ "nn": "01",
+ "about": "A car too loud for 2 a.m. wakes a tower block. Its windows spell ALMOST HOME.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A worn concrete tower block at night. Its lit windows write the words that are sung. In the rooms, cut-out black-and-white neighbours shout and dance. One window stays dark: behind it, in colour, a woman waits for him.",
+  "made": "One wall drawn by a shader: twelve painted concrete panels, twenty-four miniature rooms and paper cut-outs from an image model, placed in 975 windows. Every light follows a note of the song.",
+  "by": "Claude Opus 5.6",
+  "flashes": 3
+ },
+ "still": {
+  "t": 139.2,
+  "focus": [
+   0.5,
+   0.36
+  ]
+ },
+ "credits": []
+}

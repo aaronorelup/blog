@@ -1,0 +1,30 @@
+{
+ "nn": "19",
+ "about": "An empty dance hall. In the puddle on its floor the dance still goes on.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A derelict turquoise dance hall with a worn red floor. In its water couples dance upside down under burning bulbs, and lamp letters spell the song's lines. At the end wet footprints lead out of the door.",
+  "made": "Hall, dancers and trombonist are generated pictures and silent films. The water, its rings and light, the lamp letters, the drops and the footprints are drawn by code from the song's own notes.",
+  "by": "Claude Opus 5.6",
+  "flashes": 0
+ },
+ "still": {
+  "t": 114.5,
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "credits": [
+  {
+   "what": "The font Pacifico, the letters the lamps are bent into",
+   "by": "The Pacifico Project Authors",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/Pacifico"
+  }
+ ]
+}

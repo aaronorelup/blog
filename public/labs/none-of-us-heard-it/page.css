@@ -1,0 +1,281 @@
+/* None of Us Heard It. The frame round 34 pictures that have nothing in common: one bar below, one panel at the side, one
+   opening. Its places are the ones the scenes were built for (bar 172 / 136 / 240 px high, panel 840 / 540 px wide, on a
+   phone from 36 % of the height down): change them only together with scenes/. Three sizes: a phone and a tablet below
+   900 px, a laptop, and a big window from 1900 px on, where Aaron's own browser is zoomed to 80 %. */
+@font-face { font-family: 'Karla'; font-weight: 400; font-display: swap; src: url('/fonts/karla-latin.3b1eb09a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Karla'; font-weight: 600; font-display: swap; src: url('/fonts/karla-latin.3b1eb09a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Zen Maru Gothic'; font-weight: 700; font-display: swap; src: url('/fonts/zen-maru-gothic-700-latin.9d65f92a.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: dark;
+  --page: #101220; --tile: #201F2C; --hover: #2A2937; --head: #F0C06A; --strong: #F2E7D5; --body: #C9BCA9; --soft: #9C917F; --accent: #E2795C;
+  --line: #302E3E; --line2: #4A445A;
+  --ui: Karla, system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+  --read: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --bar: 240px;                /* page.js measures it */
+  --panel: 100%; --pad: 20px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--page); }
+body { margin: 0; height: 100dvh; overflow: hidden; background: var(--page); color: var(--body); font: 400 16px/1.3 var(--ui); -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--head); text-underline-offset: .18em; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+:lang(ja) { font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif; }
+:focus-visible { outline: 3px solid var(--head); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--line2); color: var(--strong); }
+
+/* ---- the picture ---- */
+#stage { position: fixed; inset: 0; overflow: hidden; background: var(--page); }
+.layer, .host, .face { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.layer { visibility: hidden; }
+.host { pointer-events: none; color-scheme: normal; }
+.face { object-fit: cover; }
+.face.gone { opacity: 0; visibility: hidden; }
+.face.soft { transition: opacity .35s, visibility 0s .35s; }
+.plain p { position: absolute; left: 0; right: 0; top: 0; height: calc(100% - var(--bar)); display: grid; place-content: center; padding: 8%; text-align: center; text-wrap: balance; color: var(--head); font: 700 clamp(34px, 6vw, 120px)/1.1 var(--display); transition: right .6s var(--ease); }
+.plain p span { font: inherit; }
+@media (max-width: 899.98px) {
+  .face { height: calc(100% - var(--bar)); transition: height .5s var(--ease); }
+  .opening .face, .inside .face { height: calc(36dvh + 2px); }
+  .plain p { height: 100%; padding: 60px 6% 10px; }
+}
+
+/* ---- buttons ---- */
+.pill, #music { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--line2); color: var(--strong); font-weight: 600; line-height: 1.1; white-space: nowrap; transition: background .2s; }
+.pill:focus-visible, #music:focus-visible { border-radius: 999px; }
+.pill.main { background: var(--accent); box-shadow: none; color: #1B1016; }
+.pill[aria-expanded=true] { box-shadow: inset 0 0 0 2px var(--head); }
+.link { color: var(--head); text-decoration: underline; text-underline-offset: .18em; text-align: left; }
+@media (hover: hover) { .pill:hover, #music:hover { background: var(--hover); } .pill.main:hover { background: #EE8C70; } .link:hover, a:hover { color: var(--strong); } }
+svg { fill: currentColor; }
+
+#music { position: fixed; z-index: 5; left: 12px; top: 12px; width: 92px; height: 48px; padding: 0; gap: 6px; background: var(--page); font-size: 16px; text-decoration: none; }
+#music svg { width: 20px; height: 20px; margin-left: -4px; }
+
+/* ---- the bar ---- */
+#bar { position: fixed; z-index: 4; inset: auto 0 0; display: grid; gap: 8px 12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--page); box-shadow: 0 -1px 0 var(--line); grid-template: "now now now" 112px "keys inside inside" 48px "strip strip clock" 44px / auto 1fr auto; }
+.opening #bar { visibility: hidden; }
+.opening #panel { bottom: 0; }
+#keys { grid-area: keys; display: flex; }
+#keys button { width: 46px; height: 48px; display: grid; place-items: center; color: var(--strong); border-radius: 12px; }
+#keys svg { width: 26px; height: 26px; }
+#play svg { width: 34px; height: 34px; }
+#keys button:disabled { color: var(--line2); cursor: default; }
+@media (hover: hover) { #keys button:not(:disabled):hover { background: var(--tile); } }
+#now { grid-area: now; min-width: 0; align-self: center; max-height: 100%; overflow: hidden; }
+#title { margin-right: 6px; color: var(--head); font: 700 1.3em/1.15 var(--display); }
+#genre { color: var(--body); font-weight: 600; }
+.tight #name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tight #title { font-size: 1.12em; }
+#about, #trouble { display: block; margin-top: 3px; color: var(--strong); font-size: 1em; line-height: 1.25; text-wrap: pretty; }
+#trouble { color: var(--head); font-weight: 600; }
+#trouble:empty, #trouble:not(:empty) ~ #about, #now:has(#trouble:not(:empty)) #about { display: none; }
+#inside { grid-area: inside; display: flex; justify-content: flex-end; gap: 8px; }
+#inside .pill { flex: 1; min-height: 48px; padding: 0 8px; white-space: normal; text-wrap: balance; font-size: 15px; border-radius: 24px; }
+#more { position: fixed; right: 12px; top: 12px; display: flex; gap: 8px; }
+#more .pill { min-height: 48px; padding: 0 13px; font-size: 15px; background: var(--page); }
+.clock { color: var(--body); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#clock { grid-area: clock; align-self: center; justify-self: end; }
+#clock .of { display: none; }
+
+/* A line you can press anywhere on. The slider under it is for the keyboard and for readers of the page. */
+.track { position: relative; height: 44px; cursor: pointer; touch-action: none; --at: 0%; }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.track:has(input:focus-visible) { outline: 3px solid var(--head); outline-offset: 1px; border-radius: 4px; }
+.track::before, .track .fill, .track .parts { position: absolute; left: 0; right: 0; top: 50%; height: var(--thick); margin-top: calc(var(--thick) / -2); border-radius: 3px; --thick: 12px; }
+.track::before { content: ""; background: var(--line2); }
+.track .fill { right: auto; width: var(--at); background: var(--head); }
+.track .parts { display: flex; overflow: hidden; }
+.track .parts i { min-width: 0; border-right: 2px solid var(--page); }
+.track .parts i:last-child { border: 0; }
+.track .parts i.over { background: rgba(255, 255, 255, .34); }
+.track::after { content: ""; position: absolute; left: var(--at); top: 50%; width: 4px; height: 26px; margin: -13px 0 0 -2px; border-radius: 2px; background: var(--strong); box-shadow: 0 0 0 2px var(--page); pointer-events: none; }
+#strip { grid-area: strip; }
+.whole #clock { color: var(--soft); }
+.whole #clock .of { display: none; }
+/* A song's sheet on a phone says title and genre itself and has the way back: the bar is one line then. */
+@media (max-width: 899.98px) {
+  .sheet #bar { grid-template: "now now now" auto "keys strip clock" 48px / auto 1fr auto; row-gap: 0; }
+  .sheet #inside, .sheet #name, .sheet #about, .sheet.whole #strip { display: none; }
+  .sheet #trouble:not(:empty) { margin: 0 0 8px; }
+  .sheet.whole #clock { grid-column: 2 / -1; }
+}
+.whole #strip .fill { background: var(--soft); }
+.whole #strip::after { background: var(--soft); }
+#tip { position: absolute; bottom: 100%; left: 0; padding: 6px 12px; border-radius: 8px; background: var(--page); box-shadow: 0 0 0 1px var(--line2); color: var(--strong); font-weight: 600; white-space: nowrap; pointer-events: none; }
+
+/* ---- the panel: a song, all songs, or what this is ---- */
+#panel { position: fixed; z-index: 3; left: 0; right: 0; top: 68px; bottom: var(--bar); overflow: auto; overscroll-behavior: contain; pointer-events: none; scrollbar-width: none; outline: 0; }
+/* A margin, not a padding of the scroller: a sticky head would keep that much distance from the top. */
+#paper { margin-top: calc(36dvh - 68px); pointer-events: auto; min-height: 100%; background: var(--page); box-shadow: 0 -1px 0 var(--line); }
+#head { position: sticky; top: 0; z-index: 1; padding: 14px var(--pad) 12px; background: var(--page); box-shadow: 0 1px 0 var(--line); }
+#top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+#heading { color: var(--head); font: 700 1.55em/1.12 var(--display); text-wrap: balance; outline: 0; padding-top: 6px; }
+#kind { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 6px; font-weight: 600; }
+#copy { overflow-wrap: anywhere; user-select: text; }
+#row:empty { display: none; }
+#row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+#row .link { min-height: 44px; }
+#own { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; margin-top: 4px; }
+#own .track::before, #own .fill, #own .parts { --thick: 8px; }
+#own .parts { overflow: visible; }
+#own .parts i { position: absolute; top: 12px; height: 4px; border: 0; border-radius: 2px; background: var(--accent); }
+#legend { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: .88em; }
+#legend i { width: 22px; height: 4px; border-radius: 2px; background: var(--accent); }
+
+#text { padding: 16px var(--pad) 40px; color: var(--strong); font: 400 17px/1.6 var(--read); }
+#text nav { display: flex; flex-wrap: wrap; gap: 2px 18px; padding-bottom: 6px; font: 600 16px/1.3 var(--ui); }
+#text nav .link { min-height: 36px; }
+#text h3 { margin: 30px 0 6px; color: var(--head); font: 700 1.16em/1.25 var(--display); scroll-margin-top: calc(var(--head-height, 120px) + 14px); outline: 0; }
+#text p { max-width: 38em; overflow-wrap: anywhere; text-wrap: pretty; }
+#text p + p { margin-top: .7em; }
+#text .small { color: var(--body); font: 400 .95em/1.45 var(--ui); }
+#text ul { list-style: none; }
+#text .sounds li { margin-top: .6em; font: 400 .95em/1.45 var(--ui); overflow-wrap: anywhere; }
+#text .sounds span { display: block; color: var(--body); }
+#text pre { margin: 12px 0 0; padding: 16px 18px; white-space: pre-wrap; overflow-wrap: break-word; background: #0A0C16; box-shadow: inset 0 0 0 1px var(--line); border-radius: 8px; color: var(--strong); font: 400 14.5px/1.55 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+#text pre .table { display: block; overflow-x: auto; white-space: pre; padding-bottom: 6px; }
+#text summary { margin-top: 18px; min-height: 44px; display: flex; align-items: center; gap: 10px; color: var(--head); font: 600 1rem/1.3 var(--ui); cursor: pointer; }
+#text summary::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .2s; }
+#text details[open] summary::before { transform: rotate(45deg); }
+
+.lines { margin: 4px -10px 0; }
+.lines li { font: 400 17px/1.35 var(--read); }
+.lines button, .lines div { display: block; width: 100%; padding: 6px 10px; border-radius: 8px; text-align: left; font: inherit; }
+.lines .en { display: block; color: var(--body); font: 400 .86em/1.35 var(--ui); }
+.lines .times, .lines .who { color: var(--soft); font: 600 .8em/1 var(--ui); }
+.lines .who { display: block; margin-bottom: 5px; }
+.lines .now { background: var(--tile); color: var(--head); box-shadow: inset 3px 0 0 var(--head); }
+@media (hover: hover) { .lines button:hover { background: var(--tile); } }
+
+.songs { margin: -8px calc(-1 * var(--pad)) 0; font: 400 1rem/1.3 var(--ui); }
+.songs li { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+.songs li:first-child { border: 0; }
+.songs .from { flex: 1; min-width: 0; display: grid; grid-template-columns: 3.6em 1fr; align-items: baseline; padding: 11px 0 11px var(--pad); text-align: left; }
+.songs time { color: var(--soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+.songs b { display: block; color: var(--strong); font-weight: 600; font-size: 1.08em; }
+.songs small { display: block; font-size: .92em; color: var(--body); }
+.songs .link { padding: 0 var(--pad) 0 16px; font-weight: 600; text-decoration: none; }
+.songs li.now { background: var(--tile); box-shadow: inset 4px 0 0 var(--head); }
+.songs li.now b { color: var(--head); }
+.songs button:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { .songs .from:hover { background: var(--hover); } .songs .link:hover { text-decoration: underline; } }
+
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font: 400 1rem/1.4 var(--ui); }
+.keys dt { color: var(--strong); font-weight: 600; }
+.keys dd { color: var(--body); }
+
+@media (max-width: 899.98px) {
+  #text nav { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; }
+  #text nav .link { flex: none; }
+  #text { padding-top: 8px; }
+  #text nav + h3 { margin-top: 10px; }
+}
+
+/* ---- the opening ---- */
+#front { position: fixed; z-index: 2; inset: 36dvh 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); overflow: auto; background: var(--page); box-shadow: 0 0 0 1px var(--line); }
+body:not(.opening) #front { display: none; }
+h1 { color: var(--head); font: 700 clamp(38px, 11.4vw, 84px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+#lines { margin: 14px 0 22px; max-width: 32em; color: var(--strong); font: 400 17px/1.5 var(--read); text-wrap: pretty; }
+#ways { display: flex; flex-wrap: wrap; gap: 12px; }
+#ways .pill { min-height: 56px; padding: 8px 26px; font-size: 18px; white-space: normal; text-align: left; }
+#front noscript p { margin-top: 16px; }
+
+@media (max-width: 359.98px) { #more .pill { padding: 0 9px; font-size: 14px; } }
+@media (max-width: 389.98px) { #inside .pill { padding: 0 4px; font-size: 14px; line-height: 1.15; } }
+@media (max-width: 349.98px) { #inside .pill { padding: 0 2px; font-size: 13px; } #inside .main { flex: 1.25; } }
+
+/* A phone lying on its side: the bar takes one row less, so that something is left of the picture. */
+@media (max-width: 899.98px) and (max-height: 500px) {
+  #bar { grid-template: "keys now inside" 52px "strip strip clock" 40px / auto 1fr auto; gap: 4px 12px; padding: 6px 12px; }
+  .track { height: 40px; }
+  #about { display: none; }
+  #now { max-height: 48px; }
+  #title { font-size: 1.1em; }
+  #inside { width: 230px; }
+  #paper { margin-top: 0; }
+  #front { inset: 0 0 0 30%; padding-top: 70px; }
+}
+
+@media (min-width: 900px) {
+  :root { --panel: 540px; --pad: 24px; }
+  body { font-size: 17px; }
+  #music { left: 20px; top: 20px; width: 97px; font-size: 17px; }
+  #bar { grid-template: "keys now inside inside" 62px "strip strip clock more" 40px / auto 1fr auto auto; gap: 10px 24px; padding: 12px 24px; }
+  #keys button { width: 52px; height: 48px; }
+  #keys { align-self: center; }
+  #now { max-height: 62px; }
+  #title { margin-right: 8px; font-size: 1.36em; }
+  #about, #trouble { margin-top: 1px; }
+  #inside { align-self: center; gap: 12px; }
+  #inside .pill { flex: none; padding: 0 20px; white-space: nowrap; font-size: 1em; }
+  #more { grid-area: more; position: static; gap: 10px; align-self: center; }
+  #more .pill { min-height: 40px; padding: 0 16px; font-size: .95em; background: var(--tile); }
+  .track { height: 40px; }
+  #clock .of { display: inline; }
+  .inside .plain p { right: var(--panel); }
+  .opening .plain p { left: var(--panel); height: 100%; font-size: clamp(34px, 5vw, 96px); }
+  .opening.inside .plain p { visibility: hidden; }
+
+  #panel { left: auto; top: 0; width: var(--panel); padding: 0; background: var(--page); box-shadow: -1px 0 0 var(--line); pointer-events: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+  #paper { margin-top: 0; box-shadow: none; min-height: 0; }
+  #head { padding-top: 18px; }
+  .whole #inside .pill, .whole #now { transition: none; }
+
+  #front { inset: 0 auto 0 0; width: var(--panel); padding: 96px 36px 32px; display: flex; flex-direction: column; justify-content: center; box-shadow: 1px 0 0 var(--line); }
+  h1 { font-size: 64px; }
+  #lines { font-size: 18px; }
+}
+/* Between a tablet and a laptop the two big buttons stand in two lines, or nothing would be left for the title. */
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  #bar { column-gap: 16px; }
+  #inside .pill { width: 116px; min-height: 52px; padding: 0 10px; white-space: normal; line-height: 1.15; }
+  #title { font-size: 1.12em; }
+  #name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #about, #trouble { font-size: .88em; line-height: 1.2; }
+}
+@media (min-width: 1900px) {
+  :root { --panel: 840px; --pad: 40px; }
+  body { font-size: 23px; }
+  #music { left: 32px; top: 32px; width: 133px; height: 56px; gap: 8px; font-size: 22px; }
+  #music svg { width: 26px; height: 26px; }
+  #bar { grid-template-rows: 80px 48px; gap: 12px 32px; padding: 16px 40px; }
+  #keys button { width: 72px; height: 64px; }
+  #keys svg { width: 36px; height: 36px; }
+  #play svg { width: 48px; height: 48px; }
+  #now { max-height: 80px; }
+  #title { margin-right: 12px; }
+  #inside { gap: 16px; }
+  #inside .pill { min-height: 64px; padding: 0 30px; border-radius: 32px; }
+  #more { gap: 14px; }
+  #more .pill { min-height: 48px; padding: 0 22px; font-size: .92em; }
+  .track { height: 48px; }
+  .track::before, .track .fill, .track .parts { --thick: 16px; }
+  .track::after { width: 5px; height: 34px; margin-top: -17px; }
+  .track .parts i { border-right-width: 3px; }
+  #tip { padding: 8px 16px; }
+  #head { padding-top: 30px; padding-bottom: 18px; }
+  .pill { min-height: 56px; padding: 0 24px; }
+  #own .track::before, #own .fill, #own .parts { --thick: 10px; }
+  #own .parts i { top: 15px; height: 5px; }
+  #text { padding-top: 22px; font-size: 25px; line-height: 1.55; }
+  #text nav { gap: 2px 26px; font-size: 22px; }
+  #text nav .link, #row .link { min-height: 44px; }
+  #text h3 { margin-top: 42px; }
+  #text pre { padding: 22px 26px; font-size: 20px; }
+  #text summary, .songs, .keys { font-size: 23px; }
+  .lines li { font-size: 25px; }
+  .lines button, .lines div { padding: 8px 14px; }
+  .lines { margin: 4px -14px 0; }
+  .songs .from { padding-top: 15px; padding-bottom: 15px; }
+  #front { padding: 120px 72px 48px; }
+  h1 { font-size: 104px; }
+  #lines { margin: 32px 0 40px; font-size: 27px; }
+  #ways { gap: 16px; }
+  #ways .pill { min-height: 72px; padding: 10px 38px; font-size: 26px; border-radius: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

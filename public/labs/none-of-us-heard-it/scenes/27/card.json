@@ -1,0 +1,30 @@
+{
+ "nn": "27",
+ "about": "Four neighbours carry a piano up seven floors. You are inside it, learning.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "The inside of an old upright piano: strings, felt hammers, a crack of light. A keyhole throws the four singing carriers upside down onto the strings. Words form in dust. At the top the lid opens and they look in.",
+  "made": "Piano, light, dust and letters are code, moved by the notes of the song. The people and the eye are generated photographs and short films: every boot is one heave, only who sings opens the mouth.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 208.6,
+  "focus": [
+   0.62,
+   0.42
+  ]
+ },
+ "credits": [
+  {
+   "what": "Font Fraunces",
+   "by": "Undercase Type (Phaedra Charles, Flavia Zimbardi)",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/undercasetype/Fraunces"
+  }
+ ]
+}

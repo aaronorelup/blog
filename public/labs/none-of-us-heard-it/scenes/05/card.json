@@ -1,0 +1,23 @@
+{
+ "nn": "05",
+ "about": "A family eats soup while their house is driven away, and only the soup says so.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A big bowl of red alphabet soup on a night table, from above. Noodles swim into the sung words. Around it a father's flat hand, a mother's cup, a girl's coat. The town passes as a reflection. Finally they're gone.",
+  "made": "Soup, noodles, rings and light are calculated from the notes of the song. Table, bowl, family and town are generated pictures and films.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 138.35,
+  "focus": [
+   0.5,
+   0.42
+  ]
+ },
+ "credits": []
+}

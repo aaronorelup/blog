@@ -1,0 +1,34 @@
+{
+ "unique": "Frogs start up in a rice field after the rain, and a Balinese gong orchestra tries to catch them. The frogs' round is one beat longer, so they meet only once.",
+ "made": "The bronze comes from single strokes on real Balinese instruments, then retuned. The frogs are field recordings, placed one call at a time. Every part was checked so that no player needs faster hands than a person has.",
+ "tested": "Following a tradition with its own scale and its own clock, and checking it with arithmetic.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "Frogs in the pool, and an orchestra answers them.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "No words: a gamelan and frogs, two orchestras that answer each other.",
+  "lines": []
+ },
+ "picture": {
+  "shows": "Night, seen by a frog, for whom only moving things exist. Frogs with swelling throats, and lamplit players who vanish whenever they stop. At the end the whole orchestra kneels silently at the water, looking at you.",
+  "made": "Ink paintings ordered from an image model in the manner of 1930s Batuan drawings, cut out and moved in three.js by every single note of the song.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "77 single strokes of Gamelan Bwana Kumala",
+   "from": "Freesound, cpolcyn, 249326 to 249402"
+  },
+  {
+   "what": "one kendang phrase, used to model both drums",
+   "from": "Freesound 348234, redafs"
+  },
+  {
+   "what": "nine recordings of eight frog species",
+   "from": "iNaturalist: Aravinth, Franz Anthony, 古國順, chiuluan, Cheng-Tao Lin and two unnamed people"
+  }
+ ],
+ "prompt": "The Second Orchestra\n\nAfter the rain, the frogs in the rice field start. They play better than the village gamelan, and the gamelan knows it.\n\nCompose a piece for a Balinese gamelan that tries to answer them.\n\nDon't write Western music with bells on it. No chords, no functional harmony, no four-bar pop phrases, no drum kit, no pads, no reverb soup. Before you write a note, read about gong kebyar and older Balinese styles: how the gongs mark the cycle, how the elaborating parts lock together, who leads, how a piece starts and how it stops. Put a page of notes in your folder, with where you read it. If something below is wrong according to better sources, believe the sources and tell me.\n\nWhat I want in it\n\n- Scale: a five-tone pelog, pelog selisir, with real-sounding unequal steps. Pick actual cents, write them down, and never round them to the piano.\n- Paired tuning. Every metal instrument exists twice, one slightly higher than its partner, so that together they shimmer. Choose the beating speed, about six to eight times a second, and keep it nearly the same from the low instruments to the high ones. This means the difference in cents gets smaller as the notes go up. Work it out with arithmetic, then measure it in the finished sound.\n- The clock. Large gong at the end of each cycle, smaller gongs dividing it. Everything flows toward the gong. The heaviest moment is the last beat and not the first.\n- Kotekan. Two parts, polos and sangsih, neither of which makes sense alone, interlocking into one line that is faster than any person could play. Write both parts out. Prove that no player ever has to strike faster than a human can, and that the joined line has no holes in it except the ones you meant.\n- A core melody in slow notes, with the elaboration running four and eight times as fast above it.\n- Two drummers, one of whom leads. Tempo is alive: it surges before the gong and settles after it. Give the drums a cue that everyone obeys half a beat later.\n- Angsel: sudden breaks where the whole orchestra stops as one body and starts again as if nothing had happened. At least three, and none in the same place in the cycle.\n\nThe frogs\n\nThey come from real recordings of frogs that are free to use. At the start they are only weather. Then we notice that they are in a cycle too, and that theirs is one beat longer than ours. The orchestra tries to catch them. The two cycles meet at one gong stroke in the whole piece. Calculate where it falls and build toward it. After that stroke the frogs stop, all at once, the way frogs do, and the orchestra has to carry on in a silence it hasn't earned.\n\nHow it should sound\n\nBronze, struck hard with wood, damped by hand. The damping matters as much as the strike: every note is stopped by the other hand as the next one starts. Open air, a pavilion with a roof and no walls, wet ground. Build the instruments yourself or from free recordings of single strokes, and put your work into the attack and the damping.\n\nThree and a half to four and a half minutes. Loud, glittering, exact, and in love with the frogs."
+}

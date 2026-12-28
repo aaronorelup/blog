@@ -19,7 +19,7 @@ const MEDIA = /\.(mp4|m4v|webm|mov|mp3|m4a|aac|wav|ogg|oga|opus|flac)$/i;
 const RECORDING = /^\/read\/[^/]+\/[^/]+\.json$/;
 // What the bucket may hold beside MEDIA: run_worker_first's other patterns (wrangler.jsonc). Any other path only comes
 // here because no build file has it, so R2 is not asked.
-const STORED = /\.(?:m3u8|ts)$|^\/read\/|^\/labs\/strange-signals\/(?:media|stills|downloads)\/|^\/media\/previews\/[^/]+\.webp$/i;
+const STORED = /\.(?:m3u8|ts)$|^\/read\/|^\/labs\/strange-signals\/(?:media|stills|downloads)\/|^\/media\/previews\/[^/]+\.webp$|^\/media\/music\/none-of-us-heard-it\/\d\d\//i;
 const isMedia = (pathname) => MEDIA.test(pathname);
 
 // These two editions must download even if the object metadata suggests inline HTML.

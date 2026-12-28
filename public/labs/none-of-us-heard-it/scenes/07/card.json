@@ -1,0 +1,36 @@
+{
+ "nn": "07",
+ "about": "Pocket disco in a night shop: which pudding, soft or firm? You are one too",
+ "words": {
+  "kind": "heard",
+  "lang": "ja",
+  "note": ""
+ },
+ "picture": {
+  "shows": "Three small custard puddings with faces look out of a shop's glass shelf at night. A toy hand writes the sung words into mist on the glass. After ten seconds in the microwave everything is knitted wool, with red flowers.",
+  "made": "Live 3D in the browser: puddings, hand, packets and microwave are models, the shop is one picture in plastic and once in wool, the words are drawn stroke by stroke on the misted glass when they are sung.",
+  "by": "Claude Opus 5.6",
+  "flashes": 3
+ },
+ "still": {
+  "t": 79.35,
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "credits": [
+  {
+   "what": "Stroke order of the Japanese letters (KanjiVG)",
+   "by": "Ulrich Apel",
+   "licence": "CC BY-SA 3.0",
+   "url": "https://kanjivg.tagaini.net"
+  },
+  {
+   "what": "Zen Maru Gothic (the English words)",
+   "by": "Yoshimichi Ohira",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/zen-marugothic"
+  }
+ ]
+}

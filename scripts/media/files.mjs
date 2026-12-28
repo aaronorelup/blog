@@ -28,7 +28,15 @@ export const TYPES = {
   ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg',
 };
 
-export const typeOf = (file) => TYPES[path.extname(file).slice(1).toLowerCase()];
+// The scenes of a music page are heavy and change often, so everything they load lies in R2 too, pictures and models
+// included. The Worker knows the same folder (worker/media/serve.js), and wrangler.jsonc sends it there.
+export const SCENES = /^\/media\/music\/none-of-us-heard-it\/\d\d\//;
+const IN_SCENES = { webp: 'image/webp', avif: 'image/avif', glb: 'model/gltf-binary', woff2: 'font/woff2', json: 'application/json' };
+
+export const typeOf = (file) => {
+  const ext = path.extname(file).slice(1).toLowerCase();
+  return TYPES[ext] ?? (SCENES.test(file) ? IN_SCENES[ext] : undefined);
+};
 
 // Every file under public/, as [URL path, absolute path].
 export function publicFiles(dir = PUBLIC) {
@@ -38,7 +46,7 @@ export function publicFiles(dir = PUBLIC) {
   });
 }
 
-// Video and audio belong in R2 unless they sit in a STAYS_IN_GIT folder.
+// Video, audio and what the scenes load belong in R2 unless they sit in a STAYS_IN_GIT folder.
 export const belongsInR2 = (url) => !!typeOf(url) && !STAYS_IN_GIT.some((dir) => url.startsWith('/' + dir));
 
 // The video and audio under public/ that belong in R2.

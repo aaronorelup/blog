@@ -1,0 +1,23 @@
+{
+ "nn": "17",
+ "about": "Two families, one wedding photo: a brass band and street racers crash into love",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A hand-tinted wedding photograph. Seven relatives and seven street racers glare across two empty chairs, jump, quarrel and are blown into the air by a car. A trumpet and a cowbell fall in love and drive off together.",
+  "made": "Photographic cut-outs drawn by an image model, coloured by the notes, placed in a real 3D yard. Trumpet, cowbell, tearing cloth, handwriting and every print on the line are made in code.",
+  "by": "Claude Opus 5.6",
+  "flashes": 2
+ },
+ "still": {
+  "t": 106.08,
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "credits": []
+}

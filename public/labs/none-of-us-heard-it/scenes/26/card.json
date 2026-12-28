@@ -1,0 +1,23 @@
+{
+ "nn": "26",
+ "about": "Two old people bang on the wall to stop the music, and bring it back to life.",
+ "words": {
+  "kind": "none",
+  "lang": "en",
+  "note": "Nobody sings words. The neighbours only knock, and at the end they hum."
+ },
+ "picture": {
+  "shows": "A house cut open. Two old people lie awake, his teeth chattering in a glass. Their bed walks to the brick wall and crashes. They hammer a hole: next door rolls a steel disc as tall as the room.",
+  "made": "Wax-crayon paintings ordered from an image model, cut into pieces and moved in a three.js toy theatre by the song's own notes and the simulated motion of its spinning discs.",
+  "by": "Claude Opus 5.6",
+  "flashes": 1
+ },
+ "still": {
+  "t": 186.4,
+  "focus": [
+   0.74,
+   0.42
+  ]
+ },
+ "credits": []
+}

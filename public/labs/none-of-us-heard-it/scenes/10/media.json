@@ -1,0 +1,58 @@
+{
+ "bus.webp": [
+  180,
+  223
+ ],
+ "cake.webp": [
+  80,
+  150
+ ],
+ "cloth.webp": [
+  0,
+  19
+ ],
+ "elders.webp": [
+  72,
+  216
+ ],
+ "fork.webp": [
+  139,
+  162
+ ],
+ "grass.webp": [
+  0,
+  228
+ ],
+ "hand.webp": [
+  0,
+  218
+ ],
+ "kids.webp": [
+  0,
+  239.1
+ ],
+ "more.webp": [
+  180,
+  223
+ ],
+ "night.webp": [
+  226,
+  239.1
+ ],
+ "props.webp": [
+  94,
+  228
+ ],
+ "sky.webp": [
+  0,
+  228
+ ],
+ "street.webp": [
+  187,
+  218
+ ],
+ "wall.webp": [
+  0,
+  228
+ ]
+}

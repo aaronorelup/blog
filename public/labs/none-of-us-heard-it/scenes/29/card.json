@@ -1,0 +1,36 @@
+{
+ "nn": "29",
+ "about": "A parrot in court sings; two old friends who sue each other are young again",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": ""
+ },
+ "picture": {
+  "shows": "A crayon courtroom through a parrot's eyes: a fat old man in purple left, a thin one in green right, always in the same pose, a typed page between them. When the bird sings, both are twenty-five.",
+  "made": "Painted cut-outs of people and rooms, made with an image model; the light, the door, the words, the eyelids and every movement are drawn live by code from the song's notes.",
+  "by": "Claude Opus 5.6",
+  "flashes": 3
+ },
+ "still": {
+  "t": 49.85,
+  "focus": [
+   0.2,
+   0.35
+  ]
+ },
+ "credits": [
+  {
+   "what": "Courier Prime, the typed words",
+   "by": "Alan Dague-Greene for Quote-Unquote Apps",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Courier+Prime"
+  },
+  {
+   "what": "Covered By Your Grace, the handwriting",
+   "by": "Kimberly Geswein",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://fonts.google.com/specimen/Covered+By+Your+Grace"
+  }
+ ]
+}

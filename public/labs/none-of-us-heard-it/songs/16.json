@@ -1,0 +1,584 @@
+{
+ "unique": "For two minutes, two words of the chorus are beeped out. Then the beat steps aside and you hear where it came from, an apology left on the wrong voicemail.",
+ "made": "First a computer voice spoke the voicemail. The ups and downs of one sentence are the tune, so she sings her own words. Her breaths are the cymbals and her laugh is the shaker. The chords are one stretched “Hi”.",
+ "tested": "Can a whole dance track be cut out of a few spoken sentences?",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "line": "The same footsteps leave one song and arrive in the next.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "lines": [
+   {
+    "t": 0.06,
+    "end": 0.94,
+    "who": "the menu",
+    "text": "Hello.",
+    "en": ""
+   },
+   {
+    "t": 1.05,
+    "end": 2,
+    "who": "the menu",
+    "text": "Er... Malcolm.",
+    "en": ""
+   },
+   {
+    "t": 1.96,
+    "end": 2.77,
+    "who": "the menu",
+    "text": "You have",
+    "en": ""
+   },
+   {
+    "t": 2.91,
+    "end": 3.33,
+    "who": "the menu",
+    "text": "one",
+    "en": ""
+   },
+   {
+    "t": 3.55,
+    "end": 4.53,
+    "who": "the menu",
+    "text": "new message.",
+    "en": ""
+   },
+   {
+    "t": 14.79,
+    "end": 16.77,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 18.42,
+    "end": 20.41,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 22.06,
+    "end": 24.04,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 25.7,
+    "end": 27.68,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 29.34,
+    "end": 31.32,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 32.97,
+    "end": 34.95,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 36.61,
+    "end": 38.59,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 40.25,
+    "end": 42.23,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 43.42,
+    "end": 45.4,
+    "who": "her",
+    "text": "So so so happy happy see",
+    "en": ""
+   },
+   {
+    "t": 47.52,
+    "end": 49.91,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 58.43,
+    "end": 60.41,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 62.06,
+    "end": 64.04,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 65.7,
+    "end": 67.68,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 67.29,
+    "end": 67.96,
+    "who": "behind her",
+    "text": "Yeah",
+    "en": ""
+   },
+   {
+    "t": 69.34,
+    "end": 71.32,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 72.97,
+    "end": 74.95,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 74.57,
+    "end": 75.59,
+    "who": "behind her",
+    "text": "Yeah yeah",
+    "en": ""
+   },
+   {
+    "t": 76.15,
+    "end": 77.39,
+    "who": "her",
+    "text": "So so so happy",
+    "en": ""
+   },
+   {
+    "t": 96.45,
+    "end": 97.23,
+    "who": "behind her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 98.4,
+    "end": 99.45,
+    "who": "low",
+    "text": "So happy",
+    "en": ""
+   },
+   {
+    "t": 103.73,
+    "end": 104.5,
+    "who": "behind her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 105.67,
+    "end": 107.63,
+    "who": "low",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 109.33,
+    "end": 111.32,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 112.97,
+    "end": 114.95,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 114.59,
+    "end": 115.59,
+    "who": "behind her",
+    "text": "Yeah yeah",
+    "en": ""
+   },
+   {
+    "t": 116.6,
+    "end": 118.59,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 120.24,
+    "end": 122.23,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 121.83,
+    "end": 122.5,
+    "who": "behind her",
+    "text": "Yeah",
+    "en": ""
+   },
+   {
+    "t": 123.88,
+    "end": 125.86,
+    "who": "her",
+    "text": "So happy to see me",
+    "en": ""
+   },
+   {
+    "t": 130.83,
+    "end": 133.4,
+    "who": "the message",
+    "text": "Hi! Dee, hi, it's me.",
+    "en": ""
+   },
+   {
+    "t": 134.11,
+    "end": 135.86,
+    "who": "the message",
+    "text": "I wanted to say sorry, for...",
+    "en": ""
+   },
+   {
+    "t": 136.18,
+    "end": 137.38,
+    "who": "the message",
+    "text": "That time in Tesco.",
+    "en": ""
+   },
+   {
+    "t": 137.58,
+    "end": 139.15,
+    "who": "the message",
+    "text": "I had my big coat on, so it was...",
+    "en": ""
+   },
+   {
+    "t": 139.4,
+    "end": 139.99,
+    "who": "the message",
+    "text": "doesn't matter.",
+    "en": ""
+   },
+   {
+    "t": 140.28,
+    "end": 141.46,
+    "who": "the message",
+    "text": "You waved at me, and",
+    "en": ""
+   },
+   {
+    "t": 141.52,
+    "end": 143.01,
+    "who": "the message",
+    "text": "I pretended I was on the phone.",
+    "en": ""
+   },
+   {
+    "t": 143.96,
+    "end": 146.3,
+    "who": "the message",
+    "text": "I was going, yeah... yeah, yeah...",
+    "en": ""
+   },
+   {
+    "t": 146.54,
+    "end": 148.44,
+    "who": "the message",
+    "text": "and there was nobody there, Dee!",
+    "en": ""
+   },
+   {
+    "t": 148.77,
+    "end": 149.69,
+    "who": "the message",
+    "text": "Nobody!",
+    "en": ""
+   },
+   {
+    "t": 149.9,
+    "end": 151.97,
+    "who": "the message",
+    "text": "And you still had your hand up.",
+    "en": ""
+   },
+   {
+    "t": 152.75,
+    "end": 154.63,
+    "who": "the message",
+    "text": "You looked so happy to see me.",
+    "en": ""
+   },
+   {
+    "t": 155.17,
+    "end": 155.94,
+    "who": "the message",
+    "text": "I'm sorry.",
+    "en": ""
+   },
+   {
+    "t": 156.93,
+    "end": 157.53,
+    "who": "the message",
+    "text": "Anyway!",
+    "en": ""
+   },
+   {
+    "t": 157.66,
+    "end": 158.7,
+    "who": "the message",
+    "text": "Okay, bye.",
+    "en": ""
+   },
+   {
+    "t": 158.84,
+    "end": 159.87,
+    "who": "the message",
+    "text": "Bye, bye-bye, bye.",
+    "en": ""
+   },
+   {
+    "t": 160,
+    "end": 162.91,
+    "who": "the menu",
+    "text": "To hear the message again, press one.",
+    "en": ""
+   },
+   {
+    "t": 163.42,
+    "end": 165.86,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 167.03,
+    "end": 169.5,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 170.66,
+    "end": 173.14,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 172.75,
+    "end": 173.41,
+    "who": "behind her",
+    "text": "Yeah",
+    "en": ""
+   },
+   {
+    "t": 174.32,
+    "end": 176.77,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 178.32,
+    "end": 179.75,
+    "who": "her",
+    "text": "You still had your hand up",
+    "en": ""
+   },
+   {
+    "t": 179.75,
+    "end": 182.23,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 182.55,
+    "end": 183.54,
+    "who": "behind her",
+    "text": "Yeah yeah",
+    "en": ""
+   },
+   {
+    "t": 183.64,
+    "end": 185.07,
+    "who": "her",
+    "text": "I'm sorry",
+    "en": ""
+   },
+   {
+    "t": 185.6,
+    "end": 187.03,
+    "who": "her",
+    "text": "You still had your hand up",
+    "en": ""
+   },
+   {
+    "t": 187.03,
+    "end": 189.5,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 189.53,
+    "end": 190.98,
+    "who": "her",
+    "text": "I'm sorry",
+    "en": ""
+   },
+   {
+    "t": 191,
+    "end": 191.77,
+    "who": "behind her",
+    "text": "Nobody",
+    "en": ""
+   },
+   {
+    "t": 192.5,
+    "end": 196.95,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 198.19,
+    "end": 199.61,
+    "who": "her",
+    "text": "I'm sorry",
+    "en": ""
+   },
+   {
+    "t": 199.77,
+    "end": 204.32,
+    "who": "her",
+    "text": "You looked so happy to see me",
+    "en": ""
+   },
+   {
+    "t": 205.44,
+    "end": 206.89,
+    "who": "her",
+    "text": "I'm sorry",
+    "en": ""
+   },
+   {
+    "t": 208.02,
+    "end": 210.18,
+    "who": "the menu",
+    "text": "To return the call, press hash.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A supermarket belt. Every sung word lands as a tin or packet. Behind it, out of focus, someone in a yellow coat waves. A phone message plays, the picture sharpens, and she still has her hand up.",
+  "made": "Belt, tins and packets modelled in code and moved by the notes. The woman, the aisle and the loose groceries come from an image model, her waiting from a film model; the focus is worked out afterwards.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Font Barlow Condensed",
+   "by": "The Barlow Project Authors (Jeremy Tribby)",
+   "url": "https://fontsource.org/fonts/barlow-condensed"
+  },
+  {
+   "what": "Font Titan One",
+   "by": "Rodrigo Fuenzalida",
+   "url": "https://fontsource.org/fonts/titan-one"
+  },
+  {
+   "what": "Font Bowlby One",
+   "by": "Vernon Adams",
+   "url": "https://fontsource.org/fonts/bowlby-one"
+  },
+  {
+   "what": "Font Lilita One",
+   "by": "Juan Montoreano",
+   "url": "https://fontsource.org/fonts/lilita-one"
+  },
+  {
+   "what": "Font Abril Fatface",
+   "by": "TypeTogether",
+   "url": "https://fontsource.org/fonts/abril-fatface"
+  },
+  {
+   "what": "Font Fredoka",
+   "by": "The Fredoka Project Authors",
+   "url": "https://fontsource.org/fonts/fredoka"
+  },
+  {
+   "what": "Font Saira Stencil One",
+   "by": "The Saira Stencil Project Authors (Omnibus-Type)",
+   "url": "https://fontsource.org/fonts/saira-stencil-one"
+  },
+  {
+   "what": "Font Righteous",
+   "by": "Brian J. Bonislawsky (Astigmatic)",
+   "url": "https://fontsource.org/fonts/righteous"
+  },
+  {
+   "what": "Font Bevan",
+   "by": "The Bevan Project Authors",
+   "url": "https://fontsource.org/fonts/bevan"
+  },
+  {
+   "what": "Font Bangers",
+   "by": "The Bangers Project Authors",
+   "url": "https://fontsource.org/fonts/bangers"
+  },
+  {
+   "what": "Font Caprasimo",
+   "by": "The Caprasimo Project Authors",
+   "url": "https://fontsource.org/fonts/caprasimo"
+  },
+  {
+   "what": "Font Caveat",
+   "by": "The Caveat Project Authors",
+   "url": "https://fontsource.org/fonts/caveat"
+  },
+  {
+   "what": "Font Shrikhand",
+   "by": "Jonny Pinhorn",
+   "url": "https://fontsource.org/fonts/shrikhand"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Footsteps in hard heels, under the message",
+   "from": "freesound.org/s/95733 by makemebad"
+  },
+  {
+   "what": "A telephone picked up and hung up: the end of the message, the last sound of the song, and a drum",
+   "from": "freesound.org/s/273349 by othercee"
+  },
+  {
+   "what": "The caller, the menu voice and Malcolm",
+   "from": "ElevenLabs voices: Kerry, Katie X, David Northberry"
+  }
+ ],
+ "prompt": "UK garage, two-step, about 132 BPM, and all of its soul comes from somebody leaving a voicemail for the wrong person.\n\nWrite the voicemail first, twenty to thirty seconds. Someone has finally decided to say sorry. They got the number wrong by one digit and they don't know it. Make it ordinary: they apologize for something small and specific, get lost, laugh, say it properly by accident, and hang up too fast. Have an ElevenLabs voice speak it as if they were walking, up to 3,000 credits, a few takes. Real breaths, real hesitation.\n\nThen build outward from the voice:\n1. Take the melody from it. The rise and fall of the best sentence, cleaned into notes. That is your hook, sung by the voice itself in chopped syllables.\n2. Take the chords from it. Hold one vowel, stack it into minor ninths, let it pump.\n3. Take small things from it: a breath as a hat, a \"t\" as a rim, the click of hanging up.\n4. After that you may use anything you like. Shuffled drums with the kick missing from the third beat, a warm sub that slides, an organ stab.\n\nI like how 92elm and Akacia's \"Moon\" floats around its singer. I want some of that air, with better shoes.\n\nThe apology is never heard whole until late in the song. When it finally plays, dry and in full, the beat should step back to let it through. After that the same chops mean something else.\n\nFor the bus, top deck, front seat.\n\nThree to four minutes."
+}

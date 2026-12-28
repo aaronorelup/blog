@@ -1,0 +1,469 @@
+{
+ "unique": "The cowbell is a man driving home. The bass is the woman waiting for him. He keeps saying five minutes. Halfway through, the bell stops in the middle of a word.",
+ "made": "Every sound is code, down to the indicator and the rattling number plate. Two computer voices were bent onto the notes. A second agent noticed that the driver had gone silent on one line and switched him back on.",
+ "tested": "What an agent makes of a four-sentence prompt, with one tune to protect and one odd order in it.",
+ "way": "Rival ideas first, then version after version, then a second agent changed one part.",
+ "by": "Claude Opus 5.6",
+ "line": "A chord that asks for F minor, a blinker, a phone, and F minor arrives as a car.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 0.9,
+    "end": 1.52,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 1.54,
+    "end": 2.4,
+    "who": "him",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 4.14,
+    "end": 4.6,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 26.15,
+    "end": 27.1,
+    "who": "him",
+    "text": "five minutes",
+    "en": ""
+   },
+   {
+    "t": 63.08,
+    "end": 64.02,
+    "who": "him",
+    "text": "five minutes",
+    "en": ""
+   },
+   {
+    "t": 78.45,
+    "end": 78.8,
+    "who": "him",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 79.03,
+    "end": 79.37,
+    "who": "him",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 79.61,
+    "end": 79.95,
+    "who": "him",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 80.19,
+    "end": 80.53,
+    "who": "him",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 84.12,
+    "end": 84.56,
+    "who": "her",
+    "text": "hello?",
+    "en": ""
+   },
+   {
+    "t": 86.9,
+    "end": 87.52,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 88.48,
+    "end": 89.02,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 90.15,
+    "end": 90.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 93.15,
+    "end": 93.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 94.48,
+    "end": 95.02,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 95.96,
+    "end": 96.52,
+    "who": "her",
+    "text": "you said that",
+    "en": ""
+   },
+   {
+    "t": 99.16,
+    "end": 99.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 99.54,
+    "end": 100.09,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 100.1,
+    "end": 100.65,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 100.66,
+    "end": 101.02,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 101.04,
+    "end": 101.59,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 101.6,
+    "end": 102.15,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 102.16,
+    "end": 102.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 103.98,
+    "end": 104.59,
+    "who": "her",
+    "text": "you said that",
+    "en": ""
+   },
+   {
+    "t": 104.6,
+    "end": 105.15,
+    "who": "her",
+    "text": "you said that",
+    "en": ""
+   },
+   {
+    "t": 105.16,
+    "end": 105.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 105.54,
+    "end": 106.09,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 106.1,
+    "end": 106.65,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 106.66,
+    "end": 107.02,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 107.04,
+    "end": 107.59,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 107.6,
+    "end": 108.15,
+    "who": "her",
+    "text": "where you at",
+    "en": ""
+   },
+   {
+    "t": 108.16,
+    "end": 108.52,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 108.54,
+    "end": 108.9,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 108.91,
+    "end": 109.27,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 109.29,
+    "end": 109.65,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 109.66,
+    "end": 110.02,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 110.04,
+    "end": 110.92,
+    "who": "her",
+    "text": "how long",
+    "en": ""
+   },
+   {
+    "t": 111.54,
+    "end": 112.45,
+    "who": "her",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 113.03,
+    "end": 114.12,
+    "who": "her",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 114.54,
+    "end": 114.87,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 115.1,
+    "end": 115.43,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 115.66,
+    "end": 116,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 116.21,
+    "end": 116.56,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 116.79,
+    "end": 117.44,
+    "who": "her",
+    "text": "home",
+    "en": ""
+   },
+   {
+    "t": 117.54,
+    "end": 118.45,
+    "who": "her",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 119.03,
+    "end": 120.12,
+    "who": "her",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 120.54,
+    "end": 120.87,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 121.1,
+    "end": 121.43,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 121.66,
+    "end": 122,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 122.23,
+    "end": 122.56,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 122.79,
+    "end": 123.13,
+    "who": "her",
+    "text": "home",
+    "en": ""
+   },
+   {
+    "t": 123.54,
+    "end": 123.87,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 125.03,
+    "end": 125.37,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 126.54,
+    "end": 126.87,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 127.66,
+    "end": 128,
+    "who": "her",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 141.54,
+    "end": 142.46,
+    "who": "him",
+    "text": "five minutes",
+    "en": ""
+   },
+   {
+    "t": 143.03,
+    "end": 143.96,
+    "who": "her",
+    "text": "five minutes",
+    "en": ""
+   },
+   {
+    "t": 147.54,
+    "end": 148.45,
+    "who": "both",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 149.03,
+    "end": 150.12,
+    "who": "both",
+    "text": "almost home",
+    "en": ""
+   },
+   {
+    "t": 150.54,
+    "end": 150.87,
+    "who": "both",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 151.1,
+    "end": 151.43,
+    "who": "both",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 151.66,
+    "end": 152,
+    "who": "both",
+    "text": "almost",
+    "en": ""
+   },
+   {
+    "t": 152.23,
+    "end": 152.56,
+    "who": "both",
+    "text": "almost",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A worn concrete tower block at night. Its lit windows write the words that are sung. In the rooms, cut-out black-and-white neighbours shout and dance. One window stays dark: behind it, in colour, a woman waits for him.",
+  "made": "One wall drawn by a shader: twelve painted concrete panels, twenty-four miniature rooms and paper cut-outs from an image model, placed in 975 windows. Every light follows a note of the song.",
+  "by": "Claude Opus 5.6"
+ },
+ "sounds": [
+  {
+   "what": "spoken phrases, a woman's and a man's voice",
+   "from": "Kokoro text-to-speech"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "Make a phonk song for driving alone at 2 a.m., faster than you should. One cowbell riff nobody can get out of their head. Everything is too loud on purpose. Halfway through, the song loses something it can't live without, and gets louder."
+}

@@ -1,0 +1,778 @@
+{
+ "unique": "An old woman's song comes down through the ceilings, so on every floor it has different words. On the third it's about cattle. Four neighbours are carrying a piano up to her.",
+ "made": "Recordings of boots, stairs, a piano lid and an iron railing are played like a drum kit. The echo comes from two real staircases. The four computer voices sink out of tune on the way up. The piano doesn't.",
+ "tested": "The same idea as “Seven Flights”, handed over in only thirty-two words.",
+ "way": "One agent, alone, from start to finish.",
+ "by": "Claude Opus 5.6",
+ "twin": {
+  "slug": "seven-flights",
+  "title": "Seven Flights",
+  "label": "Same idea, another prompt"
+ },
+ "line": "They sing \"There's another one behind\", the piano plays the missing word, and there is: boots on the stairs, coming up.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 0.51,
+    "end": 0.99,
+    "who": "1",
+    "text": "Ready?",
+    "en": ""
+   },
+   {
+    "t": 1.37,
+    "end": 1.84,
+    "who": "3",
+    "text": "No.",
+    "en": ""
+   },
+   {
+    "t": 2.4,
+    "end": 3.09,
+    "who": "1",
+    "text": "And... up!",
+    "en": ""
+   },
+   {
+    "t": 8.09,
+    "end": 12.17,
+    "who": "1",
+    "text": "I live on one, and I get the left hand.",
+    "en": ""
+   },
+   {
+    "t": 11.73,
+    "end": 12.97,
+    "who": "356",
+    "text": "The left hand!",
+    "en": ""
+   },
+   {
+    "t": 12.81,
+    "end": 17.06,
+    "who": "1",
+    "text": "Six o'clock, down the pipes came the left hand.",
+    "en": ""
+   },
+   {
+    "t": 16.66,
+    "end": 17.87,
+    "who": "356",
+    "text": "The left hand!",
+    "en": ""
+   },
+   {
+    "t": 17.84,
+    "end": 21.96,
+    "who": "1",
+    "text": "No tune, no words, just the left hand.",
+    "en": ""
+   },
+   {
+    "t": 21.67,
+    "end": 23.16,
+    "who": "356",
+    "text": "How's it go?",
+    "en": ""
+   },
+   {
+    "t": 23.03,
+    "end": 24.81,
+    "who": "1",
+    "text": "It goes",
+    "en": ""
+   },
+   {
+    "t": 25.53,
+    "end": 27.9,
+    "who": "1",
+    "text": "Doom, da doom, da",
+    "en": ""
+   },
+   {
+    "t": 27.76,
+    "end": 30.35,
+    "who": "1",
+    "text": "doom, da da doom, da",
+    "en": ""
+   },
+   {
+    "t": 30.17,
+    "end": 32.8,
+    "who": "1",
+    "text": "doom, da doom, da",
+    "en": ""
+   },
+   {
+    "t": 32.64,
+    "end": 35.23,
+    "who": "1",
+    "text": "doom, da da doom, da doom.",
+    "en": ""
+   },
+   {
+    "t": 37.72,
+    "end": 39.1,
+    "who": "1",
+    "text": "Two's out.",
+    "en": ""
+   },
+   {
+    "t": 38.49,
+    "end": 39.91,
+    "who": "3",
+    "text": "Two's always out.",
+    "en": ""
+   },
+   {
+    "t": 39.91,
+    "end": 41.97,
+    "who": "1",
+    "text": "Come up, you brute, come up!",
+    "en": ""
+   },
+   {
+    "t": 42.37,
+    "end": 46.84,
+    "who": "3",
+    "text": "I live on three, and I get half the right hand,",
+    "en": ""
+   },
+   {
+    "t": 46.85,
+    "end": 47.48,
+    "who": "1",
+    "text": "Half!",
+    "en": ""
+   },
+   {
+    "t": 47.3,
+    "end": 51.94,
+    "who": "3",
+    "text": "and most of the words, if the telly's not on.",
+    "en": ""
+   },
+   {
+    "t": 51.96,
+    "end": 56.03,
+    "who": "3",
+    "text": "It's a sad one, it's all about cattle,",
+    "en": ""
+   },
+   {
+    "t": 57.16,
+    "end": 58.28,
+    "who": "3",
+    "text": "cattle.",
+    "en": ""
+   },
+   {
+    "t": 59.6,
+    "end": 61.32,
+    "who": "3",
+    "text": "It goes:",
+    "en": ""
+   },
+   {
+    "t": 61.73,
+    "end": 64.4,
+    "who": "3",
+    "text": "Cold cup, it's broken,",
+    "en": ""
+   },
+   {
+    "t": 64.51,
+    "end": 66.63,
+    "who": "3",
+    "text": "the cattle are gone,",
+    "en": ""
+   },
+   {
+    "t": 66.57,
+    "end": 69.3,
+    "who": "3",
+    "text": "there's a bear by the window,",
+    "en": ""
+   },
+   {
+    "t": 69.24,
+    "end": 71.53,
+    "who": "3",
+    "text": "the ceiling is wrong.",
+    "en": ""
+   },
+   {
+    "t": 71.59,
+    "end": 74.2,
+    "who": "3",
+    "text": "Cold cup, it's broken,",
+    "en": ""
+   },
+   {
+    "t": 74.32,
+    "end": 76.43,
+    "who": "3",
+    "text": "the cattle are gone,",
+    "en": ""
+   },
+   {
+    "t": 76.43,
+    "end": 79.09,
+    "who": "3",
+    "text": "there's a bear by the window,",
+    "en": ""
+   },
+   {
+    "t": 79.11,
+    "end": 81.52,
+    "who": "3",
+    "text": "the ceiling is wrong.",
+    "en": ""
+   },
+   {
+    "t": 81.99,
+    "end": 83.1,
+    "who": "3",
+    "text": "Poor woman.",
+    "en": ""
+   },
+   {
+    "t": 84.17,
+    "end": 85.03,
+    "who": "3",
+    "text": "Shh!",
+    "en": ""
+   },
+   {
+    "t": 84.83,
+    "end": 85.44,
+    "who": "6",
+    "text": "Shh!",
+    "en": ""
+   },
+   {
+    "t": 85.41,
+    "end": 87.07,
+    "who": "3",
+    "text": "Four's got a baby.",
+    "en": ""
+   },
+   {
+    "t": 86.67,
+    "end": 87.48,
+    "who": "5",
+    "text": "Shh!",
+    "en": ""
+   },
+   {
+    "t": 87.89,
+    "end": 89.52,
+    "who": "1",
+    "text": "Four's got a baby.",
+    "en": ""
+   },
+   {
+    "t": 89.09,
+    "end": 91.36,
+    "who": "6",
+    "text": "Lift it, don't drag it!",
+    "en": ""
+   },
+   {
+    "t": 91.54,
+    "end": 92.79,
+    "who": "3",
+    "text": "Nobody breathe.",
+    "en": ""
+   },
+   {
+    "t": 97.69,
+    "end": 98.09,
+    "who": "1",
+    "text": "Go!",
+    "en": ""
+   },
+   {
+    "t": 98.09,
+    "end": 98.5,
+    "who": "3",
+    "text": "Go!",
+    "en": ""
+   },
+   {
+    "t": 98.3,
+    "end": 98.71,
+    "who": "5",
+    "text": "Go!",
+    "en": ""
+   },
+   {
+    "t": 98.5,
+    "end": 98.91,
+    "who": "6",
+    "text": "Go!",
+    "en": ""
+   },
+   {
+    "t": 98.72,
+    "end": 103.4,
+    "who": "5",
+    "text": "I live on five, and I get the whole tune, me.",
+    "en": ""
+   },
+   {
+    "t": 103.47,
+    "end": 108.28,
+    "who": "5",
+    "text": "We danced to it slow on the day I was wed.",
+    "en": ""
+   },
+   {
+    "t": 108.33,
+    "end": 112.37,
+    "who": "5",
+    "text": "It's a love song. Somebody left her.",
+    "en": ""
+   },
+   {
+    "t": 114.27,
+    "end": 117.87,
+    "who": "5",
+    "text": "Here's what she said:",
+    "en": ""
+   },
+   {
+    "t": 118.09,
+    "end": 120.75,
+    "who": "5",
+    "text": "Some love is stolen,",
+    "en": ""
+   },
+   {
+    "t": 120.81,
+    "end": 122.98,
+    "who": "5",
+    "text": "the petals are gone,",
+    "en": ""
+   },
+   {
+    "t": 123.01,
+    "end": 125.64,
+    "who": "5",
+    "text": "there's a prayer by the window,",
+    "en": ""
+   },
+   {
+    "t": 125.63,
+    "end": 127.88,
+    "who": "5",
+    "text": "the evenings a song.",
+    "en": ""
+   },
+   {
+    "t": 127.85,
+    "end": 130.54,
+    "who": "5",
+    "text": "Some love is stolen,",
+    "en": ""
+   },
+   {
+    "t": 127.87,
+    "end": 130.52,
+    "who": "3",
+    "text": "Cold cup, it's broken,",
+    "en": ""
+   },
+   {
+    "t": 130.48,
+    "end": 132.77,
+    "who": "5",
+    "text": "the petals are gone,",
+    "en": ""
+   },
+   {
+    "t": 130.59,
+    "end": 132.76,
+    "who": "3",
+    "text": "the cattle are gone,",
+    "en": ""
+   },
+   {
+    "t": 132.76,
+    "end": 135.44,
+    "who": "5",
+    "text": "there's a prayer by the window,",
+    "en": ""
+   },
+   {
+    "t": 132.81,
+    "end": 135.42,
+    "who": "3",
+    "text": "there's a bear by the window,",
+    "en": ""
+   },
+   {
+    "t": 135.44,
+    "end": 137.85,
+    "who": "3",
+    "text": "the ceiling is wrong.",
+    "en": ""
+   },
+   {
+    "t": 135.45,
+    "end": 137.86,
+    "who": "5",
+    "text": "the evenings a song.",
+    "en": ""
+   },
+   {
+    "t": 141.11,
+    "end": 142.48,
+    "who": "1",
+    "text": "You're quiet, Six.",
+    "en": ""
+   },
+   {
+    "t": 142.79,
+    "end": 147.98,
+    "who": "6",
+    "text": "I live on six. I'm right underneath her.",
+    "en": ""
+   },
+   {
+    "t": 148.16,
+    "end": 153.18,
+    "who": "6",
+    "text": "I heard it stop. I heard her chair.",
+    "en": ""
+   },
+   {
+    "t": 153.22,
+    "end": 158.42,
+    "who": "6",
+    "text": "It isn't cattle. Nobody left her.",
+    "en": ""
+   },
+   {
+    "t": 158.36,
+    "end": 163.4,
+    "who": "6",
+    "text": "She's singing it down the stair:",
+    "en": ""
+   },
+   {
+    "t": 163.5,
+    "end": 166.24,
+    "who": "6",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 166.25,
+    "end": 168.62,
+    "who": "6",
+    "text": "the kettle is on,",
+    "en": ""
+   },
+   {
+    "t": 168.6,
+    "end": 171.46,
+    "who": "6",
+    "text": "there's a chair by the window,",
+    "en": ""
+   },
+   {
+    "t": 171.45,
+    "end": 174.05,
+    "who": "6",
+    "text": "the evenings are long.",
+    "en": ""
+   },
+   {
+    "t": 174.58,
+    "end": 175.7,
+    "who": "1",
+    "text": "And did you go up?",
+    "en": ""
+   },
+   {
+    "t": 184.42,
+    "end": 184.88,
+    "who": "6",
+    "text": "Up.",
+    "en": ""
+   },
+   {
+    "t": 185.52,
+    "end": 188.09,
+    "who": "all",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 188.09,
+    "end": 190.27,
+    "who": "all",
+    "text": "the kettle is on,",
+    "en": ""
+   },
+   {
+    "t": 190.26,
+    "end": 192.89,
+    "who": "all",
+    "text": "there's a chair by the window,",
+    "en": ""
+   },
+   {
+    "t": 192.88,
+    "end": 195.27,
+    "who": "all",
+    "text": "the evenings are long.",
+    "en": ""
+   },
+   {
+    "t": 195.1,
+    "end": 197.7,
+    "who": "6",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 197.65,
+    "end": 199.88,
+    "who": "6",
+    "text": "it isn't too far,",
+    "en": ""
+   },
+   {
+    "t": 199.86,
+    "end": 202.5,
+    "who": "6",
+    "text": "just follow the music,",
+    "en": ""
+   },
+   {
+    "t": 202.39,
+    "end": 204.68,
+    "who": "6",
+    "text": "whoever you are.",
+    "en": ""
+   },
+   {
+    "t": 204.72,
+    "end": 207.29,
+    "who": "all",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 207.35,
+    "end": 209.47,
+    "who": "all",
+    "text": "the kettle is on,",
+    "en": ""
+   },
+   {
+    "t": 209.38,
+    "end": 212.09,
+    "who": "all",
+    "text": "there's a chair by the window,",
+    "en": ""
+   },
+   {
+    "t": 212.09,
+    "end": 214.27,
+    "who": "all",
+    "text": "the evenings are long.",
+    "en": ""
+   },
+   {
+    "t": 213.98,
+    "end": 216.91,
+    "who": "1x",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 214.29,
+    "end": 216.89,
+    "who": "all",
+    "text": "Come up, it's open,",
+    "en": ""
+   },
+   {
+    "t": 216.61,
+    "end": 219.07,
+    "who": "all",
+    "text": "it isn't too far,",
+    "en": ""
+   },
+   {
+    "t": 216.89,
+    "end": 219.1,
+    "who": "1x",
+    "text": "it isn't too far,",
+    "en": ""
+   },
+   {
+    "t": 219.18,
+    "end": 221.69,
+    "who": "all",
+    "text": "just follow the music,",
+    "en": ""
+   },
+   {
+    "t": 219.04,
+    "end": 221.71,
+    "who": "1x",
+    "text": "just follow the music,",
+    "en": ""
+   },
+   {
+    "t": 221.59,
+    "end": 225.42,
+    "who": "all",
+    "text": "whoever you are.",
+    "en": ""
+   },
+   {
+    "t": 221.58,
+    "end": 224.67,
+    "who": "1x",
+    "text": "whoever you are.",
+    "en": ""
+   },
+   {
+    "t": 250.91,
+    "end": 254.85,
+    "who": "1",
+    "text": "Just follow the music,",
+    "en": ""
+   },
+   {
+    "t": 254.77,
+    "end": 259.27,
+    "who": "1",
+    "text": "whoever you are.",
+    "en": ""
+   },
+   {
+    "t": 259.36,
+    "end": 261.11,
+    "who": "1",
+    "text": "So that's how it goes.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "The inside of an old upright piano: strings, felt hammers, a crack of light. A keyhole throws the four singing carriers upside down onto the strings. Words form in dust. At the top the lid opens and they look in.",
+  "made": "Piano, light, dust and letters are code, moved by the notes of the song. The people and the eye are generated photographs and short films: every boot is one heave, only who sings opens the mouth.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Font Fraunces",
+   "by": "Undercase Type (Phaedra Charles, Flavia Zimbardi)",
+   "url": "https://github.com/undercasetype/Fraunces"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "One's boots (Footsteps boots.wav)",
+   "from": "Freesound, by gpag1, https://freesound.org/s/392483/"
+  },
+  {
+   "what": "the thud when the piano is set down on a landing (thud_me.wav)",
+   "from": "Freesound, by opriema, https://freesound.org/s/400188/"
+  },
+  {
+   "what": "an upright's lid, used as the piano's corner hitting a stair (Baldwin Upright Piano Lid Open Close)",
+   "from": "Freesound, by C_Sander, https://freesound.org/s/528280/"
+  },
+  {
+   "what": "concrete stairs, under the piano's corner (Concrete Stairs.WAV)",
+   "from": "Freesound, by G.Lamont, https://freesound.org/s/118041/"
+  },
+  {
+   "what": "Three's shoes (walking up wood stairs in shoes)",
+   "from": "Freesound, by Bastard Fish, https://freesound.org/s/326985/"
+  },
+  {
+   "what": "Five's shoes (Footsteps_Wood_Indoor_ Harder)",
+   "from": "Freesound, by Svyato, https://freesound.org/s/404800/"
+  },
+  {
+   "what": "an iron railing, tapped: Five's ring (Iron Railing.wav)",
+   "from": "Freesound, by kedarda, https://freesound.org/s/611956/"
+  },
+  {
+   "what": "a piano lid (Piano Lid Tap (Open))",
+   "from": "Freesound, by Werra, https://freesound.org/s/338284/"
+  },
+  {
+   "what": "breath on the second and fourth step (heavy breathing while running)",
+   "from": "Freesound, by florianreichelt, https://freesound.org/s/456037/"
+  },
+  {
+   "what": "straps (RatchetStrap_Tightening.wav)",
+   "from": "Freesound, by MHockett, https://freesound.org/s/249159/"
+  },
+  {
+   "what": "leather straining (Foley_Leather_Stress_Mono.wav)",
+   "from": "Freesound, by Nox_Sound, https://freesound.org/s/559079/"
+  },
+  {
+   "what": "somebody out of breath on a real staircase (26.07.26- Going Up Stairs - Out-of-Breath Female Breathing)",
+   "from": "Freesound, by Valerie-Vivegnis, https://freesound.org/s/865356/"
+  },
+  {
+   "what": "breathing (Man breathing regularly then faster)",
+   "from": "Freesound, by exe2be, https://freesound.org/s/512741/"
+  },
+  {
+   "what": "breathing (woman run and breath.wav)",
+   "from": "Freesound, by MelvinJaepel, https://freesound.org/s/435468/"
+  },
+  {
+   "what": "somebody sitting down (phew-sit-on-couch.wav)",
+   "from": "Freesound, by Mickael_Leroi, https://freesound.org/s/402146/"
+  },
+  {
+   "what": "the kettle's whistle (Tea kettle boiling whistling.wav)",
+   "from": "Freesound, by sethlind, https://freesound.org/s/265017/"
+  },
+  {
+   "what": "the kettle simmering (kettle.whistle.wav)",
+   "from": "Freesound, by crharvey12, https://freesound.org/s/322953/"
+  },
+  {
+   "what": "the echo of a real staircase (Hotel Staircase Reverb (IR))",
+   "from": "Freesound, by djericmark, https://freesound.org/s/732138/"
+  },
+  {
+   "what": "the echo of another real staircase (Clap in James's stairwell 2.wav)",
+   "from": "Freesound, by jonsept, https://freesound.org/s/579174/"
+  },
+  {
+   "what": "the singing: SoulX-Singer, an open singing model. The four voices are based on synthetic speakers, not on real people",
+   "from": "huggingface.co/pacoloco71/SoulX-Singer-ONNX"
+  },
+  {
+   "what": "the spoken lines, and the speakers the singers are based on: Kokoro-82M, an open speech model",
+   "from": "huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
+  },
+  {
+   "what": "how words are pronounced",
+   "from": "the CMU Pronouncing Dictionary, github.com/cmusphinx/cmudict"
+  },
+  {
+   "what": "the piano's single notes: a recorded home upright",
+   "from": "recordings that belong to the tools every agent was given"
+  }
+ ],
+ "prompt": "Four people carry an upright piano up seven flights of stairs, and they sing to do it. They know the song. The piano doesn't.\n\nBy the top floor it has learned it."
+}

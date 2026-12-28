@@ -1,0 +1,212 @@
+{
+ "unique": "Five players share one melody and each plays it differently. One of its notes lies between two piano keys. The refrain follows words nobody sings: it's still early, stay.",
+ "made": "The agent read up on Arabic music first, then wrote every note and drum stroke as text. The lute, the violin and the flute are built in code. The zither and the drums are cut from real recordings.",
+ "tested": "An old Arabic form, with ten beats to the bar, that the agent had to research before writing.",
+ "way": "Three agents pitched ideas. A fourth picked one. A fifth made the song.",
+ "by": "Claude Opus 5.6",
+ "line": "The disco is handed over piece by piece: first the tambourine, then the tune, and last of all the drum.",
+ "words": {
+  "kind": "heard",
+  "lang": "ar",
+  "note": "",
+  "lines": [
+   {
+    "t": 55.29,
+    "end": 60.03,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 60.69,
+    "end": 64.42,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 64.45,
+    "end": 70.73,
+    "who": "nobody",
+    "text": "بعد بكّير، والليل طويل",
+    "en": "It's still early, and the night is long."
+   },
+   {
+    "t": 71.51,
+    "end": 76.53,
+    "who": "nobody",
+    "text": "بعد بكّير، خلّيك",
+    "en": "It's still early. – Stay."
+   },
+   {
+    "t": 98.55,
+    "end": 103.26,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 103.91,
+    "end": 107.59,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 107.62,
+    "end": 113.86,
+    "who": "nobody",
+    "text": "بعد بكّير، والليل طويل",
+    "en": "It's still early, and the night is long."
+   },
+   {
+    "t": 114.63,
+    "end": 119.59,
+    "who": "nobody",
+    "text": "بعد بكّير، خلّيك",
+    "en": "It's still early. – Stay."
+   },
+   {
+    "t": 144.14,
+    "end": 149.49,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 150.2,
+    "end": 154.48,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 154.51,
+    "end": 160.92,
+    "who": "nobody",
+    "text": "بعد بكّير، والليل طويل",
+    "en": "It's still early, and the night is long."
+   },
+   {
+    "t": 161.69,
+    "end": 166.5,
+    "who": "nobody",
+    "text": "بعد بكّير، خلّيك",
+    "en": "It's still early. – Stay."
+   },
+   {
+    "t": 188.8,
+    "end": 189.74,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 189.74,
+    "end": 190.67,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 190.68,
+    "end": 191.6,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 191.6,
+    "end": 192.5,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 192.5,
+    "end": 193.39,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 193.4,
+    "end": 194.26,
+    "who": "nobody",
+    "text": "يلّا، يلّا",
+    "en": "Let's go, let's go"
+   },
+   {
+    "t": 194.27,
+    "end": 195.11,
+    "who": "nobody",
+    "text": "يلّا",
+    "en": "Let's go"
+   },
+   {
+    "t": 197.48,
+    "end": 202.75,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 203.49,
+    "end": 207.66,
+    "who": "nobody",
+    "text": "بعد بكّير، يلّا",
+    "en": "It's still early. – Come on, let's go."
+   },
+   {
+    "t": 207.69,
+    "end": 214.8,
+    "who": "nobody",
+    "text": "بعد بكّير، والليل طويل",
+    "en": "It's still early, and the night is long."
+   },
+   {
+    "t": 215.05,
+    "end": 231.94,
+    "who": "nobody",
+    "text": "بعد بكّير، خلّيك",
+    "en": "It's still early. – Stay."
+   }
+  ]
+ },
+ "picture": {
+  "shows": "A small green courtyard with a striped stone floor, a red gate, a lamp. Worn slippers, gold heels, two-tone shoes and wet footprints step to the tune with nobody in them. The power fails; the sun comes up.",
+  "made": "Live 3D shoes, stepped by the score, in a courtyard painted by a picture model in three lights: lamp, moon, sunrise. The lamp's pattern, shadows, wet prints and words are drawn as it plays.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Rakkas (typeface, cut down to the letters used)",
+   "by": "Zeynep Akay",
+   "url": "https://fonts.google.com/specimen/Rakkas"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "Oud single notes, used to build the oud and for its plectrum noise",
+   "from": "Freesound 160461, 328871, 172682, 172684"
+  },
+  {
+   "what": "Qanun scale, cut into single notes",
+   "from": "Freesound 211133 by barisbozkurt"
+  },
+  {
+   "what": "Bass bendir strokes, the frame drum",
+   "from": "Freesound 696751"
+  },
+  {
+   "what": "riq_rhythm-1, cut into single strokes",
+   "from": "Freesound 394882 by musicbrain"
+  },
+  {
+   "what": "Violin, cello and tambourine notes",
+   "from": "University of Iowa Musical Instrument Samples"
+  }
+ ],
+ "beside": "Beside it lay the start of a tune, written down note by note by another agent.",
+ "prompt": "Compose a samai in maqam Bayati, on D, for a small ensemble playing in a courtyard after the guests have gone home and only the people who really listen are left.\n\nResearch first. Read how Bayati behaves, not only which notes it has: where it begins, which note it leans on, which turns belong to it, where it may travel and how it comes home. Read how a samai is built. Write down what you learned and where, then compose from your notes.\n\nThe outline as I understand it. Correct me if your sources say otherwise.\n- The second degree, E, is half flat: a true quarter tone, somewhere between E flat and E. Players place it by ear, a little lower or higher depending on the phrase. Yours should move too, for reasons you can state.\n- The rhythm is samai thaqil, ten beats: dum, rest, rest, tak, rest, dum, dum, tak, rest, rest. Let it limp and float. Riq and frame drum, ornamented more freely each time round.\n- Four sections, each followed by the same refrain, the taslim. Every section goes somewhere else: stay in Bayati, climb to its upper register, visit a neighboring maqam, and for the fourth change the meter to a quick three or six before the last refrain returns in ten.\n- The taslim is the tune that people should leave with. Spend a third of your time on it.\n\nOud, qanun, ney, violin, percussion. They all play the same melody and nobody plays it the same way: one adds, one leaves out, one arrives late. No chords. The low strings may hold a drone.\n\nBefore the first section, a taqsim: the oud alone, no beat, asking. It should have silence in it.\n\nTwo things I care about. Ornaments that a hand would make, chosen by the shape of the phrase. And the quarter tone, which has to sound like the sweetest note in the scale, never like a mistake.\n\nFour minutes, or a little less."
+}

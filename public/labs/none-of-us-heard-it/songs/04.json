@@ -1,0 +1,354 @@
+{
+ "unique": "A night guard in an empty shopping centre performs for a security camera. Drums, bass and singing all come from his one mouth. He keeps asking the camera to blink twice.",
+ "made": "The drums are a computer voice saying P, K and T. The growled bass copies the shapes of the same mouth. The hall answers one bar later. The stretch where the hall plays alone came from a second agent.",
+ "tested": "Aiming for something that may be impossible: a beatbox song you'd believe one man performed live.",
+ "way": "One agent made it. A second could then replace one part.",
+ "by": "Claude Opus 5.6",
+ "line": "A door shuts on the band, a man walks past with his keys, and at the first sound from his mouth they stop playing.",
+ "words": {
+  "kind": "heard",
+  "lang": "en",
+  "note": "",
+  "lines": [
+   {
+    "t": 16.1,
+    "end": 17.42,
+    "who": "him",
+    "text": "Evening, Six.",
+    "en": ""
+   },
+   {
+    "t": 18.93,
+    "end": 19.7,
+    "who": "him",
+    "text": "Don't get up.",
+    "en": ""
+   },
+   {
+    "t": 20.96,
+    "end": 22.97,
+    "who": "him",
+    "text": "Spider on your face again.",
+    "en": ""
+   },
+   {
+    "t": 23.66,
+    "end": 24.51,
+    "who": "him",
+    "text": "Big lad.",
+    "en": ""
+   },
+   {
+    "t": 25.54,
+    "end": 26.37,
+    "who": "him",
+    "text": "Bins, done.",
+    "en": ""
+   },
+   {
+    "t": 26.76,
+    "end": 27.6,
+    "who": "him",
+    "text": "Doors, done.",
+    "en": ""
+   },
+   {
+    "t": 28.05,
+    "end": 29.45,
+    "who": "him",
+    "text": "Both lifts, down.",
+    "en": ""
+   },
+   {
+    "t": 30.54,
+    "end": 31.77,
+    "who": "him",
+    "text": "Ten past three.",
+    "en": ""
+   },
+   {
+    "t": 33.04,
+    "end": 34.5,
+    "who": "him",
+    "text": "Back to business.",
+    "en": ""
+   },
+   {
+    "t": 35.44,
+    "end": 37.35,
+    "who": "him",
+    "text": "Blink if you see me.",
+    "en": ""
+   },
+   {
+    "t": 40.51,
+    "end": 42.33,
+    "who": "him",
+    "text": "Blink if you don't.",
+    "en": ""
+   },
+   {
+    "t": 45.53,
+    "end": 48,
+    "who": "him",
+    "text": "Blink twice.",
+    "en": ""
+   },
+   {
+    "t": 51.12,
+    "end": 52.33,
+    "who": "him",
+    "text": "That's what I thought.",
+    "en": ""
+   },
+   {
+    "t": 65.51,
+    "end": 67.67,
+    "who": "him",
+    "text": "Boss took the kettle. Fire risk.",
+    "en": ""
+   },
+   {
+    "t": 70.55,
+    "end": 72.92,
+    "who": "him",
+    "text": "Big night, Tuesday. Standing ovation.",
+    "en": ""
+   },
+   {
+    "t": 75.51,
+    "end": 77.96,
+    "who": "him",
+    "text": "Dummies in the window, whole way through.",
+    "en": ""
+   },
+   {
+    "t": 80.48,
+    "end": 82.97,
+    "who": "him",
+    "text": "Escalator's been going up since Boxing Day.",
+    "en": ""
+   },
+   {
+    "t": 83.81,
+    "end": 85.45,
+    "who": "him",
+    "text": "Going up. Boxing Day.",
+    "en": ""
+   },
+   {
+    "t": 85.48,
+    "end": 87.35,
+    "who": "him",
+    "text": "Blink if you're busy.",
+    "en": ""
+   },
+   {
+    "t": 90.52,
+    "end": 92.34,
+    "who": "him",
+    "text": "Blink if you're not.",
+    "en": ""
+   },
+   {
+    "t": 95.53,
+    "end": 97.99,
+    "who": "him",
+    "text": "Blink twice.",
+    "en": ""
+   },
+   {
+    "t": 101.14,
+    "end": 102.33,
+    "who": "him",
+    "text": "That's what I thought.",
+    "en": ""
+   },
+   {
+    "t": 131.07,
+    "end": 133.34,
+    "who": "him",
+    "text": "Up past the shoes,",
+    "en": ""
+   },
+   {
+    "t": 133.62,
+    "end": 135.83,
+    "who": "him",
+    "text": "round by the phones,",
+    "en": ""
+   },
+   {
+    "t": 136.12,
+    "end": 138.36,
+    "who": "him",
+    "text": "down the far end,",
+    "en": ""
+   },
+   {
+    "t": 139.24,
+    "end": 141.12,
+    "who": "him",
+    "text": "and home.",
+    "en": ""
+   },
+   {
+    "t": 143.71,
+    "end": 144.98,
+    "who": "him, speaking",
+    "text": "They offered me days.",
+    "en": ""
+   },
+   {
+    "t": 148.94,
+    "end": 149.32,
+    "who": "him, speaking",
+    "text": "Anyway.",
+    "en": ""
+   },
+   {
+    "t": 151.06,
+    "end": 152.98,
+    "who": "him",
+    "text": "Blink if you see me.",
+    "en": ""
+   },
+   {
+    "t": 153.65,
+    "end": 155.46,
+    "who": "him",
+    "text": "Blink if you don't.",
+    "en": ""
+   },
+   {
+    "t": 156.13,
+    "end": 157.96,
+    "who": "him",
+    "text": "Blink if I'm brilliant.",
+    "en": ""
+   },
+   {
+    "t": 158.65,
+    "end": 160.46,
+    "who": "him",
+    "text": "Blink if I'm not.",
+    "en": ""
+   },
+   {
+    "t": 161.11,
+    "end": 163.59,
+    "who": "him",
+    "text": "Blink twice.",
+    "en": ""
+   },
+   {
+    "t": 166.76,
+    "end": 167.96,
+    "who": "him",
+    "text": "That's what I thought.",
+    "en": ""
+   },
+   {
+    "t": 171.02,
+    "end": 172.33,
+    "who": "him",
+    "text": "Blink.",
+    "en": ""
+   },
+   {
+    "t": 173.67,
+    "end": 174.84,
+    "who": "him",
+    "text": "Blink.",
+    "en": ""
+   },
+   {
+    "t": 176.25,
+    "end": 177.34,
+    "who": "him",
+    "text": "Blink.",
+    "en": ""
+   },
+   {
+    "t": 178.59,
+    "end": 179.84,
+    "who": "him",
+    "text": "Blink.",
+    "en": ""
+   },
+   {
+    "t": 181.1,
+    "end": 184.99,
+    "who": "him",
+    "text": "Blink twice.",
+    "en": ""
+   },
+   {
+    "t": 197.47,
+    "end": 198.33,
+    "who": "him, speaking",
+    "text": "Night, Six.",
+    "en": ""
+   },
+   {
+    "t": 206.75,
+    "end": 208.6,
+    "who": "tannoy",
+    "text": "Blink. Blink.",
+    "en": ""
+   }
+  ]
+ },
+ "picture": {
+  "shows": "An empty shopping centre at night, seen by a camera. A guard in a dry fountain sings up at us. On the walls his giant shadows do what he did seconds ago. Shop signs light up with his words.",
+  "made": "Painted hall and painted guard, drawn by the browser with light, shadows, signs, coins and dust in code. Every movement follows a list of the song's own sounds.",
+  "by": "Claude Opus 5.6"
+ },
+ "borrowed": [
+  {
+   "what": "Font Caprasimo",
+   "by": "The DocRepair Project, Phaedra Charles, Flavia Zimbardi",
+   "url": "https://github.com/docrepair-fonts/caprasimo-fonts"
+  },
+  {
+   "what": "Font Righteous",
+   "by": "Astigmatic",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Archivo Black",
+   "by": "Hector Gatti, Omnibus-Type",
+   "url": "https://github.com/Omnibus-Type/ArchivoBlack"
+  },
+  {
+   "what": "Font Abril Fatface",
+   "by": "TypeTogether, Veronika Burian, José Scaglione",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Oleo Script",
+   "by": "Soytutype",
+   "url": "https://scripts.sil.org/OFL"
+  },
+  {
+   "what": "Font Share Tech Mono",
+   "by": "Ralph du Carrois",
+   "url": "https://scripts.sil.org/OFL"
+  }
+ ],
+ "sounds": [
+  {
+   "what": "boots, keys, a cup set down (slowed: the torch), a switch, a bicycle hub (the escalator's teeth)",
+   "from": "Freesound 32635, 32638, 32639, 32642, 32643, 433669, 321476, 51438, 272022, 414763 and 433861"
+  },
+  {
+   "what": "the breath before the tannoy speaks",
+   "from": "its origin was not noted"
+  },
+  {
+   "what": "the woman on the tannoy",
+   "from": "a free speaking voice (Kokoro, a British one), made to sing with SoulX-Singer"
+  }
+ ],
+ "prompt": "One Mouth\n\nThe challenge\n\nI want to know whether you can make a beatbox song. Not a drum machine with mouth samples in it. One man, one mouth, one microphone, doing the drums, the bass and the singing, and by the last chorus I should believe he did it live, in one take, and want to clap.\n\nI don't know if this is possible. Aim for it anyway. If you get ninety percent of the way there, that is a huge success.\n\nThe performance I have in my head is Improver's beatbox cover of \"Creepin'\". Go and read about how he and other solo beatboxers work: how the kick and the first consonant of a word become one sound, how a bass is made in the throat while the lips do something else, how the inward snare lets them breathe without stopping. Don't use that song, its tune or its words. Take the craft.\n\nThe story\n\nA security guard works nights in an empty shopping centre. It has the best echo in the city and nobody to hear it. At 3:10 every night he sets his torch down on the edge of the dry fountain, looks up at camera six and does his act for it. He has done this for eleven months. He doesn't know whether anybody watches camera six.\n\nSomebody watches camera six.\n\nWe never leave the building and nobody explains any of this. We should be able to work it out from what we hear: the keys on his belt, the torch on the stone, an escalator that has been left running, the size of the room. At the very end there is a sound from the tannoy. You decide what it is. It should be small, and it should make the whole song worth it.\n\nDo it in this order\n\nFirst, research. Before writing any music, spend real time on how beatboxing works. Write a page of notes in your folder: the standard sounds, which part of the mouth makes each, which two or three can truly happen at the same time and which can't, where the breaths go, how long a performer can keep a throat bass going. Those notes are the rules of the song.\n\nSecond, build the mouth. The engine has a module for this (`kw.mouth`) and you may use it, change your own copy of it, or ignore it and build something better. At the least you need:\n- a kick with lips in it, not a sine wave: a pop of air, a very short pitch drop, a little spit\n- an inward snare and an outward one, clearly different\n- a closed hat and an open hat made of \"t\" and \"ts\", never white noise with an envelope\n- a rimshot or tongue click\n- a throat bass with a rough second voice under it, which can slide and which can almost speak\n- a lip roll or a vocal scratch, for one moment of showing off\n- breath, in and out, always audible, always in the right place\n\nThird, the melody, and take this seriously, because melody is where you are weakest. Do it like this. Write the words first. Have them spoken, not sung, by a voice from ElevenLabs, slowly and with every syllable apart. Take the rise and fall and the rhythm of the way they were said. That is your first draft of the tune. Then make it better with your own hands: give it one peak, leave holes in it, let the second phrase answer the first by starting the same way and landing somewhere else, and make the last phrase of the chorus go home. Then let him sing: cut the recording into syllables and put each one on its note, or ask for whole sung phrases from a voice that could be the same man. Try both on the first line of the chorus and go on with the one that needs less repair. The meaning sitting in each syllable is what makes this work, so don't move a syllable to a place where a person would never stress it.\n\nFourth, put the mouth and the voice together under the one-mouth rule.\n\nFifth, the room.\n\nThe one-mouth rule\n\nThis is the heart of it. At any moment, ask: could one mouth do this?\n- A kick may land on the same instant as a word that starts with b or p. It becomes one sound. Write the lyrics so that this happens on purpose, often, and feels like a magic trick.\n- A snare can replace a \"k\" or a \"t\" or an \"s\".\n- He can hum a bass and hit a hat. He can't sing an open vowel and hold a throat bass.\n- When he sings a long note, the drums stop, or shrink to what the lips can still do. Use that. The listener's head will go on playing the beat for him.\n- He has to breathe. The breath is part of the groove. If he goes eight bars without one, something is wrong.\n- You get exactly one legal cheat: the room. The shopping centre echo comes back late, and he has learned to play with it. He sings a line, and it returns from the far end of the hall while he does the drums under it. By the second verse he is singing harmony with himself from four seconds ago. By the last chorus there are three or four of him in the building and it is enormous, and every one of them was really sung by that one mouth. Choose the tempo so that the echo lands in time, and tell the DJ what the delay is.\n\nThe music\n\n- About 92 to 98 BPM, sixteenths with a lazy swing. Pick the number that makes the echo work.\n- A minor key with one borrowed chord that opens a window. You will have to imply all harmony with a bass note, a tune and an echo, so think about which two notes tell the ear the chord. Try the major IV over the minor tonic (the Dorian colour) for the chorus, and a chromatic bass line walking down into the second verse.\n- Verse one: almost nothing. Kick, breath, a line of words. Let us find out slowly that it is all one person.\n- Chorus: the hook. Short words, a tune a stranger can hum back.\n- Verse two: the throat bass arrives and answers him. Call and response between his voice and his own bass.\n- A break of eight bars where he forgets the camera and just plays: double-time hats, a triplet run, a half-time drop, one silence that is a full beat too long, and back in on the one.\n- The bridge: he stops beatboxing. Only voice and room. The most exposed singing in the song.\n- Last chorus: everything the rules allow.\n- Then he picks up the torch, and the keys, and walks. And the tannoy.\n\nThe words\n\nFor people who do something they love where nobody sees it. Conversational, a bit funny, proud, never sorry for himself. He talks to the camera like you would talk to a cat. Give him a specific complaint, a specific boast and one line that slips out before he can stop it. No line may explain the song. Don't use the words \"echo\", \"alone\" or \"nobody\".\n\nElevenLabs\n\nYou can use as many credits as you need. Useful things to know:\n- Pick a real-sounding, slightly rough male voice from the voice library, not a narrator. Library voices work without saving them. The same voice must do everything in this song.\n- For material to sing: `[slowly, gently, holding each syllable]`, then the line, with every syllable drawn out. Take several versions and keep the one with the best vowels.\n- Ask for plosives, breaths, laughs, \"ts ts\", \"pff\", \"kah\" and lip noises from the same voice too. Real mouth recordings, cut and tuned, will beat anything you synthesise from nothing.\n- Speech with emotion in it gives a better contour than neutral speech. Say who he is talking to.\n- Sound effects are fine for the keys, the torch, the escalator and the tannoy.\n- Don't ask it for finished music or finished beatboxing for the final mix. You may generate one such clip to study what it does and then not use it.\n\nHow to tell it is working\n\nYou can't hear, so measure what can be measured. List every moment where two sounds overlap and check it against your one-mouth rules; there should be no violation outside the echo. Check that a speech recogniser can read the words from the finished mix. Check that the kick still has weight on small speakers. Check that the timing is human: early hats, a slightly late snare, never random jitter.\n\nTwo and a half to four minutes."
+}

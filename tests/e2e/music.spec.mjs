@@ -149,3 +149,18 @@ test('music-15 · the drawer waits to play, fills as the record goes and empties
   await expect(pads).toHaveCount(at[0].pads);
   await expect.poll(() => page.locator('#said li:visible').count()).toBeLessThan(said);
 });
+
+test('music-22 · None of Us Heard It asks for nothing before Play, and every one of its 34 songs opens and plays whole', async ({ page }) => {
+  const requested = [];
+  await page.route('**/media/music/none-of-us-heard-it**', route => { requested.push(new URL(route.request().url()).pathname); return route.abort(); });
+  await page.goto('/labs/none-of-us-heard-it/');
+  const SET = await page.evaluate(() => import('/labs/none-of-us-heard-it/set.js').then(m => m.default));
+  expect(SET.songs).toHaveLength(34);
+  expect(requested.filter(p => p.endsWith('.mp3'))).toEqual([]);
+  await expect(page.locator('#ways .main')).toHaveText('Play');
+  await page.goto(`/labs/none-of-us-heard-it/#${SET.songs[3].slug}/whole`);
+  await expect(page.locator('#heading')).toHaveText(SET.songs[3].title);
+  await page.locator('#row').getByRole('button', { name: 'Play the whole song' }).click();
+  await expect.poll(() => requested).toContain(`/media/music/none-of-us-heard-it/${SET.songs[3].nn}.mp3`);
+  expect(requested).not.toContain('/media/music/none-of-us-heard-it.mp3');
+});
