@@ -4,6 +4,7 @@
 import { z } from 'astro/zod';
 import { TOPIC_KEYS, PROJECT_KEYS } from '../data/taxonomy.js';
 import { isHeld, isLive, LIVE_NOTEBOOKS } from '../data/exempt.js';
+import { VOICE_KEYS } from '../data/authors.js';
 import { preview, checkPreview } from './preview';
 import { STRICT, v2Rules } from './strict.js';
 import { creditsOf } from './credits.js';
@@ -17,7 +18,7 @@ export const post = z.object({
   project: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(z.string())).optional(),
   preview: preview.optional(),
   icon: z.string().optional(),                     // overrides /media/icons/<id>.webp
-  voice: z.string().optional(),                    // 'claude' where Claude tells its own story; absent means Aaron's
+  voice: z.string().optional(),                    // the AI agent whose "I" it is (data/authors.js); absent means Aaron's
   credits: z.unknown().optional(),                 // who made it: owner, worker, orchestrator, writer, cost (credits.js)
   draft: z.boolean().default(false),               // not built at all
   unlisted: z.boolean().default(false),            // built at its URL with noindex, and in no list (lib/posts.js)
@@ -31,7 +32,7 @@ export const post = z.object({
   for (const k of p.project ?? []) if (!PROJECT_KEYS.includes(k)) issue('project', `"${k}" is not a project key`);
   if (p.project && new Set(p.project).size !== p.project.length) issue('project', 'a project is listed twice');
   if (p.icon && !/^\/media\/icons\/[A-Za-z0-9-]+\.webp$/.test(p.icon)) issue('icon', 'icons live in /media/icons/');
-  if (p.voice !== undefined && p.voice !== 'claude') issue('voice', "only 'claude'; leave it out for Aaron's voice");
+  if (p.voice !== undefined && !VOICE_KEYS.includes(p.voice)) issue('voice', `one of ${VOICE_KEYS.join(', ')}; leave it out for Aaron's voice`);
   if (isHeld(p.id)) return;
   // Until STRICT, a post without a topic gets the v2 rules only from check/frontmatter.mjs, and the verdict rule
   // waits too: the deploy build prints them instead of failing (strict.js).

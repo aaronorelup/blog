@@ -1,8 +1,9 @@
 // The text RAG Goobie is given, built once a build: a doc's block (<doc> with every section marked [n.s], its notes
 // page inside it as [n.Ns]), the catalog (one line a post) and fragment(), the body of a JSON string without its
 // quotes, which is how /ask/*.txt hold them so the Worker sends their bytes without parsing them (docs/ASK.md).
+import { isAgent } from '../../data/authors.js';
 import { CATALOG_CAP, est } from './caps.js';
-import { catalogHeader, CLAUDE_MARK, CUT, gapLine, LIVE_LINE, LIVE_NOTE } from './words.js';
+import { catalogHeader, CUT, gapLine, LIVE_LINE, LIVE_NOTE, ownMark } from './words.js';
 
 export const fragment = (s) => JSON.stringify(s).slice(1, -1);
 const attr = (s) => String(s).replace(/"/g, '&quot;');
@@ -11,7 +12,7 @@ export const mark = (n, s) => `${n}.${s}`;
 // One section: "[45.2] Its heading (Claude's own account)" and its text.
 export function partText(doc, p) {
   const name = p.heading || (p.anchor === 'short' ? 'The short version' : '(opening)');
-  const head = `[${mark(doc.n, p.s)}] ${name}${p.by === 'Claude' ? CLAUDE_MARK : ''}`;
+  const head = `[${mark(doc.n, p.s)}] ${name}${ownMark(p.by)}`;
   return p.text ? `${head}\n${p.text}` : head;
 }
 
@@ -40,11 +41,11 @@ export function docBlock(doc) {
 export const documents = (blocks) => `<documents>\n${blocks.join('\n\n')}\n</documents>`;
 
 // The catalog: the header line (counts by topic), then "[n] slug | topic | title | takeaway" in AO order, " | by
-// Claude" on Claude's. A live notebook's line holds nothing its fleet writes but its topic. Over CATALOG_CAP the
-// oldest lines lose their takeaway first.
+// Claude" or " | by Astra" on that agent's. A live notebook's line holds nothing its fleet writes but its topic.
+// Over CATALOG_CAP the oldest lines lose their takeaway first.
 export function catalogText(docs, counts) {
   const lines = docs.map((d) => (d.live ? [`[${d.n}] ${d.slug} | ${d.topic} | ${LIVE_LINE}`]
-    : [`[${d.n}] ${d.slug} | ${d.topic} | ${d.title}`, d.takeaway ? ` | ${d.takeaway}` : '', d.by === 'Claude' ? ' | by Claude' : '']));
+    : [`[${d.n}] ${d.slug} | ${d.topic} | ${d.title}`, d.takeaway ? ` | ${d.takeaway}` : '', isAgent(d.by) ? ` | by ${d.by}` : '']));
   const text = () => `<catalog>\n${catalogHeader(counts)}\n${lines.map((l) => l.join('')).join('\n')}\n</catalog>`;
   let chars = text().length;
   for (let i = 0; i < lines.length && est(chars) > CATALOG_CAP; i++) {

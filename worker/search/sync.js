@@ -48,8 +48,9 @@ export async function step(env) {
 }
 
 // One doc's chunks embedded as "<title>. <heading>\n<text>" and upserted as <prefix>:<n>, 50 a call, with the
-// metadata retrieve.js reads ({ s slug, k kind, a anchor, h heading, t text, T title, and v voice on Claude's own
-// docs only }); old ids past the count go. A doc's voice is in its hash, so a changed voice re-upserts every chunk.
+// metadata retrieve.js reads ({ s slug, k kind, a anchor, h heading, t text, T title, and v voice on an AI
+// agent's own docs only }); old ids past the count go. A doc's voice is in its hash, so a changed voice re-upserts
+// every chunk.
 async function embedDoc(env, m, doc, old) {
   const d = await buildJson(env, `/search/docs/${doc.replace(':', '-')}.json`);
   for (let i = 0; i < d.chunks.length; i += PER_CALL) {

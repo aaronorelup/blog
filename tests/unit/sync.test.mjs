@@ -12,6 +12,7 @@ const doc = (i, chunks) => ({ id: `AO-${100 + i}`, kind: 'post', slug: `p${i}`, 
   chunks: Array.from({ length: chunks }, (_, n) => ({ n, anchor: 'a', heading: n ? 'H' : '', text: `text ${n}` })) });
 const docs = [{ ...doc(11, 1), slug: 'teardown-lab' }, ...Array.from({ length: 11 }, (_, i) => doc(i, 2))];
 docs[2].voice = 'claude';
+docs[3].voice = 'astra';
 const manifest = { v: 'v2', model: MODEL, live: ['post:teardown-lab'],
   docs: Object.fromEntries(docs.map((d) => [`post:${d.slug}`, `h${d.id}`])) };
 const files = new Map([['/search/manifest.json', manifest], ...docs.map((d) => [`/search/docs/post-${d.slug}.json`, d])]);
@@ -50,6 +51,7 @@ test('a full sync, a removed and a shortened doc, then idle until the live noteb
   assert.equal(vectors.size, docs.reduce((n, d) => n + d.chunks.length, 0));
   assert.deepEqual(vectors.get('AO-111:0').metadata, { s: 'teardown-lab', k: 'post', a: 'a', h: '', t: 'text 0', T: 'T11' });
   assert.deepEqual([0, 1].map((n) => vectors.get(`AO-101:${n}`).metadata.v), ['claude', 'claude']);
+  assert.deepEqual([0, 1].map((n) => vectors.get(`AO-102:${n}`).metadata.v), ['astra', 'astra']);
   assert.equal(await v(), 'v2');
   assert.equal(await step(env), 'idle');
 

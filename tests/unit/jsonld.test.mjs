@@ -45,15 +45,17 @@ test('a listed post: a BlogPosting of what the page already states, published an
   assert.equal(scriptText(blogPosting(post)).includes('dateModified'), false);
 });
 
-test('a post Claude wrote as "I" names no author, and is the same otherwise', () => {
-  const byClaude = blogPosting({ ...post, voice: 'claude' });
-  assert.equal('author' in node(byClaude), false);
-  assert.equal(scriptText(byClaude).includes('author'), false);
+test('a post Claude or Astra wrote as "I" names no author, and is the same otherwise', () => {
   const { author, ...rest } = node(blogPosting(post));
   assert.deepEqual(author, owner);
-  assert.deepEqual(node(byClaude), rest);
-  assert.deepEqual(node(byClaude).publisher, { '@id': PERSON });
-  // Only 'claude' is a voice (src/schemas/post.ts): with none, the author is the owner.
+  for (const voice of ['claude', 'astra']) {
+    const byAgent = blogPosting({ ...post, voice });
+    assert.equal('author' in node(byAgent), false, voice);
+    assert.equal(scriptText(byAgent).includes('author'), false, voice);
+    assert.deepEqual(node(byAgent), rest);
+    assert.deepEqual(node(byAgent).publisher, { '@id': PERSON });
+  }
+  // Only those are voices (src/data/authors.js): with none, the author is the owner.
   assert.deepEqual(node(blogPosting({ ...post, voice: undefined })).author, author);
 });
 
@@ -67,7 +69,7 @@ test("a notes page: an Article, part of its post, by its post's voice", () => {
     '@type': 'Article', headline: 'Notes', description: 'How.', url: `${url}notes/`, mainEntityOfPage: `${url}notes/`,
     isPartOf: { '@id': url }, inLanguage: 'en', publisher: { '@id': PERSON }, author: owner,
   }, person(url)] });
-  assert.equal('author' in node(notesArticle({ ...notes, voice: 'claude' })), false);
+  for (const voice of ['claude', 'astra']) assert.equal('author' in node(notesArticle({ ...notes, voice })), false, voice);
   assert.equal('datePublished' in node(notesArticle(notes)), false);
 });
 

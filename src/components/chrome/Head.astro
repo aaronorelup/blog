@@ -5,6 +5,7 @@
 // schema.org data (lib/jsonld.js), one JSON-LD block no reader sees; a noindex page none. While the Christmas look
 // (data/season.js) can still come round, a second pre-paint script (lib/season.js) decides it for the visitor's own
 // day, and in season marks <html> and loads its stylesheet; a build after the season puts it on no page.
+import { agentOf } from '../../data/authors.js';
 import FONTS from '../../data/fonts.json';
 import { COMMIT } from '../../lib/build.js';
 import { blogPosting, notesArticle, profilePage, scriptText, webSite } from '../../lib/jsonld.js';
@@ -25,13 +26,14 @@ interface Props {
   published?: Date;
   // A post's own title, without the site's name: with its date, and unless noindex, the page carries a BlogPosting.
   headline?: string;
-  // A post's voice: 'claude' where the page says Claude wrote it, and its BlogPosting then names no author.
+  // A post's voice: 'claude' or 'astra' where the page says that agent wrote it (data/authors.js), and its BlogPosting
+  // then names no author.
   voice?: string;
   // The homepage: it carries the WebSite.
   home?: boolean;
   // /about/: it carries the ProfilePage.
   profile?: boolean;
-  // A notes page: its post's canonical and the note's own voice (a note may be Claude's under Aaron's post), and it
+  // A notes page: its post's canonical and the note's own voice (a note may be an agent's under Aaron's post), and it
   // carries an Article (with headline).
   notesOf?: { postUrl: string; voice?: string };
   // false on a page that shows no Zen Maru 700 heading (the leaves room): no preload of the display face.
@@ -73,7 +75,7 @@ const ogCard = !!shareImage && new URL(shareImage).pathname.startsWith('/og/');
 <meta property="og:site_name" content={OWNER.name} />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:site" content={xHandle} />
-{voice !== 'claude' && notesOf?.voice !== 'claude' && <meta name="twitter:creator" content={xHandle} />}
+{!agentOf(voice) && !agentOf(notesOf?.voice) && <meta name="twitter:creator" content={xHandle} />}
 <meta name="ao-build" content={COMMIT} />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title="Aaron Orelup · the ledger" href="/rss.xml" />

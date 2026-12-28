@@ -2,6 +2,7 @@
 // and /ask/manifest.json, the Worker's map of them (docs/ASK.md "The build"). File names carry the first 8 hex of
 // their sha256, so a file never changes under its name. v hashes every stable file and the listed set, and only the
 // live notebooks' keys, so a fleet push never moves it. scripts/eval/scale.mjs runs this same code on 1,000 posts.
+import { VOICES } from '../../data/authors.js';
 import { TOPICS, TOPIC_KEYS } from '../../data/taxonomy.js';
 import { sha256hex, short } from '../text/hash.js';
 import { catalogText, docBlock, documents, fragment } from './blocks.js';
@@ -17,7 +18,8 @@ const ANSWER_OUT = 600;
 function countsOf(docs) {
   const topics = {};
   for (const d of docs) topics[d.topic] = (topics[d.topic] ?? 0) + 1;
-  return { posts: docs.length, notes: docs.filter((d) => d.notes).length, claude: docs.filter((d) => d.by === 'Claude').length,
+  const agents = Object.values(VOICES).map((name) => [name, docs.filter((d) => d.by === name).length]).filter(([, n]) => n);
+  return { posts: docs.length, notes: docs.filter((d) => d.notes).length, agents: Object.fromEntries(agents),
     topics: Object.fromEntries(TOPIC_KEYS.filter((k) => topics[k]).sort((a, b) => topics[b] - topics[a]).map((k) => [k, topics[k]])) };
 }
 

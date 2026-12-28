@@ -2,9 +2,12 @@
 // failing on a seeded break, so a check that silently passes everything can't hide here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, previewsProblems, statsPagesProblems, rssProblems, baselineProblems, shareUrlProblems, shareImageProblems,
-  imageSize, sitemapPaths, jsonLdProblems, agentFilesProblems, claudeSlugs, claudeNotes } from '../../scripts/build/contracts.mjs';
+  imageSize, sitemapPaths, jsonLdProblems, agentFilesProblems, agentSlugs, agentNotes } from '../../scripts/build/contracts.mjs';
 import { LIVE_NOTEBOOKS } from '../../src/data/exempt.js';
 import { blogPosting, notesArticle, profilePage, scriptText, webSite } from '../../src/lib/jsonld.js';
 
@@ -117,7 +120,7 @@ test('a listed post: one JSON-LD block that parses, a graph whose BlogPosting ha
   assert.equal(jsonLdProblems(page(`<script type="application/ld+json">${JSON.stringify(blogPosting(art))}</script>`), '/ledger/a/').length, 1);
 });
 
-test('a listed post: the owner publishes it and is its author, and is no author where the page says Claude wrote it', () => {
+test('a listed post: the owner publishes it and is its author, and is no author where the page says Claude or Astra wrote it', () => {
   const ours = blogPosting(art);
   const claude = blogPosting({ ...art, voice: 'claude' });
   const author = (data, a) => block(withNode(data, (n) => ({ ...n, author: a })));
@@ -128,8 +131,9 @@ test('a listed post: the owner publishes it and is its author, and is no author 
   assert.equal(jsonLdProblems(page(author(ours, { ...owner, name: 'Claude' })), '/ledger/a/').length, 1);
   assert.equal(jsonLdProblems(page(author(ours, { ...owner, url: 'https://aaronorelup.com/' })), '/ledger/a/').length, 1);
   assert.equal(jsonLdProblems(page(author(ours, [owner, { ...owner, name: 'Claude' }])), '/ledger/a/').length, 1);
-  // Claude's post: no author at all, not the owner and not a substitute, and still the owner's to publish.
+  // An agent's post: no author at all, not the owner and not a substitute, and still the owner's to publish.
   assert.deepEqual(jsonLdProblems(page(block(claude)), '/ledger/a/', true), []);
+  assert.deepEqual(jsonLdProblems(page(block(blogPosting({ ...art, voice: 'astra' }))), '/ledger/a/', true), []);
   assert.equal(jsonLdProblems(page(block(ours)), '/ledger/a/', true).length, 1);
   assert.equal(jsonLdProblems(page(author(claude, { ...owner, name: 'Claude' })), '/ledger/a/', true).length, 1);
   assert.equal(jsonLdProblems(page(author(claude, null)), '/ledger/a/', true).length, 1);
@@ -181,11 +185,21 @@ test('llms.txt, llms-full.txt and the twins (agentFilesProblems): an unlisted or
 });
 
 test('a notes page is held to the note\'s own voice: AO-067\'s notes are Claude\'s under Aaron\'s post', () => {
-  assert.ok(claudeNotes().has('the-thought-it-denied'));
-  assert.ok(!claudeSlugs().has('the-thought-it-denied'));
+  assert.ok(agentNotes().has('the-thought-it-denied'));
+  assert.ok(!agentSlugs().has('the-thought-it-denied'));
   const html = (author) => `<script type="application/ld+json">${scriptText(notesArticle({ headline: 'N', description: 'd',
     url: 'https://aaronorelup.com/ledger/the-thought-it-denied/notes/', postUrl: 'https://aaronorelup.com/ledger/the-thought-it-denied/',
     voice: author }))}</script>`;
   assert.deepEqual(jsonLdProblems(html('claude'), '/ledger/the-thought-it-denied/notes/', true, 'Article'), []);
   assert.ok(jsonLdProblems(html(undefined), '/ledger/the-thought-it-denied/notes/', true, 'Article').length > 0);
+});
+
+test('agentSlugs and agentNotes find what Claude and what Astra wrote, and nothing of Aaron\'s', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'voices-'));
+  const put = (name, front) => fs.writeFileSync(path.join(dir, `${name}.md`), `---\n${front}\n---\nI wrote this.\n`);
+  put('c', 'voice: claude\npost: c');
+  put('a', 'voice: astra\npost: a');
+  put('mine', 'title: Mine\npost: mine');
+  assert.deepEqual([...agentSlugs(dir)].sort(), ['a', 'c']);
+  assert.deepEqual([...agentNotes(dir)].sort(), ['a', 'c']);
 });

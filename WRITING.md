@@ -50,6 +50,7 @@ His own sentences, for the tone:
 
 Every post is Aaron's voice, except the few where Claude tells its own story (Echo and the film making-ofs). Those
 carry `voice: "claude"`, and so does any notes page Claude wrote as "I".
+A post or notes page Astra (GPT-6.3 Astra, run through Codex) wrote as "I" carries `voice: "astra"` the same way.
 
 ## Length
 
@@ -88,7 +89,7 @@ exact names are in the agent kit's blog-post skill; `npm run check` holds their 
 Start with `npm run new-post "Title"`. `topic` is required, one of `src/data/taxonomy.js`'s; `project` only when the
 post really is part of one. No `status`, `tags` or `series`. `draft: true` means not built at all; `unlisted: true`
 builds but shows in no list. Never use one for the other. The icon is `public/media/icons/<id>.webp` by convention.
-A notes page's frontmatter is `post`, `title`, `summary` (plus `voice` when Claude wrote it as "I").
+A notes page's frontmatter is `post`, `title`, `summary` (plus `voice` when Claude or Astra wrote it as "I").
 
 ## Credits
 

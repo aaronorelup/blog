@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import matter from 'gray-matter';
+import { agentOf } from '../../src/data/authors.js';
 import { isLive, isLivePath } from '../../src/data/exempt.js';
 import { OG } from '../../src/data/limits.js';
 import { OWNER } from '../../src/data/site.js';
@@ -24,19 +25,20 @@ export function listedSlugs(postsDir = path.join(ROOT, 'src/content/posts')) {
     .map((f) => f.slice(0, -3)));
 }
 
-// The slugs of the posts Claude wrote as "I" (voice: claude): their pages say "Written by Claude".
-export function claudeSlugs(postsDir = path.join(ROOT, 'src/content/posts')) {
+// The slugs of the posts an AI agent wrote as "I" (their voice: src/data/authors.js): their pages say "Written by Claude"
+// or "Written by Astra".
+export function agentSlugs(postsDir = path.join(ROOT, 'src/content/posts')) {
   return new Set(fs.readdirSync(postsDir).filter((f) => f.endsWith('.md'))
-    .filter((f) => matter(fs.readFileSync(path.join(postsDir, f), 'utf8')).data.voice === 'claude')
+    .filter((f) => agentOf(matter(fs.readFileSync(path.join(postsDir, f), 'utf8')).data.voice))
     .map((f) => f.slice(0, -3)));
 }
 
-// The posts whose notes page Claude wrote as "I" (a note's own voice: claude), keyed by the note's post. A note's
+// The posts whose notes page an AI agent wrote as "I" (the note's own voice), keyed by the note's post. A note's
 // voice may differ from its post's (AO-067's notes are Claude's), and its page's byline follows the note.
-export function claudeNotes(notesDir = path.join(ROOT, 'src/content/notes')) {
+export function agentNotes(notesDir = path.join(ROOT, 'src/content/notes')) {
   return new Set(fs.readdirSync(notesDir).filter((f) => f.endsWith('.md'))
     .map((f) => matter(fs.readFileSync(path.join(notesDir, f), 'utf8')).data)
-    .filter((d) => d.voice === 'claude' && d.post).map((d) => d.post));
+    .filter((d) => agentOf(d.voice) && d.post).map((d) => d.post));
 }
 
 // A live notebook is left out of both sides: whatever its fleet pushes, it never fails a contract.
@@ -154,13 +156,13 @@ export function shareImageProblems(html, pathname, sizeOf) {
 // A listed page carries exactly one JSON-LD block (chrome/Head.astro, lib/jsonld.js): it parses into an @graph whose
 // node of the given type (a post's BlogPosting, a notes page's Article, /about/'s ProfilePage) has the page's canonical,
 // https://aaronorelup.com<pathname>, as url, beside the owner's Person with his profiles (sameAs). Its byline never
-// contradicts the page: the owner publishes every post, and is its author except on one Claude wrote (byClaude; the
-// page says "Written by Claude"), which names none. Every {@id} it refers to is in the graph, but for the WebSite
-// (the homepage's) and the post a notes page is part of.
+// contradicts the page: the owner publishes every post, and is its author except on one an AI agent wrote (byAgent;
+// the page says "Written by Claude" or "Written by Astra"), which names none. Every {@id} it refers to is in the graph,
+// but for the WebSite (the homepage's) and the post a notes page is part of.
 const PERSON = SITE + OWNER.about + '#person';
 const refsOf = (v) => (Array.isArray(v) ? v.flatMap(refsOf) : v && typeof v === 'object'
   ? (Object.keys(v).length === 1 && typeof v['@id'] === 'string' ? [v['@id']] : Object.values(v).flatMap(refsOf)) : []);
-export function jsonLdProblems(html, pathname, byClaude = false, type = 'BlogPosting') {
+export function jsonLdProblems(html, pathname, byAgent = false, type = 'BlogPosting') {
   const blocks = [...html.matchAll(/<script\b[^>]*\stype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   if (blocks.length !== 1) return [`${pathname}: ${blocks.length} JSON-LD blocks, not 1`];
   const want = SITE + pathname;
@@ -177,8 +179,8 @@ export function jsonLdProblems(html, pathname, byClaude = false, type = 'BlogPos
     if (node.mainEntity?.['@id'] !== PERSON) problems.push(`${pathname}: its ProfilePage is not about ${PERSON}`);
   } else {
     if (node.publisher?.['@id'] !== PERSON) problems.push(`${pathname}: its JSON-LD publisher is not ${PERSON}`);
-    if (byClaude && node.author !== undefined) problems.push(`${pathname}: Claude wrote it, but its JSON-LD names an author`);
-    if (!byClaude && !isDeepStrictEqual(node.author, owner)) {
+    if (byAgent && node.author !== undefined) problems.push(`${pathname}: an AI agent wrote it, but its JSON-LD names an author`);
+    if (!byAgent && !isDeepStrictEqual(node.author, owner)) {
       problems.push(`${pathname}: its JSON-LD author is ${JSON.stringify(node.author) ?? 'missing'}, not ${JSON.stringify(owner)}`);
     }
   }
@@ -234,7 +236,7 @@ export const readBaseline = (file = BASELINE) =>
 const redirectSourcesOf = (text) => new Set(text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
   .map((l) => l.split(/\s+/)[0]));
 
-export function check(dist, listed = listedSlugs(), byClaude = claudeSlugs(), notesByClaude = claudeNotes()) {
+export function check(dist, listed = listedSlugs(), byAgent = agentSlugs(), notesByAgent = agentNotes()) {
   const read = (p) => fs.readFileSync(path.join(dist, p), 'utf8');
   const isBuilt = (p) => fs.existsSync(path.join(dist, p.endsWith('/') ? p + 'index.html' : p));
   const sizeOf = (p) => {
@@ -256,10 +258,10 @@ export function check(dist, listed = listedSlugs(), byClaude = claudeSlugs(), no
     ...statsPagesProblems(read('stats-pages.txt'), listed),
     ...rssProblems(read('rss.xml'), listed),
     ...[...listed].filter((s) => !isLive(s) && isBuilt(`/ledger/${s}/`))
-      .map((s) => [read(`ledger/${s}/index.html`), `/ledger/${s}/`, byClaude.has(s)])
-      .flatMap(([html, pathname, claude]) => [...shareUrlProblems(html, pathname), ...jsonLdProblems(html, pathname, claude)]),
+      .map((s) => [read(`ledger/${s}/index.html`), `/ledger/${s}/`, byAgent.has(s)])
+      .flatMap(([html, pathname, agent]) => [...shareUrlProblems(html, pathname), ...jsonLdProblems(html, pathname, agent)]),
     ...[...listed].filter((s) => !isLive(s) && isBuilt(`/ledger/${s}/notes/`))
-      .flatMap((s) => jsonLdProblems(read(`ledger/${s}/notes/index.html`), `/ledger/${s}/notes/`, notesByClaude.has(s), 'Article')),
+      .flatMap((s) => jsonLdProblems(read(`ledger/${s}/notes/index.html`), `/ledger/${s}/notes/`, notesByAgent.has(s), 'Article')),
     ...jsonLdProblems(read('about/index.html'), '/about/', false, 'ProfilePage'),
     // Not the course pages: other repos write their data (CLAUDE.md), and a picture of theirs must never stop a deploy.
     ...sitemapPaths(read('sitemap.xml'))

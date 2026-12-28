@@ -7,6 +7,7 @@ import matter from 'gray-matter';
 import sharp from 'sharp';
 import { test, expect } from './fixtures.mjs';
 import { allDefined, pageWith, pagesWhere, pagesWith, targets } from './helpers.mjs';
+import { bylineOf, VOICE_KEYS } from '../../src/data/authors.js';
 import { PROJECTS, TOPICS } from '../../src/data/taxonomy.js';
 
 const LIVE_SITE = 'https://aaronorelup.com';
@@ -122,22 +123,23 @@ test('post-4 ?hl= opens the folded details holding the term and marks it; a #tar
   await expect.poll(() => page.evaluate(() => document.querySelector('.pc-prose details').open)).toBe(true);
 });
 
-test('post-5 the header: icon (or the topic glyph), id, date, minutes, topic and project filters; the byline on Claude\'s pages only; who made it, on the post only', async ({ page, request }, info) => {
+test('post-5 the header: icon (or the topic glyph), id, date, minutes, topic and project filters; the byline on an AI agent\'s pages only; who made it, on the post only', async ({ page, request }, info) => {
   desktopOnly(info);
-  const claude = postUrls.find((u) => front(slugOf(u)).voice === 'claude');
+  const byAgent = VOICE_KEYS.map((v) => [v, postUrls.find((u) => front(slugOf(u)).voice === v)]).filter(([, u]) => u);
   const aaron = postUrls.find((u) => !front(slugOf(u)).voice && targets.pages[`${u}notes/`]);
   const credited = postUrls.find((u) => front(slugOf(u)).credits?.owner && front(slugOf(u)).credits.worker);
   await page.goto('/404');
-  const heads = await read(page, request, [claude, aaron, `${aaron}notes/`, credited], (html) => {
+  const heads = await read(page, request, [...byAgent.map(([, u]) => u), aaron, `${aaron}notes/`, credited], (html) => {
     const h = new DOMParser().parseFromString(html, 'text/html').querySelector('.post-head');
     return { by: h.querySelector('.post-by')?.textContent ?? null,
       credits: h.querySelector('.post-credits')?.textContent.replace(/\s+/g, ' ').trim() ?? null, icon: h.querySelector('img.post-icon')?.getAttribute('srcset'),
       line: h.querySelector('.post-line').textContent.replace(/\s+/g, ' ').trim(),
       chips: [...h.querySelectorAll('.chip')].map((a) => a.getAttribute('href')) };
   });
-  expect(heads[claude].by).toMatch(/Claude/);
+  expect(byAgent.map(([v]) => v)).toContain('claude');
+  for (const [v, u] of byAgent) expect(heads[u].by).toBe(bylineOf(v));
   expect(heads[aaron].by).toBeNull();
-  expect(heads[`${aaron}notes/`].by === null).toBe(front(slugOf(aaron), 'notes').voice !== 'claude');
+  expect(heads[`${aaron}notes/`].by).toBe(bylineOf(front(slugOf(aaron), 'notes').voice));
   const { id, topic } = front(slugOf(aaron));
   expect(heads[aaron].icon).toBe(`/media/icons/${id}-96.webp 96w, /media/icons/${id}.webp 256w`);
   expect(heads[aaron].line).toMatch(new RegExp(`^${id} · \\w{3} \\d\\d, \\d{4} · \\d+ min$`));

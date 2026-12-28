@@ -10,7 +10,8 @@ export async function embed(env, texts) {
 }
 
 // The topK nearest chunks, best first: [{ slug, kind, anchor, heading, text, title, voice, score, vid }], voice 'claude'
-// on a post or notes page Claude tells as "I" and undefined on Aaron's, vid the vector's id (AO-063:4, AO-063n:4).
+// or 'astra' on a post or notes page that agent tells as "I" and undefined on Aaron's, vid the vector's id
+// (AO-063:4, AO-063n:4).
 export async function retrieve(env, q, topK) {
   const [vector] = await embed(env, [q]);
   const { matches } = await env.SEARCH_INDEX.query(vector, { topK, returnMetadata: 'all' });

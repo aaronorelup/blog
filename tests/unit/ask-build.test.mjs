@@ -11,10 +11,12 @@ import matter from 'gray-matter';
 import { rehypePlugins } from '../../scripts/build/markdown.mjs';
 import { askCheck } from '../../scripts/build/ask-dist.mjs';
 import { sha256hex, short } from '../../src/lib/text/hash.js';
-import { BUDGET, sums } from '../../src/lib/ask/caps.js';
+import { VOICES } from '../../src/data/authors.js';
+import { BUDGET, est, RULES_TOKENS, sums } from '../../src/lib/ask/caps.js';
 import { numbered, sized } from '../../src/lib/ask/corpus.js';
 import { docBlock } from '../../src/lib/ask/blocks.js';
 import { packsOf } from '../../src/lib/ask/packs.js';
+import { ownMark, RULES, WHOLE_RULES } from '../../src/lib/ask/words.js';
 import { built, doc, DOCS } from './ask-fixture.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -56,7 +58,30 @@ test('sections are numbered 0 (the short version), 1 (the opening), then each h2
   assert.match(block, /^<doc n="6" url="\/ledger\/post-6\/" title="Title 6" topic="agents" by="Claude">/);
   assert.match(block, /\[6\.2\] First \(Claude's own account\)\nPost 6 measured 60 seconds\./);
   assert.match(block, /<notes title="Post 6: the making-of notes" url="\/ledger\/post-6\/notes\/" by="Claude">\n\n\[6\.N0\] \(opening\)/);
-  assert.doesNotMatch(docBlock(numbered(DOCS[0])), /Claude's own account/);
+  assert.doesNotMatch(docBlock(numbered(DOCS[0])), /own account/);
+});
+
+test('a doc Astra wrote is marked as Astra\'s in every section, its header and the catalog, and the rules say who that "I" is', () => {
+  const block = docBlock(numbered(doc(8, { by: 'Astra' })));
+  assert.match(block, /^<doc n="8" url="\/ledger\/post-8\/" title="Title 8" topic="agents" by="Astra">/);
+  const heads = block.split('\n').filter((l) => /^\[8\.\w+\]/.test(l));
+  assert.equal(heads.length, 4);
+  assert.equal(ownMark('Aaron') + ownMark(undefined), '', 'only an agent on the list is marked');
+  for (const l of heads) assert.match(l, / \(Astra's own account\)$/);
+  assert.doesNotMatch(block, /Claude/);
+  const { manifest: m, files } = built([...DOCS, doc(8, { by: 'Astra' })]);
+  const catalog = JSON.parse(`"${files.get(m.catalog.file)}"`);
+  assert.match(catalog, /\n\[8\] post-8 \| agents \| Title 8 \| What post 8 found\. \| by Astra\n/);
+  assert.match(catalog, /\n\[6\] .* \| by Claude\n/);
+  assert.match(catalog, / Claude wrote 1 of them as "I"\. Astra wrote 1 of them as "I"\.\n/);
+  assert.deepEqual(m.counts.agents, { Claude: 1, Astra: 1 });
+  assert.deepEqual(built().manifest.counts.agents, { Claude: 1 }, 'an agent with no post is not named');
+  for (const rules of [RULES, WHOLE_RULES]) for (const name of Object.values(VOICES)) {
+    assert.ok(rules.includes(`by="${name}"`) && rules.includes(ownMark(name).trim()), name);
+    assert.match(rules, new RegExp(`so there "I", "me" and "my" are ${name}, never Aaron`));
+  }
+  assert.ok(est(RULES.length) <= RULES_TOKENS, 'the budget sums count the rules as RULES_TOKENS');
+  assert.notEqual(WHOLE_RULES, RULES, 'whole mode swaps the catalog\'s sentence');
 });
 
 const long = (n, sections, extra = {}) => numbered(doc(n, { sections: Array.from({ length: sections }, (_, i) => (

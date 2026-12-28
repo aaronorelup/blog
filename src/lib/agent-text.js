@@ -2,13 +2,13 @@
 // /llms-full.txt, the Markdown twins /ledger/<slug>.md and /ledger/<slug>/notes.md, and the note for agents each page
 // carries (components/chrome/AgentNote.astro). Only a listed post that is no live notebook has a twin (twinPosts); a
 // live notebook gives its title, address and summary only, and an unlisted post or a draft appears nowhere here.
+import { authorOf } from '../data/authors.js';
 import { isLive } from '../data/exempt.js';
 import { PROJECTS, TOPICS } from '../data/taxonomy.js';
 import { isoDay } from './dates.js';
 import { isListed, ledgerOrder } from './posts.js';
 
 export const SITE = 'https://aaronorelup.com';
-const byOf = (voice) => (voice === 'claude' ? 'Claude' : 'Aaron');
 const end = (text) => text.replace(/\s*$/, '\n');
 
 // The posts that get a twin, in ledger order, and the notes whose post does.
@@ -31,13 +31,13 @@ const cardLines = (card) => [card?.verdict && `**${stop(card.verdict)}**${card.t
 export function postTwin(post, card) {
   const short = cardLines(card);
   return [`<!-- Canonical: ${SITE}/ledger/${post.id}/ -->`, `# ${post.data.title}`,
-    `${meta(post).join(' · ')} · by ${byOf(post.data.voice)}`, `> ${post.data.summary}`,
+    `${meta(post).join(' · ')} · by ${authorOf(post.data.voice)}`, `> ${post.data.summary}`,
     ...(short.length ? [short.join('\n')] : []), body(post.body)].join('\n\n');
 }
 
 export function notesTwin(note, post) {
   return [`<!-- Canonical: ${SITE}/ledger/${post.id}/notes/ -->`, `# ${note.data.title}`,
-    `${post.data.id} notes · ${isoDay(post.data.date)} · by ${byOf(note.data.voice)} · the short version: ${SITE}/ledger/${post.id}.md`,
+    `${post.data.id} notes · ${isoDay(post.data.date)} · by ${authorOf(note.data.voice)} · the short version: ${SITE}/ledger/${post.id}.md`,
     `> ${note.data.summary}`, body(note.body)].join('\n\n');
 }
 

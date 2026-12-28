@@ -18,14 +18,14 @@ const extraction = (name, mark = '') => {
 };
 const post = (slug, id, more = {}, mark = '') => ({ id: slug, text: extraction(slug, mark),
   data: { id, title: `Title of ${slug}${mark}`, summary: `Summary of ${slug}.${mark}`, date: new Date('2026-11-01T00:00:00Z'), topic, project: [], ...more } });
-const notes = (slug, mark = '') => ({ id: slug, text: extraction(`the notes on ${slug}`, mark),
-  data: { post: slug, title: `Notes on ${slug}${mark}`, summary: `Summary of the notes on ${slug}.${mark}` } });
+const notes = (slug, mark = '', more = {}) => ({ id: slug, text: extraction(`the notes on ${slug}`, mark),
+  data: { post: slug, title: `Notes on ${slug}${mark}`, summary: `Summary of the notes on ${slug}.${mark}`, ...more } });
 const card = (mark = '') => ({ verdict: `It works${mark}`, takeaway: `It ran.${mark}`, points: [`One.${mark}`] });
 
 setCollections({
   posts: [post('shown', 'AO-002', { preview: card() }), post('first', 'AO-001', { voice: 'claude' }), post('teardown-lab', 'AO-073'),
     post('a-draft', 'AO-003', { draft: true, preview: card(MARK) }, MARK), post(HIDDEN, 'AO-004', { unlisted: true, preview: card(MARK) }, MARK)],
-  notes: [notes('shown'), notes(HIDDEN, MARK)],
+  notes: [notes('shown', '', { voice: 'astra' }), notes(HIDDEN, MARK)],
 });
 const { searchDocs } = await import('../../src/lib/search/docs.js');
 const searchManifest = await import('../../src/pages/search/manifest.json.js');
@@ -51,7 +51,7 @@ test('search docs: each listed post, then its notes, and nothing of a draft or a
     { n: 1, anchor: '', heading: '', text: 'Opening of shown.' },
     { n: 2, anchor: 'how', heading: 'How shown works', text: 'The method of shown.' },
   ] });
-  assert.deepEqual(plain(docs[2]), { id: 'AO-002n', kind: 'notes', slug: 'shown', title: 'Notes on shown', chunks: [
+  assert.deepEqual(plain(docs[2]), { id: 'AO-002n', kind: 'notes', slug: 'shown', title: 'Notes on shown', voice: 'astra', chunks: [
     { n: 0, anchor: '', heading: '', text: 'Summary of the notes on shown.' },
     { n: 1, anchor: '', heading: '', text: 'Opening of the notes on shown.' },
     { n: 2, anchor: 'how', heading: 'How the notes on shown works', text: 'The method of the notes on shown.' },
@@ -76,6 +76,7 @@ test('Ask docs: the listed posts in AO order, each with its notes, and nothing o
   const docs = await askDocs();
   assert.deepEqual(docs.map((d) => [d.n, d.slug, d.url, d.by, d.live, d.notes?.url ?? null]), [[1, 'first', '/ledger/first/', 'Claude', false, null],
     [2, 'shown', '/ledger/shown/', 'Aaron', false, '/ledger/shown/notes/'], [73, 'teardown-lab', '/ledger/teardown-lab/', 'Aaron', true, null]]);
+  assert.equal(docs[1].notes.by, 'Astra', "an agent's notes under Aaron's post are that agent's");
   assert.equal(docs[1].takeaway, 'It ran.');
   assert.equal(docs[1].short.text, 'Summary of shown.\n\nIt works\n\nIt ran.\n\nOne.');
   assert.deepEqual(docs[1].sections.map((s) => s.text), ['Opening of shown.', 'The method of shown.']);
@@ -86,7 +87,7 @@ test('Ask docs: the listed posts in AO order, each with its notes, and nothing o
 test('the Ask files and manifest hold the listed posts and their notes, and nothing else', async () => {
   const { files, manifest } = await askBuild();
   assert.deepEqual(Object.keys(manifest.docs), ['1', '2', '73']);
-  assert.deepEqual([manifest.counts.posts, manifest.counts.notes, manifest.counts.claude], [3, 1, 1]);
+  assert.deepEqual([manifest.counts.posts, manifest.counts.notes, manifest.counts.agents], [3, 1, { Claude: 1 }]);
   assert.deepEqual(Object.keys(manifest.live), ['73']);
   const everything = [...files.keys(), ...files.values()].join('\n');
   for (const said of ['Opening of shown.', 'The method of the notes on shown.', 'Opening of first.', 'Opening of teardown-lab.']) assert.ok(everything.includes(said), said);

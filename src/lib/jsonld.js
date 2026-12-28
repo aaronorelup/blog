@@ -2,6 +2,7 @@
 // site's owner as a Person (his profiles as sameAs) beside a listed post's BlogPosting, a notes page's Article, the
 // homepage's WebSite or /about/'s ProfilePage. Every value is one the site already states; the repo tracks no
 // modified date, so none is claimed. Pure.
+import { agentOf } from '../data/authors.js';
 import { OWNER, SOCIAL } from '../data/site.js';
 
 const CONTEXT = 'https://schema.org';
@@ -15,12 +16,12 @@ export const person = (url) =>
   ({ '@type': 'Person', '@id': personId(url), name: OWNER.name, url: about(url), sameAs: SOCIAL.map((s) => s.href) });
 const graph = (url, node) => ({ '@context': CONTEXT, '@graph': [node, person(url)] });
 
-// The author is the site's owner, except on a post Claude wrote as "I" (voice: claude): its page says "Written by
-// Claude" (post/PostHeader.astro), so its data names no author at all rather than contradict the page. The owner
-// still publishes it.
+// The author is the site's owner, except on a post an AI agent wrote as "I" (its voice: data/authors.js): its page says
+// "Written by Claude" or "Written by Astra" (post/PostHeader.astro), so its data names no author at all rather than
+// contradict the page. The owner still publishes it.
 const byline = (url, voice) => ({
   publisher: ref(personId(url)),
-  ...(voice === 'claude' ? {} : { author: { '@type': 'Person', '@id': personId(url), name: OWNER.name, url: about(url) } }),
+  ...(agentOf(voice) ? {} : { author: { '@type': 'Person', '@id': personId(url), name: OWNER.name, url: about(url) } }),
 });
 
 // A listed post. url is the page's canonical; image is absolute, and left out when the page has none.

@@ -81,6 +81,11 @@ test('llms-full.txt: every twin, notes after their post, the live notebook by it
   assert.ok(txt.includes('· by Claude'));
 });
 
+test("a twin's line names the agent who wrote it as \"I\"", () => {
+  const line = (voice) => agentText.postTwin(post('q', 'AO-009', '2026-10-01', { voice }), card).match(/ · by (\w+)\n/)[1];
+  assert.deepEqual([line('claude'), line('astra'), line(undefined)], ['Claude', 'Astra', 'Aaron']);
+});
+
 test('a verdict that ends its own sentence gets no second stop', () => {
   const { postTwin } = agentText;
   assert.ok(postTwin(post('q', 'AO-009', '2026-10-01'), { verdict: 'Worth it?', takeaway: 'Yes.', points: [] }).includes('**Worth it?** Yes.\n\n'));
